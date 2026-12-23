@@ -221,16 +221,12 @@ export const CASE_STUDIES: readonly CaseStudy[] = [
     period: 'Personal',
     scope:
       'Mobile app for reporting stray cows and dogs — citizen capture flow, rescue tracking, and team inbox for accept/reject and status updates.',
-    tags: [
-      'React Native',
-      'Expo',
-      'Next.js',
-      'MongoDB',
-      'Prisma',
-      'Redis',
-    ],
+    tags: ['React Native', 'Expo', 'Next.js', 'MongoDB', 'Prisma', 'Redis'],
     links: [
-      { label: 'Stray Reporter', href: 'https://stray-reporter.prodioslabs.in/' },
+      {
+        label: 'Stray Reporter',
+        href: 'https://stray-reporter.prodioslabs.in/',
+      },
     ],
     assetFolder: 'work/stray-reporter',
     images: [
@@ -332,6 +328,8 @@ export const EXPERIENCE: readonly ExperienceItem[] = [
 export const CONTACT = {
   email: 'akhtarnameer@gmail.com',
   github: 'https://github.com/nameerakhter',
+  explainer: 'https://ml-explainer.nameer.live',
   availability: 'Open',
-  availabilityNote: 'Available for engineering roles and selected collaborations',
+  availabilityNote:
+    'Available for engineering roles and selected collaborations',
 } as const

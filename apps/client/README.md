@@ -1,6 +1,6 @@
 # @repo/client
 
-React frontend for the vite-fullstack-starter monorepo. Built with Vite, TanStack Router, TanStack Query, Tailwind CSS, and shadcn/ui.
+React frontend for the vite-fullstack-starter monorepo. Built with Vite, TanStack Router, Tailwind CSS, and three.js.
 
 See the [root README](../../README.md) for monorepo setup, infrastructure, and Docker instructions.
 
@@ -52,9 +52,7 @@ cp .env.example .env
 
 ```
 src/
-├── components/       # UI components (shadcn/ui) and feature components
 ├── hooks/            # React hooks
-├── lib/              # API client, auth, env, and utilities
 ├── routes/           # TanStack Router file-based routes
 ├── styles/           # Global CSS
 ├── app.tsx           # App shell and providers
