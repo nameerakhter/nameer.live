@@ -1,21 +1,22 @@
 # The runner: design reference
 
-The home page is one animated picture story. A Himalayan foot-post runner carries a letter down from the mountains, through seven projects, and hands it to the visitor. Every project carries somebody's request from one place to another, so the journey and the work tell the same story.
+The home page is one animated picture story. A Himalayan foot-post runner carries a letter down from the mountains, through eight projects, and hands it to the visitor. Each scene is a picture of what the project does, and its caption says so in plain words.
 
 ## Story
 
-| Chapter   | Project                 | Scene                                       |
-| --------- | ----------------------- | ------------------------------------------- |
-| `cover`   | Name and role           | The runner leaves a mountain pass at sunset |
-| `doors`   | Apuni Sarkar            | A hill town of a thousand doors             |
-| `tree`    | Chat Forge              | A banyan full of birds that answer          |
-| `giant`   | AI Assistant            | A stone giant who reads before replying     |
-| `river`   | Haridwar Kumbh 2027     | A pontoon bridge into a tent city           |
-| `sundial` | NHM Training Management | A stair-sized sundial that counts hours     |
-| `rain`    | Stray Reporter          | The runner shelters and meets a stray dog   |
-| `mill`    | Bearing Fault Detection | A giant bearing with one bad ball           |
-| `road`    | Experience              | Milestones in a mustard field               |
-| `home`    | Contact                 | The letter is addressed to the visitor      |
+| Chapter   | Project                 | Scene                                                |
+| --------- | ----------------------- | ---------------------------------------------------- |
+| `cover`   | Name and role           | The runner leaves a mountain pass at sunset          |
+| `taxi`    | Taxida                  | A taxi stand at dusk, where one bell wakes every cab |
+| `doors`   | Apuni Sarkar            | A hill town of a thousand doors                      |
+| `tree`    | Chat Forge              | A banyan full of birds that answer                   |
+| `giant`   | AI Assistant            | A stone giant who reads before replying              |
+| `river`   | Haridwar Kumbh 2027     | A pontoon bridge into a tent city                    |
+| `sundial` | NHM Training Management | A stair-sized sundial that counts hours              |
+| `rain`    | Stray Reporter          | The runner shelters and meets a stray dog            |
+| `mill`    | Bearing Fault Detection | A giant bearing with one bad ball                    |
+| `road`    | Experience              | Milestones in a mustard field                        |
+| `home`    | Contact                 | The letter is addressed to the visitor               |
 
 The dog joins in `rain` and stays until the end.
 
@@ -30,12 +31,20 @@ The dog joins in `rain` and stays until the end.
 7. Project images stay unfiltered and in their own colours.
 8. No small uppercase labels, monospace text, rounded cards or soft shadows.
 
+## Words
+
+1. A caption says what the drawing has to do with the real project.
+2. A description says what the thing does, who uses it and what Nameer did, in one to three short sentences.
+3. No em dashes, no buzzwords, and no lines that only set a mood.
+4. Taxida has no pictures. Its panel shows three short points instead.
+
 ## Colour
 
 | Token         | Value     | Use                                   |
 | ------------- | --------- | ------------------------------------- |
 | `ink`         | `#231545` | Lines, text, borders                  |
 | `paper-cream` | `#fff3d6` | Captions, dialogs, two project panels |
+| `paper-mint`  | `#b9ead2` | Taxida                                |
 | `paper-rose`  | `#ffc4c6` | Chat Forge                            |
 | `paper-wheat` | `#ffe39a` | AI Assistant                          |
 | `paper-sky`   | `#b9dcf8` | NHM Training Management               |
@@ -56,7 +65,7 @@ Both fonts use the SIL Open Font License and ship with the site through Fontsour
 - Each project holds the screen for three heights: scene first, then a slanted paper panel with the work.
 - Wide screens: the panel takes 47% of the width and swaps sides. Phones: it rises to 62% of the height.
 - Scenes change through a slanted comic-panel cut with a cream gutter.
-- The header always offers All work, Experience and Contact. All work lists the seven projects at once.
+- The header always offers All work, Experience and Contact. All work lists the eight projects at once.
 
 ## How the drawing works
 
