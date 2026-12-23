@@ -2,19 +2,29 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <script>
-      ;(() => {
-        const key = 'vite-ui-theme'
-        const stored = localStorage.getItem(key)
-        const theme =
-          stored === 'light' || stored === 'dark'
-            ? stored
-            : window.matchMedia('(prefers-color-scheme: dark)').matches
-              ? 'dark'
-              : 'light'
-        document.documentElement.classList.add(theme)
-      })()
-    </script>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Muhammad Nameer Akhter · Software Engineer</title>
+    <meta
+      name="description"
+      content="Software engineer building citizen services, RAG agents and civic platforms that crowds of people use. Meet the crowd."
+    />
+    <link rel="canonical" href="https://nameer.live/" />
+    <meta name="theme-color" content="#f7b21a" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://nameer.live/" />
+    <meta property="og:title" content="Muhammad Nameer Akhter" />
+    <meta
+      property="og:description"
+      content="I build software that crowds of people use."
+    />
+    <meta property="og:image" content="https://nameer.live/social.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta
+      property="og:image:alt"
+      content="A crowd of tiny people on a yellow floor, standing in the shape of the name Nameer"
+    />
+    <meta name="twitter:card" content="summary_large_image" />
     <link rel="icon" href="/favicons/favicon.ico" sizes="any" />
     <link
       rel="icon"
@@ -33,25 +43,30 @@
       sizes="180x180"
       href="/favicons/apple-touch-icon.png"
     />
-    <link
-      rel="stylesheet"
-      href="https://api.fontshare.com/v2/css?f[]=clash-display@400,500,600,700&f[]=satoshi@400,500,700&display=swap"
-    />
-    <link
-      rel="preload"
-      href="/hero/i-build-things.svg?v=2"
-      as="image"
-      type="image/svg+xml"
-    />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta
-      name="description"
-      content="Software engineer at Prodios Labs building government-scale platforms, CBDC payment infrastructure, and AI-powered workflows."
-    />
-    <title>Muhammad Nameer Akhter · Software Engineer</title>
+    <style>
+      html {
+        background: #f7b21a;
+        color: #2a0f2e;
+      }
+      .waiting {
+        position: fixed;
+        inset: auto auto 36px clamp(18px, 4.4vw, 72px);
+        font:
+          700 22px/1.2 system-ui,
+          sans-serif;
+      }
+    </style>
   </head>
   <body>
-    <div id="root"></div>
+    <div id="root"><p class="waiting">The crowd is on its way.</p></div>
+    <noscript>
+      <h1>Nameer Akhter, software engineer</h1>
+      <p>
+        This site needs JavaScript. You can write to
+        <a href="mailto:akhtarnameer@gmail.com">akhtarnameer@gmail.com</a> or
+        see <a href="https://github.com/nameerakhter">GitHub</a>.
+      </p>
+    </noscript>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

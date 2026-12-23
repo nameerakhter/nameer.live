@@ -4,24 +4,28 @@ export type WorkLink = {
 }
 
 export type CaseImageSlot = {
-  /** Path under public/ (e.g. /work/apuni-sarkar/01-public-portal.webp) */
   path: string
   label: string
 }
 
+export type CaseStudyId =
+  | 'apuni-sarkar'
+  | 'chat-forge'
+  | 'ai-assistant'
+  | 'kumbh-2027'
+  | 'nhm'
+  | 'stray-reporter'
+  | 'research'
+
 export type CaseStudy = {
-  id: string
+  id: CaseStudyId
   year: string
   title: string
-  /** Short label for the folder tab */
-  tabLabel: string
   role: string
   period: string
   scope: string
   tags: readonly string[]
   links: readonly WorkLink[]
-  /** Folder under public/work/<id>/ */
-  assetFolder: string
   images: readonly CaseImageSlot[]
 }
 
@@ -31,17 +35,11 @@ export type ExperienceItem = {
   place: string
 }
 
-/**
- * Selected work — ordered for recruiter scan:
- * scale → AI product ownership → production AI → current civic →
- * enterprise → mobile breadth → research closer
- */
 export const CASE_STUDIES: readonly CaseStudy[] = [
   {
     id: 'apuni-sarkar',
     year: '2024',
     title: 'Apuni Sarkar',
-    tabLabel: 'Apuni Sarkar',
     role: 'Software Engineer',
     period: '2024 → Present',
     scope:
@@ -57,7 +55,6 @@ export const CASE_STUDIES: readonly CaseStudy[] = [
       'Nginx',
     ],
     links: [{ label: 'e-Services', href: 'https://eservices.uk.gov.in/' }],
-    assetFolder: 'work/apuni-sarkar',
     images: [
       {
         path: '/work/apuni-sarkar/01-public-portal.webp',
@@ -89,14 +86,12 @@ export const CASE_STUDIES: readonly CaseStudy[] = [
     id: 'chat-forge',
     year: '2025',
     title: 'Chat Forge',
-    tabLabel: 'Chat Forge',
     role: 'Software Engineer',
     period: '2025 → Present',
     scope:
       'Platform for building support agents trained on a site — crawl a URL, index pages, and keep replies grounded in those sources.',
     tags: ['RAG', 'Agents', 'LLM'],
     links: [{ label: 'Chat Forge', href: 'https://chatforge.prodioslabs.in/' }],
-    assetFolder: 'work/chat-forge',
     images: [
       {
         path: '/work/chat-forge/01-landing-hero.webp',
@@ -124,7 +119,6 @@ export const CASE_STUDIES: readonly CaseStudy[] = [
     id: 'ai-assistant',
     year: '2024',
     title: 'AI Assistant',
-    tabLabel: 'AI Assistant',
     role: 'Software Engineer',
     period: '2024',
     scope:
@@ -134,7 +128,6 @@ export const CASE_STUDIES: readonly CaseStudy[] = [
       { label: 'PGETA', href: 'https://www.pgeta.in/' },
       { label: 'Apuni Sarkar', href: 'https://eservices.uk.gov.in/' },
     ],
-    assetFolder: 'work/ai-assistant',
     images: [
       {
         path: '/work/ai-assistant/01-pgeta-assistant.webp',
@@ -154,14 +147,12 @@ export const CASE_STUDIES: readonly CaseStudy[] = [
     id: 'kumbh-2027',
     year: '2025',
     title: 'Haridwar Kumbh 2027',
-    tabLabel: 'Kumbh 2027',
     role: 'Software Engineer',
     period: '2025 → Present',
     scope:
       'Digital platform for Haridwar Kumbh 2027 — pilgrim-facing services, operations tooling, and high-traffic civic infrastructure built with Prodios Labs.',
     tags: ['Civic', 'NestJS', 'Events'],
     links: [{ label: 'Kumbh 2027', href: 'https://kumbh.prodioslabs.in/' }],
-    assetFolder: 'work/kumbh-2027',
     images: [
       {
         path: '/work/kumbh-2027/01-home-hero.webp',
@@ -193,14 +184,12 @@ export const CASE_STUDIES: readonly CaseStudy[] = [
     id: 'nhm',
     year: '2023',
     title: 'NHM Training Management',
-    tabLabel: 'NHM',
     role: 'Software Engineer',
     period: '2023',
     scope:
       'Enterprise training platform tracking 50K+ hours with automated validation and RBAC.',
     tags: ['Enterprise', 'NestJS', 'RBAC'],
     links: [{ label: 'Portal', href: 'https://tms.uk.gov.in/login' }],
-    assetFolder: 'work/nhm',
     images: [
       {
         path: '/work/nhm/01-login.webp',
@@ -216,23 +205,17 @@ export const CASE_STUDIES: readonly CaseStudy[] = [
     id: 'stray-reporter',
     year: '2024',
     title: 'Stray Reporter',
-    tabLabel: 'Stray Reporter',
     role: 'Full-stack',
     period: 'Personal',
     scope:
       'Mobile app for reporting stray cows and dogs — citizen capture flow, rescue tracking, and team inbox for accept/reject and status updates.',
-    tags: [
-      'React Native',
-      'Expo',
-      'Next.js',
-      'MongoDB',
-      'Prisma',
-      'Redis',
-    ],
+    tags: ['React Native', 'Expo', 'Next.js', 'MongoDB', 'Prisma', 'Redis'],
     links: [
-      { label: 'Stray Reporter', href: 'https://stray-reporter.prodioslabs.in/' },
+      {
+        label: 'Stray Reporter',
+        href: 'https://stray-reporter.prodioslabs.in/',
+      },
     ],
-    assetFolder: 'work/stray-reporter',
     images: [
       {
         path: '/work/stray-reporter/01-marketing-landing.webp',
@@ -276,7 +259,6 @@ export const CASE_STUDIES: readonly CaseStudy[] = [
     id: 'research',
     year: '2025',
     title: 'Bearing Fault Detection',
-    tabLabel: 'Research',
     role: 'Research Intern',
     period: '2024 → 2025',
     scope:
@@ -292,7 +274,6 @@ export const CASE_STUDIES: readonly CaseStudy[] = [
         href: 'https://github.com/nameerakhter/Vibration_signal_analysis',
       },
     ],
-    assetFolder: 'work/research',
     images: [
       {
         path: '/work/research/01-paper-title.webp',
@@ -333,5 +314,11 @@ export const CONTACT = {
   email: 'akhtarnameer@gmail.com',
   github: 'https://github.com/nameerakhter',
   availability: 'Open',
-  availabilityNote: 'Available for engineering roles and selected collaborations',
+  availabilityNote:
+    'Available for engineering roles and selected collaborations',
 } as const
+
+export const SIDE_PROJECT: WorkLink = {
+  label: 'ML Explainer',
+  href: 'https://ml-explainer.nameer.live',
+}

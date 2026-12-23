@@ -76,7 +76,7 @@ Read this section before making changes. The goal is small, correct diffs that m
 
 **Use it when:**
 
-- Subscribing to something outside React's render model (see `use-resolved-theme.ts` for an approved pattern)
+- Subscribing to something outside React's render model
 - Encapsulated in `src/hooks/` with a clear `subscribe` + `getSnapshot` + `getServerSnapshot`
 
 If you think you need it, check whether a simpler approach exists first.
@@ -100,7 +100,7 @@ The `_app/*` scaffold routes *do* use loaders + `honoClient`, but those routes a
 - **Import shared components** via barrel: `@/components/notification-card`, not the inner file path.
 - **No external layout in leaf components** — parents control margin/placement; children don't own page offsets.
 - **App pages** (`_app/*`) use `PageContainer` → `Breadcrumb` → `PageHeader` — scaffold only, not the live site.
-- **Portfolio home** (`routes/index.tsx`) uses the `portfolio` layout — **not** `PageContainer`. This is the active product. Styles live under `.portfolio` in `apps/client/src/styles/globals.css`.
+- **Portfolio home** (`routes/index.tsx`) uses `FloorSection` — **not** `PageContainer`. This is the active product. Tokens live in `apps/client/src/styles/globals.css`. Read `DESIGN.md` first.
 
 #### 6. Backend
 
