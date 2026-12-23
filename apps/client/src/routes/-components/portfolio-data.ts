@@ -4,7 +4,6 @@ export type WorkLink = {
 }
 
 export type CaseImageSlot = {
-  /** Path under public/ (e.g. /work/apuni-sarkar/01-public-portal.webp) */
   path: string
   label: string
 }
@@ -13,15 +12,12 @@ export type CaseStudy = {
   id: string
   year: string
   title: string
-  /** Short label for the folder tab */
   tabLabel: string
   role: string
   period: string
   scope: string
   tags: readonly string[]
   links: readonly WorkLink[]
-  /** Folder under public/work/<id>/ */
-  assetFolder: string
   images: readonly CaseImageSlot[]
 }
 
@@ -30,12 +26,6 @@ export type ExperienceItem = {
   title: string
   place: string
 }
-
-/**
- * Selected work — ordered for recruiter scan:
- * scale → AI product ownership → production AI → current civic →
- * enterprise → mobile breadth → research closer
- */
 export const CASE_STUDIES: readonly CaseStudy[] = [
   {
     id: 'apuni-sarkar',
@@ -43,9 +33,9 @@ export const CASE_STUDIES: readonly CaseStudy[] = [
     title: 'Apuni Sarkar',
     tabLabel: 'Apuni Sarkar',
     role: 'Software Engineer',
-    period: '2024 → Present',
+    period: '2024 to now',
     scope:
-      'NestJS backends for citizen-facing e-District services — 1Cr+ users, 1,000+ public services, and CBDC subsidy payment rails across Uttarakhand.',
+      'NestJS backends for citizen-facing e-District services. 1Cr+ users, 1,000+ public services, and CBDC subsidy payment rails across Uttarakhand.',
     tags: [
       'NestJS',
       'Redis',
@@ -57,7 +47,6 @@ export const CASE_STUDIES: readonly CaseStudy[] = [
       'Nginx',
     ],
     links: [{ label: 'e-Services', href: 'https://eservices.uk.gov.in/' }],
-    assetFolder: 'work/apuni-sarkar',
     images: [
       {
         path: '/work/apuni-sarkar/01-public-portal.webp',
@@ -91,12 +80,11 @@ export const CASE_STUDIES: readonly CaseStudy[] = [
     title: 'Chat Forge',
     tabLabel: 'Chat Forge',
     role: 'Software Engineer',
-    period: '2025 → Present',
+    period: '2025 to now',
     scope:
-      'Platform for building support agents trained on a site — crawl a URL, index pages, and keep replies grounded in those sources.',
+      'A platform for building support agents trained on a site. Crawl a URL, index its pages, and keep replies grounded in those sources.',
     tags: ['RAG', 'Agents', 'LLM'],
     links: [{ label: 'Chat Forge', href: 'https://chatforge.prodioslabs.in/' }],
-    assetFolder: 'work/chat-forge',
     images: [
       {
         path: '/work/chat-forge/01-landing-hero.webp',
@@ -128,13 +116,12 @@ export const CASE_STUDIES: readonly CaseStudy[] = [
     role: 'Software Engineer',
     period: '2024',
     scope:
-      'Production RAG assistants with vector search and tool-calling — live on PGETA and Apuni Sarkar.',
+      'Production RAG assistants with vector search and tool-calling, live on PGETA and Apuni Sarkar.',
     tags: ['RAG', 'LLM', 'Vector Search'],
     links: [
       { label: 'PGETA', href: 'https://www.pgeta.in/' },
       { label: 'Apuni Sarkar', href: 'https://eservices.uk.gov.in/' },
     ],
-    assetFolder: 'work/ai-assistant',
     images: [
       {
         path: '/work/ai-assistant/01-pgeta-assistant.webp',
@@ -156,12 +143,11 @@ export const CASE_STUDIES: readonly CaseStudy[] = [
     title: 'Haridwar Kumbh 2027',
     tabLabel: 'Kumbh 2027',
     role: 'Software Engineer',
-    period: '2025 → Present',
+    period: '2025 to now',
     scope:
-      'Digital platform for Haridwar Kumbh 2027 — pilgrim-facing services, operations tooling, and high-traffic civic infrastructure built with Prodios Labs.',
+      'Digital platform for Haridwar Kumbh 2027. Pilgrim-facing services, operations tooling and high-traffic civic infrastructure, built with Prodios Labs.',
     tags: ['Civic', 'NestJS', 'Events'],
     links: [{ label: 'Kumbh 2027', href: 'https://kumbh.prodioslabs.in/' }],
-    assetFolder: 'work/kumbh-2027',
     images: [
       {
         path: '/work/kumbh-2027/01-home-hero.webp',
@@ -193,14 +179,13 @@ export const CASE_STUDIES: readonly CaseStudy[] = [
     id: 'nhm',
     year: '2023',
     title: 'NHM Training Management',
-    tabLabel: 'NHM',
+    tabLabel: 'NHM Training',
     role: 'Software Engineer',
     period: '2023',
     scope:
-      'Enterprise training platform tracking 50K+ hours with automated validation and RBAC.',
+      'Enterprise training platform tracking 50K+ hours, with automated validation and role-based access.',
     tags: ['Enterprise', 'NestJS', 'RBAC'],
-    links: [{ label: 'Portal', href: 'https://tms.uk.gov.in/login' }],
-    assetFolder: 'work/nhm',
+    links: [{ label: 'TMS portal', href: 'https://tms.uk.gov.in/login' }],
     images: [
       {
         path: '/work/nhm/01-login.webp',
@@ -220,7 +205,7 @@ export const CASE_STUDIES: readonly CaseStudy[] = [
     role: 'Full-stack',
     period: 'Personal',
     scope:
-      'Mobile app for reporting stray cows and dogs — citizen capture flow, rescue tracking, and team inbox for accept/reject and status updates.',
+      'Mobile app for reporting stray cows and dogs. Citizens capture, rescue teams accept or reject and update the status, everyone can track the rescue.',
     tags: [
       'React Native',
       'Expo',
@@ -232,7 +217,6 @@ export const CASE_STUDIES: readonly CaseStudy[] = [
     links: [
       { label: 'Stray Reporter', href: 'https://stray-reporter.prodioslabs.in/' },
     ],
-    assetFolder: 'work/stray-reporter',
     images: [
       {
         path: '/work/stray-reporter/01-marketing-landing.webp',
@@ -248,7 +232,7 @@ export const CASE_STUDIES: readonly CaseStudy[] = [
       },
       {
         path: '/work/stray-reporter/04-home.webp',
-        label: 'Home — report and captures',
+        label: 'Home, report and captures',
       },
       {
         path: '/work/stray-reporter/05-new-scan.webp',
@@ -276,15 +260,15 @@ export const CASE_STUDIES: readonly CaseStudy[] = [
     id: 'research',
     year: '2025',
     title: 'Bearing Fault Detection',
-    tabLabel: 'Research',
+    tabLabel: 'Bearing Faults',
     role: 'Research Intern',
-    period: '2024 → 2025',
+    period: '2024 to 2025',
     scope:
-      'IEEE-published research from IIT Roorkee — 1D CNN + PCA + SVM for CWRU vibration-based bearing fault detection, with a Streamlit explorer for time/FFT analysis.',
+      'IEEE-published research from IIT Roorkee. A 1D CNN with PCA and SVM that detects bearing faults from CWRU vibration data, with a Streamlit explorer for time and FFT analysis.',
     tags: ['Research', '1D CNN', 'IEEE'],
     links: [
       {
-        label: 'Paper',
+        label: 'IEEE paper',
         href: 'https://doi.org/10.1109/iatmsi64286.2025.10985009',
       },
       {
@@ -292,11 +276,10 @@ export const CASE_STUDIES: readonly CaseStudy[] = [
         href: 'https://github.com/nameerakhter/Vibration_signal_analysis',
       },
     ],
-    assetFolder: 'work/research',
     images: [
       {
-        path: '/work/research/01-paper-title.webp',
-        label: 'IEEE paper — title and abstract',
+        path: '/work/research/07-segment-plot.webp',
+        label: 'Segment FFT of bearing signal',
       },
       {
         path: '/work/research/02-cnn-block-diagram.webp',
@@ -311,8 +294,8 @@ export const CASE_STUDIES: readonly CaseStudy[] = [
         label: 'Accuracy metrics and confusion matrices',
       },
       {
-        path: '/work/research/07-segment-plot.webp',
-        label: 'Segment FFT of bearing signal',
+        path: '/work/research/01-paper-title.webp',
+        label: 'IEEE paper, title and abstract',
       },
       {
         path: '/work/research/08-segment-fft.webp',
