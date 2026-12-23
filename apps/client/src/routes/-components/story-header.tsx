@@ -31,12 +31,12 @@ export function StoryHeader() {
         ref={dialog}
         aria-labelledby="index-title"
         onClick={(event) => event.target === event.currentTarget && close()}
-        className="m-auto max-h-[92svh] w-[min(60rem,94vw)] max-w-none overflow-y-auto border-[3px] border-ink bg-paper-cream text-ink backdrop:bg-ink/80"
+        className="m-auto max-h-[92svh] w-[min(70rem,94vw)] max-w-none overflow-y-auto border-[3px] border-ink bg-paper-cream text-ink backdrop:bg-ink/80"
       >
         <div className="p-5 md:p-9">
           <div className="flex items-baseline justify-between gap-6">
             <h2 id="index-title" className="font-display text-3xl md:text-5xl">
-              Seven stops
+              Eight projects
             </h2>
             <button
               type="button"
@@ -52,10 +52,10 @@ export function StoryHeader() {
                 <a
                   href={`#${projectAnchor(study.id)}`}
                   onClick={close}
-                  className="group grid grid-cols-[5.5rem_1fr] items-center gap-4 py-3 md:grid-cols-[7rem_16rem_1fr] md:gap-6 md:py-2"
+                  className="group grid grid-cols-[5.5rem_1fr] items-center gap-4 py-3 md:grid-cols-[6rem_22rem_1fr] md:gap-6 md:py-2"
                 >
                   <img
-                    src={study.images[0].path}
+                    src={study.thumbnail}
                     alt=""
                     loading="lazy"
                     className="aspect-16/10 w-full border-2 border-ink object-cover object-top"
@@ -64,7 +64,7 @@ export function StoryHeader() {
                     <span className="font-display block text-xl/tight  decoration-[3px] underline-offset-4 group-hover:underline md:text-2xl">
                       {study.title}
                     </span>
-                    <span className="text-sm">{study.period}</span>
+                    <span className="text-sm">{study.role}</span>
                   </span>
                   <span className="col-span-2 text-[15px] leading-snug md:col-span-1">
                     {study.scope}

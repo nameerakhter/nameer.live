@@ -5,6 +5,7 @@ import { ChapterStill } from './chapter-still'
 import { FilmStrip } from './film-strip'
 import type { CaseStudy } from './portfolio-data'
 import { CHAPTERS, projectAnchor } from './story-data'
+import { WorkPoints } from './work-points'
 
 type ProjectSectionProps = {
   study: CaseStudy
@@ -58,12 +59,18 @@ export function ProjectSection({ study, still }: ProjectSectionProps) {
             {study.title}
           </h2>
           <p className="mt-1.5 text-sm font-medium md:mt-2.5 md:text-base">
-            {study.role}, {study.period}
+            {study.role}
           </p>
-          <FilmStrip study={study} />
-          <p className="max-w-[56ch] text-[15px] leading-snug md:text-lg/normal ">
-            {study.scope}
-          </p>
+          {study.points ? (
+            <WorkPoints points={study.points} />
+          ) : (
+            <>
+              <FilmStrip study={study} />
+              <p className="max-w-[56ch] text-[15px] leading-snug md:text-lg/normal ">
+                {study.scope}
+              </p>
+            </>
+          )}
           <p className="mt-2 hidden text-sm md:block">
             {study.tags.join(' · ')}
           </p>

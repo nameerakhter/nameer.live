@@ -34,10 +34,10 @@ export function HomeSection({ still }: HomeSectionProps) {
             id="home-title"
             className="font-display text-3xl leading-[1.05] md:text-5xl"
           >
-            It is addressed to you.
+            This letter is for you.
           </h2>
           <p className="mt-2.5 leading-snug md:mt-4 md:text-lg/normal ">
-            {CONTACT.availabilityNote}. Write back, and it will reach me.
+            Want to talk about work or a project? Write to me.
           </p>
           <p className="mt-3 md:mt-5 md:text-xl">
             <a
@@ -55,6 +55,14 @@ export function HomeSection({ still }: HomeSectionProps) {
               className="ink-link font-semibold"
             >
               GitHub ↗
+            </a>
+            <a
+              href={CONTACT.linkedin}
+              target="_blank"
+              rel="noreferrer"
+              className="ink-link font-semibold"
+            >
+              LinkedIn ↗
             </a>
             <a
               href={CONTACT.explainer}

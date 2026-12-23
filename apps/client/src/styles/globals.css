@@ -7,6 +7,7 @@
 @theme {
   --color-ink: #231545;
   --color-paper-cream: #fff3d6;
+  --color-paper-mint: #b9ead2;
   --color-paper-rose: #ffc4c6;
   --color-paper-wheat: #ffe39a;
   --color-paper-sky: #b9dcf8;
@@ -80,14 +81,19 @@
 }
 
 .milestone {
-  opacity: 0.68;
+  opacity: calc(
+    1 - 0.32 *
+      min(
+        1,
+        max(
+          var(--step, 0) - var(--milestone),
+          var(--milestone) - var(--step, 0)
+        )
+      )
+  );
   transition: opacity 200ms ease-out;
 }
 
-[data-step='0'] [data-milestone='0'],
-[data-step='1'] [data-milestone='1'],
-[data-step='2'] [data-milestone='2'],
-[data-step='3'] [data-milestone='3'],
 [data-mode='still'] .milestone {
   opacity: 1;
 }

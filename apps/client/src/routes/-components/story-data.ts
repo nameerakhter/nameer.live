@@ -9,45 +9,51 @@ export type Chapter = {
 }
 
 export const CHAPTERS: Record<CaseStudy['id'], Chapter> = {
+  taxida: {
+    shot: 'taxi',
+    line: 'One ring, and every taxi at the stand knows there is a booking. That is what I build at Taxida.',
+    paper: 'bg-paper-mint',
+    side: 'left',
+  },
   'apuni-sarkar': {
     shot: 'doors',
-    line: 'The first village has a thousand doors. A letter must find the right one.',
+    line: 'Think of each door as a government service. This portal has more than 1,000 of them, and over 1 crore people use it.',
     paper: 'bg-paper-cream',
     side: 'right',
   },
   'chat-forge': {
     shot: 'tree',
-    line: 'Deeper in stands a tree that has read every page of the forest. Its birds repeat only what it knows.',
+    line: 'This tree has read every page of one website. Its birds answer visitors using only those pages.',
     paper: 'bg-paper-rose',
     side: 'left',
   },
   'ai-assistant': {
     shot: 'giant',
-    line: 'On the pass sits a giant who looks things up before he answers.',
+    line: 'Ask him something and he checks the book before he answers. The assistant I built works the same way.',
     paper: 'bg-paper-wheat',
     side: 'right',
   },
   'kumbh-2027': {
     shot: 'river',
-    line: 'Then the valley fills. Everyone is coming to the river, and the bridges must hold.',
+    line: 'Haridwar during the Kumbh, when pilgrims cross the Ganga on floating bridges. I worked on the platform that serves them.',
     paper: 'bg-paper-cream',
     side: 'left',
   },
   nhm: {
     shot: 'sundial',
-    line: 'At the old observatory, every hour is counted.',
+    line: 'This sundial counts hours. So does the training system I built: more than 50,000 of them.',
     paper: 'bg-paper-sky',
     side: 'right',
   },
   'stray-reporter': {
     shot: 'rain',
-    line: 'Rain. Someone small has been waiting by the road.',
+    line: 'A stray dog, waiting in the rain. I built an app so that anyone who sees one can call for help.',
     paper: 'bg-paper-lamp',
     side: 'left',
   },
   research: {
     shot: 'mill',
-    line: 'Two of them now. Inside the mill, one ball in the bearing is cracked, and the whole wheel can feel it.',
+    line: 'One ball in this bearing is cracked. My research finds that fault from the vibration alone.',
     paper: 'bg-paper-peach',
     side: 'right',
   },
