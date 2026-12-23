@@ -53,7 +53,7 @@ const LINK = 0.074
 
 export class Runner {
   readonly object = new THREE.Group()
-  pose: 'auto' | 'kneel' | 'give' | 'stand' = 'auto'
+  pose: 'auto' | 'kneel' | 'give' | 'ring' | 'stand' = 'auto'
   wind = new THREE.Vector3(-1.1, 0.12, -0.25)
   private readonly body: THREE.Mesh
   private readonly scarves: Ribbon[]
@@ -116,6 +116,7 @@ export class Runner {
     this.lastTwo = moment.twos
     let name = `stand${Math.floor(moment.twos / 3) % 4}`
     if (this.pose === 'kneel' || this.pose === 'give') name = this.pose
+    if (this.pose === 'ring') name = `ring${Math.floor(moment.twos / 3) % 2}`
     if (this.pose === 'auto' && this.moving > 0.3)
       name = `run${Math.floor((this.stride / 2.6) * 12) % 12}`
     const drawing = this.drawings.get(name) ?? this.drawings.get('stand0')

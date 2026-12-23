@@ -80,6 +80,22 @@ export const KNEEL: Pose = {
   staff: 0.1,
 }
 
+export const RING: readonly Pose[] = [150, 118].map((reach) => ({
+  lift: 0,
+  lean: 0.03 + (150 - reach) * 0.002,
+  twist: 0.1,
+  nod: -0.2,
+  legs: [
+    [16 * D, 6 * D],
+    [-13 * D, 5 * D],
+  ],
+  arms: [
+    [20 * D, 70 * D],
+    [reach * D, 14 * D],
+  ],
+  staff: 0.05,
+}))
+
 export const GIVE: Pose = {
   lift: 0,
   lean: 0.05,

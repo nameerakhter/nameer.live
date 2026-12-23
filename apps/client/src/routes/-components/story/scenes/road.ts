@@ -191,7 +191,7 @@ export function roadShot(drawings: Drawings, years: readonly string[]): Shot {
         2.5 + m.pointer.y * 0.3,
         tall ? 21 : 14,
       )
-      camera.lookAt(x + 0.6, tall ? 3.4 : 3.0, 0)
+      camera.lookAt(x + 0.6, tall ? -0.6 : 1.9, 0)
       shadow.center.set(x, 1, -1)
     },
   }

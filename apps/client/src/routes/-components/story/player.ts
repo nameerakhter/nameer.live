@@ -10,12 +10,14 @@ import { rainShot } from './scenes/rain'
 import { riverShot } from './scenes/river'
 import { roadShot } from './scenes/road'
 import { sundialShot } from './scenes/sundial'
+import { taxiShot } from './scenes/taxi'
 import { treeShot } from './scenes/tree'
 import { Stage } from './stage'
 import type { Moment, Shot } from './types'
 
 export type ShotName =
   | 'cover'
+  | 'taxi'
   | 'doors'
   | 'tree'
   | 'giant'
@@ -43,7 +45,9 @@ type Chapter = {
   side: number
 }
 
-const WIPES = [-1.05, -2.1, -1.35, -0.62, -1.8, -1.2, -2.35, -1.05, -1.75, -1.4]
+const WIPES = [
+  -1.05, -1.7, -2.1, -1.35, -0.62, -1.8, -1.2, -2.35, -1.05, -1.75, -1.4,
+]
 const MAX_PIXELS = 3_400_000
 const STILL_PROGRESS: Partial<Record<ShotName, number>> = {
   cover: 0,
@@ -54,6 +58,7 @@ const STILL_PROGRESS: Partial<Record<ShotName, number>> = {
 const FRAMES_PER_CHECK = 45
 const DRAWINGS_FOR: Record<ShotName, readonly string[]> = {
   cover: ['stand0'],
+  taxi: ['stand0', 'ring1'],
   doors: ['stand0'],
   tree: ['tree', 'bird3'],
   giant: ['giant', 'giantHead'],
@@ -229,12 +234,13 @@ export class StoryPlayer {
         : smooth(0.12, 0.26, held) * (1 - smooth(0.9, 0.99, held))
     chapter.element.style.setProperty('--shown', shown.toFixed(4))
     if (chapter.name === 'road')
-      chapter.element.dataset.step = String(
-        Math.round(
-          clamp(this.progress(chapter)) * this.options.years.length - 0.55,
-        ),
-      )
+      chapter.element.style.setProperty('--step', String(this.step(chapter)))
     return shown
+  }
+
+  private step(chapter: Chapter) {
+    const passed = this.progress(chapter) * this.options.years.length
+    return Math.max(0, Math.round(passed - 0.55))
   }
 
   private progress(chapter: Chapter) {
@@ -271,6 +277,8 @@ export class StoryPlayer {
     switch (name) {
       case 'cover':
         return coverShot(drawings)
+      case 'taxi':
+        return taxiShot(drawings)
       case 'doors':
         return doorsShot(drawings)
       case 'tree':

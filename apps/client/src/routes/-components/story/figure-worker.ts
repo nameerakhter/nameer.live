@@ -8,7 +8,7 @@ import {
 import { DOG_FRAMES, dogParts } from './dog-figure'
 import type { Vec } from './math'
 import { runnerParts } from './runner-figure'
-import { GIVE, KNEEL, RUN_FRAMES, STAND, runPose } from './runner-poses'
+import { GIVE, KNEEL, RING, RUN_FRAMES, STAND, runPose } from './runner-poses'
 import { type MeshData, type Part, meshParts } from './sdf'
 
 export type Drawing = { name: string; mesh: MeshData; neck: Vec }
@@ -35,6 +35,7 @@ const draw = (name: string, parts: Part[]) =>
   send({ name, mesh: meshParts(parts), neck: [0, 0, 0] })
 
 STAND.forEach((pose, i) => drawRunner(`stand${i}`, pose))
+RING.forEach((pose, i) => drawRunner(`ring${i}`, pose))
 for (let i = 0; i < RUN_FRAMES; i++)
   drawRunner(`run${i}`, runPose(i / RUN_FRAMES))
 draw('tree', treeParts())
