@@ -61,7 +61,7 @@ Read this section before making changes. The goal is small, correct diffs that m
 | One-time external DOM/widget setup | `useMountEffect` inside a **custom hook only** (never in components) |
 | Subscribing to browser/external stores | `useSyncExternalStore` inside a **custom hook only** |
 
-`useEffect` may appear **only** inside reusable custom hooks (e.g. `useMountEffect`, `theme-provider`). **Components must not import or call `useEffect`.**
+`useEffect` may appear **only** inside reusable custom hooks (e.g. `useMountEffect`). **Components must not import or call `useEffect`.**
 
 #### 3. Do not reach for `useSyncExternalStore` by default
 
@@ -76,7 +76,7 @@ Read this section before making changes. The goal is small, correct diffs that m
 
 **Use it when:**
 
-- Subscribing to something outside React's render model (see `use-resolved-theme.ts` for an approved pattern)
+- Subscribing to something outside React's render model
 - Encapsulated in `src/hooks/` with a clear `subscribe` + `getSnapshot` + `getServerSnapshot`
 
 If you think you need it, check whether a simpler approach exists first.
@@ -100,7 +100,7 @@ The `_app/*` scaffold routes *do* use loaders + `honoClient`, but those routes a
 - **Import shared components** via barrel: `@/components/notification-card`, not the inner file path.
 - **No external layout in leaf components** — parents control margin/placement; children don't own page offsets.
 - **App pages** (`_app/*`) use `PageContainer` → `Breadcrumb` → `PageHeader` — scaffold only, not the live site.
-- **Portfolio home** (`routes/index.tsx`) uses the `portfolio` layout — **not** `PageContainer`. This is the active product. Styles live under `.portfolio` in `apps/client/src/styles/globals.css`.
+- **Portfolio home** (`routes/index.tsx`) is its own layout — **not** `PageContainer`. This is the active product. `DESIGN.md` describes it; tokens live in `apps/client/src/styles/globals.css`.
 
 #### 6. Backend
 
