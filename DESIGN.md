@@ -60,11 +60,19 @@ Scene palettes sit in the `look` object at the top of each file in `story/scenes
 
 Both fonts use the SIL Open Font License and ship with the site through Fontsource.
 
+## Logo
+
+- The logo is نمیر, Nameer in Urdu, drawn as the runner. The dot of ن is the turban, the two dots of ی are the feet, and ر ends as the scarf.
+- The mark is `public/logo/mark.svg`. Its ink outline works on paper and on the coloured scenes.
+- `public/favicons/favicon.svg` is a simpler drawing for small sizes. Do not use it above 48px.
+- The letters are hand-drawn, with Noto Nastaliq Urdu Bold as the guide. Do not flip or rotate them.
+
 ## Layout
 
 - Each project holds the screen for three heights: scene first, then a slanted paper panel with the work.
 - Wide screens: the panel takes 47% of the width and swaps sides. Phones: it rises to 62% of the height.
 - Scenes change through a slanted comic-panel cut with a cream gutter.
+- The header shows the logo on the left. It links to the cover.
 - The header always offers All work, Experience and Contact. All work lists the eight projects at once.
 
 ## How the drawing works

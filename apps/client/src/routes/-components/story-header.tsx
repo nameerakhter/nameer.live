@@ -9,9 +9,23 @@ export function StoryHeader() {
   const close = () => dialog.current?.close()
 
   return (
-    <header className="fixed top-3 right-3 z-20 md:top-5 md:right-6">
+    <header className="pointer-events-none fixed inset-x-3 top-3 z-20 flex items-start justify-between *:pointer-events-auto md:inset-x-6 md:top-5">
+      <Caption className="relative px-1.5! py-1! md:px-2.5! md:py-1.5!">
+        <a href="#top" className="block">
+          <img
+            src="/logo/mark.svg"
+            alt="Nameer, back to the start"
+            width={46}
+            height={48}
+            className="h-9 w-auto md:h-12"
+          />
+        </a>
+      </Caption>
       <Caption className="relative px-4! py-2!">
-        <nav aria-label="Main" className="flex gap-4 font-semibold md:gap-6">
+        <nav
+          aria-label="Main"
+          className="flex gap-4 font-semibold whitespace-nowrap max-[22.5rem]:gap-3 max-[22.5rem]:text-sm md:gap-6"
+        >
           <button
             type="button"
             className="underline-offset-4 hover:underline"
