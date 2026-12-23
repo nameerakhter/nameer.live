@@ -1,41 +1,34 @@
 import { createFileRoute } from '@tanstack/react-router'
+import { useState } from 'react'
 
-import PortfolioFooter from './-components/portfolio-footer'
-import PortfolioHeader from './-components/portfolio-header'
-import { HeroMuralSection } from './-components/hero-mural'
-import {
-  AboutSection,
-  ExperienceSection,
-} from './-components/portfolio-sections'
-import { WorkGallery } from './-components/work-gallery'
+import { CoverSection } from './-components/cover-section'
+import { HomeSection } from './-components/home-section'
+import { CASE_STUDIES } from './-components/portfolio-data'
+import { ProjectSection } from './-components/project-section'
+import { RoadSection } from './-components/road-section'
+import { StoryCanvas, type StoryMode } from './-components/story-canvas'
+import { StoryHeader } from './-components/story-header'
 
 export const Route = createFileRoute('/')({
-  head: () => ({
-    meta: [
-      { title: 'Muhammad Nameer Akhter · Software Engineer' },
-      {
-        name: 'description',
-        content:
-          'Software engineer at Prodios Labs building government-scale platforms, CBDC payment infrastructure, and AI-powered workflows.',
-      },
-    ],
-  }),
   component: PortfolioPage,
 })
 
 function PortfolioPage() {
+  const [mode, setMode] = useState<StoryMode>('loading')
+  const still = mode === 'still'
+
   return (
-    <div className="portfolio min-h-screen bg-slate-dark font-replica-regular text-body font-normal tracking-body leading-body text-bone-white antialiased">
-      <div className="pf-viewport flex max-h-dvh min-h-[620px] h-dvh flex-col overflow-clip box-border">
-        <PortfolioHeader />
-        <HeroMuralSection />
-        <WorkGallery />
-      </div>
-      <main>
-        <AboutSection />
-        <ExperienceSection />
+    <div data-mode={mode} className="story font-body text-ink antialiased">
+      <StoryCanvas mode={mode} onModeChange={setMode} />
+      <StoryHeader />
+      <main className="relative">
+        <CoverSection still={mode !== 'live'} />
+        {CASE_STUDIES.map((study) => (
+          <ProjectSection key={study.id} study={study} still={still} />
+        ))}
+        <RoadSection still={still} />
+        <HomeSection still={still} />
       </main>
-      <PortfolioFooter />
     </div>
   )
 }
