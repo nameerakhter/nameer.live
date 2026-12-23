@@ -61,7 +61,7 @@ Read this section before making changes. The goal is small, correct diffs that m
 | One-time external DOM/widget setup | `useMountEffect` inside a **custom hook only** (never in components) |
 | Subscribing to browser/external stores | `useSyncExternalStore` inside a **custom hook only** |
 
-`useEffect` may appear **only** inside reusable custom hooks (e.g. `useMountEffect`, `theme-provider`). **Components must not import or call `useEffect`.**
+`useEffect` may appear **only** inside reusable custom hooks (e.g. `useMountEffect`). **Components must not import or call `useEffect`.**
 
 #### 3. Do not reach for `useSyncExternalStore` by default
 
@@ -76,7 +76,7 @@ Read this section before making changes. The goal is small, correct diffs that m
 
 **Use it when:**
 
-- Subscribing to something outside React's render model (see `use-resolved-theme.ts` for an approved pattern)
+- Subscribing to something outside React's render model
 - Encapsulated in `src/hooks/` with a clear `subscribe` + `getSnapshot` + `getServerSnapshot`
 
 If you think you need it, check whether a simpler approach exists first.
@@ -100,7 +100,7 @@ The `_app/*` scaffold routes *do* use loaders + `honoClient`, but those routes a
 - **Import shared components** via barrel: `@/components/notification-card`, not the inner file path.
 - **No external layout in leaf components** — parents control margin/placement; children don't own page offsets.
 - **App pages** (`_app/*`) use `PageContainer` → `Breadcrumb` → `PageHeader` — scaffold only, not the live site.
-- **Portfolio home** (`routes/index.tsx`) uses the `portfolio` layout — **not** `PageContainer`. This is the active product. Styles live under `.portfolio` in `apps/client/src/styles/globals.css`.
+- **Portfolio home** (`routes/index.tsx`) is a scroll-driven drawn story — **not** `PageContainer`. This is the active product. Sections live in `routes/-components/`, the drawing engine and scenes in `routes/-components/story/`. Read [DESIGN.md](DESIGN.md) first.
 
 #### 6. Backend
 
@@ -125,8 +125,8 @@ The `_app/*` scaffold routes *do* use loaders + `honoClient`, but those routes a
 ├── .agents/skills/           # Detailed conventions (frontend, backend, no-use-effect, …)
 ├── apps/
 │   ├── client/src/
-│   │   ├── components/       # Shared components (2+ pages) + ui/ (shadcn)
-│   │   ├── hooks/            # Shared hooks (queries, theme, mobile, …)
+│   │   ├── components/       # Shared components (2+ pages)
+│   │   ├── hooks/            # Shared hooks
 │   │   ├── lib/              # hono client, auth, env, utils
 │   │   ├── routes/
 │   │   │   ├── index.tsx     # Public portfolio (/) — ACTIVE, static, no API
@@ -204,7 +204,7 @@ export const Route = createFileRoute('/_app/foo')({
 
 | Layer   | Technologies                                                             |
 | ------- | ------------------------------------------------------------------------ |
-| Client  | React 19, Vite, TanStack Router, TanStack Query, Tailwind CSS, shadcn/ui |
+| Client  | React 19, Vite, TanStack Router, Tailwind CSS, three.js                 |
 | Server  | Bun, Hono, Drizzle ORM, Better Auth, BullMQ, Redis, MinIO                |
 | Tooling | TypeScript, ESLint, Prettier, Turbo                                      |
 
