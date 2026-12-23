@@ -1,41 +1,40 @@
 import { createFileRoute } from '@tanstack/react-router'
 
-import PortfolioFooter from './-components/portfolio-footer'
+import ContactSection from './-components/contact-section'
+import ExperienceSection from './-components/experience-section'
+import HeroSection from './-components/hero-section'
+import { CASE_STUDIES } from './-components/portfolio-data'
 import PortfolioHeader from './-components/portfolio-header'
-import { HeroMuralSection } from './-components/hero-mural'
-import {
-  AboutSection,
-  ExperienceSection,
-} from './-components/portfolio-sections'
-import { WorkGallery } from './-components/work-gallery'
+import ProjectSection from './-components/project-section'
+import { useSilk } from './-components/use-silk'
 
 export const Route = createFileRoute('/')({
-  head: () => ({
-    meta: [
-      { title: 'Muhammad Nameer Akhter · Software Engineer' },
-      {
-        name: 'description',
-        content:
-          'Software engineer at Prodios Labs building government-scale platforms, CBDC payment infrastructure, and AI-powered workflows.',
-      },
-    ],
-  }),
   component: PortfolioPage,
 })
 
 function PortfolioPage() {
+  const { rootRef, canvasRef, isFlat } = useSilk()
+
   return (
-    <div className="portfolio min-h-screen bg-slate-dark font-replica-regular text-body font-normal tracking-body leading-body text-bone-white antialiased">
-      <div className="pf-viewport flex max-h-dvh min-h-[620px] h-dvh flex-col overflow-clip box-border">
-        <PortfolioHeader />
-        <HeroMuralSection />
-        <WorkGallery />
-      </div>
+    <div
+      ref={rootRef}
+      className="portfolio"
+      data-print="hero"
+      data-flat={isFlat}
+    >
+      {!isFlat && (
+        <canvas ref={canvasRef} className="silk-canvas" aria-hidden="true" />
+      )}
+      <p className="loading-note font-poster text-lead">Unrolling the silk</p>
+      <PortfolioHeader />
       <main>
-        <AboutSection />
+        <HeroSection />
+        {CASE_STUDIES.map((study) => (
+          <ProjectSection key={study.id} study={study} isFlat={isFlat} />
+        ))}
         <ExperienceSection />
+        <ContactSection />
       </main>
-      <PortfolioFooter />
     </div>
   )
 }
