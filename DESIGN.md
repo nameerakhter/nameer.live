@@ -73,7 +73,70 @@ Both fonts use the SIL Open Font License and ship with the site through Fontsour
 - Wide screens: the panel takes 47% of the width and swaps sides. Phones: it rises to 62% of the height.
 - Scenes change through a slanted comic-panel cut with a cream gutter.
 - The header shows the logo on the left. It links to the cover.
-- The header always offers All work, Experience and Contact. All work lists the eight projects at once.
+- The header always offers All work, Experience, Contact and the sound button. All work lists the eight projects at once.
+
+## Sound
+
+Sound is off until the visitor asks for it. Before that the site loads no audio file and no audio code.
+
+1. **Bed**: one quiet background in D for the whole site, made in the browser. Seven reed voices rise and fall at different speeds, with a few plucked notes and soft wind. It does not loop. It dips 4 dB inside a scene and returns between scenes.
+2. **Place**: each scene has its own sound, faded by scroll position.
+3. **Moments**: short sounds locked to the drawing. A scene calls `cue('door')` in the same frame that it moves the door.
+4. **Paper**: follows scroll speed and direction, and is silent when the reader stops.
+
+| Scene     | You hear                                                                  |
+| --------- | ------------------------------------------------------------------------- |
+| `cover`   | Open hill wind and the runner's steps                                     |
+| `taxi`    | A telephone bell, then horns as each lamp lights, over idling engines     |
+| `doors`   | Wooden doors opening, creaks and knocks                                   |
+| `tree`    | A tree full of birds, and wings as they leave                             |
+| `giant`   | One slow breath, in time with the head, and heavy pages                   |
+| `river`   | Moving water, temple bells and a far crowd                                |
+| `sundial` | A slow wooden tick in an empty courtyard                                  |
+| `rain`    | Rain on a roof, and the dog's small whine when it sits up                 |
+| `mill`    | A wooden mill shaft turning, with a knock from the cracked ball           |
+| `road`    | Sparrows, steps, and a rising strum at each milestone                     |
+| `home`    | Evening crickets, the letter sliding out, and the bed's last rising chord |
+
+Rules:
+
+- Keep pitched sounds in D, on D, E, F sharp, A or B. Files are already tuned.
+- The bed stays below the scene. Moments stay gentle: no sudden loud sound.
+- New cue: add it to `sound/cues.ts` and `sound/samples.ts`. New place sound: `sound/places.ts`.
+- Loop files hold a little more than one round, so the loop points sit inside the file and MP3 padding is never heard.
+- Without a moving canvas, a timer plays each scene's own moments instead.
+
+Files are mono MP3 in `apps/client/public/story/sound/`. All recordings are CC0, checked on each source page on 24 December 2026. They were cut, filtered, tuned and levelled.
+
+| File                      | Source                                                             | Author                 | Licence |
+| ------------------------- | ------------------------------------------------------------------ | ---------------------- | ------- |
+| wind                      | https://freesound.org/people/felix.blume/sounds/135193/            | felix.blume            | CC0 1.0 |
+| engine                    | https://freesound.org/people/jerry.berumen/sounds/511676/          | jerry.berumen          | CC0 1.0 |
+| birds                     | https://freesound.org/people/hargissssound/sounds/345851/          | hargissssound          | CC0 1.0 |
+| sparrows                  | https://freesound.org/people/straget/sounds/404663/                | straget                | CC0 1.0 |
+| river                     | https://freesound.org/people/AudioPapkin/sounds/815124/            | AudioPapkin            | CC0 1.0 |
+| river                     | https://freesound.org/people/TheFlyFishingFilmmaker/sounds/614299/ | TheFlyFishingFilmmaker | CC0 1.0 |
+| crowd                     | https://freesound.org/people/IENBA/sounds/653920/                  | IENBA                  | CC0 1.0 |
+| rain                      | https://freesound.org/people/Duasun/sounds/468024/                 | Duasun                 | CC0 1.0 |
+| mill                      | https://freesound.org/people/phonoflora/sounds/535013/             | phonoflora             | CC0 1.0 |
+| crickets                  | https://freesound.org/people/AppleCorey/sounds/689087/             | AppleCorey             | CC0 1.0 |
+| paper                     | https://freesound.org/people/cabled_mess/sounds/563987/            | cabled_mess            | CC0 1.0 |
+| paper, letter             | https://freesound.org/people/Tomoyo%20Ichijouji/sounds/211246/     | Tomoyo Ichijouji       | CC0 1.0 |
+| page-1, page-heavy        | https://freesound.org/people/xkeril/sounds/856497/                 | xkeril                 | CC0 1.0 |
+| page-2                    | https://freesound.org/people/OwlStorm/sounds/320148/               | OwlStorm               | CC0 1.0 |
+| page-3                    | https://freesound.org/people/OwlStorm/sounds/320149/               | OwlStorm               | CC0 1.0 |
+| step-1 to step-5          | https://freesound.org/people/monte32/sounds/353799/                | monte32                | CC0 1.0 |
+| bell-1, bell-2            | https://freesound.org/people/Hano_van_Dalen/sounds/767307/         | Hano_van_Dalen         | CC0 1.0 |
+| horn-1, horn-2            | https://freesound.org/people/craigsmith/sounds/438609/             | craigsmith             | CC0 1.0 |
+| horn-3                    | https://freesound.org/people/Breviceps/sounds/468441/              | Breviceps              | CC0 1.0 |
+| door-1 to door-3, creak-2 | https://opengameart.org/content/50-rpg-sound-effects               | Kenney                 | CC0 1.0 |
+| creak-1                   | https://freesound.org/people/TampaJoey/sounds/588509/              | TampaJoey              | CC0 1.0 |
+| knock, fault              | https://freesound.org/people/sukondi/sounds/553297/                | sukondi                | CC0 1.0 |
+| wings                     | https://freesound.org/people/TRP/sounds/616623/                    | TRP                    | CC0 1.0 |
+| temple-1, temple-2        | https://freesound.org/people/barryshamir/sounds/876448/            | barryshamir            | CC0 1.0 |
+| whine                     | https://freesound.org/people/haulaway/sounds/735365/               | haulaway               | CC0 1.0 |
+
+`tick`, `breath` and the cricket chirps were made for this site. Nobody else's music is used.
 
 ## How the drawing works
 
