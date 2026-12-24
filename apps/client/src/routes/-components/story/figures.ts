@@ -1,5 +1,7 @@
 import * as THREE from 'three'
 
+import { cue } from '../sound/cues'
+
 import type { Drawing } from './figure-worker'
 import { inkMaterial } from './ink-material'
 import { type Vec, lerp } from './math'
@@ -62,6 +64,7 @@ export class Runner {
   private readonly last = new THREE.Vector3(NaN, 0, 0)
   private facing = 0
   private lastTwo = -1
+  private footfall = 0
   private readonly neck = new THREE.Vector3()
 
   constructor(private readonly drawings: Drawings) {
@@ -117,8 +120,12 @@ export class Runner {
     let name = `stand${Math.floor(moment.twos / 3) % 4}`
     if (this.pose === 'kneel' || this.pose === 'give') name = this.pose
     if (this.pose === 'ring') name = `ring${Math.floor(moment.twos / 3) % 2}`
-    if (this.pose === 'auto' && this.moving > 0.3)
+    if (this.pose === 'auto' && this.moving > 0.3) {
       name = `run${Math.floor((this.stride / 2.6) * 12) % 12}`
+      const footfall = Math.floor(this.stride / 1.3)
+      if (footfall !== this.footfall) cue('step')
+      this.footfall = footfall
+    }
     const drawing = this.drawings.get(name) ?? this.drawings.get('stand0')
     if (!drawing) return
     this.body.geometry = drawing.geometry

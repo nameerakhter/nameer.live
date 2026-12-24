@@ -1,5 +1,6 @@
 import * as THREE from 'three'
 
+import { cue } from '../../sound/cues'
 import { type Drawings, Runner } from '../figures'
 import { inkInstances, inkMaterial, inkMesh } from '../ink-material'
 import { type Bank, block, blossom, clouds, deodar, land, matrix } from '../kit'
@@ -161,6 +162,7 @@ export function giantShot(drawings: Drawings): Shot {
   runner.object.scale.setScalar(0.82)
   runner.attach(scene)
   const gaze = new THREE.Vector3()
+  let rising = true
 
   return {
     scene,
@@ -175,6 +177,9 @@ export function giantShot(drawings: Drawings): Shot {
       runner.place(x, 5.73 + Math.abs(x) * 0.2, 5.4, Math.PI, m)
       const breath = Math.sin(m.time * 1.1) * 0.09
       head.position.y = 13.3 + breath
+      const inhaling = Math.cos(m.time * 1.1) > 0
+      if (inhaling && !rising) cue('breath')
+      rising = inhaling
       body.scale.y = 1 + breath * 0.006
       const listening = smooth(0.02, 0.3, p)
       head.rotation.set(

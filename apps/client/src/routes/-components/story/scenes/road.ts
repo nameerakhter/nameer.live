@@ -1,5 +1,6 @@
 import * as THREE from 'three'
 
+import { cue } from '../../sound/cues'
 import { Dog, type Drawings, Runner } from '../figures'
 import { inkInstances, inkMesh } from '../ink-material'
 import { type Bank, blossom, clouds, deodar, land, matrix, tuft } from '../kit'
@@ -170,6 +171,7 @@ export function roadShot(drawings: Drawings, years: readonly string[]): Shot {
   const dog = new Dog(drawings)
   scene.add(dog.mesh)
   const shadow = { center: new THREE.Vector3(), size: 13 }
+  let passed = -1
 
   return {
     scene,
@@ -182,6 +184,9 @@ export function roadShot(drawings: Drawings, years: readonly string[]): Shot {
         STONE_GAP * (years.length - 0.45),
         m.progress,
       )
+      const stone = Math.floor(x / STONE_GAP)
+      if (stone !== passed) cue('stone', Math.max(stone, passed))
+      passed = stone
       runner.place(x, 0, 0.7, 0, m)
       dog.place(x + 1.9 + Math.sin(m.progress * 19) * 0.7, 0, 1.25, 0, m)
       const tall = m.aspect < 1

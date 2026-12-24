@@ -8,6 +8,7 @@ import { ProjectSection } from './-components/project-section'
 import { RoadSection } from './-components/road-section'
 import { StoryCanvas, type StoryMode } from './-components/story-canvas'
 import { StoryHeader } from './-components/story-header'
+import { useSound } from './-components/use-sound'
 
 export const Route = createFileRoute('/')({
   component: PortfolioPage,
@@ -15,14 +16,15 @@ export const Route = createFileRoute('/')({
 
 function PortfolioPage() {
   const [mode, setMode] = useState<StoryMode>('loading')
+  const sound = useSound()
   const still = mode === 'still'
 
   return (
     <div data-mode={mode} className="story font-body text-ink antialiased">
       <StoryCanvas mode={mode} onModeChange={setMode} />
-      <StoryHeader />
+      <StoryHeader sound={sound} />
       <main className="relative">
-        <CoverSection still={mode !== 'live'} />
+        <CoverSection still={mode !== 'live'} sound={sound} />
         {CASE_STUDIES.map((study) => (
           <ProjectSection key={study.id} study={study} still={still} />
         ))}

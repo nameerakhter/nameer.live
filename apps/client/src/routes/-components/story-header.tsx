@@ -2,15 +2,27 @@ import { useRef } from 'react'
 
 import { Caption } from './caption'
 import { CASE_STUDIES } from './portfolio-data'
+import { cue } from './sound/cues'
+import { SoundButton } from './sound-button'
 import { projectAnchor } from './story-data'
+import type { SoundControl } from './use-sound'
 
-export function StoryHeader() {
+type StoryHeaderProps = {
+  sound: SoundControl
+}
+
+export function StoryHeader({ sound }: StoryHeaderProps) {
   const dialog = useRef<HTMLDialogElement>(null)
   const close = () => dialog.current?.close()
 
+  function openIndex() {
+    dialog.current?.showModal()
+    cue('page')
+  }
+
   return (
     <header className="pointer-events-none fixed inset-x-3 top-3 z-20 flex items-start justify-between *:pointer-events-auto md:inset-x-6 md:top-5">
-      <Caption className="relative px-1.5! py-1! md:px-2.5! md:py-1.5!">
+      <Caption className="relative shrink-0 px-1.5! py-1! md:px-2.5! md:py-1.5!">
         <a href="#top" className="block">
           <img
             src="/logo/mark.svg"
@@ -21,15 +33,15 @@ export function StoryHeader() {
           />
         </a>
       </Caption>
-      <Caption className="relative px-4! py-2!">
+      <Caption className="relative py-0! pr-0.5! pl-3! md:pr-2! md:pl-4!">
         <nav
           aria-label="Main"
-          className="flex gap-4 font-semibold whitespace-nowrap max-[22.5rem]:gap-3 max-[22.5rem]:text-sm md:gap-6"
+          className="flex items-center gap-3 text-[15px] font-semibold whitespace-nowrap max-[23.5rem]:text-sm max-[21rem]:gap-2 max-[21rem]:text-[13px] md:gap-6 md:text-base"
         >
           <button
             type="button"
             className="underline-offset-4 hover:underline"
-            onClick={() => dialog.current?.showModal()}
+            onClick={openIndex}
           >
             All work
           </button>
@@ -39,11 +51,13 @@ export function StoryHeader() {
           <a href="#contact" className="underline-offset-4 hover:underline">
             Contact
           </a>
+          <SoundButton sound={sound} />
         </nav>
       </Caption>
       <dialog
         ref={dialog}
         aria-labelledby="index-title"
+        onClose={() => cue('page')}
         onClick={(event) => event.target === event.currentTarget && close()}
         className="m-auto max-h-[92svh] w-[min(70rem,94vw)] max-w-none overflow-y-auto border-[3px] border-ink bg-paper-cream text-ink backdrop:bg-ink/80"
       >

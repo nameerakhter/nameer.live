@@ -1,5 +1,6 @@
 import * as THREE from 'three'
 
+import { cue } from '../../sound/cues'
 import { Cab } from '../cab'
 import { type Drawings, Runner } from '../figures'
 import { inkInstances, inkMesh } from '../ink-material'
@@ -32,6 +33,8 @@ const look: Look = {
 
 const BELL_X = -2.5
 const RUNG = 0.19
+const SWING = 10.6
+const RING_SECONDS = 1.9
 const PEAKS = [
   [-88, 46],
   [-14, 66],
@@ -170,6 +173,11 @@ export function taxiShot(drawings: Drawings): Shot {
   runner.attach(scene)
   const shadow = { center: new THREE.Vector3(3, 1, -2), size: 15 }
 
+  let ringing = false
+  let rungAt = 0
+  let seenAt = 0
+  let strikes = 0
+
   return {
     scene,
     camera,
@@ -177,14 +185,28 @@ export function taxiShot(drawings: Drawings): Shot {
     shadow,
     update(m) {
       const p = m.progress
-      const ringing = p > RUNG && p < 0.72
-      bell.rotation.z = ringing ? Math.sin(m.time * 10.6) * 0.42 : 0
+      const pulled = p > RUNG && p < 0.72
+      if (pulled && (!ringing || m.time - seenAt > 0.5)) {
+        rungAt = m.time
+        strikes = 0
+      }
+      ringing = pulled
+      seenAt = m.time
+      const since = m.time - rungAt
+      const loud = ringing && since < RING_SECONDS
+      bell.rotation.z = ringing
+        ? -Math.cos(since * SWING) * 0.42 * Math.exp(-since * 1.1)
+        : 0
       waves.forEach(
         (wave, i) =>
-          (wave.visible = ringing && Math.floor(m.time * 7.75) % 4 > i),
+          (wave.visible = loud && Math.floor(since * 7.75 + 3) % 4 > i),
       )
-      first.light(p > RUNG + 0.02 ? 1 : 0)
-      parked.forEach((cab, i) => cab.light(p > RUNG + 0.05 + i * 0.03 ? 1 : 0))
+      if (loud && (since * SWING) / Math.PI >= strikes) {
+        strikes++
+        cue('bell')
+      }
+      first.light(p > RUNG + 0.02)
+      parked.forEach((cab, i) => cab.light(p > RUNG + 0.05 + i * 0.03))
       const drive = smooth(0.5, 0.86, p) * 19
       first.object.position.set(7.4 + drive, 0, 0.7)
       first.roll(drive)
