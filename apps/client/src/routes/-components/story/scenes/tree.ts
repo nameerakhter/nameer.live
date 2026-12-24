@@ -1,5 +1,6 @@
 import * as THREE from 'three'
 
+import { cue } from '../../sound/cues'
 import { BOUGHS } from '../creatures'
 import { type Drawings, Runner } from '../figures'
 import { inkInstances, inkMaterial } from '../ink-material'
@@ -159,6 +160,7 @@ export function treeShot(drawings: Drawings): Shot {
   const runner = new Runner(drawings)
   runner.attach(scene)
   const target = new THREE.Vector3()
+  const flown = new Set<number>()
 
   return {
     scene,
@@ -195,6 +197,9 @@ export function treeShot(drawings: Drawings): Shot {
         b.mesh.position.lerpVectors(b.perch, target, loose)
         b.mesh.scale.setScalar(b.size)
         const flying = loose > 0.04
+        if (flying && !flown.has(i)) cue('wings')
+        if (flying) flown.add(i)
+        else flown.delete(i)
         b.mesh.rotation.set(
           0,
           flying ? -a - Math.PI / 2 : i % 2 ? Math.PI : 0,

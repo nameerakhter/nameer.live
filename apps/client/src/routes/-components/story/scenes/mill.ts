@@ -1,5 +1,6 @@
 import * as THREE from 'three'
 
+import { cue } from '../../sound/cues'
 import { Dog, type Drawings, Runner } from '../figures'
 import { inkInstances, inkMesh } from '../ink-material'
 import { assemble, block, matrix } from '../kit'
@@ -197,6 +198,7 @@ export function millShot(drawings: Drawings): Shot {
   const dog = new Dog(drawings)
   scene.add(dog.mesh)
   let travelled = 0
+  let knocked = 0
 
   return {
     scene,
@@ -210,6 +212,9 @@ export function millShot(drawings: Drawings): Shot {
       turning.rotation.z = -turn
       studs.rotation.z = Math.sin(m.time * 0.4) * 0.01
       let fault = 0
+      const knock = Math.floor(m.time / 0.75)
+      if (knock !== knocked) cue('fault')
+      knocked = knock
       balls.forEach((ball, i) => {
         const a = -turn * 0.56 + (i / BALLS) * Math.PI * 2
         const hop = i ? 0 : Math.max(0, Math.sin(m.time * 23)) * 0.1

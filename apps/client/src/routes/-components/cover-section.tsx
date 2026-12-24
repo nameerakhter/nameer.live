@@ -1,13 +1,16 @@
 import { Caption } from './caption'
 import { ChapterStill } from './chapter-still'
 import { CASE_STUDIES } from './portfolio-data'
+import { SoundInvitation } from './sound-button'
 import { projectAnchor } from './story-data'
+import type { SoundControl } from './use-sound'
 
 type CoverSectionProps = {
   still: boolean
+  sound: SoundControl
 }
 
-export function CoverSection({ still }: CoverSectionProps) {
+export function CoverSection({ still, sound }: CoverSectionProps) {
   return (
     <section id="top" data-shot="cover" className="relative h-[190svh]">
       <div className="sticky top-0 h-svh overflow-hidden">
@@ -23,12 +26,15 @@ export function CoverSection({ still }: CoverSectionProps) {
             Someone high in the hills has posted a letter. Walk it down through
             eight things I have built.
           </p>
-          <a
-            href={`#${projectAnchor(CASE_STUDIES[0].id)}`}
-            className="ink-link mt-2.5 inline-block font-semibold"
-          >
-            Start walking ↓
-          </a>
+          <div className="mt-3 flex flex-wrap items-center gap-x-6 gap-y-2.5">
+            <SoundInvitation sound={sound} />
+            <a
+              href={`#${projectAnchor(CASE_STUDIES[0].id)}`}
+              className="ink-link font-semibold"
+            >
+              Start walking ↓
+            </a>
+          </div>
         </Caption>
       </div>
     </section>

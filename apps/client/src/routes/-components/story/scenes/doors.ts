@@ -1,5 +1,6 @@
 import * as THREE from 'three'
 
+import { cue } from '../../sound/cues'
 import { type Drawings, Runner } from '../figures'
 import { inkInstances } from '../ink-material'
 import {
@@ -303,7 +304,9 @@ export function doorsShot(drawings: Drawings): Shot {
           m.pointer.active
         const reach = Math.hypot(l.x - x, (l.y - y) * 1.5)
         const want = near || reach < spread - ((i * 37) % 11) ? 1 : 0
+        const shut = l.open < 0.5
         l.open = lerp(l.open, want, 0.34)
+        if (shut && l.open >= 0.5) cue('door')
         const angle = -l.open * 1.9
         hinge.position.set(l.x - 0.27 * l.flip, l.y, l.z + 0.03)
         hinge.rotation.set(0, l.flip > 0 ? angle : Math.PI - angle, 0)

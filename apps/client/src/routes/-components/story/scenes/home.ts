@@ -1,5 +1,6 @@
 import * as THREE from 'three'
 
+import { cue } from '../../sound/cues'
 import { Dog, type Drawings, Runner } from '../figures'
 import { inkInstances, inkMesh } from '../ink-material'
 import { type Bank, blossom, clouds, land, matrix, tuft } from '../kit'
@@ -114,6 +115,10 @@ export function homeShot(drawings: Drawings): Shot {
     update(m) {
       const p = m.progress
       const arrive = smooth(0, 0.42, p)
+      if (p > 0.42 && runner.pose === 'auto') {
+        cue('letter')
+        cue('arrive')
+      }
       runner.pose = p > 0.42 ? 'give' : 'auto'
       runner.place(
         lerp(-0.7, 0, arrive),

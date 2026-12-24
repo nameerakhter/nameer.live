@@ -1,5 +1,6 @@
 import * as THREE from 'three'
 
+import { cue } from '../../sound/cues'
 import { Dog, type Drawings, Runner } from '../figures'
 import { inkInstances, inkMaterial, inkMesh } from '../ink-material'
 import {
@@ -200,6 +201,7 @@ export function rainShot(drawings: Drawings): Shot {
           : lerp(1.55, 9.5, (p - 0.7) / 0.3)
       runner.pose = met ? 'kneel' : 'auto'
       runner.place(x, 0.03, 0.85, 0, m)
+      if (dog.pose === 'curl' && p >= 0.42) cue('whine')
       dog.pose = p < 0.42 ? 'curl' : p < 0.7 ? 'sit' : 'run'
       const d =
         p < 0.42

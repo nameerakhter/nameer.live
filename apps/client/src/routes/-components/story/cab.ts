@@ -1,5 +1,7 @@
 import * as THREE from 'three'
 
+import { cue } from '../sound/cues'
+
 import { inkMesh } from './ink-material'
 import { type Piece, assemble, block } from './kit'
 
@@ -15,6 +17,7 @@ export class Cab {
   private readonly lamps: THREE.Mesh<THREE.BufferGeometry, THREE.ShaderMaterial>
   private readonly beam: THREE.Mesh
   private readonly wheels: THREE.Mesh[]
+  private lit = false
 
   constructor(paint: number, id: number) {
     this.object.add(inkMesh(bodywork(paint), { id, hatch: 0.6 }))
@@ -42,14 +45,14 @@ export class Cab {
     })
     this.beam.position.y = 0.05
     this.object.add(...this.wheels, this.lamps, this.beam)
-    this.light(0)
+    this.light(false)
   }
 
-  light(amount: number) {
-    this.lamps.material.uniforms.uColor.value.setHex(
-      amount > 0.5 ? LAMP_ON : LAMP_OFF,
-    )
-    this.beam.visible = amount > 0.5
+  light(on: boolean) {
+    if (on && !this.lit) cue('horn')
+    this.lit = on
+    this.lamps.material.uniforms.uColor.value.setHex(on ? LAMP_ON : LAMP_OFF)
+    this.beam.visible = on
   }
 
   roll(distance: number) {

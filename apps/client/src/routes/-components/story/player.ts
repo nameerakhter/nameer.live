@@ -1,3 +1,5 @@
+import { cuesFrom } from '../sound/cues'
+
 import { type Drawings, loadDrawings } from './figures'
 import { shared } from './ink-material'
 import { clamp, smooth } from './math'
@@ -253,7 +255,9 @@ export class StoryPlayer {
     const shot = this.shot(chapter.name)
     const { camera } = shot
     camera.aspect = moment.aspect
+    cuesFrom(this.options.still ? 'nowhere' : chapter.name)
     shot.update({ ...moment, progress: this.progress(chapter) })
+    cuesFrom('page')
     const shown = chapter.side ? this.pose(chapter) : 0
     const tall = moment.aspect < 1
     const x = tall ? 0 : chapter.side * shown * this.width * 0.225

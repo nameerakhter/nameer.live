@@ -1,6 +1,7 @@
 import { useRef, useState } from 'react'
 
 import type { CaseStudy } from './portfolio-data'
+import { cue } from './sound/cues'
 
 type FilmStripProps = {
   study: CaseStudy
@@ -24,10 +25,12 @@ export function FilmStrip({ study }: FilmStripProps) {
   function show(index: number) {
     setOpen(index)
     dialog.current?.showModal()
+    cue('page')
   }
 
   function step(direction: number) {
     setOpen((open + direction + images.length) % images.length)
+    cue('page')
   }
 
   function onKeyDown(event: React.KeyboardEvent) {
