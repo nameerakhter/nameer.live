@@ -2,7 +2,7 @@ import { useState } from 'react'
 
 import { type Cue, cue } from '../sound/cues'
 
-import { DemoStage, Hotspot } from './demo-stage'
+import { DemoStage, Hotspot, InkLayer } from './demo-stage'
 import { PAINT } from './paint'
 
 type Step = {
@@ -55,7 +55,7 @@ export function RescueDemo() {
         <>
           <Street dry={step === 3} />
           <Dog happy={step >= 2} />
-          {step < 2 && <Viewfinder sent={step === 1} />}
+          {step === 1 && <SentPhoto />}
           <g className="demo-van" data-step={step}>
             <Van />
           </g>
@@ -74,6 +74,13 @@ export function RescueDemo() {
               strokeWidth={3}
             />
           ))}
+        </>
+      }
+      moving={
+        <>
+          {step < 3 && <Rain />}
+          {step >= 2 && <Tail />}
+          {step === 0 && <Viewfinder />}
         </>
       }
       words={
@@ -114,14 +121,6 @@ function Street({ dry }: { dry: boolean }) {
         stroke={PAINT.cream}
         strokeWidth={5}
       />
-      {!dry && (
-        <path
-          className="demo-rain"
-          d="M60 40l-14 46M150 90l-14 46M250 50l-14 46M340 100l-14 46M450 60l-14 46M530 130l-14 46M100 180l-14 46M210 190l-14 46M400 190l-14 46M500 20l-14 46M30 230l-14 46M300 210l-14 46"
-          stroke="#cfe9f7"
-          strokeWidth={3}
-        />
-      )}
     </>
   )
 }
@@ -129,15 +128,7 @@ function Street({ dry }: { dry: boolean }) {
 function Dog({ happy }: { happy: boolean }) {
   return (
     <g transform="translate(400 150)">
-      <path
-        className={happy ? 'demo-wag' : undefined}
-        d={
-          happy
-            ? 'M88 110q34-10 34-44 14 40-22 58z'
-            : 'M88 118q36 4 44-6-4 24-46 18z'
-        }
-        fill={PAINT.fur}
-      />
+      {!happy && <path d="M88 118q36 4 44-6-4 24-46 18z" fill={PAINT.fur} />}
       <path d="M34 60q40-4 56 40 10 30-2 36H26q-4-40 8-76z" fill={PAINT.fur} />
       <path d="M70 72q36 40 18 64H56q30-20 14-64z" className="ink-shade" />
       <path d="M30 88l-2 48h16l6-36" fill={PAINT.fur} />
@@ -165,31 +156,65 @@ function Dog({ happy }: { happy: boolean }) {
   )
 }
 
-function Viewfinder({ sent }: { sent: boolean }) {
+function Rain() {
   return (
-    <g key={String(sent)} className={sent ? 'demo-pop' : 'demo-breathe'}>
+    <InkLayer className="demo-rain">
       <path
-        d="M366 138v-30h30M534 138v-30h-30M366 270v30h30M534 270v30h-30"
+        d="M60 72l-14 46M150 90l-14 46M250 84l-14 46M340 100l-14 46M450 74l-14 46M530 130l-14 46M100 180l-14 46M210 190l-14 46M400 190l-14 46M500 160l-14 46M30 230l-14 46M300 210l-14 46"
+        stroke="#cfe9f7"
+        strokeWidth={3}
+      />
+    </InkLayer>
+  )
+}
+
+function Tail() {
+  return (
+    <InkLayer className="demo-wag">
+      <path
+        transform="translate(400 150)"
+        d="M88 110q34-10 34-44 14 40-22 58"
+        fill={PAINT.fur}
+      />
+    </InkLayer>
+  )
+}
+
+function Viewfinder() {
+  return (
+    <InkLayer className="demo-breathe">
+      <Corners />
+    </InkLayer>
+  )
+}
+
+function SentPhoto() {
+  return (
+    <g className="demo-pop">
+      <Corners />
+      <path
+        d="M320 180q-34-40-34-66a34 34 0 0 1 68 0q0 26-34 66z"
+        fill={PAINT.red}
+        strokeWidth={5}
+      />
+      <path
+        d="M306 114l10 11 20-22"
         fill="none"
         stroke={PAINT.cream}
-        strokeWidth={9}
+        strokeWidth={7}
       />
-      {sent && (
-        <>
-          <path
-            d="M320 180q-34-40-34-66a34 34 0 0 1 68 0q0 26-34 66z"
-            fill={PAINT.red}
-            strokeWidth={5}
-          />
-          <path
-            d="M306 114l10 11 20-22"
-            fill="none"
-            stroke={PAINT.cream}
-            strokeWidth={7}
-          />
-        </>
-      )}
     </g>
+  )
+}
+
+function Corners() {
+  return (
+    <path
+      d="M366 138v-30h30M534 138v-30h-30M366 270v30h30M534 270v30h-30"
+      fill="none"
+      stroke={PAINT.cream}
+      strokeWidth={9}
+    />
   )
 }
 

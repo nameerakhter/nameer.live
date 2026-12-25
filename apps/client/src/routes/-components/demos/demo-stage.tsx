@@ -1,25 +1,53 @@
 export const STAGE = { width: 560, height: 390 } as const
 
+const INK_LINES = ['ink-line-1', 'ink-line-2', 'ink-line-3'] as const
+
 type DemoStageProps = React.PropsWithChildren<{
   art: React.ReactNode
+  moving?: React.ReactNode
   words?: React.ReactNode
   hint: string
 }>
 
-export function DemoStage({ art, words, hint, children }: DemoStageProps) {
+export function DemoStage({
+  art,
+  moving,
+  words,
+  hint,
+  children,
+}: DemoStageProps) {
   const viewBox = `0 0 ${STAGE.width} ${STAGE.height}`
 
   return (
     <div className="demo my-2.5 flex min-h-0 flex-1 flex-col md:my-5">
       <div className="demo-frame @container-size min-h-0 flex-1">
         <div className="demo-stage relative">
-          <svg
-            viewBox={viewBox}
-            aria-hidden
-            className="ink-art absolute inset-0"
-          >
-            {art}
-          </svg>
+          {INK_LINES.map((line) => (
+            <svg
+              key={line}
+              viewBox={viewBox}
+              aria-hidden
+              className={`ink-art ${line} absolute inset-0 size-full overflow-visible`}
+            >
+              <g>
+                <svg width={STAGE.width} height={STAGE.height}>
+                  {art}
+                </svg>
+                <rect
+                  x={2}
+                  y={2}
+                  width={STAGE.width - 4}
+                  height={STAGE.height - 4}
+                  fill="none"
+                />
+              </g>
+            </svg>
+          ))}
+          {moving && (
+            <div aria-hidden className="absolute inset-0 overflow-clip">
+              {moving}
+            </div>
+          )}
           <svg
             viewBox={viewBox}
             aria-hidden
@@ -36,6 +64,18 @@ export function DemoStage({ art, words, hint, children }: DemoStageProps) {
       >
         {hint}
       </p>
+    </div>
+  )
+}
+
+type InkLayerProps = React.PropsWithChildren<{ className: string }>
+
+export function InkLayer({ className, children }: InkLayerProps) {
+  return (
+    <div className={`ink-layer absolute inset-0 ${className}`}>
+      <svg viewBox={`0 0 ${STAGE.width} ${STAGE.height}`} className="size-full">
+        <g className="ink-still">{children}</g>
+      </svg>
     </div>
   )
 }

@@ -54,15 +54,50 @@
   aspect-ratio: 560 / 390;
 }
 
-.ink-art {
-  width: 100%;
-  height: 100%;
-  border: 3px solid var(--color-ink);
+.ink-line-1 > g {
+  filter: url('#ink-boil-1');
+}
+
+.ink-line-2 > g {
+  filter: url('#ink-boil-2');
+}
+
+.ink-line-3 > g {
+  filter: url('#ink-boil-3');
+}
+
+.ink-line-2,
+.ink-line-3 {
+  opacity: 0;
+  will-change: opacity;
+  animation: boil 0.54s step-end -0.36s infinite;
+}
+
+.ink-line-3 {
+  animation-delay: -0.18s;
+}
+
+.ink-art,
+.ink-layer {
   stroke: var(--color-ink);
   stroke-width: 4;
   stroke-linecap: round;
   stroke-linejoin: round;
-  animation: boil 0.54s step-end infinite;
+}
+
+/* The ink filter is slow to draw. The three ink lines and each moving part are
+   their own layers with the filter inside the SVG, so each is drawn once. */
+.ink-layer {
+  will-change: transform;
+}
+
+.ink-still {
+  filter: url('#ink-boil-1');
+}
+
+.demo-frame {
+  overflow-clip-margin: 1rem;
+  content-visibility: auto;
 }
 
 .ink-words {
@@ -134,7 +169,7 @@
 }
 
 .demo-breathe {
-  transform-origin: 450px 204px;
+  transform-origin: 80.36% 52.31%;
   animation: breathe 1.2s steps(5) infinite alternate;
 }
 
@@ -143,7 +178,7 @@
 }
 
 .demo-wag {
-  transform-origin: 90px 116px;
+  transform-origin: 87.5% 68.2%;
   animation: wag 0.4s steps(3) infinite alternate;
 }
 
@@ -158,6 +193,7 @@
 }
 
 .demo-spin {
+  transform-origin: 26.43% 41.03%;
   animation: spin 3.6s steps(43) infinite;
 }
 
@@ -198,14 +234,11 @@
 
 @keyframes boil {
   0% {
-    filter: url('#ink-boil-1');
+    opacity: 1;
   }
-  33% {
-    filter: url('#ink-boil-2');
-  }
-  66%,
+  33.33%,
   100% {
-    filter: url('#ink-boil-3');
+    opacity: 0;
   }
 }
 
@@ -249,7 +282,7 @@
 
 @keyframes rain {
   to {
-    transform: translate(-14px, 46px);
+    transform: translate(-2.5%, 11.79%);
   }
 }
 
@@ -393,15 +426,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .ink-art {
-    filter: url('#ink-boil-1');
-  }
-
-  .ink-art,
-  .ink-art *,
-  .demo-late,
-  .demo-phone,
-  .ink-choice {
+  .demo-stage * {
     transition: none;
     animation: none;
   }

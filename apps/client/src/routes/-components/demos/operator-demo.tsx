@@ -118,6 +118,7 @@ export function OperatorDemo() {
                 key={concept.id}
                 src={`/lab/${concept.id}/index.html?bare`}
                 title={`${concept.name}, working prototype`}
+                ref={silenceOnRemoval}
                 onLoad={closeOnEscape}
                 className="h-211 w-97.5 origin-top-left"
               />
@@ -165,4 +166,8 @@ export function OperatorDemo() {
       </dialog>
     </div>
   )
+}
+
+function silenceOnRemoval(frame: HTMLIFrameElement) {
+  return () => frame.contentWindow?.speechSynthesis.cancel()
 }
