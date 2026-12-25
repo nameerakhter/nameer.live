@@ -88,6 +88,88 @@ export const CASE_STUDIES: readonly CaseStudy[] = [
     ],
   },
   {
+    id: 'ai-assistant',
+    title: 'AI Assistant',
+    role: 'Software Engineer at Prodios Labs, 2025 to 2026',
+    scope:
+      'A chat assistant that looks things up before it replies. I built it, and it cut the time to resolve a query by 30 to 40%. It is live on the PGETA exam site and on Apuni Sarkar.',
+    tags: ['RAG', 'LLM', 'Vector Search'],
+    links: [
+      { label: 'PGETA', href: 'https://www.pgeta.in/' },
+      { label: 'Apuni Sarkar', href: 'https://eservices.uk.gov.in/' },
+    ],
+    images: [
+      {
+        path: '/work/ai-assistant/01-pgeta-assistant.webp',
+        label: 'The assistant on the PGETA home page',
+      },
+      {
+        path: '/work/ai-assistant/02-pgeta-chat.webp',
+        label: 'The assistant answering a question',
+      },
+      {
+        path: '/work/ai-assistant/03-apuni-sarkar-chatbot.webp',
+        label: 'The assistant on Apuni Sarkar',
+      },
+    ],
+  },
+  {
+    id: 'research',
+    title: 'Bearing Fault Detection',
+    role: 'Research Intern at IIT Roorkee, 2024',
+    scope:
+      'I co-wrote an IEEE paper on finding a damaged bearing from its vibration. In it, adding PCA cut the model’s errors by at least half at every motor load, and accuracy reached 99.27%. The new site lets you explore 16 real recordings and try a rebuilt model.',
+    tags: ['1D CNN', 'PCA', 'SVM', 'Python', 'React', 'TypeScript'],
+    links: [
+      { label: 'Live site', href: 'https://vsa.nameer.live/' },
+      {
+        label: 'Paper',
+        href: 'https://doi.org/10.1109/iatmsi64286.2025.10985009',
+      },
+      {
+        label: 'GitHub',
+        href: 'https://github.com/nameerakhter/Vibration_signal_analysis',
+      },
+    ],
+    images: [
+      {
+        path: '/work/research/01-study.webp',
+        label: 'How a small pit becomes a repeating knock',
+      },
+      {
+        path: '/work/research/02-explorer.webp',
+        label: 'Signal explorer with a real recording',
+      },
+      {
+        path: '/work/research/03-model.webp',
+        label: 'The rebuilt model, one window at a time',
+      },
+      {
+        path: '/work/research/04-phone.webp',
+        label: 'The study on a phone',
+      },
+    ],
+  },
+  {
+    id: 'nhm',
+    title: 'NHM Training Management',
+    role: 'Software Engineer at Prodios Labs, 2025 to 2026',
+    scope:
+      "A training portal for NHM in Uttarakhand. It has recorded more than 50,000 training hours. I built the whole system, with automatic checks for the records and access rules based on each person's role.",
+    tags: ['NestJS', 'Role-based access'],
+    links: [{ label: 'Portal', href: 'https://tms.uk.gov.in/login' }],
+    images: [
+      {
+        path: '/work/nhm/01-login.webp',
+        label: 'Sign-in page',
+      },
+      {
+        path: '/work/nhm/02-training-calendar.webp',
+        label: 'Training calendar',
+      },
+    ],
+  },
+  {
     id: 'chat-forge',
     title: 'Chat Forge',
     role: 'Software Engineer at Prodios Labs, 2025 to 2026',
@@ -115,32 +197,6 @@ export const CASE_STUDIES: readonly CaseStudy[] = [
       {
         path: '/work/chat-forge/05-actions.webp',
         label: 'Actions an agent can take',
-      },
-    ],
-  },
-  {
-    id: 'ai-assistant',
-    title: 'AI Assistant',
-    role: 'Software Engineer at Prodios Labs, 2025 to 2026',
-    scope:
-      'A chat assistant that looks things up before it replies. I built it, and it cut the time to resolve a query by 30 to 40%. It is live on the PGETA exam site and on Apuni Sarkar.',
-    tags: ['RAG', 'LLM', 'Vector Search'],
-    links: [
-      { label: 'PGETA', href: 'https://www.pgeta.in/' },
-      { label: 'Apuni Sarkar', href: 'https://eservices.uk.gov.in/' },
-    ],
-    images: [
-      {
-        path: '/work/ai-assistant/01-pgeta-assistant.webp',
-        label: 'The assistant on the PGETA home page',
-      },
-      {
-        path: '/work/ai-assistant/02-pgeta-chat.webp',
-        label: 'The assistant answering a question',
-      },
-      {
-        path: '/work/ai-assistant/03-apuni-sarkar-chatbot.webp',
-        label: 'The assistant on Apuni Sarkar',
       },
     ],
   },
@@ -176,25 +232,6 @@ export const CASE_STUDIES: readonly CaseStudy[] = [
       {
         path: '/work/kumbh-2027/06-kumbh-map.webp',
         label: 'Map of the Kumbh area',
-      },
-    ],
-  },
-  {
-    id: 'nhm',
-    title: 'NHM Training Management',
-    role: 'Software Engineer at Prodios Labs, 2025 to 2026',
-    scope:
-      "A training portal for NHM in Uttarakhand. It has recorded more than 50,000 training hours. I built the whole system, with automatic checks for the records and access rules based on each person's role.",
-    tags: ['NestJS', 'Role-based access'],
-    links: [{ label: 'Portal', href: 'https://tms.uk.gov.in/login' }],
-    images: [
-      {
-        path: '/work/nhm/01-login.webp',
-        label: 'Sign-in page',
-      },
-      {
-        path: '/work/nhm/02-training-calendar.webp',
-        label: 'Training calendar',
       },
     ],
   },
@@ -242,43 +279,6 @@ export const CASE_STUDIES: readonly CaseStudy[] = [
       {
         path: '/work/stray-reporter/09-update-status.webp',
         label: 'Closing a rescue',
-      },
-    ],
-  },
-  {
-    id: 'research',
-    title: 'Bearing Fault Detection',
-    role: 'Research Intern at IIT Roorkee, 2024',
-    scope:
-      'I co-wrote an IEEE paper on finding a damaged bearing from its vibration. In it, adding PCA cut the model’s errors by at least half at every motor load, and accuracy reached 99.27%. The new site lets you explore 16 real recordings and try a rebuilt model.',
-    tags: ['1D CNN', 'PCA', 'SVM', 'Python', 'React', 'TypeScript'],
-    links: [
-      { label: 'Live site', href: 'https://vsa.nameer.live/' },
-      {
-        label: 'Paper',
-        href: 'https://doi.org/10.1109/iatmsi64286.2025.10985009',
-      },
-      {
-        label: 'GitHub',
-        href: 'https://github.com/nameerakhter/Vibration_signal_analysis',
-      },
-    ],
-    images: [
-      {
-        path: '/work/research/01-study.webp',
-        label: 'How a small pit becomes a repeating knock',
-      },
-      {
-        path: '/work/research/02-explorer.webp',
-        label: 'Signal explorer with a real recording',
-      },
-      {
-        path: '/work/research/03-model.webp',
-        label: 'The rebuilt model, one window at a time',
-      },
-      {
-        path: '/work/research/04-phone.webp',
-        label: 'The study on a phone',
       },
     ],
   },

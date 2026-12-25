@@ -67,7 +67,7 @@ const DRAWINGS_FOR: Record<ShotName, readonly string[]> = {
   river: ['stand0'],
   sundial: ['stand0'],
   rain: ['kneel', 'dogsit0', 'dogcurl', 'cow'],
-  mill: ['run11', 'dogrun7'],
+  mill: ['run11'],
   road: ['run11', 'dogsit0'],
   home: ['give', 'dogsit0'],
 }

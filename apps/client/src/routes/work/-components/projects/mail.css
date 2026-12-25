@@ -1,7 +1,4 @@
-.mail,
-.mail-slip {
-  top: calc(var(--y) * 1cqw);
-  left: calc(var(--x) * 1%);
+.mail {
   width: calc(var(--w) * 1%);
   rotate: var(--r);
   container-type: inline-size;

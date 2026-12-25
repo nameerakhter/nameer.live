@@ -64,7 +64,7 @@ export function MailPiece({ mail, away, onTouch }: MailPieceProps) {
   }, [mail.id, width, height])
 
   return (
-    <li data-mail={mail.id} className="mail absolute">
+    <li data-mail={mail.id} className="mail">
       <Link
         to="/work"
         search={{ project: mail.id }}

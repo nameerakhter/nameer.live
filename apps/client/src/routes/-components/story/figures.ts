@@ -293,20 +293,6 @@ export class Dog {
     this.mesh.frustumCulled = false
   }
 
-  treadmill(
-    x: number,
-    y: number,
-    z: number,
-    heading: number,
-    moment: Moment,
-    travelled: number,
-  ) {
-    this.place(x, y, z, heading, moment)
-    this.stride = travelled
-    this.moving = 1
-    this.facing = 0
-  }
-
   place(x: number, y: number, z: number, heading: number, moment: Moment) {
     if (Number.isNaN(this.last.x)) this.last.set(x, y, z)
     const dx = x - this.last.x

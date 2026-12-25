@@ -10,13 +10,14 @@ import { CHAPTERS, projectAnchor } from './story-data'
 
 type ProjectSectionProps = {
   study: CaseStudy
+  side: 'left' | 'right'
   still: boolean
 }
 
-export function ProjectSection({ study, still }: ProjectSectionProps) {
+export function ProjectSection({ study, side, still }: ProjectSectionProps) {
   const chapter = CHAPTERS[study.id]
   const anchor = useRef<HTMLSpanElement>(null)
-  const right = chapter.side === 'right'
+  const right = side === 'right'
 
   function bringIntoView(event: React.FocusEvent<HTMLElement>) {
     const section = event.currentTarget

@@ -25,8 +25,13 @@ function PortfolioPage() {
       <StoryHeader sound={sound} />
       <main className="relative">
         <CoverSection still={mode !== 'live'} sound={sound} />
-        {CASE_STUDIES.map((study) => (
-          <ProjectSection key={study.id} study={study} still={still} />
+        {CASE_STUDIES.map((study, index) => (
+          <ProjectSection
+            key={study.id}
+            study={study}
+            side={index % 2 ? 'right' : 'left'}
+            still={still}
+          />
         ))}
         <RoadSection still={still} />
         <HomeSection still={still} />

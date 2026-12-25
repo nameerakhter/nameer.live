@@ -11,16 +11,18 @@ The home page is one animated picture story. A Himalayan foot-post runner carrie
 | `cover`   | Name and role           | The runner leaves a mountain pass at sunset          |
 | `taxi`    | Taxida                  | A taxi stand at dusk, where one bell wakes every cab |
 | `doors`   | Apuni Sarkar            | A hill town of a thousand doors                      |
-| `tree`    | Chat Forge              | A banyan full of birds that answer                   |
 | `giant`   | AI Assistant            | A stone giant who reads before replying              |
-| `river`   | Haridwar Kumbh 2027     | A pontoon bridge into a tent city                    |
-| `sundial` | NHM Training Management | A stair-sized sundial that counts hours              |
-| `rain`    | Stray Reporter          | The runner shelters and meets a stray dog            |
 | `mill`    | Bearing Fault Detection | A giant bearing with one bad ball                    |
+| `sundial` | NHM Training Management | A stair-sized sundial that counts hours              |
+| `tree`    | Chat Forge              | A banyan full of birds that answer                   |
+| `river`   | Haridwar Kumbh 2027     | A pontoon bridge into a tent city                    |
+| `rain`    | Stray Reporter          | The runner shelters and meets a stray dog            |
 | `road`    | Experience              | Milestones in a mustard field                        |
 | `home`    | Contact                 | The letter is addressed to the visitor               |
 
-The dog joins in `rain` and stays until the end.
+The order is for a recruiter: the strongest project comes first and the weakest last. Judge Nameer's own share, a measured result, real users, a link that opens now, and how recent it is. `CASE_STUDIES` sets the order here. `STRONGEST_FIRST` in `work/-components/projects/mail-data.ts` sets it on `/work`.
+
+The dog joins in `rain` and stays until the end, so no scene before `rain` may show it.
 
 ## Rules
 
@@ -72,7 +74,7 @@ Both fonts use the SIL Open Font License and ship with the site through Fontsour
 ## Layout
 
 - Each project holds the screen for three heights: scene first, then a slanted paper panel with the work.
-- Wide screens: the panel takes 47% of the width and swaps sides. Phones: it rises to 62% of the height.
+- Wide screens: the panel takes 47% of the width and swaps sides, by its place in the order. Phones: it rises to 62% of the height.
 - Scenes change through a slanted comic-panel cut with a cream gutter.
 - The header shows the logo on the left. It links to the cover.
 - The header offers Work, Chapters, Experience, Contact and the sound button. Work opens `/work`. Chapters lists the eight projects of the story at once.
@@ -86,12 +88,12 @@ Each panel holds one small drawing that works like the product. Code: `apps/clie
 | ----------------------- | ---------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------- |
 | Taxida                  | Five operator app prototypes, playable in a dialog   | Design studies, all data is made up                                                                                                          |
 | Apuni Sarkar            | Open a department's door to count its services       | Department page                                                                                                                              |
-| Chat Forge              | A bird reads a website and answers                   | Made-up shop                                                                                                                                 |
 | AI Assistant            | The giant finds the line, then answers               | Real PGETA answers, shortened                                                                                                                |
-| Haridwar Kumbh 2027     | Turn map layers on and off                           | Counts from the live map, pins are by eye                                                                                                    |
-| NHM Training Management | Book a day as an admin, get refused as a participant | Real roles, made-up dates                                                                                                                    |
-| Stray Reporter          | Photo, report, van, rescue closed                    | The app's real steps                                                                                                                         |
 | Bearing Fault Detection | Damage a part and see how often it knocks            | Strike rates from vsa.nameer.live at 1,796 rpm, recall from the paper at 0 hp. Ring, ball and shaft sizes are to scale. The wave is a sketch |
+| NHM Training Management | Book a day as an admin, get refused as a participant | Real roles, made-up dates                                                                                                                    |
+| Chat Forge              | A bird reads a website and answers                   | Made-up shop                                                                                                                                 |
+| Haridwar Kumbh 2027     | Turn map layers on and off                           | Counts from the live map, pins are by eye                                                                                                    |
+| Stray Reporter          | Photo, report, van, rescue closed                    | The app's real steps                                                                                                                         |
 
 - `demo-stage.tsx` draws on a 560 by 390 board that scales to the panel. Keep text at 18 units or more.
 - Art goes in `art` and gets the moving ink line. A part that never stops moving goes in `moving` as an `InkLayer`: the ink filter is slow, so it must not be redrawn in every frame. Text goes in `words` and stays still.
@@ -112,12 +114,12 @@ Sound is off until the visitor asks for it. Before that the site loads no audio 
 | `cover`   | Open hill wind and the runner's steps                                     |
 | `taxi`    | A telephone bell, then horns as each lamp lights, over idling engines     |
 | `doors`   | Wooden doors opening, creaks and knocks                                   |
-| `tree`    | A tree full of birds, and wings as they leave                             |
 | `giant`   | One slow breath, in time with the head, and heavy pages                   |
-| `river`   | Moving water, temple bells and a far crowd                                |
-| `sundial` | A slow wooden tick in an empty courtyard                                  |
-| `rain`    | Rain on a roof, and the dog's small whine when it sits up                 |
 | `mill`    | A wooden mill shaft turning, with a knock from the cracked ball           |
+| `sundial` | A slow wooden tick in an empty courtyard                                  |
+| `tree`    | A tree full of birds, and wings as they leave                             |
+| `river`   | Moving water, temple bells and a far crowd                                |
+| `rain`    | Rain on a roof, and the dog's small whine when it sits up                 |
 | `road`    | Sparrows, steps, and a rising strum at each milestone                     |
 | `home`    | Evening crickets, the letter sliding out, and the bed's last rising chord |
 
@@ -220,7 +222,7 @@ Files are mono MP3 in `apps/client/public/story/sound/`. All recordings are CC0,
 
 ### The post office
 
-Code lives in `work/-components/projects/`. The scene is drawn with the story's own stage. The letters fold with three.js and fall back to a plain sheet without WebGL. Each letter says if it holds the live site, a replay or pictures. A live site loads only after a click, in a sandbox, one at a time.
+Code lives in `work/-components/projects/`. The scene is drawn with the story's own stage. The letters fold with three.js and fall back to a plain sheet without WebGL. Letters lie in rows and wrap, so the order in `STRONGEST_FIRST` is the order on the table, for the keyboard and for screen readers. A letter sets only its width `--w` and turn `--r`. Each letter says if it holds the live site, a replay or pictures. A live site loads only after a click, in a sandbox, one at a time.
 
 ### The crossing
 
@@ -289,6 +291,6 @@ To add a chapter: add a file in `scenes/`, register it in `player.ts`, and map t
 
 ## Fallbacks
 
-- `public/story/<scene>.webp` and `<scene>-tall.webp` are stills of the real scenes. The cover still shows while the drawing loads. All of them replace the canvas when WebGL is missing.
+- `public/story/<scene>.webp` and `<scene>-tall.webp` are stills of the real scenes. The cover still shows while the drawing loads. All of them replace the canvas when WebGL is missing. A wide still leaves room for the panel, so make it again when its project changes side.
 - Reduced motion: one still pose per scene, no panel cuts, and each section is one screen high.
 - Keyboard focus inside a hidden panel scrolls that panel into view. Picture dialogs take the arrow keys.
