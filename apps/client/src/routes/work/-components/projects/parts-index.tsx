@@ -39,7 +39,7 @@ export function PartsIndex({ products }: PartsIndexProps) {
             src="/taken-apart/stills/index.webp"
             alt=""
             width={1310}
-            height={874}
+            height={896}
             fetchPriority="high"
             className="still-picture"
           />
@@ -69,7 +69,7 @@ export function PartsIndex({ products }: PartsIndexProps) {
 
 function Legend() {
   return (
-    <p className="mt-3 flex flex-wrap gap-x-6 gap-y-1 text-sm font-medium md:text-base">
+    <p className="mt-3 flex flex-wrap gap-x-6 gap-y-1 text-sm font-medium md:text-base lg:flex-col">
       <span className="flex items-center gap-2">
         <Swatch className="fill-paper-lamp" />
         Full colour: what I built or worked on
