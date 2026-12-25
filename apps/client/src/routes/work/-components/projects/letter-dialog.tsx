@@ -11,7 +11,7 @@ type LetterDialogProps = {
   mail: Mail
   open: boolean
   fromTable: boolean
-  onClose: () => void
+  onClose: (historyUntouched: boolean) => void
   onLifted: () => void
   onGone: () => void
 }
@@ -28,16 +28,18 @@ export function LetterDialog({
   const flight = useRef<Flight>(null)
   const leaving = useRef(false)
   const pressedAround = useRef(false)
+  const historyAtOpen = useRef(0)
 
   function leave() {
     if (leaving.current) return
     leaving.current = true
-    onClose()
+    onClose(window.history.length === historyAtOpen.current)
   }
 
   useMountEffect(function unfold() {
     const element = dialog.current
     if (!element) return
+    historyAtOpen.current = window.history.length
     element.showModal()
     post.blend({ letter: 1 })
     element

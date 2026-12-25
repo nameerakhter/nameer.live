@@ -19,7 +19,7 @@ const QUIET_AFTER = 1500
 
 type ProjectsSectionProps = {
   openId: string | undefined
-  onClose: (openedHere: boolean) => void
+  onClose: (canGoBack: boolean) => void
 }
 
 export function ProjectsSection({ openId, onClose }: ProjectsSectionProps) {
@@ -55,7 +55,9 @@ export function ProjectsSection({ openId, onClose }: ProjectsSectionProps) {
           mail={mail}
           open={openId === mail.id}
           fromTable={!arrivedOpen}
-          onClose={() => onClose(!arrivedOpen)}
+          onClose={(historyUntouched) =>
+            onClose(!arrivedOpen && historyUntouched)
+          }
           onLifted={() => setAway(mail.id)}
           onGone={putBack}
         />
