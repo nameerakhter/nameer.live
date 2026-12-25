@@ -1,10 +1,8 @@
-import type { SoundControl } from './use-sound'
+import { useSound } from './use-sound'
 
-type SoundButtonProps = {
-  sound: SoundControl
-}
+export function SoundButton() {
+  const sound = useSound()
 
-export function SoundButton({ sound }: SoundButtonProps) {
   return (
     <button
       type="button"
@@ -20,7 +18,9 @@ export function SoundButton({ sound }: SoundButtonProps) {
   )
 }
 
-export function SoundInvitation({ sound }: SoundButtonProps) {
+export function SoundInvitation() {
+  const sound = useSound()
+
   return (
     <button
       type="button"

@@ -76,9 +76,25 @@ Both fonts use the SIL Open Font License and ship with the site through Fontsour
 - Each project holds the screen for three heights: scene first, then a slanted paper panel with the work.
 - Wide screens: the panel takes 47% of the width and swaps sides, by its place in the order. Phones: it rises to 62% of the height.
 - Scenes change through a slanted comic-panel cut with a cream gutter.
-- The header shows the logo on the left. It links to the cover.
-- The header offers Work, Chapters, Experience, Contact and the sound button. Work opens `/work`. Chapters lists the eight projects of the story at once.
-- Ways to `/work`: "Work" in the header, a line at the top of Chapters, "More on this project" at the end of each panel, and "See every job up close" beside "How I got here". Below 384px the header has no room for Work, so Chapters is the way in there.
+- **Chapters** is a tag of its own in wheat paper, not part of the header. Only the story has it. It lists the eight projects of the story at once. Wide screens: beside the logo. Phones: under the logo. On upright and short screens it appears at the first project, so it does not cover the name on the cover.
+- Ways to `/work`: Projects and Career in the header, a line at the top of Chapters, "More on this project" at the end of each panel, and "See every job up close" beside "How I got here".
+
+## Header
+
+One header for the whole site: `-components/site-header.tsx`, drawn in `__root.tsx`. It stays in place when the page changes, and so does the sound.
+
+| Item     | Goes to        | Marked when                                |
+| -------- | -------------- | ------------------------------------------ |
+| Logo     | `/`            | never                                      |
+| Story    | `/`            | on the story, before the letter at the end |
+| Projects | `/work`        | on the work page, before the climb         |
+| Career   | `/work#career` | in the climb                               |
+| Contact  | `/#contact`    | at the letter at the end of the story      |
+
+1. The items, their order and their place are the same on every page and every width. Do not hide one on small screens.
+2. The mark is lamp yellow and an ink line, so it does not depend on colour. It comes with `aria-current`.
+3. A move that only one page needs does not go in the header. The page draws it as its own tag, as Chapters does.
+4. A click on the item you are at brings you back to its start. After a click, keyboard focus moves to the place that opened.
 
 ## Demos
 
@@ -214,7 +230,6 @@ Files are mono MP3 in `apps/client/public/story/sound/`. All recordings are CC0,
 | The crossing | none        | The runner leaves the post office and takes the road to the peak |
 | The climb    | `#career`   | The career as a mountain, cut open                               |
 
-- One header: the logo and "Back to the story", Projects, Career, Contact and sound. Below 352px the logo alone leads back.
 - Links: `?project=` opens one letter, `?find=` opens one piece of work, `#climb-prodios` goes to one job. Only one dialog is open at a time.
 - An entry made on this page carries `fromPage`, so closing goes back one step. A direct link has no step to go back to, so closing changes the address instead. `stepBack` uses the browser's Navigation API to jump past any links followed inside a live site.
 - `work.css` holds what the parts share: the raised title `work-name`, the yellow `work-button` and the paper grain.

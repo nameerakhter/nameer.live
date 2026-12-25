@@ -1,4 +1,4 @@
-import { useRef, useState } from 'react'
+import { createContext, use, useRef, useState } from 'react'
 
 import type { SoundEngine } from './sound/engine'
 
@@ -8,7 +8,14 @@ const KEY = 'story-sound'
 
 export type SoundControl = { on: boolean; toggle: () => void }
 
-export function useSound(): SoundControl {
+export const SoundContext = createContext<SoundControl>({
+  on: false,
+  toggle: () => {},
+})
+
+export const useSound = () => use(SoundContext)
+
+export function useSoundEngine(): SoundControl {
   const context = useRef<AudioContext>(null)
   const engine = useRef<Promise<SoundEngine>>(null)
   const [on, setOn] = useState(false)
@@ -18,10 +25,7 @@ export function useSound(): SoundControl {
     const current = context.current
     void current.resume()
     engine.current ??= import('./sound/engine').then(
-      ({ SoundEngine }) =>
-        new SoundEngine(current, [
-          ...document.querySelectorAll<HTMLElement>('[data-shot]'),
-        ]),
+      ({ SoundEngine }) => new SoundEngine(current),
     )
     engine.current.then(
       (sound) => sound.start(),

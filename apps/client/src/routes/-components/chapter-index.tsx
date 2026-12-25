@@ -1,19 +1,14 @@
 import { Link } from '@tanstack/react-router'
 import { useRef } from 'react'
 
-import { Caption } from './caption'
 import { CASE_STUDIES } from './portfolio-data'
 import { cue } from './sound/cues'
-import { SoundButton } from './sound-button'
 import { CHAPTERS, projectAnchor } from './story-data'
-import type { SoundControl } from './use-sound'
+import { useReached } from './use-reached'
 
-type StoryHeaderProps = {
-  sound: SoundControl
-}
-
-export function StoryHeader({ sound }: StoryHeaderProps) {
+export function ChapterIndex() {
   const dialog = useRef<HTMLDialogElement>(null)
+  const walking = useReached(projectAnchor(CASE_STUDIES[0].id))
   const close = () => dialog.current?.close()
 
   function openIndex() {
@@ -22,45 +17,20 @@ export function StoryHeader({ sound }: StoryHeaderProps) {
   }
 
   return (
-    <header className="pointer-events-none fixed inset-x-3 top-3 z-20 flex items-start justify-between *:pointer-events-auto md:inset-x-6 md:top-5">
-      <Caption className="relative shrink-0 px-1.5! py-1! md:px-2.5! md:py-1.5!">
-        <a href="#top" className="block">
-          <img
-            src="/logo/mark.svg"
-            alt="Nameer, back to the start"
-            width={46}
-            height={48}
-            className="h-9 w-auto md:h-12"
-          />
-        </a>
-      </Caption>
-      <Caption className="relative py-0! pr-0.5! pl-3! md:pr-2! md:pl-4!">
-        <nav
-          aria-label="Main"
-          className="flex items-center gap-3 text-[15px] font-semibold whitespace-nowrap max-[26rem]:gap-2 max-[26rem]:text-[13px] max-[23.99rem]:gap-3 max-[23.99rem]:text-sm max-[21rem]:gap-2 max-[21rem]:text-[13px] md:gap-6 md:text-base"
-        >
-          <Link
-            to="/work"
-            className="underline-offset-4 hover:underline max-[23.99rem]:hidden"
-          >
-            Work
-          </Link>
-          <button
-            type="button"
-            className="underline-offset-4 hover:underline"
-            onClick={openIndex}
-          >
-            Chapters
-          </button>
-          <a href="#experience" className="underline-offset-4 hover:underline">
-            Experience
-          </a>
-          <a href="#contact" className="underline-offset-4 hover:underline">
-            Contact
-          </a>
-          <SoundButton sound={sound} />
-        </nav>
-      </Caption>
+    <>
+      <button
+        type="button"
+        aria-haspopup="dialog"
+        onClick={openIndex}
+        className={`${walking ? '' : 'portrait:hidden [@media(max-height:500px)]:hidden'} fixed top-14.5 left-3 isolate z-20 flex min-h-11 items-center gap-2 px-3 text-sm font-semibold underline-offset-4 hover:underline min-[30rem]:top-3 min-[30rem]:left-17 md:top-6 md:left-26 md:text-base`}
+      >
+        <span
+          aria-hidden
+          className="ink-box absolute inset-y-1 inset-x-0 -z-10 border-[2.5px] border-ink bg-paper-wheat"
+        />
+        <ListMark />
+        Chapters
+      </button>
       <dialog
         ref={dialog}
         aria-labelledby="index-title"
@@ -83,7 +53,7 @@ export function StoryHeader({ sound }: StoryHeaderProps) {
           </div>
           <p className="mt-3 md:mt-4 md:text-lg">
             <Link to="/work" className="ink-link font-semibold">
-              Open the work page
+              Open the projects page
             </Link>{' '}
             to try the real products and see my career.
           </p>
@@ -116,6 +86,20 @@ export function StoryHeader({ sound }: StoryHeaderProps) {
           </ul>
         </div>
       </dialog>
-    </header>
+    </>
+  )
+}
+
+function ListMark() {
+  return (
+    <svg viewBox="0 0 20 20" aria-hidden className="size-4">
+      <path
+        d="M2 4.2h.2M2 10h.2M2 15.8h.2M7 4.4l11-.5M7 10l10.6.2M7 15.6l11 .4"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="2.8"
+        strokeLinecap="round"
+      />
+    </svg>
   )
 }
