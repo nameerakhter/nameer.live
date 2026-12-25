@@ -34,6 +34,10 @@
   [data-mail='research'] {
     --w: 18.5;
   }
+
+  [data-mail='nineteen-models'] {
+    --w: 25;
+  }
 }
 
 @media (max-width: 900px) {
@@ -76,6 +80,10 @@
 
   [data-mail='stray-reporter'] .mail-words {
     right: 24cqw;
+  }
+
+  [data-mail='nineteen-models'] {
+    --w: 28;
   }
 }
 
@@ -150,5 +158,12 @@
   [data-mail='nhm'] .mail-form {
     width: 62cqw;
     line-height: 1.15;
+  }
+
+  [data-mail='nineteen-models'] {
+    --w: 62;
+    --text: 7cqw;
+    --label: 6.8cqw;
+    --tall-shape: 300 / 430;
   }
 }

@@ -7,6 +7,7 @@ const STRONGEST_FIRST = [
   'ai-assistant',
   'research',
   'nhm',
+  'nineteen-models',
   'ml-explainer',
   'chat-forge',
   'kumbh-2027',

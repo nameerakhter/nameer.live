@@ -37,8 +37,7 @@ export const MAIL_OF_MY_OWN: readonly Mail[] = [
     ...study('research'),
     form: 'Book post',
     from: 'IIT Roorkee, January to August 2024',
-    result:
-      'IEEE paper: PCA cut errors by at least half at every motor load.',
+    result: 'IEEE paper: PCA cut errors by at least half at every motor load.',
     inside: 'live',
     site: BEARING_SITE,
     savesFiles: true,
@@ -125,8 +124,7 @@ export const MAIL_OF_MY_OWN: readonly Mail[] = [
     title: 'One signal, nineteen answers',
     form: 'Sample packet',
     from: 'Research, from eight notebooks of 2024',
-    result:
-      'Nineteen bearing models, compared on the same three tests.',
+    result: 'Nineteen bearing models, compared on the same three tests.',
     inside: 'live',
     site: MODELS_SITE,
     links: [

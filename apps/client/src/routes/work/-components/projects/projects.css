@@ -52,7 +52,7 @@
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-evenly;
-  gap: 2.2cqw 1.5cqw;
+  gap: 2.2cqw 1.5%;
   width: min(94vw, 88rem);
   container-type: inline-size;
 }
@@ -75,7 +75,7 @@
 
 @media (max-width: 1180px) {
   .mail-corner {
-    width: 31%;
+    width: 29%;
   }
 
   .mail-twine {
