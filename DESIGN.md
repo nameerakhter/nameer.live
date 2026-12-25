@@ -106,6 +106,26 @@ Rules:
 - Loop files hold a little more than one round, so the loop points sit inside the file and MP3 padding is never heard.
 - Without a moving canvas, a timer plays each scene's own moments instead.
 
+### Sound for another section
+
+A section outside the home page brings its own world. It never edits the home files.
+
+1. Put the data in the section's `sound/` folder: `places`, `samples`, `motions`, `bed` and `paper`, as a `WorldSound`. A file path that starts with `/` is read as it is, without `.mp3`. Other names are home files.
+2. Create it once with `new World(() => import('./world-sound').then(({ SOUND }) => SOUND))`, and put `ref={world.attach}` on the section element. The data and files load only when sound is on and the section is near.
+3. Two sections on one page crossfade while the edge between them crosses the screen.
+
+| Call                                     | Use                                                                       |
+| ---------------------------------------- | ------------------------------------------------------------------------- |
+| `cue(name, { rate, level, pan, delay })` | One short sound, in the same frame as the drawing                         |
+| `run(name, amount, rate)`                | A held loop that follows a movement. Call each frame. It stops by itself  |
+| `blend({ place: weight })`               | Set the places by hand. Without it, `data-place` marks or the first place |
+| `note(degree, force)`                    | One soft string note from the bed's scale                                 |
+| `hush(amount)`                           | 1 is near silence for a live window. 0 returns                            |
+
+A place can have a `scatter` and a second, `rare` one. A sample with the name of a home cue, such as `step`, replaces that cue while the section is on screen. This keeps the shared runner at the section's own level.
+
+`bed` sets how loud each of the seven reed voices, the strings and the air are, where 1 is the home level. `paper` sets the scroll rustle, where 0 is off.
+
 Files are mono MP3 in `apps/client/public/story/sound/`. All recordings are CC0, checked on each source page on 24 December 2026. They were cut, filtered, tuned and levelled.
 
 | File                      | Source                                                             | Author                 | Licence |
@@ -149,9 +169,37 @@ Files are mono MP3 in `apps/client/public/story/sound/`. All recordings are CC0,
 5. A project without an exact date must not sit next to a date. Prodios Labs says this in words. Personal projects lie below the foot.
 6. `ink.ts` draws every line in code. `drawn.tsx` gives `Shape`, `Line` and `Shade`. Machines are drawn on a 400 by 240 sheet with the floor at 214.
 7. `public/climb/runner.webp` holds 17 frames of the real story figures: 12 running, 4 standing, then the dog. They were rendered from `story/figures.ts` with a clear background.
-8. Sound uses three existing places: `cover` at the top, `doors` at Prodios Labs and `road` in the degree layer.
 
 To add a job, add it to `career-data.ts`. To add a machine, add a find there and a drawing in `machines/`.
+
+### Sound of the climb
+
+Code: `career/sound/` in the work section. Files: `public/work/climb/sound/`.
+
+- **Height** comes from the runner. Ridge: thin wind and flags. Prodios Labs: lower wind and a far herd. Internships: forest and a stream. First years: garden birds, then a far town. `sound/height.ts` blends them.
+- **Opening a find** slides the stone and moves the listener into a dry cave room. Taxida tents open with cloth, and the ridge stays outside, softer.
+- **Machines** each have one working sound. `sound/works.ts` lists it, and `sound/machine-sound.ts` reads the CSS animation clock of the drawing, so a hammer sounds when the hammer lands. After 10 seconds a machine slowly gets quieter.
+- **Pages**: Previous and Next turn a page. Closing slides the stone back.
+- With reduced motion the machines are still, so they are silent. The room and the stone remain.
+
+| File         | Source on archive.org                                 | Recording                                   | Author                                     | Licence            |
+| ------------ | ----------------------------------------------------- | ------------------------------------------- | ------------------------------------------ | ------------------ |
+| flags        | https://archive.org/details/Red_Library_Foley_Props_5 | R27-32 Heavy Cloth Fluttering or Torch      | USC Cinema and Sunset Editorial Collection | CC0 1.0            |
+| stream       | https://archive.org/details/SSE_Library_WATER         | Gentle river or stream flowing              | USC Cinema and Sunset Editorial Collection | CC0 1.0            |
+| garden       | https://archive.org/details/aporee_58685_67336        | Punakha, Bhutan, ambient                    | mrpantherchanglu1995                       | Public domain mark |
+| herd         | https://archive.org/details/aporee_73060_85291        | Chaudes-Aigues, cowbells and grasshoppers   | Toto Godefroy                              | Public domain mark |
+| stone, shut  | https://archive.org/details/Red_Library_Foley_Props_5 | R30-08 Big Wooden Scrape and Quick Movement | USC Cinema and Sunset Editorial Collection | CC0 1.0            |
+| stone, shut  | https://archive.org/details/SSE_Library_ROCKS         | Heavy stone falling onto stone              | USC Cinema and Sunset Editorial Collection | CC0 1.0            |
+| fire         | https://archive.org/details/Red_Library_Fire          | R09-68 Slightly Muffled Fire                | USC Cinema and Sunset Editorial Collection | CC0 1.0            |
+| hammer       | https://archive.org/details/SSE_Library_METAL         | Blacksmith hitting anvil with hammer        | USC Cinema and Sunset Editorial Collection | CC0 1.0            |
+| press        | https://archive.org/details/SSE_Library_TOOLS         | Striking chisel with wooden hammer          | USC Cinema and Sunset Editorial Collection | CC0 1.0            |
+| press, latch | https://archive.org/details/SSE_Library_DOORS         | Short door latch                            | USC Cinema and Sunset Editorial Collection | CC0 1.0            |
+| rope         | https://archive.org/details/Red_Library_Foley_Props_1 | R12-62 Bridle and Leather Foley             | USC Cinema and Sunset Editorial Collection | CC0 1.0            |
+| drawer       | https://archive.org/details/Red_Library_Foley_Props_2 | R21-44 Bureau Drawer                        | USC Cinema and Sunset Editorial Collection | CC0 1.0            |
+| coin         | https://archive.org/details/Red_Library_Foley_Props_1 | R15-81 Metal Clanking Coins                 | USC Cinema and Sunset Editorial Collection | CC0 1.0            |
+| cloth        | https://archive.org/details/Red_Library_Foley_Props_3 | R24-18 Tent or Tarp Whoosh                  | USC Cinema and Sunset Editorial Collection | CC0 1.0            |
+
+Checked on 25 December 2026. `bell`, `bubbles` and `cave` were made for this site.
 
 ## How the drawing works
 

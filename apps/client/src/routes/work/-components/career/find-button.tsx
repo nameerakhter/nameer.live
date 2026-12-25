@@ -1,5 +1,3 @@
-import { cue } from '../../../-components/sound/cues'
-
 import type { Find } from './career-data'
 import { Hollow } from './hollow'
 import { Machine } from './machines/machine'
@@ -13,16 +11,11 @@ type FindButtonProps = {
 }
 
 export function FindButton({ find, onOpen, row = false }: FindButtonProps) {
-  function open() {
-    cue('door')
-    onOpen(find.id)
-  }
-
   return (
     <button
       type="button"
       id={`climb-${find.id}`}
-      onClick={open}
+      onClick={() => onOpen(find.id)}
       className={`climb-find text-left ${row ? 'climb-find-row' : ''}`}
     >
       <Hollow wall={find.wall} seed={find.id.length + find.title.length}>
@@ -41,16 +34,11 @@ export function FindButton({ find, onOpen, row = false }: FindButtonProps) {
 }
 
 export function SurfaceFind({ find, onOpen }: FindButtonProps) {
-  function open() {
-    cue(find.id === 'alerts' ? 'bell' : 'knock')
-    onOpen(find.id)
-  }
-
   return (
     <button
       type="button"
       id={`climb-${find.id}`}
-      onClick={open}
+      onClick={() => onOpen(find.id)}
       className="climb-find climb-surface text-left"
     >
       <span>

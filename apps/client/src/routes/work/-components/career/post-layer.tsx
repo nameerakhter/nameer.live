@@ -27,7 +27,6 @@ export function PostLayer({
   return (
     <article
       id={`climb-${post.id}`}
-      data-shot={post.id === 'prodios' ? 'doors' : undefined}
       aria-labelledby={`climb-${post.id}-title`}
       className={`climb-layer absolute flex ${single && compact ? 'climb-layer-tight' : ''} ${single && !compact ? 'flex-row items-center gap-8' : 'flex-col justify-between gap-4'}`}
       style={{

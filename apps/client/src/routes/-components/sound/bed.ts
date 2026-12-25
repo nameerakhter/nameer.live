@@ -1,5 +1,6 @@
-import type { Mixer } from './mixer'
+import { type Mixer, glide } from './mixer'
 import type { SampleShelf } from './samples'
+import type { BedColour, WorldSound } from './world'
 
 const ROOT = 146.83
 const DRONE = [
@@ -18,6 +19,9 @@ const AIR_SECONDS = 16
 export class Bed {
   private readonly string: AudioBuffer
   private readonly tuning: number
+  private readonly voices: GainNode[] = []
+  private readonly breeze: GainNode
+  private strings = 1
   private next: number
   private degree = 5
 
@@ -30,6 +34,8 @@ export class Bed {
     this.string = buffer
     this.tuning = ROOT / frequency
     this.next = context.currentTime + 3
+    this.breeze = new GainNode(context)
+    this.breeze.connect(mixer.bed)
     this.drone()
     void this.air(shelf)
   }
@@ -46,6 +52,34 @@ export class Bed {
     }
     if (Math.random() < 0.35) this.pluck(0, at, 0.5)
     this.next = at + 4 + Math.random() * 7
+  }
+
+  colour(worlds: readonly { presence: number; sound?: WorldSound }[]) {
+    const mix = (pick: (colour: BedColour) => number | undefined) =>
+      worlds.reduce(
+        (sum, { presence, sound }) =>
+          sum + presence * ((pick(sound?.bed ?? {}) ?? 1) - 1),
+        1,
+      )
+    this.strings = mix(({ strings }) => strings)
+    glide(
+      this.breeze.gain,
+      mix(({ air }) => air),
+      1.2,
+    )
+    this.voices.forEach(({ gain }, i) =>
+      glide(
+        gain,
+        mix(({ voices }) => voices?.[i]),
+        1.2,
+      ),
+    )
+  }
+
+  play(degree: number, force: number) {
+    const now = this.context.currentTime
+    this.pluck(degree, now, force)
+    this.next = Math.max(this.next, now + 3)
   }
 
   strum(from: number, gap: number) {
@@ -65,7 +99,7 @@ export class Bed {
     const tone = new BiquadFilterNode(context, {
       frequency: 900 + force * 1500,
     })
-    const gain = new GainNode(context, { gain: force * 0.13 })
+    const gain = new GainNode(context, { gain: force * 0.13 * this.strings })
     const pan = new StereoPannerNode(context, { pan: Math.random() - 0.5 })
     const send = new GainNode(context, { gain: 0.35 })
     source.connect(tone).connect(gain).connect(pan).connect(mixer.bed)
@@ -90,22 +124,24 @@ export class Bed {
       tide.connect(depth).connect(swell.gain)
       tide.start()
       for (const detune of [-3.5, 3.5]) {
-        const voice = new OscillatorNode(context, {
+        const reedVoice = new OscillatorNode(context, {
           periodicWave: reed,
           frequency: ROOT * 2 ** (note / 12),
           detune,
         })
-        voice.connect(swell)
-        voice.start()
+        reedVoice.connect(swell)
+        reedVoice.start()
       }
-      swell.connect(pan).connect(soft)
+      const voice = new GainNode(context)
+      this.voices.push(voice)
+      swell.connect(voice).connect(pan).connect(soft)
     })
   }
 
   private async air(shelf: SampleShelf) {
     const sound = await shelf.load('wind')
     if (!sound) return
-    const { context, mixer } = this
+    const { context } = this
     const source = new AudioBufferSourceNode(context, {
       buffer: sound.buffer,
       loop: true,
@@ -115,7 +151,7 @@ export class Bed {
     })
     const dull = new BiquadFilterNode(context, { frequency: 650 })
     const gain = new GainNode(context, { gain: 0.14 })
-    source.connect(dull).connect(gain).connect(mixer.bed)
+    source.connect(dull).connect(gain).connect(this.breeze)
     source.start()
   }
 }

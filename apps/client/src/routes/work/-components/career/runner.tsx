@@ -1,9 +1,9 @@
 import { useCallback } from 'react'
 
-import { cue } from '../../../-components/sound/cues'
-
 import { START, postsAt } from './career-data'
 import type { Mountain } from './mountain'
+import { climb } from './sound/climb'
+import { standAt } from './sound/height'
 import { label } from './time'
 
 type RunnerProps = {
@@ -60,11 +60,12 @@ export function Runner({ mountain }: RunnerProps) {
           figure.style.setProperty('--frame', String(frame % FRAMES))
           window.clearTimeout(rest)
           rest = window.setTimeout(() => delete figure.dataset.walking, REST)
-          if (Math.floor(frame / 6) !== foot) cue('step')
+          if (Math.floor(frame / 6) !== foot) climb.cue('step')
           foot = Math.floor(frame / 6)
         }
         last = depth
         const moment = Math.max(START, at(depth) - 0.0001)
+        standAt(moment)
         date.textContent = label(moment)
         place.textContent = postsAt(moment, now)
           .map((post) => post.place)

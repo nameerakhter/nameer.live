@@ -1,7 +1,5 @@
 import { useCallback, useRef, useState } from 'react'
 
-import { cue } from '../../../-components/sound/cues'
-
 import { Camps } from './camps'
 import {
   FINDS,
@@ -23,6 +21,7 @@ import { PostHeading, PostLayer } from './post-layer'
 import { Rock } from './rock'
 import { Ruler } from './ruler'
 import { Runner } from './runner'
+import { climb } from './sound/climb'
 import { momentOf, startOf, today } from './time'
 import { Trail } from './trail'
 import { useViewport } from './use-viewport'
@@ -77,14 +76,18 @@ export function ClimbSection({
 
   function step(direction: 1 | -1) {
     if (!found) return
-    cue('page')
+    climb.cue('page')
     const next = FINDS.indexOf(found) + direction + FINDS.length
     onStep(FINDS[next % FINDS.length].id)
   }
 
   return (
-    <section aria-labelledby="climb-title" className="climb relative">
-      <header ref={measure} data-shot="cover" className="climb-sky relative">
+    <section
+      ref={climb.attach}
+      aria-labelledby="climb-title"
+      className="climb relative"
+    >
+      <header ref={measure} className="climb-sky relative">
         <Peak
           mountain={mountain}
           tall={phone ? 60 : Math.max(size.block + 60, size.sky - 65)}
@@ -104,7 +107,11 @@ export function ClimbSection({
               <ul className="flex flex-wrap gap-x-5 gap-y-1 font-semibold">
                 {EARLIER.map((post) => (
                   <li key={post.id}>
-                    <a href={`#climb-${post.id}`} className="ink-link">
+                    <a
+                      href={`#climb-${post.id}`}
+                      onClick={() => climb.cue('cloth')}
+                      className="ink-link"
+                    >
                       {post.place}
                     </a>
                   </li>
@@ -114,9 +121,10 @@ export function ClimbSection({
             <button
               type="button"
               className="climb-button mt-4 md:mt-5"
-              onClick={() =>
+              onClick={() => {
+                climb.cue('cloth')
                 foot.current?.scrollIntoView({ block: 'end', behavior: pace() })
-              }
+              }}
             >
               Start at the foot
             </button>
@@ -170,7 +178,6 @@ export function ClimbSection({
               <article
                 key={post.id}
                 id={`climb-${post.id}`}
-                data-shot="road"
                 aria-labelledby={`climb-${post.id}-title`}
                 className="climb-layer absolute flex flex-col justify-center pr-5"
                 style={{
@@ -216,7 +223,10 @@ export function ClimbSection({
           <button
             type="button"
             className="climb-button mt-4 bg-paper-cream"
-            onClick={() => window.scrollTo({ top: 0, behavior: pace() })}
+            onClick={() => {
+              climb.cue('cloth')
+              window.scrollTo({ top: 0, behavior: pace() })
+            }}
           >
             Back to today
           </button>
