@@ -1,0 +1,641 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The day is a road</title>
+<link href="fonts.css" rel="stylesheet">
+<style>
+:root{
+  --fs:1; --ink:#1b1614; --paper:#fff6e0; --card:#fffaf0; --ink2:#5a4c42; --line:#1b1614;
+  --yel:#ffc81e; --red:#d3261b; --grn:#0f7a4d; --teal:#0f8b8d; --pink:#f3a0a8;
+  --key:#1b1614; --blank:#fffaf0; --blankline:#1b1614; --body:#ffc81e; --band:#1b1614; --glass:#cfeceb;
+  --road:#2a2422; --roadold:#8c7d70; --kerb:#fff6e0; --kerb2:#1b1614; --dash:#ffc81e; --beam:0;
+  --q:#d3261b; --btn:#1b1614; --btnt:#ffd84a; --plate:#ffc81e; --page:#efe6d2; --paget:#1b1614;
+}
+[data-theme=dark]{
+  --ink:#fff1cf; --paper:#15110f; --card:#231c18; --ink2:#d3c0a2; --line:#e9d5a8;
+  --red:#c4241a; --grn:#0d6b44;
+  --key:#0a0808; --blank:#17120f; --blankline:#fff1cf; --body:#ffbf12; --band:#0a0808; --glass:#7fb9bd;
+  --road:#0b0909; --roadold:#4b4039; --kerb:#d9c594; --kerb2:#0b0909; --dash:#c99a12; --beam:1;
+  --q:#ff8d7e; --btn:#ffc81e; --btnt:#1b1614; --plate:#c4241a; --page:#0c0a09; --paget:#f3e4c2;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%}
+body{background:var(--page);color:var(--paget);font-family:Mukta,sans-serif;display:flex;justify-content:center;align-items:flex-start;gap:44px;padding:28px}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none;padding:0}
+button:focus-visible,input:focus-visible{outline:3px solid #0b57d0;outline-offset:2px}
+.yatra{font-family:"Rozha One",Mukta,serif;font-weight:400}
+#phone{position:relative;width:390px;height:844px;flex:none;border-radius:40px;overflow:hidden;background:#46ae93;color:var(--ink);box-shadow:0 0 0 10px #1b1614,0 30px 60px #0005;user-select:none;-webkit-user-select:none}
+body.shot{padding:0;gap:0;display:block;background:#000}
+body.shot #phone{border-radius:0;box-shadow:none}
+body.shot #side{display:none}
+#cam{position:absolute;inset:0;overflow-y:scroll;overflow-x:hidden;scrollbar-width:none;overscroll-behavior:contain}
+#phone:not(.dayv) #cam{-webkit-mask-image:linear-gradient(#0000 0,#0003 34px,#000 92px);mask-image:linear-gradient(#0000 0,#0003 34px,#000 92px)}
+#cam::-webkit-scrollbar{display:none}
+#cam.lock{overflow:hidden}
+#world{position:relative;width:390px;transform-origin:0 0}
+#world svg.art{position:absolute;left:0;top:0;display:block}
+.lay{position:absolute;inset:0;pointer-events:none;transition:opacity .25s}
+.lay>*{position:absolute}
+.zoom .lay{opacity:0}
+.zoom .lay *{pointer-events:none!important}
+.hit{pointer-events:auto;border-radius:14px}
+.lab{transform:translateX(-50%);background:var(--card);border:2px solid var(--line);border-radius:6px;padding:0 7px 1px;text-align:center;line-height:1.18;max-width:120px;white-space:nowrap}
+.lab b{font-size:calc(16px*var(--fs));font-weight:800;font-variant-numeric:tabular-nums;display:block}
+.lab span{font-size:calc(12.5px*var(--fs));font-weight:600;display:block;overflow:hidden;text-overflow:ellipsis;max-width:104px}
+.lab.late b{color:var(--red)}
+[data-theme=dark] .lab.late b{color:#ff8d7e}
+.bal{transform:translate(-50%,-100%);background:var(--red);color:#fff;border:2px solid var(--key);border-radius:9px;padding:1px 9px 2px;font-weight:800;font-size:calc(14px*var(--fs));line-height:1.15;text-align:center;width:max-content;max-width:120px}
+.bal:after{content:"";position:absolute;left:50%;bottom:-8px;margin-left:-6px;border:6px solid transparent;border-top-color:var(--red);border-bottom:0}
+.bal.calm{background:var(--yel);color:#1b1614}.bal.calm:after{border-top-color:var(--yel)}
+.bal.ring{animation:ring 2.6s infinite}
+@keyframes ring{0%,60%,100%{rotate:0deg}64%,72%,80%{rotate:-4deg}68%,76%,84%{rotate:4deg}}
+.quiet{transform:translate(-50%,-50%);font-weight:700;font-size:calc(14px*var(--fs));text-align:center;line-height:1.2;color:#fff;background:#1b1614;border-radius:6px;padding:4px 12px;width:max-content;max-width:190px}
+#top{position:absolute;left:0;right:0;top:0;padding:8px 10px 0;pointer-events:none;z-index:5}
+#top>*{pointer-events:auto}
+.sb{display:flex;justify-content:space-between;font-size:13px;font-weight:700;padding:0 8px 4px;pointer-events:none}
+.sb span{background:var(--card);border-radius:8px;padding:0 7px}
+.bar{display:flex;gap:8px;align-items:flex-start}
+.tag{background:var(--card);border:2.5px solid var(--line);border-radius:10px;min-height:48px;padding:3px 10px;display:flex;align-items:center;gap:8px;font-weight:700;font-size:calc(15px*var(--fs));line-height:1.1}
+.tag svg{flex:none}
+.sp{flex:1}
+#hud{position:absolute;left:0;right:0;bottom:0;z-index:4;pointer-events:none;height:176px;transition:translate .35s,opacity .25s}
+#hud .post{position:absolute;left:187px;top:8px;width:16px;bottom:0;background:#7b4a25;border:2.5px solid var(--key);border-radius:4px 4px 0 0}
+[data-theme=dark] #hud .post{background:#4a2c16;border-color:var(--line)}
+.sign{pointer-events:auto;position:absolute;width:362px;height:74px;display:block;text-align:left;transition:transform .12s}
+.sign:active{transform:scale(.97)}
+.sign svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.sign .in{position:absolute;inset:0 44px 0 16px;display:flex;align-items:center;gap:12px}
+.sign.r .in{inset:0 16px 0 44px}
+.sign .n{font-size:50px;line-height:1;padding-top:6px;min-width:34px;text-align:center}
+.sign .t{line-height:1.12;font-weight:800;font-size:calc(20px*var(--fs))}
+.sign .t small{display:block;font-size:calc(14.5px*var(--fs));font-weight:600}
+.away #hud{translate:0 220px;opacity:0;pointer-events:none}
+.away #hud *{pointer-events:none}
+#nowbtn{position:absolute;left:50%;translate:-50% 0;bottom:184px;z-index:4;opacity:0;pointer-events:none;transition:opacity .2s;box-shadow:none}
+#nowbtn.on{opacity:1;pointer-events:auto}
+.away #nowbtn{opacity:0;pointer-events:none}
+#place{position:absolute;left:10px;right:10px;bottom:10px;z-index:6;translate:0 110%;transition:translate .42s cubic-bezier(.2,.9,.25,1)}
+#place.on{translate:0 0}
+.board{position:relative;background:var(--card);border:3px solid var(--line);border-radius:12px;padding:0 14px 14px}
+.board:before{content:"";position:absolute;inset:4px;border:1.5px solid var(--red);border-radius:7px;pointer-events:none}
+[data-theme=dark] .board:before{border-color:#7a5a1c}
+.strip{margin:0 -14px 10px;padding:7px 18px 6px;background:var(--yel);color:#1b1614;border-bottom:3px solid var(--line);border-radius:8px 8px 0 0;display:flex;align-items:center;gap:10px;min-height:46px;position:relative;z-index:1}
+.strip.bad{background:var(--red);color:#fff}.strip.ok{background:var(--grn);color:#fff}
+.strip b{font-size:calc(22px*var(--fs));line-height:1.1;font-weight:400}
+.strip em{font-style:normal;margin-left:auto;font-weight:700;font-size:calc(15px*var(--fs));text-align:right;line-height:1.1}
+.trip{display:grid;grid-template-columns:1fr 64px 1fr;gap:6px;align-items:start;margin:2px 4px 8px}
+.trip small{display:block;font-size:calc(13px*var(--fs));font-weight:600;color:var(--ink2);line-height:1.2}
+.trip b{font-size:calc(20px*var(--fs));font-weight:800;line-height:1.12;display:block}
+.trip div:last-child{text-align:right}
+.trip .mid{text-align:center;font-size:calc(13px*var(--fs));font-weight:700;color:var(--ink2);line-height:1.1}
+.facts{margin:0 4px 12px;font-size:calc(15.5px*var(--fs));font-weight:600;line-height:1.35}
+.facts i{font-style:normal;color:var(--ink2);display:block;font-size:calc(14px*var(--fs))}
+.go{position:relative;display:flex;align-items:center;justify-content:center;gap:10px;width:calc(100% - 4px);min-height:60px;background:var(--btn);color:var(--btnt);border-radius:9px;font-size:calc(20px*var(--fs));font-weight:800;line-height:1.1;padding:6px 14px;box-shadow:4px 4px 0 var(--plate);transition:transform .08s,box-shadow .08s;text-align:center}
+.go:active{transform:translate(4px,4px);box-shadow:0 0 0 var(--plate)}
+.go:disabled{opacity:.45}
+.two{display:flex;gap:10px;margin-top:12px}
+.alt{flex:1;min-height:50px;border:2.5px solid var(--line);border-radius:9px;font-size:calc(16px*var(--fs));font-weight:700;line-height:1.1;padding:4px 8px;background:var(--card)}
+.price{display:flex;align-items:center;gap:10px;margin:0 2px 8px}
+.price button{width:60px;height:60px;border-radius:50%;border:3px solid var(--line);font-size:34px;font-weight:700;line-height:1;background:var(--yel);color:#1b1614;flex:none}
+.price button:disabled{opacity:.35}
+.price label{flex:1;display:flex;align-items:center;justify-content:center;border-bottom:3px solid var(--line);font-size:42px;height:62px;min-width:0}
+.price input{border:0;background:none;font-size:42px;padding:0 0 0 4px;text-align:left;outline:0;max-width:170px}
+.bad label{border-color:var(--red)}
+.chips{display:flex;gap:7px;margin:0 2px 10px}
+.chips button{flex:1;min-height:48px;border:2px solid var(--line);border-radius:8px;font-weight:700;font-size:calc(15.5px*var(--fs));white-space:nowrap}
+.chips button[aria-pressed=true]{background:var(--ink);color:var(--paper)}
+.hint{margin:0 4px 10px;font-size:calc(14.5px*var(--fs));line-height:1.3;color:var(--ink2);font-weight:500}
+.err{color:var(--red);font-weight:700}[data-theme=dark] .err{color:#ff9a8c}
+.warn{background:var(--yel);color:#1b1614;border-radius:7px;padding:6px 10px;margin:0 2px 10px;font-weight:700;font-size:calc(14.5px*var(--fs));line-height:1.25}
+.big{font-size:46px;line-height:1.05;margin:0 4px}
+.slide{position:relative;height:66px;border-radius:10px;background:var(--road);border:3px solid var(--line);overflow:hidden;touch-action:none;margin-bottom:10px;cursor:grab}
+.slide:before{content:"";position:absolute;left:100px;right:62px;top:28px;border-top:4px dashed var(--dash);opacity:.0}
+.slide p{position:absolute;left:100px;right:58px;top:0;bottom:0;margin:0;display:flex;align-items:center;justify-content:center;text-align:center;color:#fff;font-weight:800;font-size:calc(16px*var(--fs));line-height:1.1}
+.slide .th{position:absolute;left:4px;top:4px;width:92px;height:54px;border-radius:7px;background:var(--yel);display:grid;place-items:center}
+.slide .cu{position:absolute;right:6px;top:4px;width:46px;height:54px}
+.hold{position:relative;overflow:hidden;width:100%;flex:none}
+.hold i{position:absolute;inset:0;background:var(--yel);transform-origin:0 0;scale:0 1;z-index:0}
+.hold span{position:relative}
+.hold.h i{scale:1 1;transition:scale 1.6s linear}.hold.h{color:#1b1614}
+.find{display:flex;align-items:center;gap:8px;border:2.5px solid var(--line);border-radius:9px;min-height:48px;padding:0 12px;margin:0 2px 6px}
+.find input{border:0;background:none;outline:0;flex:1;min-width:0;font-size:calc(16px*var(--fs));font-weight:600}
+.find input::placeholder{color:var(--ink2);opacity:1}
+.crew{height:246px;overflow-y:auto;margin:0 -4px;padding:0 4px;scrollbar-width:thin}
+.crew button{display:flex;align-items:center;gap:10px;width:100%;min-height:66px;text-align:left;border-bottom:2px dashed color-mix(in srgb,var(--line) 35%,transparent);padding:5px 2px}
+.crew button:disabled{opacity:.6}
+.crew .f{width:52px;height:52px;border-radius:50%;border:2.5px solid var(--key);background:#8fd0c4;flex:none;overflow:hidden}
+.crew b{display:block;font-size:calc(18px*var(--fs));line-height:1.1;font-weight:800}
+.crew span span{font-size:calc(14px*var(--fs));font-weight:600;color:var(--ink2);line-height:1.2;display:block}
+.crew .pl,.pl{margin-left:auto;background:#fffaf0;color:#1b1614;border:2px solid #1b1614;border-radius:5px;font-weight:800;font-size:calc(13px*var(--fs));padding:2px 6px;white-space:nowrap;line-height:1.15;text-align:center}
+.crew .pl{white-space:normal;width:calc(74px*var(--fs))}
+.wait{display:flex;flex-direction:column;align-items:center;padding:8px 0 4px;text-align:center}
+.wheel{width:58px;height:58px;animation:spin .8s linear infinite}@keyframes spin{to{rotate:360deg}}
+#day{position:absolute;inset:0;z-index:3;opacity:0;pointer-events:none;transition:opacity .3s}
+#day.on{opacity:1;pointer-events:auto}
+#day button.row{position:absolute;left:0;right:10px;padding-left:134px;min-height:48px;display:flex;align-items:center;gap:7px;text-align:left}
+#day .row b{font-size:calc(20px*var(--fs));width:calc(62px*var(--fs));flex:none;line-height:1}
+#day .row span{display:flex;flex-wrap:wrap;gap:4px}
+#day .row i{font-style:normal;font-weight:700;font-size:calc(13.5px*var(--fs));line-height:1.15;border-radius:6px;padding:3px 7px;border:2px solid var(--line)}
+#day .row i.r{background:var(--red);color:#fff}#day .row i.y{background:var(--yel);color:#1b1614}
+#day h2{position:absolute;left:18px;top:42px;margin:0;font-size:26px;line-height:1}
+.dayv #phone,.dayv#phone{background:var(--paper)}
+.dayv #world{border-radius:0}
+.roller{position:absolute;left:6px;width:116px;height:16px;border-radius:8px;background:#7b4a25;border:2.5px solid var(--key);z-index:3}
+#toast{position:absolute;left:24px;right:24px;top:112px;z-index:9;background:#1b1614;color:#fff6e0;border:2px solid #ffc81e;border-radius:10px;padding:10px 14px;font-weight:700;font-size:calc(15.5px*var(--fs));line-height:1.25;opacity:0;translate:0 -12px;transition:.25s;pointer-events:none;text-align:center}
+#toast.on{opacity:1;translate:0 0}
+#toran{position:absolute;left:0;right:0;top:0;z-index:4;pointer-events:none;translate:0 -110px;transition:translate .9s cubic-bezier(.3,1.5,.5,1)}
+.clear #toran{translate:0 0}
+.clear:not(.away) .bar{margin-top:32px}
+.away #toran{translate:0 -110px}
+.plates{transform:translate(1.6px,1.2px);transition:transform .7s cubic-bezier(.2,1.4,.4,1),opacity .35s}
+.isblank .plates{opacity:0;transform:translate(26px,-22px)}
+.preview .plates{opacity:.62;transform:translate(11px,-9px)}
+.isblank .bodyline{stroke:var(--blankline);stroke-dasharray:5 3.2}
+.preview .bodyline{stroke-dasharray:none}
+.isblank .dr{display:none}.preview .dr{display:block}
+.printed .seatq,.preview .seatq{display:none}
+.horn{animation:horn 1.3s infinite}@keyframes horn{0%,100%{opacity:0}30%,70%{opacity:1}}
+.steam{animation:steam 2.4s infinite ease-in-out}@keyframes steam{0%{opacity:0;transform:translateY(4px)}50%{opacity:1}100%{opacity:0;transform:translateY(-7px)}}
+.wave{animation:wave 1.8s infinite ease-in-out alternate;transform-box:fill-box;transform-origin:50% 100%}@keyframes wave{from{rotate:-2.5deg}to{rotate:2.5deg}}
+.drivein{animation:drivein 1s cubic-bezier(.2,.8,.3,1) both}@keyframes drivein{from{transform:translateX(-150px)}to{transform:none}}
+.hop{animation:hop .55s .8s both}@keyframes hop{from{transform:translateY(16px);opacity:0}to{transform:none;opacity:1}}
+.honk{animation:honk .5s .55s 2}@keyframes honk{0%,100%{transform:none}30%{transform:translateY(-5px) rotate(-2deg)}60%{transform:translateY(0) rotate(1deg)}}
+.beam{opacity:var(--beam)}
+#side{max-width:330px;font-size:16px;line-height:1.4;padding-top:8px}
+#side h1{font-size:38px;margin:0 0 6px;line-height:1.05;font-weight:400}
+#side p{margin:0 0 16px;font-weight:500}
+#side h3{font-size:14px;margin:18px 0 6px;font-weight:700}
+#side .r{display:flex;flex-wrap:wrap;gap:8px}
+#side .r button{border:2px solid var(--paget);border-radius:8px;padding:8px 13px;font-weight:700;min-height:44px}
+#side .r button[aria-pressed=true]{background:var(--paget);color:var(--page)}
+@media(max-width:760px){body{padding:0;flex-direction:column;align-items:center;gap:0}#phone{border-radius:0;box-shadow:none}#side{padding:20px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition-duration:.01s!important}}
+</style>
+<style>body{display:block!important;padding:0!important;overflow:hidden}#side{display:none}#phone{border-radius:0!important;box-shadow:none!important}</style>
+</head>
+<body>
+<div id="phone">
+  <div id="cam"><div id="world"></div></div>
+  <div id="day"></div>
+  <svg id="toran" width="390" height="96" viewBox="0 0 390 96"></svg>
+  <div id="top"></div>
+  <button id="nowbtn" class="tag"></button>
+  <div id="hud"></div>
+  <div id="place" aria-live="polite"></div>
+  <div id="toast" role="status"></div>
+</div>
+<aside id="side"></aside>
+<script>
+const Q=new URLSearchParams(location.search),$=s=>document.querySelector(s);
+const S={theme:Q.get('theme')==='dark'?'dark':'light',lang:Q.get('lang')||'en',fs:+(Q.get('fs')||1),scene:Q.get('scene')||'normal',lose:Q.get('lose')==='1',view:'road',at:null,open:{}};
+const REDUCE=matchMedia('(prefers-reduced-motion:reduce)').matches||Q.has('still');
+const NOW=14*60+20, W=390;
+const hm=m=>String(Math.floor(m/60)%24).padStart(2,'0')+':'+String(m%60).padStart(2,'0');
+const rs=n=>'₹'+Math.round(n).toLocaleString('en-IN');
+
+const HI={
+'{n} trips need you':'{n} ट्रिप को आपकी ज़रूरत है','trips need you':'ट्रिप पर ध्यान चाहिए','trip needs you':'ट्रिप पर ध्यान चाहिए','Go to the most urgent':'सबसे ज़रूरी पर जाएँ','new bookings':'नई बुकिंग','Go to the first one':'पहली पर जाएँ',
+'All clear':'सब ठीक है','No trip needs action right now':'अभी किसी ट्रिप पर कार्रवाई की ज़रूरत नहीं','Whole day':'पूरा दिन','Office':'ऑफ़िस','Back to now':'अभी पर लौटें','NOW':'अभी',
+'No driver':'ड्राइवर नहीं','Not started':'रवाना नहीं','Not reached':'पहुँचा नहीं','Customer not in car':'कस्टमर बैठा नहीं','Give a driver':'ड्राइवर दें',
+'No driver yet':'ड्राइवर नहीं है','Driver has not started':'ड्राइवर रवाना नहीं हुआ','Driver has not reached':'ड्राइवर पहुँचा नहीं','Customer is not in the car':'कस्टमर गाड़ी में नहीं बैठा','This trip is fine':'यह ट्रिप ठीक है','Booking to take':'नई बुकिंग',
+'From':'कहाँ से','To':'कहाँ तक','late {x}':'{x} लेट','in {x}':'{x} में','Tomorrow':'कल','Today':'आज','Take this booking':'यह बुकिंग लें','Next booking':'अगली बुकिंग','Back to road':'सड़क पर लौटें','Next trip':'अगली ट्रिप','{a} of {b}':'{b} में से {a}',
+'One way':'एक तरफ़','Round trip':'आना-जाना','Airport drop':'एयरपोर्ट ड्रॉप','Not included: toll, state tax, parking':'शामिल नहीं: टोल, स्टेट टैक्स, पार्किंग','Not included: parking':'शामिल नहीं: पार्किंग',
+'Your price':'आपका रेट','Fare {f}':'किराया {f}','Fare':'किराया',"You can accept at the fare or lower it. It can't be more than the fare.":'आप किराए पर या उससे कम पर एक्सेप्ट कर सकते हैं। किराए से ज़्यादा नहीं हो सकता।','Enter a price greater than ₹0.':'₹0 से ज़्यादा रेट डालें।',"Your price can't be more than the fare ({f}).":'आपका रेट किराए ({f}) से ज़्यादा नहीं हो सकता।',
+'Continue':'आगे बढ़ें','Cancel':'रद्द करें','Back':'वापस','You accept at':'आप एक्सेप्ट कर रहे हैं','{x} below the fare':'किराए से {x} कम','Your price is {x} below the fare. Please check it is correct.':'आपका रेट किराए से {x} कम है। कृपया जाँच लें कि सही है।',
+'This is sent immediately and cannot be changed or withdrawn. The first operator to accept gets the booking.':'यह तुरंत भेज दिया जाएगा और बदला या वापस नहीं लिया जा सकता। जो ऑपरेटर पहले एक्सेप्ट करेगा उसे बुकिंग मिलेगी।',
+'Slide the car to accept {x}':'{x} पर लेने के लिए गाड़ी खिसकाएँ','Or hold this button to accept':'या लेने के लिए यह बटन दबाए रखें','Accepting…':'एक्सेप्ट हो रहा है…','You can close this. The result will show on the road.':'आप इसे बंद कर सकते हैं। नतीजा सड़क पर दिखेगा।',
+'Booking is yours':'बुकिंग आपकी हुई','Booking {id} accepted at {x}.':'बुकिंग {id} {x} पर एक्सेप्ट हुई।','The car has no driver yet.':'गाड़ी में अभी ड्राइवर नहीं है।','Give it a driver':'इसे ड्राइवर दें','Not accepted':'एक्सेप्ट नहीं हुई','Another operator accepted this booking first.':'दूसरे ऑपरेटर ने यह बुकिंग पहले ले ली।',
+'Choose a driver':'ड्राइवर चुनें','Name, phone or plate':'नाम, फ़ोन या नंबर प्लेट','No vehicle on file':'कोई गाड़ी दर्ज नहीं है','Add a temporary driver':'अस्थायी ड्राइवर जोड़ें','No driver matches "{q}".':'"{q}" से कोई ड्राइवर नहीं मिला।',
+'Assign {n}?':'{n} को असाइन करें?','Vehicle':'गाड़ी','Pickup':'पिकअप','Assign':'असाइन करें','Choose another':'दूसरा चुनें','Assigning…':'असाइन हो रहा है…','{n} assigned':'{n} असाइन हुआ','{n} trips still need you':'{n} ट्रिप पर अभी ध्यान चाहिए','Go to the next one':'अगली पर जाएँ',
+'Call {n}':'{n} को कॉल करें','Change driver':'ड्राइवर बदलें','{n} done today':'आज {n} पूरी','Quiet from {a} to {b}':'{a} से {b} तक खाली','{n} new':'{n} नई','{n} need you':'{n} पर ध्यान','{n} fine':'{n} ठीक','{n} done':'{n} पूरी','+{n} fine':'+{n} ठीक','No trips today':'आज कोई ट्रिप नहीं','The road is empty':'सड़क खाली है','Take a booking to fill it':'बुकिंग लेकर भरें','new booking':'नई बुकिंग','Sedan':'सेडान','SUV':'SUV','Hatchback':'हैचबैक'};
+const L=(k,v={})=>{let s=S.lang==='hi'&&HI[k]||k;for(const p in v)s=s.replaceAll('{'+p+'}',v[p]);return s};
+const dur=m=>{const h=Math.floor(m/60),r=m%60,H=S.lang==='hi';return [h?h+(H?' घं':' h'):'',r?r+(H?' मि':' min'):''].filter(Boolean).join(' ')};
+
+const DRV=[
+ {n:'Suresh K',ph:'90000 00001',v:'Dzire',k:'sedan',p:'KA 00 XX 1001',f:{s:'#b9774a',h:'#1b1614',m:1,c:'#fffaf0'}},
+ {n:'Imran P',ph:'90000 00002',v:'Ertiga',k:'suv',p:'KA 00 XX 1002',f:{s:'#c98a5b',h:'#1b1614',b:1,c:'#0f8b8d',cap:'#fffaf0'}},
+ {n:'Gurpreet S',ph:'90000 00003',v:'Innova',k:'suv',p:'KA 00 XX 1003',f:{s:'#c98a5b',h:'#1b1614',b:1,m:1,c:'#d3261b',t:'#d3261b'}},
+ {n:'Mary D',ph:'90000 00004',v:'WagonR',k:'hatch',p:'KA 00 XX 1004',f:{s:'#a4653d',h:'#1b1614',l:1,c:'#f3a0a8'}},
+ {n:'Ramesh B',ph:'90000 00005',v:'Etios',k:'sedan',p:'KA 00 XX 1005',f:{s:'#8d5532',h:'#8d8378',m:1,c:'#7fb9d6'}},
+ {n:'Venkat R',ph:'90000 00006',v:'',k:'sedan',p:'',f:{s:'#a4653d',h:'#1b1614',m:1,c:'#fffaf0'}},
+ {n:'Anil M',ph:'90000 00007',v:'Aura',k:'sedan',p:'KA 00 XX 1007',f:{s:'#c98a5b',h:'#1b1614',c:'#0f7a4d'}}];
+const T=(id,t,st,k,from,to,d,more={})=>({id,t,st,k,from,to,d,type:'car',...more});
+const B=(id,t,fare,from,to,k,km,trip,who,ex='Not included: toll, state tax, parking')=>({id,t,fare,from,to,k,km,trip,who,ex,type:'man'});
+function data(){
+  const trips=[
+   T('DEMO-201',820,'notreach','sedan','Demo Hotel','Tech Park',4),T('DEMO-202',835,'notboard','suv','City Mall','Lake Road',1),
+   T('DEMO-203',845,'nodriver','sedan','Lake Road','Airport',null),T('DEMO-204',870,'notstart','hatch','Rail Station','Old Town',3),
+   T('DEMO-205',905,'notstart','sedan','Tech Park','Airport',0),T('DEMO-206',915,'nodriver','suv','Garden Street','Mysuru',null),
+   T('DEMO-207',960,'ok','suv','Airport','Demo Hotel',2),T('DEMO-208',990,'nodriver','sedan','Museum Road','Airport',null),
+   T('DEMO-209',1090,'ok','sedan','Tech Park','Hill View',6),T('DEMO-210',1105,'ok','hatch','Market','Lake Road',3),T('DEMO-211',1125,'ok','suv','Airport','City Mall',1),
+   T('DEMO-212',1275,'ok','sedan','City Mall','Airport',4),T('DEMO-213',1330,'ok','suv','Airport','Tech Park',2)];
+  const books=[
+   B('DEMO-B-01',895,1650,'Tech Park','Airport','sedan',44,'Airport drop',0,'Not included: parking'),B('DEMO-B-02',1005,1180,'Garden Street','Airport','hatch',38,'Airport drop',1,'Not included: parking'),
+   B('DEMO-B-03',1035,7000,'Kochi','Munnar','suv',260,'Round trip',2),B('DEMO-B-04',1080,2450,'Pune','Mumbai','sedan',150,'One way',3),
+   B('DEMO-B-05',1095,3900,'Bengaluru','Mysuru','suv',145,'One way',1),B('DEMO-B-06',1130,2100,'Chennai','Vellore','sedan',138,'One way',2),
+   B('DEMO-B-07',1290,1420,'Hill View','Airport','sedan',41,'Airport drop',0,'Not included: parking'),B('DEMO-B-08',1345,5200,'Jaipur','Agra','suv',240,'One way',3),
+   B('DEMO-B-09',1800,2300,'Delhi','Mathura','sedan',160,'One way',2),B('DEMO-B-10',1860,1250,'Market','Airport','hatch',40,'Airport drop',1,'Not included: parking'),
+   B('DEMO-B-11',1920,8600,'Nashik','Shirdi','suv',180,'Round trip',3),B('DEMO-B-12',2010,3100,'Surat','Vadodara','sedan',150,'One way',0)];
+  if(S.scene==='clear')trips.forEach((t,i)=>{if(t.st!=='ok'){t.st='ok';if(t.d===null)t.d=[0,6,4][i%3]}});
+  if(S.scene==='empty')trips.length=0;
+  if(S.scene==='busy'){const p=['Tech Park','Airport','Market','City Mall','Lake Road'];for(let i=0;i<14;i++)trips.push(T('DEMO-3'+(10+i),1082+i*4,i===4||i===9?'nodriver':'ok',['sedan','suv','hatch'][i%3],p[i%5],p[(i+2)%5],i===4||i===9?null:i%5))}
+  S.trips=trips;S.books=books;S.done=S.scene==='empty'?0:5;
+}
+const BAD=['nodriver','notreach','notboard','notstart'];
+const problems=()=>S.trips.filter(t=>BAD.includes(t.st)).sort((a,b)=>rank(a)-rank(b));
+const rank=t=>(t.st==='nodriver'&&t.t<NOW?-1e4:0)+t.t;
+const BALW={nodriver:'No driver',notstart:'Not started',notreach:'Not reached',notboard:'Customer not in car',fresh:'Give a driver'};
+const HEAD={nodriver:'No driver yet',notstart:'Driver has not started',notreach:'Driver has not reached',notboard:'Customer is not in the car',ok:'This trip is fine',fresh:'No driver yet'};
+const KIND={sedan:'Sedan',suv:'SUV',hatch:'Hatchback'};
+
+/* ---------- drawing ---------- */
+const K='stroke="var(--key)" stroke-linejoin="round" stroke-linecap="round"';
+function face(f,r=16){
+  const e=`<circle cx="-5.5" cy="-1" r="1.7" fill="#1b1614"/><circle cx="5.5" cy="-1" r="1.7" fill="#1b1614"/>`;
+  return `<g transform="scale(${r/16})">
+  <path d="M-22 34Q-22 15 0 15Q22 15 22 34Z" fill="${f.c}" ${K} stroke-width="2"/>
+  ${f.l?`<path d="M-15 -2Q-18 20 -11 21L11 21Q18 20 15 -2Z" fill="${f.h}"/>`:''}
+  <ellipse cx="0" cy="1" rx="13" ry="15" fill="${f.s}" ${K} stroke-width="2"/>
+  ${f.t?`<path d="M-15 -4Q-17 -21 0 -23Q17 -21 15 -4Q0 -13 -15 -4Z" fill="${f.t}" ${K} stroke-width="2"/><path d="M-13 -8Q2 -20 12 -17M-9 -5Q4 -12 14 -9" fill="none" stroke="#1b1614" stroke-width="1.4"/>`
+   :f.cap?`<path d="M-13 -6Q-12 -17 0 -17Q12 -17 13 -6Z" fill="${f.cap}" ${K} stroke-width="2"/>`
+   :`<path d="M-14 -1Q-16 -17 0 -17Q16 -17 14 -1Q10 -10 0 -9Q-10 -10 -14 -1Z" fill="${f.h}"/>`}
+  ${e}<path d="M0 0L-1.6 5L1 5" fill="none" stroke="#1b1614" stroke-width="1.3"/>
+  ${f.b?`<path d="M-12.5 3Q-12 17 0 17.500Q12 17 12.500 3Q8 8 0 8Q-8 8 -12.500 3Z" fill="${f.h}"/>`:''}
+  ${f.m?`<path d="M0 7Q-8 5 -9 10Q-3 11 0 8.500Q3 11 9 10Q8 5 0 7Z" fill="${f.b?'#5a4c42':f.h}"/>`:`<path d="M-4 10Q0 13 4 10" fill="none" stroke="${f.b?'#fffaf0':'#1b1614'}" stroke-width="1.6"/>`}
+  ${f.l?`<circle cx="0" cy="-6" r="1.5" fill="#d3261b"/>`:''}</g>`}
+const SHAPE={
+ sedan:{b:'M-55 -10L-55 -27Q-54 -33 -46 -34L-33 -35L-23 -57Q-21 -61 -16 -61L15 -61Q20 -61 23 -57L35 -35L49 -32Q56 -30 56 -22L56 -10Z',r:'M-28 -35L-19 -56L-4 -56L-4 -35Z',f:'M1 -35L1 -56L16 -56L28 -35Z',w:[-33,33],hx:12,rx:-14},
+ suv:{b:'M-55 -10L-55 -42L-49 -64Q-48 -67 -44 -67L16 -67Q21 -67 24 -63L36 -40L50 -36Q56 -34 56 -26L56 -10Z',r:'M-47 -40L-43 -61L-9 -61L-9 -40Z',f:'M-3 -40L-3 -61L15 -61L29 -40Z',w:[-33,34],hx:9,rx:-27},
+ hatch:{b:'M-46 -10L-47 -36L-38 -60Q-36 -64 -31 -64L10 -64Q15 -64 18 -60L30 -37L42 -34Q48 -32 48 -24L48 -10Z',r:'M-41 -38L-33 -58L-9 -58L-9 -38Z',f:'M-4 -38L-4 -58L10 -58L22 -38Z',w:[-28,28],hx:6,rx:-23}};
+let uid=0;
+function car(k,o={}){
+  const s=SHAPE[k],c='c'+(++uid),d=o.d,cls=o.preview?'isblank preview':d?'printed':'isblank',fl=o.flip?-1:1;
+  const wheel=x=>`<circle cx="${x}" cy="-10" r="10" fill="#1b1614" stroke="var(--blankline)" stroke-width="1.6"/><circle cx="${x}" cy="-10" r="4.500" fill="var(--kerb)"/>`;
+  return `<g class="car ${cls}"><g class="${o.anim||''}"><g transform="scale(${fl},1)">
+  <path class="beam" d="M54 -26L128 -42L128 0Z" fill="#ffe27a" fill-opacity=".34" ${d&&!o.preview?'':'display="none"'}/>
+  <path d="${s.b}" fill="var(--blank)" stroke="var(--kerb)" stroke-width="5" stroke-linejoin="round"/><path d="${s.b}" fill="var(--blank)"/>
+  <g class="plates"><path d="${s.b}" fill="var(--body)"/><path d="M-56 -26L56 -26L56 -17L-56 -17Z" fill="var(--band)" clip-path="url(#${c})"/><path d="${s.r}${s.f}" fill="var(--glass)"/></g>
+  <clipPath id="${c}"><path d="${s.b}"/></clipPath><clipPath id="${c}w"><path d="${s.r}${s.f}"/></clipPath>
+  <g clip-path="url(#${c}w)">
+    <g class="seatq"><path d="M${s.hx-10} -30L${s.hx-10} -47Q${s.hx-10} -50 ${s.hx-7} -50L${s.hx-5} -50L${s.hx-4} -30Z" fill="var(--teal)" stroke="var(--blankline)" stroke-width="1.2"/></g>
+    ${o.rider!=null?`<g class="${o.anim==='drivein'?'hop':''}"><g transform="translate(${s.rx},${k==='sedan'?-44:-48})">${face(MEN[o.rider].f,8.5)}</g></g>`:''}
+    <g class="dr">${d?`<g transform="translate(${s.hx},${k==='sedan'?-44:-48})">${face(d.f,8.5)}</g>`:''}</g>
+  </g>
+  <path d="M${s.hx+12} -${k==='sedan'?38:43}L${s.hx+7} -${k==='sedan'?45:50}" stroke="var(--blankline)" stroke-width="2.6" stroke-linecap="round"/>
+  <path class="bodyline" d="${s.b}" fill="none" ${K} stroke-width="2.4"/>
+  <path class="bodyline" d="${s.r}${s.f}" fill="none" ${K} stroke-width="1.900"/>
+  <path d="M${s.hx-15} -33L${s.hx-15} -13" class="bodyline" fill="none" ${K} stroke-width="1.4"/>
+  <circle cx="${k==='hatch'?44:52}" cy="-27" r="3.400" fill="#fff6e0" stroke="var(--blankline)" stroke-width="1.6"/>
+  ${s.w.map(wheel).join('')}
+  </g>
+  <g class="seatq" transform="translate(${s.hx*fl+4*fl},${k==='sedan'?-39:-44})"><text text-anchor="middle" font-family="Rozha One" font-size="20" fill="var(--q)" stroke="var(--blank)" stroke-width="2.4" paint-order="stroke">?</text></g>
+  </g></g>`}
+const MEN=[
+ {f:{s:'#b9774a',h:'#1b1614',l:1,c:'#d3261b'},top:'#d3261b',low:'#0f8b8d',saree:1,bag:'#ffc81e'},
+ {f:{s:'#c98a5b',h:'#1b1614',m:1,c:'#fffaf0'},top:'#fffaf0',low:'#29406f',bag:'#d3261b'},
+ {f:{s:'#8d5532',h:'#8d8378',m:1,c:'#ffc81e',t:'#ffc81e'},top:'#f3a0a8',low:'#fffaf0',bag:'#0f8b8d'},
+ {f:{s:'#a4653d',h:'#1b1614',c:'#0f8b8d'},top:'#0f8b8d',low:'#1b1614',bag:'#f3a0a8'}];
+function man(w,price,o={}){
+  const m=MEN[w];
+  return `<g>
+  <ellipse cx="2" cy="0" rx="30" ry="4.500" fill="#1b1614" opacity=".22"/>
+  <g transform="translate(23,0)"><rect x="-10" y="-23" width="20" height="21" rx="3" fill="${m.bag}" ${K} stroke-width="2"/><path d="M-4 -23L-4 -28L4 -28L4 -23M-10 -15L10 -15" fill="none" ${K} stroke-width="1.800"/></g>
+  <g class="${o.still?'':'wave'}">
+  ${price?`<path d="M-15 -30L-15 -76" ${K} stroke-width="3.400"/>`:''}
+  ${m.saree?`<path d="M-12 -40Q0 -46 12 -40L17 -1L-17 -1Z" fill="${m.top}" ${K} stroke-width="2"/><path d="M-11 -38Q4 -24 15 -8L17 -1L4 -1Q0 -20 -12 -30Z" fill="${m.low}" ${K} stroke-width="1.600"/><path d="M-14 -5L14 -5" stroke="#ffc81e" stroke-width="2.200"/>`
+  :`<path d="M-9 -22L-9 -1L-2 -1L0 -15L2 -1L9 -1L9 -22Z" fill="${m.low}" ${K} stroke-width="2"/><path d="M-12 -40Q0 -46 12 -40L14 -16L-14 -16Z" fill="${m.top}" ${K} stroke-width="2"/><path d="M0 -42L0 -17" ${K} stroke-width="1.200"/>`}
+  <path d="M-11 -38L-19 -29L-15 -40" fill="none" stroke="var(--key)" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/><path d="M-11 -38L-19 -29L-15 -40" fill="none" stroke="${m.f.s}" stroke-width="4.500" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M11 -37L19 -26" stroke="var(--key)" stroke-width="7.500" stroke-linecap="round"/><path d="M11 -37L19 -26" stroke="${m.f.s}" stroke-width="4" stroke-linecap="round"/>
+  <g transform="translate(0,-53)">${face(m.f,11)}</g>
+  ${price?`<g transform="translate(0,-88)"><rect x="-39" y="-14" width="78" height="28" rx="3" fill="#1b1614" opacity=".25" transform="translate(3,3)"/><rect x="-39" y="-14" width="78" height="28" rx="3" fill="#ffc81e" ${K} stroke-width="2.400"/><rect x="-36" y="-11" width="72" height="22" fill="none" stroke="#d3261b" stroke-width="1"/><text class="fare" y="7" text-anchor="middle" font-family="Rozha One" font-size="20" fill="#1b1614">${price}</text></g>`:''}
+  </g></g>`}
+function shelter(n,list){
+  return `<g><ellipse cx="0" cy="0" rx="74" ry="4.500" fill="#1b1614" opacity=".2"/>
+  <path d="M-66 0L-66 -72M66 0L66 -72" ${K} stroke-width="5"/><rect x="-64" y="-70" width="128" height="40" fill="#8fd0c4" opacity=".55"/>
+  ${list.slice(0,3).map((b,i)=>`<g transform="translate(${[-40,2,42][i]-6},0) scale(.72)">${man(b.who,null)}</g>`).join('')}
+  <path d="M-78 -70L-66 -92L66 -92L78 -70Z" fill="#ffc81e" ${K} stroke-width="2.400"/><path d="M-46 -92L-52 -70M-22 -92L-26 -70M0 -92L0 -70M22 -92L26 -70M46 -92L52 -70" ${K} stroke-width="1.400"/></g>`}
+function stall(){
+  const cl=problems().length===0;
+  return `<g><ellipse cx="0" cy="0" rx="58" ry="5" fill="#1b1614" opacity=".22"/>
+  <rect x="-48" y="-62" width="96" height="60" fill="#0f8b8d" ${K} stroke-width="2.200"/><rect x="-42" y="-54" width="84" height="30" fill="#0b4f55"/>
+  <g transform="translate(-14,-36)">${face({s:'#b9774a',h:'#1b1614',m:1,c:'#fffaf0'},11)}</g>
+  <g transform="translate(18,-31)"><rect x="-4" y="-9" width="9" height="15" rx="2" fill="#1b1614"/><rect x="-2.600" y="-7" width="6" height="10" fill="${cl?'#7be0a9':'#ffc81e'}"/></g>
+  <path d="M30 -26L30 -36Q36 -41 42 -36L42 -26Z" fill="#fff6e0" ${K} stroke-width="1.500"/><path class="steam" d="M36 -41Q33 -46 36 -50Q39 -54 36 -58" fill="none" stroke="#fff6e0" stroke-width="2" stroke-linecap="round"/>
+  <rect x="-52" y="-26" width="104" height="26" fill="#d3261b" ${K} stroke-width="2.200"/>${[-39,-13,13,39].map(x=>`<circle cx="${x}" cy="-13" r="8" fill="#ffc81e" ${K} stroke-width="1.500"/><circle cx="${x}" cy="-13" r="3" fill="#d3261b"/>`).join('')}
+  <path d="M-56 -58L-50 -72L50 -72L56 -58Z" fill="#fffaf0" ${K} stroke-width="2"/>${[-40,-20,0,20,40].map(x=>`<path d="M${x-5} -72L${x+5} -72L${x+5.8} -58L${x-5.8} -58Z" fill="#d3261b"/>`).join('')}<path d="M-56 -58L-50 -72L50 -72L56 -58Z" fill="none" ${K} stroke-width="2"/>
+  <g transform="translate(0,-86)"><rect x="-54" y="-15" width="108" height="30" rx="4" fill="#1b1614" stroke="var(--kerb)" stroke-width="2"/><text y="7.500" text-anchor="middle" font-family="Rozha One" font-size="${S.lang==='hi'?19:20}" fill="#ffd84a">${L('NOW')} ${hm(NOW)}</text></g></g>`}
+function stone(h){
+  return `<g><ellipse cx="0" cy="0" rx="22" ry="4" fill="#1b1614" opacity=".22"/><path d="M-19 0L-19 -36Q-19 -55 0 -55Q19 -55 19 -36L19 0Z" fill="#fffaf0"/><path d="M-19 -33L-19 -36Q-19 -55 0 -55Q19 -55 19 -36L19 -33Z" fill="#ffc81e" transform="translate(1.200,1)"/><path d="M-19 0L-19 -36Q-19 -55 0 -55Q19 -55 19 -36L19 0Z" fill="none" ${K} stroke-width="2.200"/><path d="M-19 -33L19 -33" ${K} stroke-width="1.600"/><text y="-9" text-anchor="middle" font-family="Mukta" font-weight="800" font-size="14" fill="#1b1614">${hm(h*60)}</text><path d="M-9 -41L9 -41" stroke="#1b1614" stroke-width="2.4" stroke-linecap="round"/></g>`}
+function convoy(k){return `<g><g transform="translate(26,-9) scale(.72)">${car('suv',{d:DRV[1]})}</g><g transform="translate(-24,-5) scale(.8)">${car('hatch',{d:DRV[3]})}</g><g transform="translate(14,2) scale(.86)">${car('sedan',{d:DRV[4],flip:k})}</g></g>`}
+/* scenery uses the ground colour only: black outline is kept for things you can touch */
+const DECO={
+ palm:(a,b)=>`<path d="M0 0Q8 -34 2 -62" fill="none" stroke="${a}" stroke-width="6" stroke-linecap="round"/><path d="M2 -62Q-22 -72 -30 -50Q-14 -58 2 -60Q-14 -84 -26 -76Q-8 -76 2 -62Q4 -90 20 -88Q8 -78 3 -62Q26 -78 34 -60Q18 -66 3 -60Q24 -56 24 -40Q14 -54 2 -60Z" fill="${a}"/><circle cx="-1" cy="-57" r="4" fill="${b}"/><circle cx="6" cy="-56" r="4" fill="${b}"/>`,
+ tree:(a,b)=>`<path d="M-4 0L-3 -26L3 -26L5 0Z" fill="${a}"/><path d="M-30 -36Q-34 -56 -14 -58Q-6 -76 10 -64Q32 -64 28 -44Q30 -26 8 -28Q-8 -20 -16 -28Q-30 -26 -30 -36Z" fill="${a}"/><g fill="${b}"><circle cx="-14" cy="-42" r="3"/><circle cx="2" cy="-54" r="3"/><circle cx="14" cy="-42" r="3"/><circle cx="0" cy="-36" r="3"/><circle cx="-20" cy="-50" r="2"/><circle cx="20" cy="-52" r="2"/></g>`,
+ temple:(a,b)=>`<path d="M-30 0L-30 -18L-24 -18L-22 -34L-16 -34L-13 -50L-8 -50L-5 -64Q0 -70 5 -64L8 -50L13 -50L16 -34L22 -34L24 -18L30 -18L30 0Z" fill="${a}"/><path d="M0 -68L0 -84L14 -79L0 -74" fill="${b}" stroke="${a}" stroke-width="2"/><g stroke="${b}" stroke-width="2.500"><path d="M-24 -18L24 -18M-17 -34L17 -34M-9 -50L9 -50"/></g><path d="M-7 0L-7 -10Q0 -17 7 -10L7 0Z" fill="${b}"/>`,
+ hut:(a,b)=>`<rect x="-24" y="-24" width="48" height="24" fill="${b}"/><path d="M-34 -22L-14 -46L18 -46L34 -22Z" fill="${a}"/><rect x="-7" y="-17" width="12" height="17" fill="${a}"/><g stroke="${b}" stroke-width="1.800"><path d="M-22 -28L22 -28M-17 -34L20 -34M-12 -40L16 -40"/></g>`,
+ mill:(a,b)=>`<path d="M-3 0L-1.500 -64L1.500 -64L3 0Z" fill="${a}"/><g transform="translate(0,-64) rotate(18)" fill="${a}"><path d="M0 0Q8 -16 0 -40Q-5 -18 0 0"/><path d="M0 0Q8 -16 0 -40Q-5 -18 0 0" transform="rotate(120)"/><path d="M0 0Q8 -16 0 -40Q-5 -18 0 0" transform="rotate(240)"/><circle r="4" fill="${b}"/></g>`,
+ hay:(a,b)=>`<path d="M-26 0Q-24 -34 0 -38Q24 -34 26 0Z" fill="${a}"/><path d="M-20 -8Q0 -2 20 -8M-19 -18Q0 -12 19 -18M-13 -28Q0 -23 13 -28" fill="none" stroke="${b}" stroke-width="2.200"/>`,
+ flowers:(a,b)=>[-30,-12,8,26].map((x,i)=>`<g transform="translate(${x},${i%2?-22:-30})"><path d="M0 0L0 ${i%2?22:30}" stroke="${a}" stroke-width="3"/><circle r="9" fill="${a}"/><circle r="9" fill="none" stroke="${b}" stroke-width="3" stroke-dasharray="3 2.600"/><circle r="4" fill="${b}"/></g>`).join('')};
+const cow=`<g><ellipse cx="0" cy="0" rx="54" ry="5" fill="#1b1614" opacity=".25"/><path d="M-46 -10Q-62 -6 -58 6" fill="none" ${K} stroke-width="3"/><path d="M-48 0Q-54 -34 -26 -37L-2 -38Q6 -54 18 -40Q30 -36 32 -20L30 0Z" fill="#fffaf0"/><path d="M-38 -34Q-20 -40 -18 -24Q-26 -10 -42 -18Z M-6 -32Q8 -34 6 -16Q-4 -8 -10 -18Z" fill="#c98a5b" transform="translate(1.500,1)"/><path d="M-48 0Q-54 -34 -26 -37L-2 -38Q6 -54 18 -40Q30 -36 32 -20L30 0Z" fill="none" ${K} stroke-width="2.400"/><path d="M-30 0Q-26 -14 -10 -12L4 0Z M8 0Q12 -10 24 -8L34 0Z" fill="#fffaf0" ${K} stroke-width="2.200"/><path d="M29 -55Q18 -60 23 -72M47 -55Q58 -60 53 -72" fill="none" ${K} stroke-width="5"/><path d="M27 -48Q14 -54 12 -44Q18 -38 27 -42ZM49 -48Q62 -54 64 -44Q58 -38 49 -42Z" fill="#f3a0a8" ${K} stroke-width="2"/><path d="M26 -52Q38 -60 50 -52L48 -32Q50 -20 38 -19Q26 -20 28 -32Z" fill="#fffaf0" ${K} stroke-width="2.400"/><path d="M29 -29Q38 -34 47 -29Q49 -20 38 -19.500Q27 -20 29 -29Z" fill="#f3a0a8" ${K} stroke-width="1.800"/><g fill="#1b1614"><circle cx="33" cy="-42" r="2.200"/><circle cx="43" cy="-42" r="2.200"/><circle cx="35" cy="-26" r="1.300"/><circle cx="41" cy="-26" r="1.300"/></g><path d="M38 -54L35 -47L41 -47Z" fill="#d3261b"/><path d="M18 -28Q26 -10 44 -14" fill="none" stroke="#1b1614" stroke-width="8" stroke-linecap="round"/><path d="M18 -28Q26 -10 44 -14" fill="none" stroke="#ffa01e" stroke-width="5.500" stroke-dasharray="4.500 1.200"/></g>`;
+
+/* ---------- colour of the hour ---------- */
+const SKY={light:[[5,'#f3a68f'],[9,'#b7d79a'],[12,'#7fc790'],[14,'#4fb598'],[15,'#7dbf83'],[16,'#e6bd55'],[17,'#eda04f'],[18,'#ec7d5f'],[19.5,'#cf5a62'],[21,'#3a639c'],[22,'#2a4b86'],[24,'#1d3468'],[30,'#1d3468']],
+ dark:[[5,'#54302a'],[9,'#2f4327'],[12,'#1d4633'],[14,'#12453c'],[15,'#234a33'],[16,'#574316'],[17,'#5c3614'],[18,'#5b241b'],[19.5,'#4a1a26'],[21,'#152a4c'],[22,'#0f2140'],[24,'#0a1730'],[30,'#0a1730']]};
+const rgb=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)),hex=a=>'#'+a.map(v=>Math.round(Math.max(0,Math.min(255,v))).toString(16).padStart(2,'0')).join('');
+const mix=(a,b,t)=>{a=rgb(a);b=rgb(b);return hex(a.map((v,i)=>v+(b[i]-v)*t))};
+function ground(h){const s=SKY[S.theme];for(let i=1;i<s.length;i++)if(h<=s[i][0]){const[a,b]=[s[i-1],s[i]];return mix(a[1],b[1],Math.max(0,(h-a[0])/(b[0]-a[0])))}return s.at(-1)[1]}
+
+/* ---------- the road: one bend per hour, more bends for a busy hour, a tunnel for quiet hours ---------- */
+const SLOT={stone:46,car:122,man:94,stall:126,shelter:152,convoy:134,cow:120};
+function plan(){
+  const items=[...S.trips,...S.books.filter(b=>b.t<1440),{type:'stall',t:NOW,id:'now'}].sort((a,b)=>a.t-b.t),hours={};
+  items.forEach(i=>(hours[Math.floor(i.t/60)]??=[]).push(i));
+  const rows=[];
+  rows.push({h:12,its:S.done?[{type:'convoy',id:'done',n:S.done,t:700,done:1}]:[]});
+  let prev=null;
+  for(const h of Object.keys(hours).map(Number).sort((a,b)=>a-b)){
+    if(prev!==null&&h-prev>1)rows.push({h:(h+prev)/2,tunnel:[prev+1,h],its:[]});
+    prev=h;
+    let list=hours[h];
+    const men=list.filter(i=>i.type==='man'),calm=list.filter(i=>i.type==='car'&&i.st==='ok');
+    if(men.length>=3){const at=list.indexOf(men[0]);list=list.filter(i=>i.type!=='man');list.splice(at,0,{type:'shelter',id:'sh'+h,list:men,t:men[0].t})}
+    if(calm.length>3&&!S.open[h]){const rest=calm.slice(2);list=list.filter(i=>!rest.includes(i));list.push({type:'convoy',id:'cv'+h,h,n:rest.length,t:rest[0].t})}
+    let row={h,its:[{type:'stone',id:'st'+h,h}]},w=SLOT.stone;
+    list.forEach(i=>{const s=SLOT[i.type];if(w+s>322){rows.push(row);row={h,its:[],more:1};w=0}row.its.push(i);w+=s});
+    rows.push(row);
+  }
+  if(S.scene==='empty')rows.splice(2,0,{h:14.8,its:[{type:'cow',id:'cow'}]});
+  const tom=S.books.filter(b=>b.t>=1440);
+  rows.push({h:24,gate:1,its:tom.length?[{type:'shelter',id:'tom',list:tom,t:1440,tom:1}]:[]});
+  return rows}
+let G={};
+function build(){
+  const rows=plan(),RH=205+(S.fs-1)*110,topPad=430,botPad=250;
+  let y=0;rows.forEach((r,i)=>{r.y=y;y+=r.tunnel?128:RH});
+  const H=y+topPad+botPad-RH;rows.forEach((r,i)=>{r.y=H-botPad-r.y;r.dir=i%2?-1:1});
+  const X=(r,u)=>r.dir>0?30+u:W-30-u,RY=(r,x)=>r.y-22*(r.dir>0?(x-26)/338:(364-x)/338);
+  let P='',dPast='',dNext='',cut=false;
+  const seg=s=>{cut?dNext+=s:dPast+=s};
+  dPast=`M26 ${H+20}L26 ${rows[0].y+40}Q26 ${rows[0].y} 66 ${RY(rows[0],66).toFixed(1)}`;
+  const pos={};
+  rows.forEach((r,i)=>{
+    const w=r.its.reduce((a,b)=>a+SLOT[b.type],0),gap=Math.min(34,(326-w)/Math.max(1,r.its.length));let u=2+(r.its.length>1?gap/3:gap);
+    r.its.forEach(it=>{const x=X(r,u+SLOT[it.type]/2);pos[it.id]={x,y:RY(r,x),r,it,dir:r.dir};u+=SLOT[it.type]+gap});r.free=u;
+    if(pos.now&&pos.now.r===r){const p=pos.now;seg(`L${p.x} ${p.y.toFixed(1)}`);cut=true;dNext=`M${p.x} ${p.y.toFixed(1)}`}
+    const ex=r.dir>0?324:66,cx=r.dir>0?364:26,n=rows[i+1];
+    seg(`L${ex} ${RY(r,ex).toFixed(1)}`);
+    if(n)seg(`Q${cx} ${RY(r,cx).toFixed(1)} ${cx} ${r.y-62}L${cx} ${n.y+40}Q${cx} ${n.y} ${ex} ${RY(n,ex).toFixed(1)}`);
+    else seg(`C${r.dir>0?410:-20} ${r.y-34} 195 ${r.y-80} 195 ${r.y-176}`);
+  });
+  const last=rows.at(-1),C=ground;
+  P+=`<defs><pattern id="dots" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(30)"><circle cx="2" cy="2" r="1.250" fill="#1b1614" opacity=".17"/></pattern>
+  <pattern id="crop" width="16" height="12" patternUnits="userSpaceOnUse"><path d="M2 10Q4 4 8 3M8 3Q12 4 14 10" fill="none" stroke="#1b1614" stroke-opacity=".13" stroke-width="1.800"/></pattern>
+  <pattern id="furrow" width="14" height="14" patternUnits="userSpaceOnUse" patternTransform="rotate(-28)"><path d="M0 7L14 7" stroke="#1b1614" stroke-opacity=".12" stroke-width="2.400"/></pattern></defs>`;
+  rows.forEach((r,i)=>{
+    const n=rows[i+1],c=C(r.h),a=mix(c,'#1b1614',.24),b=mix(c,'#fff6e0',S.theme==='dark'?.16:.42),top=n?n.y-40:r.y-200,hh=mix(c,'#fff6e0',S.theme==='dark'?.05:.17);
+    P+=`<path d="M0 ${top}L390 ${top}L390 ${r.y+(i?0:300)}L0 ${r.y+(i?0:300)}Z" fill="${c}"/>`;
+    const s=(i*73)%5,m=r.y-30;
+    P+=`<g><path d="M0 ${m-58-s*4}Q${70+s*12} ${m-104} ${150+s*10} ${m-62}T${300+s*6} ${m-70}T400 ${m-50}L400 ${r.y+6}L0 ${r.y+6}Z" fill="${hh}"/><path d="M0 ${m-58-s*4}Q${70+s*12} ${m-104} ${150+s*10} ${m-62}T${300+s*6} ${m-70}T400 ${m-50}L400 ${r.y+6}L0 ${r.y+6}Z" fill="url(#${['crop','dots','furrow'][i%3]})"/>
+    <path d="M0 ${m-20}Q${110-s*8} ${m-42} ${210+s*9} ${m-16}T400 ${m-26}L400 ${r.y+6}L0 ${r.y+6}Z" fill="${mix(c,a,.35)}" opacity=".55"/></g>`;
+    const D=Object.keys(DECO),u=r.free;
+    if(!r.tunnel&&!r.gate){
+      if(322-u>40){const x=X(r,Math.min(296,(u+318)/2));P+=`<g transform="translate(${x},${RY(r,x)-26}) scale(${322-u>90?1:.8})">${DECO[D[(i*3+1)%7]](a,b)}</g>`}
+      if(322-u>180){const x=X(r,u+30);P+=`<g transform="translate(${x},${RY(r,x)-28}) scale(.8)">${DECO[D[(i*2+4)%7]](a,b)}</g>`}
+      const x2=X(r,120+s*22);P+=`<g transform="translate(${x2},${r.y-88}) scale(.42)" opacity=".8">${DECO[D[(i+2)%7]](a,b)}</g>`;
+    }
+  });
+  /* sky at the end of the day */
+  const sy=last.y-196,nc=C(24),dk=S.theme==='dark';
+  P+=`<rect x="0" y="0" width="390" height="${sy+6}" fill="${mix(nc,'#000000',.25)}"/><g fill="#fff6e0">${Array.from({length:34},(_,i)=>`<circle cx="${(i*97)%390}" cy="${(i*61)%Math.max(60,sy-40)}" r="${i%5?1.300:2.300}"/>`).join('')}</g>
+  <g transform="translate(312,${sy-104})"><g stroke="#ffc81e" stroke-width="3" opacity=".55">${Array.from({length:24},(_,i)=>`<path d="M0 -44L0 -${i%2?58:70}" transform="rotate(${i*15})"/>`).join('')}</g><circle r="34" fill="#ffd84a" ${K} stroke-width="2.400"/><path d="M12 -31A34 34 0 1 0 12 31A27 27 0 1 1 12 -31Z" fill="#fff6e0" ${K} stroke-width="2"/></g>
+  <path d="M0 ${sy+8}L0 ${sy-40}L60 ${sy-92}L104 ${sy-48}L150 ${sy-100}L210 ${sy-40}L262 ${sy-76}L330 ${sy-26}L390 ${sy-60}L390 ${sy+8}Z" fill="${mix(nc,'#1b1614',.12)}"/><path d="M60 ${sy-92}L46 ${sy-79}L58 ${sy-74}L68 ${sy-80}L74 ${sy-78}ZM150 ${sy-100}L136 ${sy-83}L148 ${sy-78}L158 ${sy-84}L166 ${sy-82}Z" fill="#fff6e0" opacity=".85"/>`;
+  const line=(d,old)=>`<g fill="none" stroke-linejoin="round"><path d="${d}" stroke="#1b1614" stroke-opacity=".34" stroke-width="58" transform="translate(0,9)"/><path d="${d}" stroke="var(--kerb)" stroke-width="58"/><path d="${d}" stroke="var(--kerb2)" stroke-width="58" stroke-dasharray="11 11" ${old?'opacity=".5"':''}/><path d="${d}" stroke="var(--road${old?'old':''})" stroke-width="49"/><path d="${d}" stroke="${old?'var(--kerb)':'var(--dash)'}" stroke-width="3" stroke-dasharray="15 13" ${old?'opacity=".5"':''}/></g>`;
+  P+=line(dNext,0)+line(dPast,1);
+  if(pos.now){const p=pos.now;P+=`<g transform="translate(${p.x},${p.y})">${[0,1,2,3,4,5].map(i=>`<rect x="-6" y="${-24.500+i*8.100}" width="6" height="8.100" fill="${i%2?'#fff6e0':'#1b1614'}"/><rect x="0" y="${-24.500+i*8.100}" width="6" height="8.100" fill="${i%2?'#1b1614':'#fff6e0'}"/>`).join('')}</g>`}
+  if(pos.now&&S.trips.length&&!problems().length){const y=pos.now.y;P+=[[92,-128,'#d3261b','#ffc81e',-14],[178,-104,'#ffc81e','#0f7a4d',12],[250,86,'#f3a0a8','#d3261b',10],[98,84,'#ffc81e','#d3261b',-8]].map(([x,dy,a,b,t])=>`<g transform="translate(${x},${y+dy}) rotate(${t})"><path d="M0 16Q-10 34 4 46T-2 76" fill="none" stroke="#1b1614" stroke-width="1.4"/><path d="M0 -20L17 0L0 18L-17 0Z" fill="${a}" ${K} stroke-width="2"/><path d="M0 -20L17 0L0 0Z M0 18L-17 0L0 0Z" fill="${b}"/><path d="M0 -20V18M-17 0Q0 -10 17 0" fill="none" ${K} stroke-width="1.5"/><path d="M-5 24L0 17L5 24Z" fill="${b}" ${K} stroke-width="1.5"/></g>`).join('')}
+  /* tomorrow's gate */
+  P+=`<g transform="translate(195,${last.y-170})"><path d="M-62 14L-62 -46Q0 -96 62 -46L62 14L36 14L36 -34Q0 -62 -36 -34L-36 14Z" fill="#d3261b" ${K} stroke-width="2.600"/><path d="M-62 -8L-36 -8M36 -8L62 -8" ${K} stroke-width="2"/><g fill="#ffc81e" ${K} stroke-width="1.300">${[-49,49].map(x=>[-24,4].map(y=>`<circle cx="${x}" cy="${y}" r="5"/>`).join('')).join('')}</g><rect x="-66" y="-104" width="132" height="34" rx="4" fill="#ffc81e" ${K} stroke-width="2.600"/><text y="-80" text-anchor="middle" font-family="Rozha One" font-size="23" fill="#1b1614">${L('Tomorrow')}</text></g>`;
+  /* start of day */
+  rows.filter(r=>r.tunnel).forEach(r=>{const c=C(r.h),a=mix(c,'#1b1614',.45),b=mix(c,'#fff6e0',.22);P+=`<g transform="translate(195,${r.y-11})"><path d="M-122 34Q-128 -52 -60 -62Q0 -92 62 -60Q128 -50 122 34Z" fill="${b}"/><path d="M-122 34Q-128 -52 -60 -62Q0 -92 62 -60Q128 -50 122 34Z" fill="url(#dots)"/><path d="M-122 34Q-128 -52 -60 -62Q0 -92 62 -60Q128 -50 122 34" fill="none" stroke="${a}" stroke-width="3"/>${[-1,1].map(s=>`<path d="M${s*122} 34L${s*122} -26Q${s*104} -40 ${s*94} -20L${s*94} 34Z" fill="#1b1614" stroke="var(--kerb)" stroke-width="3"/>`).join('')}</g>`});
+  let lay='';
+  const order=Object.values(pos).sort((a,b)=>a.y-b.y);
+  order.forEach(p=>{
+    const{it,x,y,dir}=p,rot=-dir*3.700,up=`translate(${x},${y-22})`,on=`translate(${x},${y+13}) rotate(${rot})`;
+    let g='',at=up;
+    if(it.type==='stone')g=stone(it.h);
+    if(it.type==='stall')g=stall();
+    if(it.type==='cow'){g=cow;at=on}
+    if(it.type==='man')g=man(it.who,rs(S.at?.id===it.id&&S.at.price!=null?S.at.price:it.fare));
+    if(it.type==='shelter'){const b=it.list.find(b=>b.id===S.at?.id);g=shelter(it.list.length,b?[]:it.list)+(b?man(b.who,rs(S.at.price||b.fare)):'')}
+    if(it.type==='convoy'){g=convoy(dir<0);at=on}
+    if(it.type==='car'){
+      at=on;const me=S.at?.id===it.id,pv=me&&S.at.pick!=null&&['confirm','sending'].includes(S.at.step),d=pv?DRV[S.at.pick]:it.d!=null?DRV[it.d]:null;
+      g='';const q=-dir;
+      if(it.st==='notboard')g+=`<g transform="translate(${q*66},-14) scale(.74)">${man(3,null)}</g>`;
+      if(it.st==='notreach')g+=`<g transform="translate(${dir*66},-20)"><path d="M0 0L0 -44" ${K} stroke-width="3"/><path d="M0 -44L${dir*-20} -37L0 -29Z" fill="#d3261b" ${K} stroke-width="2"/></g>`;
+      g+=car(pv?d.k:it.d!=null?DRV[it.d].k:it.k,{d,preview:pv,flip:dir<0,rider:it.st==='fresh'||it.rider!=null?it.rider:null,anim:me&&S.at.step==='won'&&!REDUCE?'drivein':me&&S.at.step==='done'&&!REDUCE?'honk':''});
+      if(it.st==='notstart')g+=`<path d="M${dir*48} 1L${dir*52} -11L${dir*63} -10L${dir*67} 1Z" fill="#b8aa98" ${K} stroke-width="2"/>`;
+      if(BAD.includes(it.st)&&it.t<NOW)g+=`<g class="horn" transform="translate(${dir*60},-34) scale(${dir},1)" fill="none" stroke="#fff6e0" stroke-width="3" stroke-linecap="round"><path d="M4 -7Q9 0 4 7M10 -12Q18 0 10 12" stroke="#1b1614" stroke-width="6"/><path d="M4 -7Q9 0 4 7M10 -12Q18 0 10 12"/></g>`;
+    }
+    P+=`<g data-i="${it.id}" transform="${at}">${g}</g>`;
+    const hit=(w,h,t,l)=>`<button class="hit" data-go="${it.id}" aria-label="${l}" style="left:${x-w/2}px;top:${y+t}px;width:${w}px;height:${h}px"></button>`;
+    if(it.type==='car'){
+      const late=BAD.includes(it.st)&&it.t<NOW;
+      lay+=hit(116,122,-76,`${hm(it.t)} ${it.to}. ${L(HEAD[it.st])}`);
+      lay+=`<div class="lab ${late?'late':''}" style="left:${x}px;top:${y+17}px"><b>${hm(it.t)}</b><span>${it.to}</span></div>`;
+      if(it.st!=='ok')lay+=`<div class="bal ${it.st==='fresh'?'calm':''} ${late?'ring':''}" style="left:${x}px;top:${y-(it.k==='sedan'?56:62)}px">${L(BALW[it.st])}</div>`;
+    }
+    if(it.type==='man'){lay+=hit(92,140,-128,`${L('new booking')} ${hm(it.t)} ${it.to} ${rs(it.fare)}`);lay+=`<div class="lab" style="left:${x}px;top:${y-12}px"><b>${hm(it.t)}</b><span>${it.to}</span></div>`}
+    if(it.type==='shelter'){lay+=hit(156,130,-116,L('{n} new',{n:it.list.length}));lay+=`<div class="lab" style="left:${x}px;top:${y-10}px;max-width:160px"><b>${it.list.length} ${L('new bookings')}</b><span style="max-width:150px">${it.tom?hm(it.list[0].t%1440)+' – '+hm(it.list.at(-1).t%1440):hm(it.list[0].t)+' – '+hm(it.list.at(-1).t)}</span></div>`}
+    if(it.type==='convoy'){lay+=hit(134,116,-72,L(it.done?'{n} done today':'+{n} fine',{n:it.n}));lay+=`<div class="lab" style="left:${x}px;top:${y+17}px"><b>${L(it.done?'{n} done today':'+{n} fine',{n:it.n})}</b></div>`}
+  });
+  rows.filter(r=>r.tunnel).forEach(r=>lay+=`<div class="quiet" style="left:195px;top:${r.y-34}px">${L('Quiet from {a} to {b}',{a:hm(r.tunnel[0]*60),b:hm(r.tunnel[1]*60)})}</div>`);
+  if(S.scene==='empty'&&pos.cow)lay+=`<div class="lab" style="left:${pos.cow.x}px;top:${pos.cow.y+17}px;max-width:200px"><b>${L('No trips today')}</b></div>`;
+  $('#world').style.height=H+'px';
+  $('#world').innerHTML=`<svg class="art" width="390" height="${H}" viewBox="0 0 390 ${H}" aria-hidden="true">${P}</svg><div class="lay">${lay}</div>`;
+  G={rows,pos,H,RH};
+}
+const where=id=>G.pos[id]||Object.values(G.pos).find(p=>p.it.list?.some(b=>b.id===id));
+
+/* ---------- camera ---------- */
+const cam=$('#cam'),world=$('#world');let C0={x:0,y:0,s:1};
+function pose(tx,ty,s,ms){world.style.transition=ms&&!REDUCE?`transform ${ms}ms cubic-bezier(.45,.05,.2,1)`:'none';world.style.transform=`translate(${tx}px,${ty}px) scale(${s})`;C0={x:tx,y:ty,s}}
+const roadY=y=>Math.max(0,Math.min(G.H-844,y));
+let raf;
+function drive(y,ms=800,then){cancelAnimationFrame(raf);y=roadY(y);const a=cam.scrollTop;if(REDUCE||!ms||Math.abs(a-y)<4){cam.scrollTop=y;then?.();return}
+  const t0=performance.now();(function f(t){const k=Math.min(1,Math.max(0,(t-t0)/ms)),e=k<.5?4*k*k*k:1-Math.pow(-2*k+2,3)/2;cam.scrollTop=a+(y-a)*e;k<1?raf=requestAnimationFrame(f):then?.()})(t0)}
+function zoomTo(id,ms=750){const p=where(id);if(!p)return;const it=p.it,s=it.type==='car'?2.65:2.5,fy=it.type==='car'?p.y+13:p.y-22;
+  const x=p.x,stage=S.at?.foot??330;
+  phone.classList.add('zoom');pose(195-x*s,stage-fy*s+cam.scrollTop,s,ms)}
+function unzoom(id,ms=650){const p=id&&where(id);if(p){const old=cam.scrollTop;cam.scrollTop=roadY(p.y-400);pose(C0.x,C0.y+cam.scrollTop-old,C0.s,0);world.getBoundingClientRect()}
+  phone.classList.remove('zoom');pose(0,0,1,ms)}
+const phone=$('#phone');
+
+/* ---------- moving between places ---------- */
+const buzz=p=>navigator.vibrate?.(p);
+function openAt(id){
+  if(id==='now'||id==='cow'||id?.startsWith('st'))return;
+  const p=where(id);if(!p)return;
+  if(p.it.type==='convoy'){if(p.it.done)return toast(L('{n} done today',{n:p.it.n}));S.open[p.it.h]=1;build();buzz(8);return}
+  if(p.it.type==='shelter'&&p.it.id===id)id=p.it.list[0].id;
+  const b=S.books.find(x=>x.id===id);
+  cancelAnimationFrame(raf);const was=S.view;S.view='place';S.at={id,kind:b?'book':'trip',step:'look',price:b?.fare};
+  buzz(10);cam.classList.add('lock');phone.classList.add('away');phone.classList.remove('dayv');
+  build();const q=where(id);
+  const near=was==='place'||Math.abs(cam.scrollTop+400-q.y)<360;
+  if(was==='day'){$('#day').classList.remove('on')}
+  if(near||was==='day'){paint();zoomTo(id,was==='place'?950:750)}else drive(q.y-400,850,()=>{paint();zoomTo(id,650)});
+  top_()}
+function leave(){const id=S.at?.id;S.view='road';S.at=null;build();$('#place').classList.remove('on');cam.classList.remove('lock');phone.classList.remove('away');unzoom(id&&where(id)?id:'now');hud();top_()}
+function step(s,more={}){Object.assign(S.at,{step:s},more);build();paint();zoomTo(S.at.id,500)}
+function wholeDay(on){
+  cancelAnimationFrame(raf);
+  if(on){S.view='day';phone.classList.add('away','dayv','zoom');cam.classList.add('lock');const s=(844-196)/G.H;pose(16,104+cam.scrollTop,Math.min(s,.255),700);G.ds=Math.min(s,.255);dayMap();$('#day').classList.add('on')}
+  else{S.view='road';phone.classList.remove('away','dayv');cam.classList.remove('lock');$('#day').classList.remove('on');unzoom(null)}
+  buzz(12);top_()}
+function dayMap(){
+  const s=G.ds,by={};G.rows.forEach(r=>{const k=r.gate?'t':r.tunnel?'q'+r.h:r===G.rows[0]?'d':r.h;(by[k]??={rs:[],k}).rs.push(r)});
+  const L2=Object.values(by).map(o=>{const its=o.rs.flatMap(r=>r.its),cars=its.filter(i=>i.type==='car'),n=cars.filter(c=>BAD.includes(c.st)).length,nb=its.reduce((a,i)=>a+(i.type==='man'?1:i.type==='shelter'?i.list.length:0),0),ok=cars.filter(c=>!BAD.includes(c.st)).length+its.filter(i=>i.type==='convoy'&&!i.done).reduce((a,i)=>a+i.n,0),dn=its.find(i=>i.done)?.n;
+    return{y:o.rs.reduce((a,r)=>a+r.y-60,0)/o.rs.length*s+104,ty:o.rs[0].y,nm:o.rs[0].gate?L('Tomorrow'):o.rs[0].tunnel||dn!=null||o.k==='d'?'':hm(o.rs[0].h*60),q:o.rs[0].tunnel,n,nb,ok,dn}}).filter(o=>o.nm||o.q||o.dn).sort((a,b)=>a.y-b.y);
+  const gap=48;let y=66;L2.forEach(o=>{o.y=Math.max(y,o.y-24);y=o.y+gap});let e=796;[...L2].reverse().forEach(o=>{if(o.y+gap>e+0)o.y=e-gap;e=o.y});
+  $('#day').innerHTML=`<div class="roller" style="top:92px"></div><div class="roller" style="top:${104+G.H*s-4}px"></div>`+L2.map(o=>`<button class="row" data-jump="${o.ty}" style="top:${o.y}px"><b class="yatra" ${o.nm&&o.nm.length>5?'style="width:auto"':''}>${o.nm}</b><span>${o.q?`${L('Quiet from {a} to {b}',{a:hm(o.q[0]*60),b:hm(o.q[1]*60)})}`:''}${o.n?`<i class="r">${L('{n} need you',{n:o.n})}</i>`:''}${o.nb?`<i class="y">${L('{n} new',{n:o.nb})}</i>`:''}${o.ok?`<i>${L('{n} fine',{n:o.ok})}</i>`:''}${o.dn?`<i>${L('{n} done today',{n:o.dn})}</i>`:''}</span></button>`).join('')}
+
+/* ---------- words over the world ---------- */
+const IC={back:'<svg width="22" height="22" viewBox="0 0 22 22"><path d="M13 3L5 11L13 19M5 11H19" fill="none" stroke="currentColor" stroke-width="3.200" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+ road:'<svg width="24" height="26" viewBox="0 0 24 26"><path d="M5 24V19Q5 16 8 16H16Q19 16 19 13T16 10H8Q5 10 5 7V2" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"/></svg>',
+ hut:'<svg width="24" height="24" viewBox="0 0 24 24"><path d="M2 11L12 3L22 11M5 10V21H19V10M10 21V15H14V21" fill="none" stroke="currentColor" stroke-width="2.800" stroke-linejoin="round" stroke-linecap="round"/></svg>',
+ find:'<svg width="22" height="22" viewBox="0 0 22 22"><circle cx="9" cy="9" r="6" fill="none" stroke="currentColor" stroke-width="2.800"/><path d="M14 14L20 20" stroke="currentColor" stroke-width="3.200" stroke-linecap="round"/></svg>',
+ phone:'<svg width="24" height="24" viewBox="0 0 24 24"><path d="M5 2L9 2L11 8L8 10Q10 14 14 16L16 13L22 15L22 19Q21 22 18 22Q4 20 2 6Q2 3 5 2Z" fill="currentColor"/></svg>',
+ wheel:'<svg class="wheel" viewBox="-30 -30 60 60"><circle r="25" fill="none" stroke="currentColor" stroke-width="6"/><circle r="7" fill="currentColor"/><path d="M0 0L0 25M0 0L-23 -9M0 0L23 -9" stroke="currentColor" stroke-width="6"/></svg>'};
+function top_(){
+  $('#hud').inert=$('#nowbtn').inert=S.view!=='road';cam.inert=S.view!=='road';$('#place').inert=S.view!=='place';$('#day').inert=S.view!=='day';
+  const a=S.at,seq=a?(a.kind==='book'?S.books:problems()):[],i=a?seq.findIndex(x=>x.id===a.id):-1;
+  $('#top').innerHTML=`<div class="sb"><span>${hm(NOW)}</span><span>4G ▮▮▯</span></div><div class="bar">`+(
+   S.view==='place'?`<button class="tag" data-act="leave">${IC.back}${L('Back to road')}</button><div class="sp"></div>${i>=0?`<div class="tag">${L('{a} of {b}',{a:i+1,b:seq.length})}</div>`:''}`
+   :S.view==='day'?`<div class="sp"></div><button class="tag" data-act="road">${IC.back}${L('Back to road')}</button>`
+   :`<button class="tag" data-act="office">${IC.hut}${L('Office')}</button><div class="sp"></div><button class="tag" data-act="day">${IC.road}${L('Whole day')}</button>`)+'</div>';
+  if(S.view==='day')$('#top .sp').innerHTML=`<div class="yatra" style="font-size:25px;line-height:48px;white-space:nowrap">${S.lang==='hi'?'गुरु 24 दिसं':'Thu 24 Dec'}</div>`}
+function sign(cls,fill,txt,n,t,sub,dir,act,y,left){
+  const p=left?'M30 3H352Q359 3 359 10V64Q359 71 352 71H30L3 37Z':'M10 3H332L359 37L332 71H10Q3 71 3 64V10Q3 3 10 3Z',q=left?'M33 9H353V65H33L11 37Z':'M9 9H329L351 37L329 65H9Z';
+  const ar=dir?`<path transform="translate(${left?31:331},37) rotate(${dir>0?0:180})" d="M0 -14V12M-9 3L0 13L9 3" fill="none" stroke="${txt}" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>`:'';
+  return `<button class="sign ${left?'r':''}" data-act="${act}" style="left:14px;top:${y}px;color:${txt}"><svg viewBox="0 0 362 74"><path d="${p}" fill="${fill}" stroke="var(--line)" stroke-width="3" stroke-linejoin="round"/><path d="${q}" fill="none" stroke="${txt}" stroke-width="1.500" opacity=".8"/>${ar}</svg><span class="in"><span class="n yatra">${n}</span><span class="t">${t}<small>${sub}</small></span></span></button>`}
+const dirOf=id=>{const p=where(id);return p&&p.y>G.pos.now.y?1:-1};
+function hud(){
+  const pr=problems(),n=pr.length,b=S.books.length,none=!S.trips.length;
+  phone.classList.toggle('clear',!n&&!none);
+  $('#hud').innerHTML='<div class="post"></div>'+(n?sign('','var(--red)','#ffffff',n,L(n===1?'trip needs you':'trips need you'),L('Go to the most urgent'),dirOf(pr[0].id),'fix',8,false)
+   :none?sign('','var(--card)','var(--ink)','0',L('No trips today'),L('The road is empty'),0,'noop',8,false)
+   :sign('','var(--grn)','#ffffff','✓',L('All clear'),L('No trip needs action right now'),0,'noop',8,false))
+   +sign('','#ffc81e','#1b1614',b,L('new bookings'),L(none?'Take a booking to fill it':'Go to the first one'),-1,'take',90,true);
+  $('#nowbtn').innerHTML=L('Back to now');near()}
+function near(){const vy=cam.scrollTop+40,rw=G.rows.find(r=>r.y-40<vy)||G.rows[0];phone.style.backgroundColor=S.view==='day'?'':vy<G.rows.at(-1).y-190?mix(ground(24),'#000000',.25):ground(rw.h);const y=G.pos.now.y-400,far=Math.abs(cam.scrollTop-roadY(y))>330;$('#nowbtn').classList.toggle('on',far&&S.view==='road')}
+const tripRow=t=>`<div class="trip"><div><small>${L('From')}</small><b>${t.from}</b></div><div class="mid"><svg width="60" height="22" viewBox="0 0 60 22"><path d="M2 11H52" stroke="var(--ink)" stroke-width="10"/><path d="M4 11H52" stroke="var(--yel)" stroke-width="2" stroke-dasharray="6 4"/><path d="M48 1L59 11L48 21Z" fill="var(--ink)"/></svg>${t.km?t.km+' km':''}</div><div><small>${L('To')}</small><b>${t.to}</b></div></div>`;
+const when=t=>t.t>=1440?`${L('Tomorrow')} ${hm(t.t%1440)}`:hm(t.t);
+const rel=t=>t.t<NOW?L('late {x}',{x:dur(NOW-t.t)}):t.t<1440?L('in {x}',{x:dur(t.t-NOW)}):'';
+const strip=(c,h,e='')=>`<div class="strip ${c}"><b class="yatra">${h}</b>${e?`<em>${e}</em>`:''}</div>`;
+function paint(){
+  const a=S.at,pl=$('#place');let h='';
+  if(a.kind==='book'){
+    const b=S.books.find(x=>x.id===a.id)||a.b,f=b.fare,p=a.price,err=!(p>0)?L('Enter a price greater than ₹0.'):p>f?L("Your price can't be more than the fare ({f}).",{f:rs(f)}):'';
+    a.foot={look:384,price:336,confirm:330,sending:470,lost:440}[a.step]??440;
+    const rate=b.trip==='Round trip'?rs(f/2)+'/day':'₹'+(f/b.km).toFixed(1)+'/km';
+    if(a.step==='look')h=strip('',when(b),rel(b))+tripRow(b)+`<p class="facts">${L(KIND[b.k])} · ${L(b.trip)} · ${rate}<i>${L(b.ex)}</i></p><button class="go" data-act="price">${L('Take this booking')}</button><div class="two"><button class="alt" data-act="nextbook">${L('Next booking')} ›</button></div>`;
+    if(a.step==='price')h=strip('',L('Your price'),L('Fare {f}',{f:rs(f)}))+`<div class="price ${err?'bad':''}"><button data-act="minus" aria-label="− ₹10" ${p<=1?'disabled':''}>−</button><label class="yatra">₹<input id="pr" class="yatra" inputmode="numeric" maxlength="9" aria-label="${L('Your price')}" value="${p??''}" style="width:${Math.max(1,String(p??'').length)*.6+.35}em"></label><button data-act="plus" aria-label="+ ₹10" ${p>=f?'disabled':''}>+</button></div>
+      <div class="chips"><button data-p="${f}" aria-pressed="${p===f}">${L('Fare')}</button>${[50,100,200].map(d=>`<button data-p="${f-d}" aria-pressed="${p===f-d}">− ₹${d}</button>`).join('')}</div><p class="hint ${err?'err':''}" id="hint">${err||L("You can accept at the fare or lower it. It can't be more than the fare.")}</p>
+      <button class="go" data-act="toconfirm" id="cont" ${err?'disabled':''}>${L('Continue')}</button><div class="two"><button class="alt" data-act="look">${L('Cancel')}</button></div>`;
+    if(a.step==='confirm'){const d=f-p;h=strip('',L('You accept at'),`${when(b)} · ${b.to}`)+`<div style="display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin-bottom:6px"><div class="big yatra">${rs(p)}</div>${d>0?`<div style="font-weight:700;font-size:calc(15px*var(--fs))">${L('{x} below the fare',{x:rs(d)})}</div>`:''}</div>
+      ${d>100?`<div class="warn">${L('Your price is {x} below the fare. Please check it is correct.',{x:rs(d)})}</div>`:''}<p class="hint">${L('This is sent immediately and cannot be changed or withdrawn. The first operator to accept gets the booking.')}</p>
+      <div class="slide" id="slide" role="button" tabindex="0" aria-label="${L('Slide the car to accept {x}',{x:rs(p)})}"><p>${L('Slide the car to accept {x}',{x:rs(p)})}</p><svg class="cu" viewBox="-24 -76 48 80">${man(b.who,null,{still:1})}</svg><div class="th"><svg width="84" height="50" viewBox="-60 -68 120 72">${car(b.k,{})}</svg></div></div>
+      <button class="alt hold" id="hold"><i></i><span>${L('Or hold this button to accept')}</span></button><div class="two"><button class="alt" data-act="price">${L('Back')}</button></div>`}
+    if(a.step==='sending')h=strip('',L('Accepting…'))+`<div class="wait">${IC.wheel}<p class="hint">${L('You can close this. The result will show on the road.')}</p></div>`;
+    if(a.step==='lost')h=strip('bad',L('Not accepted'))+`<p class="facts">${L('Another operator accepted this booking first.')}</p><button class="go" data-act="nextbook">${L('Next booking')}</button><div class="two"><button class="alt" data-act="leave">${L('Back to road')}</button></div>`;
+  }else{
+    const t=S.trips.find(x=>x.id===a.id),d=t.d!=null?DRV[t.d]:null,bad=BAD.includes(t.st);
+    a.foot={look:350,pick:262,confirm:400,sending:470,done:430,won:400}[a.step];
+    if(a.step==='won')h=strip('ok',L('Booking is yours'))+`<p class="facts" style="font-size:calc(18px*var(--fs));margin-bottom:8px">${L('Booking {id} accepted at {x}.',{id:'#'+t.id,x:rs(t.paid)})}<i style="font-size:calc(16px*var(--fs))">${L('The car has no driver yet.')}</i></p><button class="go" data-act="pick">${L('Give it a driver')}</button><div class="two"><button class="alt" data-act="leave">${L('Back to road')}</button></div>`;
+    if(a.step==='look'){
+      const nx=problems().filter(x=>x.id!==t.id).length;
+      h=strip(bad?'bad':t.st==='ok'?'ok':'',L(HEAD[t.st]),`${when(t)}<br>${rel(t)}`)+tripRow(t)+`<p class="facts" ${d?'style="display:flex;align-items:center;gap:8px"':''}>${d?`<span><b style="font-weight:800">${d.n}</b> · ${d.v}<i>#${t.id}</i></span><span class="pl">${d.p}</span>`:`${L(KIND[t.k])}<i>#${t.id}</i>`}</p>`+
+       (d?`<button class="go" data-act="call">${IC.phone}${L('Call {n}',{n:d.n})}</button><div class="two"><button class="alt" data-act="pick">${L('Change driver')}</button>`:`<button class="go" data-act="pick">${L('Choose a driver')}</button><div class="two">`)+(nx&&bad?`<button class="alt" data-act="nextfix">${L('Next trip')} ›</button>`:'')+'</div>'}
+    if(a.step==='pick')h=strip(bad?'bad':'',L('Choose a driver'),`${when(t)} · ${t.to}`)+`<div class="find">${IC.find}<input id="q" placeholder="${L('Name, phone or plate')}" aria-label="${L('Name, phone or plate')}"></div><div class="crew" id="crew"></div>`;
+    if(a.step==='confirm'){const n=DRV[a.pick];h=strip('',L('Assign {n}?',{n:n.n}))+`<p class="facts" style="display:flex;align-items:center;gap:8px;font-size:calc(18px*var(--fs))"><span><i>${L('Vehicle')}</i>${n.v}</span><span class="pl" style="font-size:calc(16px*var(--fs))">${n.p}</span></p><p class="facts" style="font-size:calc(18px*var(--fs))"><i>${L('Pickup')}</i>${t.t<1440?L('Today'):''} ${when(t)}, ${t.from}</p><button class="go" data-act="assign">${L('Assign')}</button><div class="two"><button class="alt" data-act="pick">${L('Choose another')}</button></div>`}
+    if(a.step==='sending')h=strip('',L('Assigning…'))+`<div class="wait">${IC.wheel}</div>`;
+    if(a.step==='done'){const n=problems().length;h=strip('ok',L('{n} assigned',{n:d.n}))+`<p class="facts" style="font-size:calc(18px*var(--fs))">${n?L('{n} trips still need you',{n}):L('No trip needs action right now')}</p>`+(n?`<button class="go" data-act="nextfix">${L('Go to the next one')}</button><div class="two"><button class="alt" data-act="leave">${L('Back to road')}</button></div>`:`<button class="go" data-act="leave">${L('Back to road')}</button>`)}
+  }
+  pl.innerHTML=`<div class="board">${h}</div>`;pl.classList.add('on');
+  fitStage();if($('#crew'))crew('');if($('#slide'))slider()}
+/* the drawing always stands just above the board, whatever the text size */
+function fitStage(){const b=$('#place').offsetHeight,top=844-10-b,isMan=S.at.kind==='book';S.at.foot=Math.min(isMan?top-14:top-34,isMan?430:455);S.at.foot=Math.max(S.at.foot,isMan?200:210)}
+function crew(q){const m=DRV.map((d,i)=>({d,i})).filter(({d})=>(d.n+d.ph+d.p+d.ph.replace(' ','')).toLowerCase().includes(q.trim().toLowerCase()));
+  $('#crew').innerHTML=(m.length?m.map(({d,i})=>`<button data-drv="${i}" ${d.p?'':'disabled'}><span class="f"><svg viewBox="-22 -24 44 48">${face(d.f,16)}</svg></span><span><b>${d.n}</b><span>${d.p?`${d.v} · ${d.ph}`:`${d.ph} · ${L('No vehicle on file')}`}</span></span>${d.p?`<span class="pl">${d.p}</span>`:''}</button>`).join(''):`<p class="facts">${L('No driver matches "{q}".',{q})}</p>`)+`<button data-act="temp" style="font-weight:700;font-size:calc(16px*var(--fs));border:0">+ ${L('Add a temporary driver')}</button>`}
+function slider(){
+  const el=$('#slide'),th=el.querySelector('.th'),tx=el.querySelector('p');let x0=null,x=0,bk=0;const max=el.clientWidth-92-8-34;
+  const set=v=>{x=Math.max(0,Math.min(max,v));th.style.transform=`translateX(${x}px)`;tx.style.opacity=1-x/max*1.4;const k=Math.floor(x/max*3);if(k>bk)buzz(8);bk=k};
+  el.onpointerdown=e=>{x0=e.clientX;th.style.transition='none';el.setPointerCapture(e.pointerId)};
+  el.onpointermove=e=>{if(x0!==null)set(e.clientX-x0)};
+  el.onpointerup=el.onpointercancel=()=>{if(x0===null)return;x0=null;if(x/max>=.9){set(max);accept()}else{th.style.transition='transform .25s';set(0)}};
+  const h=$('#hold');let tm;const on=e=>{if(e.type==='keydown'&&(e.repeat||![' ','Enter'].includes(e.key)))return;h.classList.add('h');tm=setTimeout(accept,1600)},off=()=>{h.classList.remove('h');clearTimeout(tm)};
+  h.onpointerdown=h.onkeydown=on;h.onpointerup=h.onpointerleave=h.onpointercancel=h.onkeyup=off}
+function accept(){
+  const a=S.at,b=S.books.find(x=>x.id===a.id);if(!a||a.step!=='confirm'||!b)return;buzz(30);step('sending');
+  setTimeout(()=>{
+    const gone=S.at!==a;
+    S.books=S.books.filter(x=>x!==b);
+    if(S.lose){buzz([40,60,40]);if(gone){build();hud();toast(L('Not accepted'));return}a.b=b;a.step='lost';build();phone.classList.add('zoom');paint();return}
+    S.trips.push(T(b.id,b.t,'fresh',b.k,b.from,b.to,null,{rider:b.who,paid:a.price}));buzz([20,40,60]);
+    if(gone){build();hud();toast(L('Booking {id} accepted at {x}.',{id:'#'+b.id,x:rs(a.price)}));return}
+    S.at={id:b.id,kind:'trip',step:'won'};build();paint();zoomTo(b.id,0);top_()},1100)}
+function assign(){
+  const a=S.at,t=S.trips.find(x=>x.id===a.id);buzz(30);step('sending');
+  setTimeout(()=>{
+    /* the colour plates slide into place on the drawing that is already on screen */
+    const art=document.querySelector(`[data-i="${t.id}"] .car`);t.d=a.pick;t.st='ok';a.step='done';paint();
+    art?.classList.remove('isblank','preview');art?.classList.add('printed');zoomTo(t.id,500);buzz([20,40,60]);top_();
+    setTimeout(()=>{if(S.at===a){build();zoomTo(t.id,0)}},REDUCE?0:800)},900)}
+let tt;function toast(m){const e=$('#toast');e.textContent=m;e.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>e.classList.remove('on'),2600)}
+function setPrice(p,typing){const a=S.at,b=S.books.find(x=>x.id===a.id);a.price=p;document.querySelectorAll(`[data-i="${a.id}"] .fare`).forEach(e=>e.textContent=p?rs(p):'₹');
+  document.querySelectorAll('.chips button').forEach(e=>e.setAttribute('aria-pressed',+e.dataset.p===p));
+  if(!typing){const c=document.activeElement?.dataset?.act;paint();c&&$(`#place [data-act="${c}"]`)?.focus();return}
+  const err=!(p>0)?L('Enter a price greater than ₹0.'):p>b.fare?L("Your price can't be more than the fare ({f}).",{f:rs(b.fare)}):'';$('#hint').textContent=err||L("You can accept at the fare or lower it. It can't be more than the fare.");$('#hint').classList.toggle('err',!!err);$('#cont').disabled=!!err}
+const ACT={
+ leave,road:()=>wholeDay(false),day:()=>wholeDay(true),noop(){},
+ office:()=>toast(S.lang==='hi'?'ड्राइवर, गाड़ियाँ, कमाई, अलर्ट और सेटिंग यहाँ रहेंगे।':'Drivers, vehicles, earnings, alerts and settings live in here.'),
+ fix(){openAt(problems()[0].id)},take(){S.books[0]&&openAt(S.books[0].id)},
+ nextfix(){const p=problems(),i=p.findIndex(x=>x.id===S.at.id);p.length&&openAt(p[(i+1)%p.length].id)},
+ nextbook(){const b=S.books,i=b.findIndex(x=>x.id===S.at.id);b.length?openAt(b[(i+1)%b.length].id):leave()},
+ price(){step('price')},look(){S.at.price=S.books.find(b=>b.id===S.at.id).fare;step('look')},toconfirm(){step('confirm')},
+ minus(){setPrice(Math.max(1,(S.at.price||0)-10));buzz(6)},plus(){setPrice(Math.min(S.books.find(b=>b.id===S.at.id).fare,(S.at.price||0)+10));buzz(6)},
+ pick(){step('pick',{pick:null})},assign,call:()=>toast(S.lang==='hi'?'यहाँ फ़ोन ऐप खुलेगा।':'The phone app opens here.'),temp:()=>toast(S.lang==='hi'?'यहाँ फ़ोन नंबर वाला फ़ॉर्म खुलेगा।':'The phone number form from today’s app opens here.')};
+phone.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+  if(d.act)ACT[d.act]();else if(d.go)openAt(d.go);else if(d.p)setPrice(+d.p);else if(d.drv)step('confirm',{pick:+d.drv});
+  else if(d.jump){S.view='road';$('#day').classList.remove('on');phone.classList.remove('away','dayv','zoom');cam.classList.remove('lock');const o=cam.scrollTop;cam.scrollTop=roadY(d.jump-430);pose(C0.x,C0.y+cam.scrollTop-o,C0.s,0);world.getBoundingClientRect();pose(0,0,1,650);top_();near()}
+  else if(b.id==='nowbtn'){drive(G.pos.now.y-400,900)}});
+phone.addEventListener('input',e=>{if(e.target.id==='pr'){const v=e.target.value.replace(/\D/g,'');e.target.value=v;e.target.style.width=Math.max(1,v.length)*.6+.35+'em';setPrice(v?+v:null,true)}if(e.target.id==='q')crew(e.target.value)});
+cam.addEventListener('scroll',near,{passive:true});
+cam.addEventListener('wheel',e=>{if(e.ctrlKey){e.preventDefault();if(e.deltaY>0&&S.view==='road')wholeDay(true)}},{passive:false});
+$('#toran').innerHTML=(()=>{let s='<path d="M0 0H390V42'+Array.from({length:10},()=>'q-19.5 26 -39 0').join('')+'Z" fill="#d3261b" stroke="#1b1614" stroke-width="2.4"/><path d="M0 32H390" stroke="#ffc81e" stroke-width="2" stroke-dasharray="7 5"/>';for(let i=0;i<=10;i++){const x=i*39;s+=`<path d="M${x-6} 54Q${x-9} 66 ${x} 74Q${x+9} 66 ${x+6} 54Z" fill="#0f7a4d" stroke="#1b1614" stroke-width="1.6"/><circle cx="${x}" cy="44" r="7.5" fill="#ffa01e" stroke="#1b1614" stroke-width="1.6"/><circle cx="${x}" cy="44" r="2.8" fill="#d3261b"/>`;if(i<10)for(const[a,b]of[[9,52],[19.5,56],[30,52]])s+=`<circle cx="${x+a}" cy="${b}" r="6" fill="#ffc81e" stroke="#1b1614" stroke-width="1.5"/><circle cx="${x+a}" cy="${b}" r="2.2" fill="#ffa01e"/>`}return s})();
+function side(){
+  const b=(k,v,t)=>`<button data-set="${k}:${v}" aria-pressed="${String(S[k])===String(v)}">${t}</button>`;
+  $('#side').innerHTML=`<h1 class="yatra">The day is a road</h1><p>Up is later, down is earlier. A car with no colour has no driver. A person with a yellow board is a new booking.</p>
+  <h3>Moment</h3><div class="r"><button data-m="1">1 Open</button><button data-m="2">2 Take a booking</button><button data-m="3">3 Give a driver</button></div>
+  <h3>Day</h3><div class="r">${b('scene','normal','Normal')}${b('scene','clear','All clear')}${b('scene','busy','Busy hour')}${b('scene','empty','Empty day')}</div>
+  <h3>Theme</h3><div class="r">${b('theme','light','Light')}${b('theme','dark','Dark')}</div>
+  <h3>Language and text size</h3><div class="r">${b('lang','en','English')}${b('lang','hi','हिन्दी')}${b('fs',1,'Text 1.0')}${b('fs',1.3,'Text 1.3')}</div>
+  <h3>Accept result</h3><div class="r">${b('lose',false,'I get it')}${b('lose',true,'Someone was faster')}</div>`}
+$('#side').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.m)return start(+b.dataset.m);const[k,v]=b.dataset.set.split(':');S[k]=k==='fs'?+v:k==='lose'?v==='true':v;if(k==='lose')return side();start(1)};
+function start(m){
+  document.documentElement.dataset.theme=S.theme;document.documentElement.style.setProperty('--fs',S.fs);document.documentElement.lang=S.lang;
+  Object.assign(S,{view:'road',at:null,open:{}});data();phone.classList.remove('away','dayv','zoom');cam.classList.remove('lock');$('#day').classList.remove('on');$('#place').classList.remove('on');
+  build();pose(0,0,1,0);hud();top_();side();
+  const y=G.pos.now.y-400;
+  if(m===1){cam.scrollTop=roadY(y+(REDUCE?0:420));drive(y,1100);return}
+  cam.scrollTop=roadY(y);const id=m===2?S.books[0]?.id:problems().find(t=>t.st==='nodriver')?.id;if(!id)return;openAt(id);
+  const st=Q.get('step');if(st&&!start.did){start.did=1;setTimeout(()=>{if(st==='confirm'&&m===3)step('confirm',{pick:0});else step(st)},REDUCE?0:1700)}}
+if(Q.has('shot'))document.body.classList.add('shot');
+document.fonts.ready.then(()=>{start(+(Q.get('moment')||1));if(Q.has('day'))wholeDay(true)});
+</script>
+</body>
+</html>
