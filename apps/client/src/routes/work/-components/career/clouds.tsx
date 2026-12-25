@@ -34,7 +34,7 @@ export const Clouds = memo(function Clouds({ mountain }: CloudsProps) {
   })
 })
 
-function Cloud({ seed }: { seed: number }) {
+export function Cloud({ seed }: { seed: number }) {
   const puffs = Array.from({ length: 7 }, (_, i) => {
     const u = i / 6
     const r = 18 + Math.sin(u * Math.PI) * 24 + chance(seed + i) * 8

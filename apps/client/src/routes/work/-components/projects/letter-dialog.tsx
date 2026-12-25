@@ -1,5 +1,7 @@
 import { useEffect, useRef } from 'react'
 
+import { showBehind } from '../show-behind'
+
 import { LetterSheet } from './letter-sheet'
 import type { Mail } from './mail-parts'
 import { type Flight, startFlight } from './paper/flight'
@@ -11,7 +13,8 @@ type LetterDialogProps = {
   mail: Mail
   open: boolean
   fromTable: boolean
-  onClose: (historyUntouched: boolean) => void
+  covered: boolean
+  onClose: () => void
   onLifted: () => void
   onGone: () => void
 }
@@ -20,6 +23,7 @@ export function LetterDialog({
   mail,
   open,
   fromTable,
+  covered,
   onClose,
   onLifted,
   onGone,
@@ -28,18 +32,17 @@ export function LetterDialog({
   const flight = useRef<Flight>(null)
   const leaving = useRef(false)
   const pressedAround = useRef(false)
-  const historyAtOpen = useRef(0)
 
   function leave() {
     if (leaving.current) return
     leaving.current = true
-    onClose(window.history.length === historyAtOpen.current)
+    onClose()
   }
 
   useMountEffect(function unfold() {
     const element = dialog.current
     if (!element) return
-    historyAtOpen.current = window.history.length
+    showBehind(document.querySelector(`[data-mail="${mail.id}"]`))
     element.showModal()
     post.blend({ letter: 1 })
     element
@@ -62,7 +65,9 @@ export function LetterDialog({
   useEffect(
     function foldWhenClosed() {
       leaving.current = !open
-      if (!open) void flight.current?.close().then(onGone)
+      if (open) return
+      if (covered) onGone()
+      else void flight.current?.close().then(onGone)
     },
     // eslint-disable-next-line react-hooks/exhaustive-deps
     [open],

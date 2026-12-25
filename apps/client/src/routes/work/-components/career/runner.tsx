@@ -23,7 +23,7 @@ export function Runner({ mountain }: RunnerProps) {
       if (!reader) return
       const figure = reader.querySelector<HTMLElement>('[data-figure]')!
       const date = reader.querySelector<HTMLElement>('[data-date]')!
-      const place = reader.querySelector<HTMLElement>('[data-place]')!
+      const place = reader.querySelector<HTMLElement>('[data-job]')!
       const reach = [0]
       for (let depth = 6; depth <= height; depth += 6)
         reach.push(
@@ -99,7 +99,7 @@ export function Runner({ mountain }: RunnerProps) {
         />
         <div className="climb-reading absolute left-0">
           <span data-date className="font-display block whitespace-nowrap" />
-          <span data-place className="block leading-tight max-md:hidden" />
+          <span data-job className="block leading-tight max-md:hidden" />
         </div>
       </div>
     </div>

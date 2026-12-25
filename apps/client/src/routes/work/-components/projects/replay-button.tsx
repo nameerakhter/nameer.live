@@ -25,7 +25,7 @@ export function ReplayButton({ last, onStep }: ReplayButtonProps) {
   }
 
   return (
-    <button type="button" className="letter-run" onClick={toggle}>
+    <button type="button" className="work-button" onClick={toggle}>
       {playing ? 'Pause the replay' : 'Play the replay'}
     </button>
   )

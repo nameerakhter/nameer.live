@@ -1,3 +1,4 @@
+import { Link } from '@tanstack/react-router'
 import { useRef } from 'react'
 
 import { Caption } from './caption'
@@ -51,6 +52,12 @@ export function StoryHeader({ sound }: StoryHeaderProps) {
           <a href="#contact" className="underline-offset-4 hover:underline">
             Contact
           </a>
+          <Link
+            to="/work"
+            className="underline-offset-4 hover:underline max-md:hidden"
+          >
+            Work page
+          </Link>
           <SoundButton sound={sound} />
         </nav>
       </Caption>
@@ -74,6 +81,12 @@ export function StoryHeader({ sound }: StoryHeaderProps) {
               Close
             </button>
           </div>
+          <p className="mt-3 md:mt-4 md:text-lg">
+            <Link to="/work" className="ink-link font-semibold">
+              Open the work page
+            </Link>{' '}
+            to try the real products and see my career.
+          </p>
           <ul className="mt-4 md:mt-6">
             {CASE_STUDIES.map((study) => (
               <li key={study.id} className="border-t-[2.5px] border-ink">

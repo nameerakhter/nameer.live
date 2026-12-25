@@ -19,10 +19,15 @@ const QUIET_AFTER = 1500
 
 type ProjectsSectionProps = {
   openId: string | undefined
-  onClose: (canGoBack: boolean) => void
+  covered: boolean
+  onClose: () => void
 }
 
-export function ProjectsSection({ openId, onClose }: ProjectsSectionProps) {
+export function ProjectsSection({
+  openId,
+  covered,
+  onClose,
+}: ProjectsSectionProps) {
   const [turn, setTurn] = useState(0)
   const [held, setHeld] = useState(openId)
   const [arrivedOpen, setArrivedOpen] = useState(findMail(openId) !== undefined)
@@ -46,7 +51,7 @@ export function ProjectsSection({ openId, onClose }: ProjectsSectionProps) {
   }
 
   return (
-    <section aria-labelledby="work-title">
+    <section id="projects" aria-labelledby="work-title">
       <PostScene paused={mail !== undefined || !ready} />
       <MailTable away={away} onTouch={warm} />
       {mail && (
@@ -55,9 +60,8 @@ export function ProjectsSection({ openId, onClose }: ProjectsSectionProps) {
           mail={mail}
           open={openId === mail.id}
           fromTable={!arrivedOpen}
-          onClose={(historyUntouched) =>
-            onClose(!arrivedOpen && historyUntouched)
-          }
+          covered={covered}
+          onClose={onClose}
           onLifted={() => setAway(mail.id)}
           onGone={putBack}
         />

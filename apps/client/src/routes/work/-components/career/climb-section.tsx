@@ -83,7 +83,7 @@ export function ClimbSection({
 
   return (
     <section
-      ref={climb.attach}
+      id="career"
       aria-labelledby="climb-title"
       className="climb relative"
     >
@@ -95,9 +95,9 @@ export function ClimbSection({
         />
         <div className="climb-top relative">
           <div className="climb-intro">
-            <h1 id="climb-title" className="climb-name font-display">
+            <h2 id="climb-title" className="work-name font-display">
               The climb
-            </h1>
+            </h2>
             <p className="mt-3 max-w-[36ch] text-pretty text-lg/snug font-medium md:mt-5 md:text-xl/snug">
               My career as a mountain, cut open. Height is time, and every month
               is the same height. The white peak is blank because it has not
@@ -120,7 +120,7 @@ export function ClimbSection({
             </nav>
             <button
               type="button"
-              className="climb-button mt-4 md:mt-5"
+              className="work-button mt-4 md:mt-5"
               onClick={() => {
                 climb.cue('cloth')
                 foot.current?.scrollIntoView({ block: 'end', behavior: pace() })
@@ -214,18 +214,20 @@ export function ClimbSection({
       </div>
       <footer ref={foot} className="climb-foot relative">
         <div>
-          <h2 className="font-display text-[1.6rem]/tight md:text-[2.6rem]/tight">
+          <h3 className="font-display text-[1.6rem]/tight md:text-[2.6rem]/tight">
             Two projects of my own
-          </h2>
+          </h3>
           <p className="mt-1.5 max-w-[38ch] text-[15px]/snug md:text-lg/snug">
             I made these beside the jobs, so they sit outside the time scale.
           </p>
           <button
             type="button"
-            className="climb-button mt-4 bg-paper-cream"
-            onClick={() => {
+            className="work-button mt-4 bg-paper-cream"
+            onClick={(event) => {
               climb.cue('cloth')
-              window.scrollTo({ top: 0, behavior: pace() })
+              event.currentTarget
+                .closest('section')
+                ?.scrollIntoView({ behavior: pace() })
             }}
           >
             Back to today

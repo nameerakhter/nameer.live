@@ -1,5 +1,6 @@
 import { memo } from 'react'
 
+import { Deodar } from './deodar'
 import {
   INK,
   type Point,
@@ -274,49 +275,7 @@ function Trees({ mountain, crestAt, from, gap, index, count }: TreesProps) {
           size * 0.34 && Math.abs(path(y - size * 0.6) - x) > size * 0.3,
     )
     .sort((a, b) => a.y - b.y)
-  return trees.map(({ x, y, size, color }, i) => {
-    const outline = deodar(x, y, size)
-    const half = outline.slice(0, outline.length / 2 + 1)
-    return (
-      <g key={i}>
-        <path
-          d={stroke(
-            [
-              [x, y - 4],
-              [x, y + size * 0.16],
-            ],
-            size * 0.1,
-          )}
-          fill={INK}
-        />
-        <path d={area(outline)} fill={color} />
-        <path d={area(half)} fill={SHADE} opacity={0.3} />
-        <path
-          d={stroke(
-            trace(outline, { closed: true, seed: i, step: 5 }),
-            phone ? 1.8 : 2.8,
-            {
-              closed: true,
-              seed: i,
-            },
-          )}
-          fill={INK}
-          fillRule="evenodd"
-        />
-      </g>
-    )
-  })
-}
-
-function deodar(x: number, y: number, size: number): Point[] {
-  const tiers = 4
-  const right: Point[] = []
-  const left: Point[] = []
-  for (let i = 0; i < tiers; i++) {
-    const reach = size * (0.09 + (i + 1) * 0.055)
-    const low = y - size + ((i + 1) * size) / tiers
-    right.push([x + reach, low], [x + reach * 0.5, low - size * 0.04])
-    left.push([x - reach, low], [x - reach * 0.5, low - size * 0.04])
-  }
-  return [[x, y - size * 1.12], ...right, ...left.reverse()]
+  return trees.map((tree, i) => (
+    <Deodar key={i} {...tree} seed={i} width={phone ? 1.8 : 2.8} />
+  ))
 }

@@ -1,7 +1,8 @@
 import { Link } from '@tanstack/react-router'
 import { useCallback } from 'react'
 
-import { projectAnchor } from '../../../-components/story-data'
+import { CHAPTERS, projectAnchor } from '../../../-components/story-data'
+import { showBehind } from '../show-behind'
 
 import { type Find, findById, linksOf, postById } from './career-data'
 import { Hollow } from './hollow'
@@ -10,6 +11,8 @@ import { climb } from './sound/climb'
 import { enter } from './sound/height'
 import { playMachine } from './sound/machine-sound'
 import { period } from './time'
+
+import { useMountEffect } from '@/hooks/use-mount-effect'
 
 type FindDialogProps = {
   find: Find
@@ -36,6 +39,10 @@ export function FindDialog({ find, onClose, onStep }: FindDialogProps) {
     },
     [find.id],
   )
+
+  useMountEffect(function standBesideTheFind() {
+    showBehind(document.getElementById(`climb-${find.id}`))
+  })
 
   function onKeyDown(event: React.KeyboardEvent) {
     if (event.key === 'ArrowRight') onStep(1)
@@ -108,14 +115,27 @@ export function FindDialog({ find, onClose, onStep }: FindDialogProps) {
               ))}
               {find.project && (
                 <Link
+                  to="/work"
+                  search={{ project: find.project }}
+                  state={{ fromPage: true }}
+                  resetScroll={false}
+                  className="ink-link"
+                >
+                  See this project in the post office
+                </Link>
+              )}
+            </p>
+            {find.project && find.project in CHAPTERS && (
+              <p className="mt-2 text-[15px]">
+                <Link
                   to="/"
                   hash={projectAnchor(find.project)}
                   className="ink-link"
                 >
-                  See this project in the story
+                  Or see its scene in the story
                 </Link>
-              )}
-            </p>
+              </p>
+            )}
           </div>
         </div>
         <p className="climb-sheet-nav flex justify-between gap-5 font-semibold md:text-lg">
@@ -152,7 +172,8 @@ function show(dialog: HTMLDialogElement | null) {
   return () => {
     climb.cue(rock ? 'shut' : 'cloth')
     dialog?.close()
-    document.getElementById(`climb-${dialog?.dataset.find}`)?.focus()
+    const find = document.getElementById(`climb-${dialog?.dataset.find}`)
+    window.requestAnimationFrame(() => find?.focus())
   }
 }
 

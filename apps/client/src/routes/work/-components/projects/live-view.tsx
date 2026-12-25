@@ -110,7 +110,7 @@ export function LiveView({ title, site, savesFiles, onClose }: LiveViewProps) {
                 <p className="mt-4 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 font-semibold">
                   <button
                     type="button"
-                    className="letter-run"
+                    className="work-button"
                     onClick={onClose}
                   >
                     Show the pictures

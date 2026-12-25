@@ -64,12 +64,12 @@ export function PostHeading({ post, className = '' }: PostHeadingProps) {
   const months = post.end && endOf(post.end) - startOf(post.start)
   return (
     <header className={className}>
-      <h2
+      <h3
         id={`climb-${post.id}-title`}
         className="font-display text-[1.6rem]/[1.05] text-balance lg:text-[2.1rem]/[1.05] xl:text-[2.6rem]/[1.05]"
       >
         {post.title}
-      </h2>
+      </h3>
       <p className="mt-1.5 text-base/snug md:mt-2 md:text-xl/snug">
         <strong className="font-semibold">{post.place}</strong>
         {post.town && `, ${post.town}`}

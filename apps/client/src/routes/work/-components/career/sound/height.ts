@@ -14,6 +14,12 @@ const ZONES = [
 
 let moment = Infinity
 let inside: FindId | undefined
+let road = 1
+
+export function approach(share: number) {
+  road = share
+  settle()
+}
 
 export function standAt(next: number) {
   moment = next
@@ -28,6 +34,8 @@ export function enter(id: FindId | undefined) {
 function settle() {
   if (inside && findById(inside)?.post !== 'taxida')
     return climb.blend({ cave: 1 })
+  if (!inside && road < 1)
+    return climb.blend({ pasture: 1 - road, ridge: road })
   const near = inside ? 0.3 : 1
   const below = ZONES.findIndex(({ at }) => at <= moment)
   const b = ZONES[below < 0 ? ZONES.length - 1 : below]

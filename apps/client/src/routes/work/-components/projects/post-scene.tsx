@@ -66,10 +66,10 @@ export function PostScene({ paused }: PostSceneProps) {
         className={`absolute inset-0 size-full transition-opacity duration-500 ${drawn ? 'opacity-100' : 'opacity-0'}`}
       />
       <div className="post-title absolute">
-        <Caption>
-          <h1 id="work-title" className="font-display">
-            The work, by post
-          </h1>
+        <h1 id="work-title" className="work-name font-display">
+          The work, by post
+        </h1>
+        <Caption className="relative w-fit">
           <p>
             Nine products I built or worked on. Pick up a piece of post and it
             opens into the product.

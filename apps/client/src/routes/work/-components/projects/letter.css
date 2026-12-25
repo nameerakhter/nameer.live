@@ -154,16 +154,6 @@ html:has(.letter-dialog[open]) {
   min-height: 2.4rem;
 }
 
-.letter-run {
-  border: 2.5px solid var(--color-ink);
-  background: var(--color-paper-lamp);
-  padding: 0.2rem 1rem;
-}
-
-.letter-run:hover {
-  background: var(--color-paper-wheat);
-}
-
 .letter-folds {
   display: grid;
   grid-template-columns: 1.05fr 1.05fr 1.15fr 1fr;

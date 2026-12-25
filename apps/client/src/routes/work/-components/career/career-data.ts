@@ -257,6 +257,7 @@ export const FINDS: readonly Find[] = [
     text: 'A site that teaches machine learning to total beginners, with short lessons, live models to play with and quick checks.',
     drawing: 'Turn the wheel and the line looks for its best fit.',
     tags: ['React 19', 'TypeScript', 'Vite', 'TanStack Router', 'Tailwind'],
+    project: 'ml-explainer',
     links: [{ label: 'Open ML Explainer', href: CONTACT.explainer }],
     wall: '#2d6cb0',
   },

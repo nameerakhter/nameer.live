@@ -1,5 +1,7 @@
 # The runner: design reference
 
+The site has two pages: the story at `/` and the work at `/work`.
+
 The home page is one animated picture story. A Himalayan foot-post runner carries a letter down from the mountains, through eight projects, and hands it to the visitor. Each scene is a picture of what the project does, and its caption says so in plain words.
 
 ## Story
@@ -74,6 +76,7 @@ Both fonts use the SIL Open Font License and ship with the site through Fontsour
 - Scenes change through a slanted comic-panel cut with a cream gutter.
 - The header shows the logo on the left. It links to the cover.
 - The header always offers All work, Experience, Contact and the sound button. All work lists the eight projects at once.
+- Ways to `/work`: "Work page" in the header from 768px, a line at the top of All work, "More on this project" at the end of each panel, and "See every job up close" beside "How I got here". A phone header has no room for a fourth word.
 
 ## Demos
 
@@ -199,9 +202,40 @@ Files are mono MP3 in `apps/client/public/story/sound/`. All recordings are CC0,
 
 `tick`, `breath` and the cricket chirps were made for this site. Nobody else's music is used.
 
+## The work page
+
+`/work` is the deep version of the story, with the real products and the whole career. It is one page with three parts:
+
+| Part         | Link        | What it is                                                       |
+| ------------ | ----------- | ---------------------------------------------------------------- |
+| Post office  | `#projects` | Nine pieces of post on a table. Each unfolds into the product    |
+| The crossing | none        | The runner leaves the post office and takes the road to the peak |
+| The climb    | `#career`   | The career as a mountain, cut open                               |
+
+- One header: the logo and "Back to the story", Projects, Career, Contact and sound. Below 352px the logo alone leads back.
+- Links: `?project=` opens one letter, `?find=` opens one piece of work, `#climb-prodios` goes to one job. Only one dialog is open at a time.
+- An entry made on this page carries `fromPage`, so closing goes back one step. A direct link has no step to go back to, so closing changes the address instead. `stepBack` uses the browser's Navigation API to jump past any links followed inside a live site.
+- `work.css` holds what the parts share: the raised title `work-name`, the yellow `work-button` and the paper grain.
+- `src/pages.ts` holds the title, description, address and share picture of both pages. The build writes them into `index.html` and `work/index.html`, so they are right without JavaScript.
+
+### The post office
+
+Code lives in `work/-components/projects/`. The scene is drawn with the story's own stage. The letters fold with three.js and fall back to a plain sheet without WebGL. Each letter says if it holds the live site, a replay or pictures. A live site loads only after a click, in a sandbox, one at a time.
+
+### The crossing
+
+Code lives in `work/-components/crossing/`.
+
+1. It is one comic panel with the slanted cut and cream gutter of the story. One cloud breaks the lower edge.
+2. `way.ts` is the road. Each stop has a place and a size, so the runner gets smaller with distance. The road has the same scale.
+3. Scroll moves the runner. With reduced motion the runner stands halfway.
+4. The mountain is the climb seen from far: blank snow, a tent at today, and the same trail.
+5. It is flat SVG made with the climb's `ink.ts`. It loads no picture except the runner.
+6. Sound: the office fades out as the panel rises. Wind and far goat bells come in, and turn into the wind and flags of the ridge as the runner nears the mountain. `approach()` in `career/sound/height.ts` does this.
+
 ## The climb
 
-`/work` shows the career as one mountain, cut open. Code lives in `apps/client/src/routes/work/-components/career/`.
+The second half of `/work` shows the career as one mountain, cut open. Code lives in `apps/client/src/routes/work/-components/career/`.
 
 1. Height is time. `time.ts` turns a month into a number and `mountain.ts` turns that number into a height. Never place a dated thing by hand.
 2. The top is today, read from the clock. The page grows a little every day.
@@ -209,7 +243,7 @@ Files are mono MP3 in `apps/client/public/story/sound/`. All recordings are CC0,
 4. The internships are pockets inside the degree layer, because they happened during it.
 5. A project without an exact date must not sit next to a date. Prodios Labs says this in words. Personal projects lie below the foot.
 6. `ink.ts` draws every line in code. `drawn.tsx` gives `Shape`, `Line` and `Shade`. Machines are drawn on a 400 by 240 sheet with the floor at 214.
-7. `public/climb/runner.webp` holds 17 frames of the real story figures: 12 running, 4 standing, then the dog. They were rendered from `story/figures.ts` with a clear background.
+7. `public/work/climb/runner.webp` holds 17 frames of the real story figures: 12 running, 4 standing, then the dog. They were rendered from `story/figures.ts` with a clear background.
 
 To add a job, add it to `career-data.ts`. To add a machine, add a find there and a drawing in `machines/`.
 

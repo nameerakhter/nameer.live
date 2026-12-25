@@ -70,7 +70,7 @@ export function LetterSheet({ mail, onClose }: LetterSheetProps) {
             <button
               ref={runButton}
               type="button"
-              className="letter-run"
+              className="work-button"
               onClick={() => setLive(true)}
             >
               Run it live here

@@ -68,6 +68,7 @@ export function MailPiece({ mail, away, onTouch }: MailPieceProps) {
       <Link
         to="/work"
         search={{ project: mail.id }}
+        state={{ fromPage: true }}
         resetScroll={false}
         onPointerEnter={onTouch}
         onFocus={onTouch}
