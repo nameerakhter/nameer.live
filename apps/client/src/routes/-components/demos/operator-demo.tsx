@@ -56,9 +56,15 @@ export function OperatorDemo() {
     setOpen(((open ?? 0) + direction + CONCEPTS.length) % CONCEPTS.length)
   }
 
+  function closeOnEscape(event: React.SyntheticEvent<HTMLIFrameElement>) {
+    event.currentTarget.contentWindow?.addEventListener('keydown', (press) => {
+      if (press.key === 'Escape') dialog.current?.close()
+    })
+  }
+
   return (
     <div className="demo my-2.5 flex min-h-0 flex-1 flex-col md:my-5">
-      <div className="@container-size min-h-0 flex-1">
+      <div className="demo-frame @container-size min-h-0 flex-1">
         <ul className="demo-stage relative overflow-clip">
           {CONCEPTS.map((item, index) => (
             <li
@@ -104,11 +110,15 @@ export function OperatorDemo() {
       >
         {concept && (
           <div className="lab-panel flex flex-col items-center gap-3 p-3 md:flex-row md:gap-10 md:p-7">
-            <div className="lab-phone overflow-hidden border-[3px] border-ink bg-ink">
+            <div
+              data-hush
+              className="lab-phone overflow-hidden border-[3px] border-ink bg-ink"
+            >
               <iframe
                 key={concept.id}
                 src={`/lab/${concept.id}/index.html?bare`}
                 title={`${concept.name}, working prototype`}
+                onLoad={closeOnEscape}
                 className="h-211 w-97.5 origin-top-left"
               />
             </div>

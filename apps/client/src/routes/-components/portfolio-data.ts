@@ -250,7 +250,7 @@ export const CASE_STUDIES: readonly CaseStudy[] = [
     title: 'Bearing Fault Detection',
     role: 'Research Intern at IIT Roorkee, 2024',
     scope:
-      'A way to find a damaged bearing from its vibration, from a paper I co-wrote (IEEE, 2025). In the paper, adding PCA cut the model’s errors by at least half at every motor load, and accuracy reached 99.27%. The new site lets you explore 16 real recordings and try a rebuilt model.',
+      'I co-wrote an IEEE paper on finding a damaged bearing from its vibration. In it, adding PCA cut the model’s errors by at least half at every motor load, and accuracy reached 99.27%. The new site lets you explore 16 real recordings and try a rebuilt model.',
     tags: ['1D CNN', 'PCA', 'SVM', 'Python', 'React', 'TypeScript'],
     links: [
       { label: 'Live site', href: 'https://vsa.nameer.live/' },

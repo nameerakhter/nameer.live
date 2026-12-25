@@ -70,7 +70,7 @@ export function BearingDemo() {
 
   return (
     <DemoStage
-      hint={`At 1,796 rpm. In the paper, the model caught ${recall}% of these at no motor load. The wave is a sketch.`}
+      hint={`The paper’s model caught ${recall}% of these at no motor load. 1,796 rpm, sketched wave.`}
       art={
         <>
           <rect width={560} height={390} fill={PAINT.deep} />
@@ -126,7 +126,7 @@ export function BearingDemo() {
       {CONDITIONS.map((fault, index) => (
         <Hotspot
           key={fault.name}
-          box={[10 + index * 137, 326, 129, 52]}
+          box={[10 + index * 137, 324, 129, 60]}
           pressed={index === chosen}
           className="ink-choice text-center"
           onClick={() => choose(index)}

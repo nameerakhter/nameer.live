@@ -9,9 +9,11 @@ export function createMixer(context: AudioContext) {
     release: 0.22,
   })
   const master = new GainNode(context, { gain: 0 })
-  const bus = (level = 1) => {
+  const scene = new GainNode(context)
+  scene.connect(master)
+  const bus = (level = 1, target = master) => {
     const gain = new GainNode(context, { gain: level })
-    gain.connect(master)
+    gain.connect(target)
     return gain
   }
   const echo = new ConvolverNode(context, { buffer: hillEcho(context) })
@@ -20,9 +22,10 @@ export function createMixer(context: AudioContext) {
   master.connect(limiter).connect(context.destination)
   return {
     master,
+    scene,
     echo,
-    bed: bus(0),
-    places: bus(),
+    bed: bus(0, scene),
+    places: bus(1, scene),
     moments: bus(),
     paper: bus(),
   }

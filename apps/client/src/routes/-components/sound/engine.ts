@@ -12,6 +12,7 @@ const NAMES = Object.keys(PLACES) as ShotName[]
 const VOLUME = 0.7
 const BED_LEVEL = 0.22
 const BED_DIP = 0.36
+const HUSH = 0.15
 const AHEAD = 0.12
 
 type Section = { name: ShotName; top: number }
@@ -110,7 +111,9 @@ export class SoundEngine {
     const calm = this.weigh()
     glide(this.mixer.bed.gain, BED_LEVEL * (1 - BED_DIP * calm), 0.5)
     for (const name of NAMES) this.ambiences[name].tick(this.weights[name] ?? 0)
-    this.scatter()
+    const hushed = document.querySelector('[data-hush]') !== null
+    glide(this.mixer.scene.gain, hushed ? HUSH : 1, 0.4)
+    if (!hushed) this.scatter()
     this.bed.tick(this.context.currentTime)
   }
 

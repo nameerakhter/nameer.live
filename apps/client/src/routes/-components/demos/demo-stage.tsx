@@ -11,7 +11,7 @@ export function DemoStage({ art, words, hint, children }: DemoStageProps) {
 
   return (
     <div className="demo my-2.5 flex min-h-0 flex-1 flex-col md:my-5">
-      <div className="@container-size min-h-0 flex-1">
+      <div className="demo-frame @container-size min-h-0 flex-1">
         <div className="demo-stage relative">
           <svg
             viewBox={viewBox}
