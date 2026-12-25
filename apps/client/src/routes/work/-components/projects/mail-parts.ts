@@ -8,7 +8,6 @@ export type Frame = {
   images: readonly string[]
   tall?: readonly string[]
   focus?: string
-  whole?: boolean
   ring?: readonly [number, number, number, number]
   note: string
 }

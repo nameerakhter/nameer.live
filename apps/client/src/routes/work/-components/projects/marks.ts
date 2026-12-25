@@ -160,8 +160,8 @@ export const airStripes = (width: number, height: number) => {
 }
 
 export const wrapper = (width: number, height: number) => {
-  const top = height * 0.37
-  const bottom = height * 0.47
+  const top = height * 0.32
+  const bottom = height * 0.385
   return picture(
     width,
     height,

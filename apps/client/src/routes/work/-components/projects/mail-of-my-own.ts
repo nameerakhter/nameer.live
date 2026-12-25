@@ -1,6 +1,8 @@
 import { CONTACT } from '../../../-components/portfolio-data'
 
-import { fold, post, study, work, type Mail } from './mail-parts'
+import { fold, post, study, type Mail } from './mail-parts'
+
+const BEARING_SITE = 'https://vsa.nameer.live/'
 
 export const MAIL_OF_MY_OWN: readonly Mail[] = [
   {
@@ -32,42 +34,46 @@ export const MAIL_OF_MY_OWN: readonly Mail[] = [
   },
   {
     ...study('research'),
+    links: [{ label: 'Site', href: BEARING_SITE }, ...study('research').links],
     form: 'Book post',
     from: 'IIT Roorkee, January to August 2024',
-    result: '25% better. IEEE paper, 2025.',
-    inside: 'pictures',
-    what: 'A way to find a damaged bearing in a machine from its vibration alone.',
-    did: 'I compared more than 10 models. The published method uses a neural network (1D CNN) to read the signal, PCA to shrink it and an SVM to name the fault.',
-    figure: '25% better',
+    result:
+      "Adding PCA cut the model's errors by at least half at every motor load.",
+    inside: 'live',
+    site: BEARING_SITE,
+    what: 'A way to find a damaged bearing in a machine from its vibration alone. IEEE published the paper in 2025. This site goes with it: play with real recordings, or open your own file, which stays on your computer.',
+    did: 'I compared more than 10 models. In the paper we use a neural network (1D CNN) to read the signal, PCA to shrink it and an SVM to name the fault. I built the site too. Its model is a new version from 2026, so its numbers are not the ones in the paper.',
     changed:
-      'Performance improved by this much. IEEE published the paper in 2025.',
+      "Adding PCA cut the model's errors by at least half at every motor load. Accuracy reached 99.27% in the published tests.",
+    tools:
+      '1D CNN, PCA, SVM, Python, React, TypeScript, TanStack Router, Tailwind CSS',
     paper: '#ffbfa3',
     wide: fold('x', 'roll', 4, 'flat', 1),
     tall: fold('y', 'half', 2, 'letter', 3),
     frames: [
       {
-        label: 'The method',
-        images: [post('paper-method')],
-        whole: true,
-        note: 'Title and Figure 1, cut from the paper.',
+        label: 'The study',
+        images: [post('vsa-study')],
+        tall: [post('vsa-study-tall')],
+        note: 'A bearing with a damaged outer ring. The red circle marks the damage.',
       },
       {
-        label: 'Before and after',
-        images: [post('paper-tsne')],
-        whole: true,
-        note: 'Left: raw signals, mixed together. Right: after the network, each fault forms its own group.',
+        label: 'Signal explorer',
+        images: [post('vsa-explorer')],
+        tall: [post('vsa-explorer-tall')],
+        note: 'One real recording. The tall lines show which part is damaged.',
       },
       {
-        label: 'Results',
-        images: [post('paper-table')],
-        whole: true,
-        note: 'With PCA against without it, at four motor loads.',
+        label: 'Model',
+        images: [post('vsa-model')],
+        tall: [post('vsa-model-tall')],
+        note: 'The 2026 model reads a recording it was not trained on.',
       },
       {
-        label: 'The signal tool',
-        images: [work('research/07-segment-plot')],
-        focus: '70% 0%',
-        note: 'A small tool to look at the frequencies in one recording.',
+        label: 'Results in the paper',
+        images: [post('vsa-paper')],
+        tall: [post('vsa-paper-tall')],
+        note: 'Red is with PCA, white is without it, at four motor loads.',
       },
     ],
   },

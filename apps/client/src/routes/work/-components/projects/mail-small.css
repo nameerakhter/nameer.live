@@ -123,12 +123,12 @@
 
   [data-mail='apuni-sarkar'] {
     --x: 1.5;
-    --y: 72;
+    --y: 69;
     --w: 97;
     --title: 7.8cqw;
     --text: 3.6cqw;
     --r: 1deg;
-    --tall-shape: 580 / 275;
+    --tall-shape: 580 / 293;
   }
 
   [data-mail='apuni-sarkar'],
@@ -177,7 +177,8 @@
     --x: 2;
     --y: 331;
     --w: 42;
-    --tall-shape: 220 / 480;
+    --stamp: 40cqw;
+    --tall-shape: 220 / 500;
   }
 
   [data-mail='ml-explainer'] {
