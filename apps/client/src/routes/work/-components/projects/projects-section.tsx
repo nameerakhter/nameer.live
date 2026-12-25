@@ -3,14 +3,19 @@ import { useState } from 'react'
 import { LetterDialog } from './letter-dialog'
 import { findMail } from './mail-data'
 import { MailTable } from './mail-table'
-import { loadPaper } from './paper/flight'
+import { warmPaper } from './paper/flight'
 import { PostScene } from './post-scene'
+
+import { useMountEffect } from '@/hooks/use-mount-effect'
 
 import './projects.css'
 import './mail.css'
 import './mail-shapes.css'
 import './mail-small.css'
 import './letter.css'
+import './letter-small.css'
+
+const QUIET_AFTER = 1500
 
 type ProjectsSectionProps = {
   openId: string | undefined
@@ -27,6 +32,11 @@ export function ProjectsSection({ openId, onClose }: ProjectsSectionProps) {
   if (openId && openId !== held && !away) setHeld(openId)
   const mail = findMail(held)
 
+  useMountEffect(function warmPaperWhenQuiet() {
+    const timer = window.setTimeout(warm, QUIET_AFTER)
+    return () => window.clearTimeout(timer)
+  })
+
   function putBack() {
     setTurn(turn + 1)
     setAway(undefined)
@@ -38,7 +48,7 @@ export function ProjectsSection({ openId, onClose }: ProjectsSectionProps) {
   return (
     <section aria-labelledby="work-title">
       <PostScene paused={mail !== undefined || !ready} />
-      <MailTable away={away} onTouch={() => void loadPaper()} />
+      <MailTable away={away} onTouch={warm} />
       {mail && (
         <LetterDialog
           key={`${mail.id}-${turn}`}
@@ -52,4 +62,8 @@ export function ProjectsSection({ openId, onClose }: ProjectsSectionProps) {
       )}
     </section>
   )
+}
+
+function warm() {
+  warmPaper().catch(() => undefined)
 }

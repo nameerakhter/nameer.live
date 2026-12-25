@@ -9,8 +9,18 @@ type Stage = 'wait' | 'moving' | 'open'
 
 const PATIENCE = 900
 const COLOUR_ARRIVES = 420
+const DOUBLE_PRESS = 400
 
 export const loadPaper = () => import('./paper-player')
+
+let warmed = false
+
+export async function warmPaper() {
+  if (warmed) return
+  warmed = true
+  const { warmUp } = await loadPaper()
+  await warmUp()
+}
 
 export function startFlight(
   dialog: HTMLDialogElement,
@@ -28,6 +38,7 @@ export function startFlight(
   )
   const plain = window.matchMedia('(prefers-reduced-motion: reduce)').matches
   let player: PaperPlayer | undefined
+  const picked = performance.now()
   let gone = false
   let closing = false
   let rested: (() => void) | undefined
@@ -57,10 +68,9 @@ export function startFlight(
     const { left, top, width, height } = page.getBoundingClientRect()
     const canvas = document.createElement('canvas')
     holder.replaceChildren(canvas)
-    const tall = window.matchMedia('(max-width: 767px)').matches
     return new PaperPlayer({
       canvas,
-      plan: tall ? mail.tall : mail.wide,
+      plan: height > width ? mail.tall : mail.wide,
       paper: Number.parseInt(mail.paper.slice(1), 16),
       inside: printPage(page, ratio),
       face: printPage(item, ratio * 1.6),
@@ -109,11 +119,27 @@ export function startFlight(
         item.scrollIntoView({ block: 'center', behavior: 'instant' })
       player?.dispose()
       player = await prepare().catch(() => undefined)
-      if (!player) return
+      if (!player) {
+        await putAway()
+        return
+      }
       stage('moving')
       player.close(1)
     } else player?.close()
     await back
+  }
+
+  function putAway() {
+    stage('wait')
+    dim(0)
+    return new Promise<void>((resolve) =>
+      window.setTimeout(resolve, DOUBLE_PRESS),
+    )
+  }
+
+  function skip() {
+    if (closing || performance.now() - picked < DOUBLE_PRESS) return
+    player?.skip()
   }
 
   function dispose() {
@@ -122,7 +148,7 @@ export function startFlight(
     holder.replaceChildren()
   }
 
-  return { open, show, close, dispose, skip: () => !closing && player?.skip() }
+  return { open, show, close, dispose, skip }
 }
 
 function place(item: HTMLElement) {
