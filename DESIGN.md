@@ -158,6 +158,34 @@ Files are mono MP3 in `apps/client/public/story/sound/`. All recordings are CC0,
 
 `tick`, `breath` and the cricket chirps were made for this site. Nobody else's music is used.
 
+### Sound of the career line
+
+Code: `career/sound/` in the work section. Files: `public/work/railway/sound/`.
+
+- **Wheels** follow the drawn speed of the train: louder and a little higher when it moves, silent when it stops. The scroll rustle of the home page is off here.
+- **Rail joints** sit every 7 units of track. When the train is too fast for the ear, every second, fourth or eighth joint sounds.
+- **Steam** breathes slowly at rest and gets softer after 20 seconds.
+- **Track events** happen at their drawn position: a far whistle half a month before a station, two bell strokes at the station, points where a siding starts or ends, and a coupling when waiting wagons join. One station rings at most once in 25 seconds. A jump makes no backlog.
+- **Bridge**: the wheels turn hollow over the open track, with a river far below.
+- **Land**: winter wind, spring birds, summer birds, rain and autumn sparrows, blended from the same month as the painted season. Rain follows the drawn rain.
+- **Cards**: a ticket is punched. A wagon tag gives one small sound of its load.
+- The timetable has only quiet birds and the bed.
+
+| File                       | Source on archive.org                                        | Recording                                  | Author                                     | Licence            |
+| -------------------------- | ------------------------------------------------------------ | ------------------------------------------ | ------------------------------------------ | ------------------ |
+| wheels, hollow             | https://archive.org/details/Red_Library_Trains               | R20-47 Interior of Moving Train            | USC Cinema and Sunset Editorial Collection | CC0 1.0            |
+| joint-1 to joint-3, points | https://archive.org/details/SSE_Library_TRAINS               | Train wheels clicking, isolated sweetener  | USC Cinema and Sunset Editorial Collection | CC0 1.0            |
+| steam                      | https://archive.org/details/SSE_Library_TRAINS               | French train, moving slowly, stop and idle | USC Cinema and Sunset Editorial Collection | CC0 1.0            |
+| couple                     | https://archive.org/details/Red_Library_Trains               | R20-33 Train Cars Coupling                 | USC Cinema and Sunset Editorial Collection | CC0 1.0            |
+| whistle                    | https://archive.org/details/Red_Library_Bells_Horns_Whistles | R21-50 Long Train Whistles                 | USC Cinema and Sunset Editorial Collection | CC0 1.0            |
+| punch, latch, points       | https://archive.org/details/SSE_Library_DOORS                | Short door latch                           | USC Cinema and Sunset Editorial Collection | CC0 1.0            |
+| drawer                     | https://archive.org/details/Red_Library_Foley_Props_2        | R21-44 Bureau Drawer                       | USC Cinema and Sunset Editorial Collection | CC0 1.0            |
+| coin                       | https://archive.org/details/Red_Library_Foley_Props_1        | R15-81 Metal Clanking Coins                | USC Cinema and Sunset Editorial Collection | CC0 1.0            |
+| cloth                      | https://archive.org/details/Red_Library_Foley_Props_3        | R24-18 Tent or Tarp Whoosh                 | USC Cinema and Sunset Editorial Collection | CC0 1.0            |
+| spring                     | https://archive.org/details/aporee_58685_67336               | Punakha, Bhutan, ambient                   | mrpantherchanglu1995                       | Public domain mark |
+
+Checked on 25 December 2026. `bell` was made for this site.
+
 ## How the drawing works
 
 Code lives in `apps/client/src/routes/-components/story/`.
