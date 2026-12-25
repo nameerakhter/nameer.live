@@ -39,15 +39,17 @@ export function film(
   const mix = (key: keyof typeof a) => lerp(a[key], b[key], amount)
   const tall = aspect < 1
   const shown = mix('shown')
-  const squat = tall ? 0 : clamp((1.6 - aspect) / 0.27)
+  const low = !tall && height <= 640
+  const squat = tall || low ? 0 : clamp((1.6 - aspect) / 0.27)
   const along =
     mix('along') - mix('back') * (tall ? 3 : squat * 3 * mix('wide'))
   const focus = spotAt(train + along, mix('side'), mix('lift')).position
   const yaw = mix('yaw') + aim.x * 0.05
   const pitch = mix('pitch') + aim.y * 0.025
-  const distance =
-    mix('distance') *
-    (tall ? 1.12 + mix('wide') * 0.36 : 1 + mix('wide') * squat * 0.12)
+  const back = tall
+    ? 1.12 + mix('wide') * 0.36
+    : 1 + mix('wide') * squat * 0.12 + (low && height < 450 ? 0.25 : 0)
+  const distance = mix('distance') * back
   camera.fov = tall ? 38 : 30
   camera.position.set(
     focus.x + Math.sin(yaw) * Math.cos(pitch) * distance,
@@ -60,8 +62,11 @@ export function film(
   )
   camera.lookAt(focus)
   camera.aspect = aspect
-  const x = tall ? 0 : -shown * width * 0.17
-  const y = tall ? shown * height * (0.21 + mix('wide') * 0.05) : 0
+  const x = tall || low ? 0 : -shown * width * 0.17
+  const rise = low
+    ? lerp(0.27, 0.2, clamp((height - 390) / 200))
+    : 0.21 + mix('wide') * (height < 700 ? 0.13 : 0.05)
+  const y = tall || low ? shown * height * rise : 0
   camera.setViewOffset(width, height, x, y, width, height)
   camera.updateProjectionMatrix()
   shadow.center.copy(focus)

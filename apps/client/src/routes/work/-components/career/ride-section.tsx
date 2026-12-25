@@ -154,14 +154,15 @@ export function RideSection({ still, onFail }: RideSectionProps) {
                 aria-hidden
                 className="ticket-paper ink-box bg-paper-cream"
               />
-              <h3 className="font-display text-3xl/tight md:text-[2.6rem]/tight">
+              <h3 className="ticket-head font-display text-3xl/tight md:text-[2.6rem]/tight">
                 Today
               </h3>
-              <p className="mt-2 text-[15px]/snug md:text-lg/normal">
+              <p className="ticket-body mt-2 text-[15px]/snug md:text-lg/normal">
                 The rails stop at today’s date, and the land ahead is not
-                painted yet. The full train carries {wagons} loads.
+                painted yet. The full train carries {wagons} loads, and the
+                newest wagon is still being loaded.
               </p>
-              <ul className="mt-3 flex flex-wrap gap-x-5 gap-y-1 font-semibold">
+              <ul className="ticket-link mt-3 flex flex-wrap gap-x-5 gap-y-1 font-semibold">
                 <li>
                   <Link
                     to="/work"
@@ -184,8 +185,11 @@ export function RideSection({ still, onFail }: RideSectionProps) {
               </ul>
             </div>
           </div>
-          <Caption className="absolute inset-x-3 bottom-3 pt-9! pb-3! md:inset-x-6 md:bottom-5">
-            <div className="flex items-center gap-4 md:gap-8">
+          <Caption className="ride-map absolute inset-x-3 md:inset-x-6">
+            <nav
+              aria-label="Career line, drawn to scale"
+              className="flex items-center gap-4 md:gap-8"
+            >
               <LineMap
                 view="ride"
                 names="below"
@@ -201,7 +205,7 @@ export function RideSection({ still, onFail }: RideSectionProps) {
               >
                 Timetable
               </Link>
-            </div>
+            </nav>
           </Caption>
         </div>
       </div>

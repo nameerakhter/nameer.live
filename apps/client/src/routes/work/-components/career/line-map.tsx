@@ -31,11 +31,7 @@ type LineMapProps = {
 
 export function LineMap({ view, active, names, years, marker }: LineMapProps) {
   return (
-    <nav
-      aria-label="Career line, drawn to scale"
-      className="line-map"
-      data-names={names}
-    >
+    <div className="line-map" data-names={names}>
       <div className="line-map-track">
         <svg
           viewBox={`0 0 ${END} 100`}
@@ -117,7 +113,7 @@ export function LineMap({ view, active, names, years, marker }: LineMapProps) {
           </span>
         )}
       </div>
-    </nav>
+    </div>
   )
 }
 

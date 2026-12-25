@@ -8,6 +8,16 @@ import { WorkHeader } from './-components/work-header'
 
 export const Route = createFileRoute('/work/')({
   validateSearch: careerSearch,
+  head: () => ({
+    meta: [
+      { title: 'Career of Nameer Akhter, from 2020 to today' },
+      {
+        name: 'description',
+        content:
+          'UPES, PlutosOne, IIT Roorkee, Prodios Labs and Taxida on one hill railway, drawn to scale: one month is always the same length of track.',
+      },
+    ],
+  }),
   component: WorkPage,
 })
 

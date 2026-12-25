@@ -185,9 +185,9 @@ export const CAREER: readonly Job[] = [
     start: '2026-12',
     paper: 'bg-paper-mint',
     ballast: 0x2fae8f,
-    summary: 'The newest station. Its wagon is still being loaded.',
-    points: [
+    summary:
       'Booking alerts take about 3 seconds instead of 5 minutes. They retry, and arrive exactly once.',
+    points: [
       'Fare and extra-charge rules for MakeMyTrip, Savaari and Mojobox trips, and automatic vehicle checks.',
       'Leading the operator app from Kotlin to React Native (Expo).',
     ],

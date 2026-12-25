@@ -41,9 +41,12 @@ export function Timetable({ rides }: TimetableProps) {
             </Link>
           )}
         </div>
-        <div className="mt-14 md:mt-20">
+        <nav
+          aria-label="Career line, drawn to scale"
+          className="mt-14 md:mt-20"
+        >
           <LineMap view="timetable" names="split" years />
-        </div>
+        </nav>
         <ol className="mt-10 border-b-[3px] border-ink md:mt-14">
           {[...SECTIONS].reverse().map((section) => (
             <Row key={section.job.id} section={section} />
@@ -122,7 +125,7 @@ function Row({ section }: RowProps) {
         width={640}
         height={400}
         loading="lazy"
-        className="aspect-5/2 w-full border-[2.5px] border-ink object-cover md:aspect-4/3"
+        className="aspect-5/2 w-full border-[2.5px] border-ink object-cover md:max-lg:hidden lg:aspect-4/3"
       />
     </li>
   )

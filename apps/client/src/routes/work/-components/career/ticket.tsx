@@ -12,18 +12,22 @@ export function JobTicket({ section }: JobTicketProps) {
   return (
     <div className="ticket">
       <span aria-hidden className={`ticket-paper ink-box ${job.paper}`} />
-      <Journey section={section} />
-      <h3 className="font-display text-3xl/tight md:text-[2.6rem]/tight">
-        {job.place}
-      </h3>
-      <p className="font-semibold">
-        {job.role}
-        {job.city && `, ${job.city.name}`}
-      </p>
-      <p className="mt-2 text-[15px]/snug md:mt-3 md:text-base/normal">
-        {job.summary}
-      </p>
-      <Points points={job.points} />
+      <div className="ticket-head">
+        <Journey section={section} />
+        <h3 className="font-display text-3xl/tight md:text-[2.6rem]/tight">
+          {job.place}
+        </h3>
+        <p className="font-semibold">
+          {job.role}
+          {job.city && `, ${job.city.name}`}
+        </p>
+      </div>
+      <div className="ticket-body">
+        <p className="mt-2 text-[15px]/snug md:mt-3 md:text-base/normal">
+          {job.summary}
+        </p>
+        <Points points={job.points} />
+      </div>
       {project && <ProjectLink id={project} />}
     </div>
   )
@@ -40,16 +44,20 @@ export function WagonTicket({ section, wagon }: WagonTicketProps) {
   return (
     <div className="ticket tag">
       <span aria-hidden className={`tag-paper ${job.paper}`} />
-      <p className="ticket-stub">
-        <span>{job.place}</span>
-        <span>
-          Wagon {place} of {job.wagons.length}
-        </span>
+      <div className="ticket-head">
+        <p className="ticket-stub">
+          <span>{job.place}</span>
+          <span>
+            Wagon {place} of {job.wagons.length}
+          </span>
+        </p>
+        <h3 className="font-display text-3xl/tight md:text-[2.6rem]/tight">
+          {wagon.name}
+        </h3>
+      </div>
+      <p className="ticket-body mt-2 text-[15px]/snug md:text-lg/normal">
+        {wagon.text}
       </p>
-      <h3 className="font-display text-3xl/tight md:text-[2.6rem]/tight">
-        {wagon.name}
-      </h3>
-      <p className="mt-2 text-[15px]/snug md:text-lg/normal">{wagon.text}</p>
       {wagon.project && <ProjectLink id={wagon.project} />}
     </div>
   )
@@ -78,7 +86,7 @@ export function ProjectLink({ id }: ProjectLinkProps) {
   return (
     <a
       href={projectHref(id)}
-      className="ink-link mt-3 inline-block py-1 font-semibold"
+      className="ticket-link ink-link mt-3 inline-block py-1 font-semibold"
     >
       Open the project
     </a>
