@@ -48,7 +48,8 @@ export class World<S extends WorldSound = WorldSound> {
 
   constructor(readonly load: () => Promise<S>) {}
 
-  readonly attach = (element: HTMLElement) => {
+  readonly attach = (element: HTMLElement | null) => {
+    if (!element) return
     this.element = element
     attached.add(this)
     return () => {
