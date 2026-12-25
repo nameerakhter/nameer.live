@@ -1,6 +1,7 @@
 import { Link } from '@tanstack/react-router'
 
 import type { CareerSearch } from './career-search'
+import { railway } from './sound/railway'
 import {
   type Section,
   NOW,
@@ -90,6 +91,7 @@ export function LineMap({ view, active, names, years, marker }: LineMapProps) {
             to="/work"
             search={{ view }}
             hash={section.job.id}
+            onClick={() => railway.cue('points')}
             aria-current={active === section.job.id ? 'step' : undefined}
             data-side={section.side}
             data-row={index % 2}

@@ -106,6 +106,26 @@ Rules:
 - Loop files hold a little more than one round, so the loop points sit inside the file and MP3 padding is never heard.
 - Without a moving canvas, a timer plays each scene's own moments instead.
 
+### Sound for another section
+
+A section outside the home page brings its own world. It never edits the home files.
+
+1. Put the data in the section's `sound/` folder: `places`, `samples`, `motions`, `bed` and `paper`, as a `WorldSound`. A file path that starts with `/` is read as it is, without `.mp3`. Other names are home files.
+2. Create it once with `new World(() => import('./world-sound').then(({ SOUND }) => SOUND))`, and put `ref={world.attach}` on the section element. The data and files load only when sound is on and the section is near.
+3. Two sections on one page crossfade while the edge between them crosses the screen.
+
+| Call                                     | Use                                                                       |
+| ---------------------------------------- | ------------------------------------------------------------------------- |
+| `cue(name, { rate, level, pan, delay })` | One short sound, in the same frame as the drawing                         |
+| `run(name, amount, rate)`                | A held loop that follows a movement. Call each frame. It stops by itself  |
+| `blend({ place: weight })`               | Set the places by hand. Without it, `data-place` marks or the first place |
+| `note(degree, force)`                    | One soft string note from the bed's scale                                 |
+| `hush(amount)`                           | 1 is near silence for a live window. 0 returns                            |
+
+A place can have a `scatter` and a second, `rare` one. A sample with the name of a home cue, such as `step`, replaces that cue while the section is on screen. This keeps the shared runner at the section's own level.
+
+`bed` sets how loud each of the seven reed voices, the strings and the air are, where 1 is the home level. `paper` sets the scroll rustle, where 0 is off.
+
 Files are mono MP3 in `apps/client/public/story/sound/`. All recordings are CC0, checked on each source page on 24 December 2026. They were cut, filtered, tuned and levelled.
 
 | File                      | Source                                                             | Author                 | Licence |
@@ -137,6 +157,34 @@ Files are mono MP3 in `apps/client/public/story/sound/`. All recordings are CC0,
 | whine                     | https://freesound.org/people/haulaway/sounds/735365/               | haulaway               | CC0 1.0 |
 
 `tick`, `breath` and the cricket chirps were made for this site. Nobody else's music is used.
+
+### Sound of the career line
+
+Code: `career/sound/` in the work section. Files: `public/work/railway/sound/`.
+
+- **Wheels** follow the drawn speed of the train: louder and a little higher when it moves, silent when it stops. The scroll rustle of the home page is off here.
+- **Rail joints** sit every 7 units of track. When the train is too fast for the ear, every second, fourth or eighth joint sounds.
+- **Steam** breathes slowly at rest and gets softer after 20 seconds.
+- **Track events** happen at their drawn position: a far whistle half a month before a station, two bell strokes at the station, points where a siding starts or ends, and a coupling when waiting wagons join. One station rings at most once in 25 seconds. A jump makes no backlog.
+- **Bridge**: the wheels turn hollow over the open track, with a river far below.
+- **Land**: winter wind, spring birds, summer birds, rain and autumn sparrows, blended from the same month as the painted season. Rain follows the drawn rain.
+- **Cards**: a ticket is punched. A wagon tag gives one small sound of its load.
+- The timetable has only quiet birds and the bed.
+
+| File                       | Source on archive.org                                        | Recording                                  | Author                                     | Licence            |
+| -------------------------- | ------------------------------------------------------------ | ------------------------------------------ | ------------------------------------------ | ------------------ |
+| wheels, hollow             | https://archive.org/details/Red_Library_Trains               | R20-47 Interior of Moving Train            | USC Cinema and Sunset Editorial Collection | CC0 1.0            |
+| joint-1 to joint-3, points | https://archive.org/details/SSE_Library_TRAINS               | Train wheels clicking, isolated sweetener  | USC Cinema and Sunset Editorial Collection | CC0 1.0            |
+| steam                      | https://archive.org/details/SSE_Library_TRAINS               | French train, moving slowly, stop and idle | USC Cinema and Sunset Editorial Collection | CC0 1.0            |
+| couple                     | https://archive.org/details/Red_Library_Trains               | R20-33 Train Cars Coupling                 | USC Cinema and Sunset Editorial Collection | CC0 1.0            |
+| whistle                    | https://archive.org/details/Red_Library_Bells_Horns_Whistles | R21-50 Long Train Whistles                 | USC Cinema and Sunset Editorial Collection | CC0 1.0            |
+| punch, latch, points       | https://archive.org/details/SSE_Library_DOORS                | Short door latch                           | USC Cinema and Sunset Editorial Collection | CC0 1.0            |
+| drawer                     | https://archive.org/details/Red_Library_Foley_Props_2        | R21-44 Bureau Drawer                       | USC Cinema and Sunset Editorial Collection | CC0 1.0            |
+| coin                       | https://archive.org/details/Red_Library_Foley_Props_1        | R15-81 Metal Clanking Coins                | USC Cinema and Sunset Editorial Collection | CC0 1.0            |
+| cloth                      | https://archive.org/details/Red_Library_Foley_Props_3        | R24-18 Tent or Tarp Whoosh                 | USC Cinema and Sunset Editorial Collection | CC0 1.0            |
+| spring                     | https://archive.org/details/aporee_58685_67336               | Punakha, Bhutan, ambient                   | mrpantherchanglu1995                       | Public domain mark |
+
+Checked on 25 December 2026. `bell` was made for this site.
 
 ## How the drawing works
 

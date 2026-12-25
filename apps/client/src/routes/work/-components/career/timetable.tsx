@@ -2,6 +2,7 @@ import { Link } from '@tanstack/react-router'
 
 import { LineMap } from './line-map'
 import { projectHref } from './project-link'
+import { railway } from './sound/railway'
 import { JobLinks, Points } from './ticket'
 import { type Section, NOW, SECTIONS, dateName, monthsLong } from './timeline'
 
@@ -30,7 +31,12 @@ export function Timetable({ rides }: TimetableProps) {
             </p>
           </div>
           {rides && (
-            <Link to="/work" search={{ view: 'ride' }} className="ink-button">
+            <Link
+              to="/work"
+              search={{ view: 'ride' }}
+              onClick={() => railway.cue('bell')}
+              className="ink-button"
+            >
               Take the train
             </Link>
           )}

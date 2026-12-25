@@ -12,7 +12,7 @@ export class Ambience {
     private readonly context: AudioContext,
     mixer: Mixer,
     private readonly shelf: SampleShelf,
-    private readonly place: Place,
+    private readonly place: Pick<Place, 'loops'>,
   ) {
     this.gain = new GainNode(context, { gain: 0 })
     this.gain.connect(mixer.places)
