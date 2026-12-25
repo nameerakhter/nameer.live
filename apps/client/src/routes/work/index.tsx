@@ -5,15 +5,22 @@ import { useSound } from '../-components/use-sound'
 import { ProjectsSection } from './-components/projects/projects-section'
 import { WorkHeader } from './-components/work-header'
 
-import { useMountEffect } from '@/hooks/use-mount-effect'
-
 type WorkSearch = {
   project?: string
 }
 
+const DESCRIPTION =
+  'Nine products built by Nameer Akhter, from taxi booking alerts to published research. Pick up a piece of post and it unfolds into the product.'
+
 export const Route = createFileRoute('/work/')({
   validateSearch: ({ project }: Record<string, unknown>): WorkSearch =>
     typeof project === 'string' ? { project } : {},
+  head: () => ({
+    meta: [
+      { title: 'The work of Nameer Akhter' },
+      { name: 'description', content: DESCRIPTION },
+    ],
+  }),
   component: WorkPage,
 })
 
@@ -22,14 +29,6 @@ function WorkPage() {
   const navigate = Route.useNavigate()
   const { history } = useRouter()
   const sound = useSound()
-
-  useMountEffect(function nameThePage() {
-    const before = document.title
-    document.title = 'The work of Nameer Akhter'
-    return () => {
-      document.title = before
-    }
-  })
 
   function closeProject(openedHere: boolean) {
     if (openedHere) history.back()
