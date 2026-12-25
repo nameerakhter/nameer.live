@@ -1,0 +1,128 @@
+.post-scene {
+  z-index: 1;
+  height: clamp(19rem, 52svh, 34rem);
+  background: #bfe6e0;
+  clip-path: polygon(0 0, 100% 0, 100% calc(100% - 3.4vw), 0 100%);
+}
+
+.post-title {
+  bottom: 5.6vw;
+  left: 2.6vw;
+  max-width: 25rem;
+}
+
+.post-title h1 {
+  font-size: clamp(2.2rem, 3.5vw, 3.3rem);
+  text-wrap: balance;
+  line-height: 0.98;
+}
+
+.post-title p {
+  margin-top: 0.55rem;
+  font-size: 1.05rem;
+  line-height: 1.4;
+}
+
+.mail-table {
+  z-index: 0;
+  margin-top: calc(-3.4vw - 1px);
+  padding: calc(3.4vw + 1.5rem) 0 2.5rem;
+  background-color: #1f8a7c;
+  background-size: 1600px 1120px;
+  background-position: 50% 0;
+  overflow: hidden;
+}
+
+.mail-table::before,
+.mail-table::after {
+  position: absolute;
+  inset: 0 0 auto;
+  height: calc(3.4vw + 17px);
+  background: var(--color-ink);
+  clip-path: polygon(0 0, 100% 0, 100% 17px, 0 100%);
+  content: '';
+}
+
+.mail-table::after {
+  height: calc(3.4vw + 13px);
+  background: #fffaf0;
+  clip-path: polygon(0 0, 100% 0, 100% 13px, 0 100%);
+}
+
+.mail-area {
+  width: min(94vw, 88rem);
+  aspect-ratio: 100 / 67;
+  container-type: inline-size;
+}
+
+.mail-slip {
+  border: 2.5px solid var(--color-ink);
+  padding: 0.9rem 1.1rem 1rem;
+  box-shadow: 5px 6px 0 rgb(35 21 69 / 0.45);
+}
+
+.mail-twine {
+  top: 53cqw;
+  left: 82%;
+  width: 14%;
+}
+
+.mail-slip {
+  --x: 4;
+  --y: 48.5;
+  --w: 22;
+  --r: -1.6deg;
+}
+
+@media (max-width: 1180px) {
+  .mail-area {
+    aspect-ratio: 100 / 112;
+  }
+
+  .mail-twine {
+    display: none;
+  }
+
+  .mail-slip {
+    --x: 67;
+    --y: 87;
+    --w: 31;
+  }
+}
+
+@media (max-width: 767px) {
+  .post-scene {
+    height: max(56svh, 29rem);
+  }
+
+  .post-title {
+    top: 4.6rem;
+    right: 0.75rem;
+    bottom: auto;
+    left: 0.75rem;
+  }
+
+  .post-title h1 {
+    font-size: clamp(1.55rem, 8vw, 2.2rem);
+  }
+
+  .post-title p {
+    margin-top: 0.3rem;
+    font-size: 1rem;
+  }
+
+  .mail-area {
+    aspect-ratio: 100 / 552;
+  }
+
+  .mail-slip {
+    --x: 48;
+    --y: 326;
+    --w: 50;
+    padding: 0.6rem 0.7rem;
+  }
+
+  .mail-slip p + p {
+    font-size: 0.85rem;
+  }
+}

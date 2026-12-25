@@ -1,0 +1,82 @@
+.mail,
+.mail-slip {
+  top: calc(var(--y) * 1cqw);
+  left: calc(var(--x) * 1%);
+  width: calc(var(--w) * 1%);
+  rotate: var(--r);
+  container-type: inline-size;
+}
+
+.mail-shadow {
+  transform: translate(5px, 7px);
+  transition: transform 220ms cubic-bezier(0.2, 0.8, 0.3, 1);
+}
+
+.mail-face {
+  transition: transform 220ms cubic-bezier(0.2, 0.8, 0.3, 1);
+}
+
+.mail-link:is(:hover, :focus-visible) .mail-face {
+  transform: translate(-3px, -9px) rotate(-0.7deg);
+}
+
+.mail-link:is(:hover, :focus-visible) .mail-shadow {
+  transform: translate(13px, 19px);
+}
+
+.mail-link:focus-visible {
+  outline: 3px solid var(--color-paper-lamp);
+  outline-offset: 12px;
+}
+
+.mail-face > *:not(.absolute) {
+  position: absolute;
+}
+
+.mail-form {
+  top: 5cqw;
+  left: 6cqw;
+  font-size: 3.9cqw;
+}
+
+.mail-words {
+  right: 6cqw;
+  bottom: 13cqw;
+  left: 6cqw;
+}
+
+.mail-title {
+  font-size: var(--title, 11cqw);
+  line-height: 1;
+}
+
+.mail-result {
+  margin-top: 2cqw;
+  font-size: var(--text, 4.5cqw);
+  line-height: 1.3;
+}
+
+.mail-inside {
+  bottom: 5cqw;
+  left: 6cqw;
+  font-size: 3.9cqw;
+}
+
+.mail-stamp {
+  top: 4.5cqw;
+  right: 4.5cqw;
+  width: var(--stamp, 21cqw);
+}
+
+.mail-postmark {
+  top: 6cqw;
+  right: 19cqw;
+  width: 34cqw;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mail-face,
+  .mail-shadow {
+    transition: none;
+  }
+}

@@ -1,0 +1,230 @@
+[data-mail='taxida'] {
+  --x: 3.5;
+  --y: 3.5;
+  --w: 26;
+  --r: -2.6deg;
+}
+
+[data-mail='taxida'] .mail-words {
+  border: 0.55cqw solid var(--color-ink);
+  background: #fffaf0;
+  padding: 2.4cqw 3.4cqw 2.8cqw;
+}
+
+[data-mail='apuni-sarkar'] {
+  --x: 32.5;
+  --y: 4;
+  --w: 38;
+  --r: 1.4deg;
+  --title: 7.6cqw;
+  --text: 3.1cqw;
+  --stamp: 13.5cqw;
+}
+
+[data-mail='apuni-sarkar'] :is(.mail-form, .mail-inside) {
+  font-size: 2.8cqw;
+}
+
+[data-mail='apuni-sarkar'] .mail-form {
+  top: 2.6cqw;
+  left: 3cqw;
+}
+
+[data-mail='apuni-sarkar'] .mail-inside {
+  bottom: 2.6cqw;
+  left: 3cqw;
+}
+
+[data-mail='apuni-sarkar'] .mail-words {
+  bottom: 7.4cqw;
+  left: 3cqw;
+  right: 33cqw;
+}
+
+[data-mail='apuni-sarkar'] .mail-result {
+  margin-top: 1cqw;
+}
+
+[data-mail='apuni-sarkar'] .mail-stamp {
+  top: 3cqw;
+  right: 4cqw;
+}
+
+[data-mail='apuni-sarkar'] .mail-postmark {
+  top: 5cqw;
+  right: 9cqw;
+  width: 25cqw;
+}
+
+[data-mail='stray-reporter'] .mail-stamp {
+  top: 5.5cqw;
+}
+
+[data-mail='stray-reporter'] .mail-postmark {
+  width: 27cqw;
+}
+
+[data-mail='stray-reporter'] .mail-form {
+  top: 5.6cqw;
+}
+
+[data-mail='stray-reporter'] .mail-inside {
+  bottom: 5.4cqw;
+}
+
+[data-mail='stray-reporter'] .mail-words {
+  bottom: 11cqw;
+}
+
+[data-mail='ai-assistant'] .mail-words {
+  right: 41cqw;
+}
+
+[data-mail='ai-assistant'] .mail-title {
+  white-space: nowrap;
+}
+
+[data-mail='ml-explainer'] .mail-words {
+  right: 38cqw;
+}
+
+[data-mail='ml-explainer'] .mail-postmark,
+[data-mail='kumbh-2027'] .mail-postmark,
+[data-mail='nhm'] .mail-postmark {
+  top: 17cqw;
+  right: 21cqw;
+}
+
+[data-mail='ml-explainer'] .mail-postmark {
+  top: 22cqw;
+  right: 23cqw;
+  width: 30cqw;
+}
+
+[data-mail='ml-explainer'] {
+  --x: 74.5;
+  --y: 3.4;
+  --w: 21.5;
+  --r: 3.4deg;
+  --title: 11.5cqw;
+  --text: 4.9cqw;
+  --stamp: 27cqw;
+}
+
+[data-mail='chat-forge'] {
+  --x: 2.5;
+  --y: 25.5;
+  --w: 28;
+  --r: 1.8deg;
+}
+
+[data-mail='chat-forge'] .mail-words {
+  right: auto;
+  bottom: 8cqw;
+  left: 5cqw;
+  width: 60cqw;
+  border: 0.55cqw solid var(--color-ink);
+  background: var(--color-paper-cream);
+  padding: 3cqw 3.6cqw 8.6cqw;
+}
+
+[data-mail='chat-forge'] .mail-inside {
+  bottom: 10.6cqw;
+  left: 9cqw;
+}
+
+[data-mail='kumbh-2027'] {
+  --x: 33.5;
+  --y: 20;
+  --w: 18;
+  --r: -3.2deg;
+  --title: 12.5cqw;
+  --text: 5.9cqw;
+  --stamp: 28cqw;
+}
+
+[data-mail='kumbh-2027'] .mail-words,
+[data-mail='nhm'] .mail-words {
+  bottom: 0;
+  left: 0;
+  right: 0;
+  border-top: 0.8cqw solid var(--color-ink);
+  background: var(--color-paper-cream);
+  padding: 4.5cqw 6cqw 15.5cqw;
+}
+
+[data-mail='kumbh-2027'] .mail-form {
+  background: #b9ead2;
+}
+
+[data-mail='kumbh-2027'] .mail-inside,
+[data-mail='nhm'] .mail-inside {
+  bottom: 6.5cqw;
+}
+
+[data-mail='kumbh-2027'] :is(.mail-inside, .mail-form),
+[data-mail='nhm'] :is(.mail-inside, .mail-form) {
+  font-size: 5.4cqw;
+}
+
+[data-mail='ai-assistant'] {
+  --x: 54;
+  --y: 21;
+  --w: 24;
+  --r: 2.2deg;
+  --text: 5cqw;
+}
+
+[data-mail='nhm'] {
+  --x: 79.5;
+  --y: 24;
+  --w: 18;
+  --r: -2.4deg;
+  --title: 12.5cqw;
+  --text: 5.9cqw;
+  --stamp: 28cqw;
+}
+
+[data-mail='nhm'] .mail-seal {
+  top: 37cqw;
+  left: 38.5cqw;
+  width: 23cqw;
+}
+
+[data-mail='stray-reporter'] {
+  --x: 46.5;
+  --y: 43.5;
+  --w: 32;
+  --r: -1.8deg;
+  --title: 9cqw;
+  --text: 3.9cqw;
+  --stamp: 17cqw;
+}
+
+[data-mail='research'] {
+  --x: 31;
+  --y: 44;
+  --w: 12.6;
+  --r: 3deg;
+  --title: 16cqw;
+  --text: 8.3cqw;
+  --stamp: 44cqw;
+}
+
+[data-mail='research'] .mail-words {
+  bottom: 22cqw;
+}
+
+[data-mail='research'] :is(.mail-inside, .mail-form) {
+  font-size: 7.8cqw;
+}
+
+[data-mail='research'] .mail-form {
+  top: 6cqw;
+}
+
+[data-mail='research'] .mail-postmark {
+  top: 40cqw;
+  right: 24cqw;
+  width: 70cqw;
+}
