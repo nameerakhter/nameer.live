@@ -91,7 +91,7 @@ Each panel holds one small drawing that works like the product. Code: `apps/clie
 | Bearing Fault Detection | Damage a part and see how often it knocks            | Strike rates from vsa.nameer.live at 1,796 rpm, recall from the paper at 0 hp. Ring, ball and shaft sizes are to scale. The wave is a sketch |
 
 - `demo-stage.tsx` draws on a 560 by 390 board that scales to the panel. Keep text at 18 units or more.
-- Art goes in `art` and gets the moving ink line. Text goes in `words` and stays still.
+- Art goes in `art` and gets the moving ink line. A part that never stops moving goes in `moving` as an `InkLayer`: the ink filter is slow, so it must not be redrawn in every frame. Text goes in `words` and stays still.
 - Every control is a real `button` placed by `Hotspot`. The hint under the drawing is read out to screen readers.
 - The prototypes are in `public/lab/`, copied from the design-lab repository. Three have one extra style tag that hides their side notes. Their fonts are in `public/lab/fonts/`, all under the SIL Open Font License, with each licence in `licences/`. They load only when a prototype opens. The key board's own sounds are off on the site.
 

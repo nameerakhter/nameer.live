@@ -2,7 +2,7 @@ import { useState } from 'react'
 
 import { cue } from '../sound/cues'
 
-import { DemoStage, Hotspot } from './demo-stage'
+import { DemoStage, Hotspot, InkLayer, STAGE } from './demo-stage'
 import { PAINT } from './paint'
 
 type Fault = 'Normal' | 'Ball' | 'Inner race' | 'Outer race'
@@ -43,7 +43,8 @@ const CONDITIONS: readonly Condition[] = [
 
 const PIXELS_PER_MS = 7.7
 const WAVE_SPEED = 100
-const SCREEN = 240
+const SCREEN = { x: 304, y: 22, width: 240, height: 170 }
+const CENTRE = 'translate(148 160)'
 
 const KNOCKS: Record<Fault, { gap: number; perLoop: number }> = {
   Normal: { gap: 8, perLoop: 4 },
@@ -61,7 +62,6 @@ declare module 'react' {
 export function BearingDemo() {
   const [chosen, setChosen] = useState(1)
   const { name, verdict, strikes, recall } = CONDITIONS[chosen]
-  const loop = loopWidth(name)
 
   function choose(index: number) {
     cue(index === 0 ? 'tick' : 'fault')
@@ -76,7 +76,7 @@ export function BearingDemo() {
           <rect width={560} height={390} fill={PAINT.deep} />
           <path d="M0 312h560v78H0z" fill={PAINT.purple} />
           <path d="M44 300h196l14 26H30z" fill={PAINT.berry} />
-          <Bearing fault={name} />
+          <Housing fault={name} />
           <path
             d="M300 22l246-6 2 178-246 4z"
             fill={PAINT.paper}
@@ -87,29 +87,18 @@ export function BearingDemo() {
             strokeWidth={1.5}
             opacity={0.3}
           />
-          <svg x={304} y={22} width={240} height={170} viewBox="0 0 240 170">
-            <g
-              key={name}
-              className="demo-wave"
-              style={{
-                '--loop': `${-loop}px`,
-                animationDuration: `${loop / WAVE_SPEED}s`,
-                animationTimingFunction: `steps(${Math.round((loop / WAVE_SPEED) * 12)})`,
-              }}
-            >
-              <path
-                d={wavePath(name)}
-                fill="none"
-                stroke={name === 'Normal' ? PAINT.deep : PAINT.red}
-                strokeWidth={3.5}
-              />
-            </g>
-          </svg>
           <path
             d="M300 212l246-3 1 92-246 3z"
             fill={PAINT.yellow}
             strokeWidth={5}
           />
+        </>
+      }
+      moving={
+        <>
+          <Balls fault={name} />
+          <Shaft fault={name} />
+          <Wave key={name} fault={name} />
         </>
       }
       words={
@@ -138,9 +127,9 @@ export function BearingDemo() {
   )
 }
 
-function Bearing({ fault }: { fault: Fault }) {
+function Housing({ fault }: { fault: Fault }) {
   return (
-    <g transform="translate(148 160)">
+    <g transform={CENTRE}>
       <circle
         r={136}
         fill={fault === 'Outer race' ? PAINT.red : PAINT.yellow}
@@ -151,7 +140,19 @@ function Bearing({ fault }: { fault: Fault }) {
         className="ink-shade"
       />
       <circle r={123} fill="#17545f" />
-      <g className="demo-spin demo-cage">
+      {fault === 'Outer race' && (
+        <g transform="translate(0 130)">
+          <Pit />
+        </g>
+      )}
+    </g>
+  )
+}
+
+function Balls({ fault }: { fault: Fault }) {
+  return (
+    <InkLayer className="demo-spin demo-cage">
+      <g transform={CENTRE}>
         {Array.from({ length: 9 }, (_, index) => (
           <g key={index} transform={`rotate(${index * 40}) translate(0 -102)`}>
             <circle
@@ -162,7 +163,14 @@ function Bearing({ fault }: { fault: Fault }) {
           </g>
         ))}
       </g>
-      <g className="demo-spin">
+    </InkLayer>
+  )
+}
+
+function Shaft({ fault }: { fault: Fault }) {
+  return (
+    <InkLayer className="demo-spin">
+      <g transform={CENTRE}>
         <circle
           r={81}
           fill={fault === 'Inner race' ? PAINT.red : PAINT.coral}
@@ -177,12 +185,45 @@ function Bearing({ fault }: { fault: Fault }) {
         <path d="M-9-63h18v20h-18z" fill={PAINT.ink} />
         <circle r={9} fill={PAINT.ink} />
       </g>
-      {fault === 'Outer race' && (
-        <g transform="translate(0 130)">
-          <Pit />
-        </g>
-      )}
-    </g>
+    </InkLayer>
+  )
+}
+
+function Wave({ fault }: { fault: Fault }) {
+  const loop = loopWidth(fault)
+  const width = loop + SCREEN.width
+  const seconds = loop / WAVE_SPEED
+
+  return (
+    <div
+      className="absolute overflow-clip"
+      style={{
+        left: `${(SCREEN.x / STAGE.width) * 100}%`,
+        top: `${(SCREEN.y / STAGE.height) * 100}%`,
+        width: `${(SCREEN.width / STAGE.width) * 100}%`,
+        height: `${(SCREEN.height / STAGE.height) * 100}%`,
+      }}
+    >
+      <div
+        className="ink-layer demo-wave h-full"
+        style={{
+          '--loop': `${(-loop / width) * 100}%`,
+          width: `${(width / SCREEN.width) * 100}%`,
+          animationDuration: `${seconds}s`,
+          animationTimingFunction: `steps(${Math.round(seconds * 12)})`,
+        }}
+      >
+        <svg viewBox={`0 0 ${width} ${SCREEN.height}`} className="size-full">
+          <path
+            className="ink-still"
+            d={wavePath(fault)}
+            fill="none"
+            stroke={fault === 'Normal' ? PAINT.deep : PAINT.red}
+            strokeWidth={3.5}
+          />
+        </svg>
+      </div>
+    </div>
   )
 }
 
@@ -204,7 +245,7 @@ function loopWidth(fault: Fault) {
 
 function wavePath(fault: Fault) {
   const loop = loopWidth(fault)
-  const count = Math.ceil((loop + SCREEN) / 2)
+  const count = Math.ceil((loop + SCREEN.width) / 2)
   const points = Array.from({ length: count + 1 }, (_, index) => {
     const at = (index * 2) % loop
     const turn = (at / loop) * Math.PI * 2
