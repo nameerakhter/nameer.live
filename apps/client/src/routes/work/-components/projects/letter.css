@@ -104,32 +104,6 @@ html:has(.letter-dialog[open]) {
   display: flex;
 }
 
-.screen-ring {
-  overflow: visible;
-}
-
-.screen-ring path {
-  fill: none;
-  stroke: #e8372c;
-  stroke-width: 4.5px;
-  stroke-linecap: round;
-  vector-effect: non-scaling-stroke;
-}
-
-[data-stage='open'] .screen-ring path {
-  animation: ring 900ms 500ms ease-out both;
-}
-
-@keyframes ring {
-  from {
-    clip-path: inset(-10% 100% -10% -10%);
-  }
-
-  to {
-    clip-path: inset(-10%);
-  }
-}
-
 .letter-bar {
   display: flex;
   align-items: center;
@@ -222,10 +196,6 @@ html:has(.letter-dialog[open]) {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .screen-ring path {
-    animation: none !important;
-  }
-
   .letter-holder {
     transition: none !important;
   }

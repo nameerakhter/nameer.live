@@ -31,8 +31,7 @@
     aspect-ratio: 390 / 450;
   }
 
-  .screen-wide,
-  .screen-ring {
+  .screen-wide {
     display: none !important;
   }
 
