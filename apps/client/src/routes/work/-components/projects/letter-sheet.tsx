@@ -67,7 +67,7 @@ export function LetterSheet({ mail, onClose }: LetterSheetProps) {
               onStep={() => step(1)}
             />
           )}
-          {mail.site && (
+          {mail.site && !mail.liveNote && (
             <button
               ref={runButton}
               type="button"
@@ -94,7 +94,8 @@ export function LetterSheet({ mail, onClose }: LetterSheetProps) {
                 rel="noreferrer"
                 className="ink-link"
               >
-                {mail.links.length > 1 || mail.inside === 'pictures'
+                {mail.links.length > 1 ||
+                (mail.inside === 'pictures' && !mail.site)
                   ? link.label
                   : 'Open the site'}{' '}
                 ↗
@@ -104,6 +105,19 @@ export function LetterSheet({ mail, onClose }: LetterSheetProps) {
               Fold it back
             </button>
           </p>
+          {mail.liveNote && (
+            <p className="letter-aside">
+              <button
+                ref={runButton}
+                type="button"
+                className="ink-link font-semibold"
+                onClick={() => setLive(true)}
+              >
+                Run it live here
+              </button>{' '}
+              {mail.liveNote}
+            </p>
+          )}
         </section>
         <section>
           <h3 className="font-display">What it is</h3>
@@ -114,13 +128,15 @@ export function LetterSheet({ mail, onClose }: LetterSheetProps) {
           <h3 className="font-display">What I did</h3>
           <p>{mail.did}</p>
         </section>
-        <section>
-          <h3 className="font-display">What changed</h3>
-          {mail.figure && (
-            <p className="letter-figure font-display">{mail.figure}</p>
-          )}
-          <p>{mail.changed}</p>
-        </section>
+        {mail.changed && (
+          <section className="letter-result">
+            <h3 className="font-display">What changed</h3>
+            {mail.figure && (
+              <p className="letter-figure font-display">{mail.figure}</p>
+            )}
+            <p>{mail.changed}</p>
+          </section>
+        )}
       </div>
       {live && mail.site && (
         <LiveView title={mail.title} site={mail.site} onClose={leaveLive} />

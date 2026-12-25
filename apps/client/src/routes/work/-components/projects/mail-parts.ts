@@ -25,7 +25,8 @@ export type Mail = {
   what: string
   did: string
   figure?: string
-  changed: string
+  changed?: string
+  liveNote?: string
   tools: string
   paper: string
   wide: FoldPlan

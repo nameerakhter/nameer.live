@@ -26,10 +26,10 @@ export function MailTable({ away, onTouch }: MailTableProps) {
           <img src={TWINE} alt="" />
         </li>
         <li className="mail-slip absolute bg-paper-cream text-ink">
-          <p className="font-display text-xl">No screens to show</p>
+          <p className="font-display text-xl">E-Office</p>
           <p className="mt-1 text-[15px]/snug">
-            At Prodios Labs I also built E-Office dashboards and APIs for more
-            than 4 government departments. Their reporting got 20 to 30% more
+            At Prodios Labs I also built dashboards and APIs for more than 4
+            government departments. Their reporting got 20 to 30% more
             efficient.
           </p>
         </li>
