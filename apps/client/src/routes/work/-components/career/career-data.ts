@@ -218,17 +218,6 @@ export const FINDS: readonly Find[] = [
     drawing: 'The red ball is cracked. The pen jumps each time it passes.',
     tags: ['1D CNN', 'PCA', 'SVM'],
     project: 'research',
-    links: [
-      { label: 'Open the live site', href: 'https://vsa.nameer.live/' },
-      {
-        label: 'Paper',
-        href: 'https://doi.org/10.1109/iatmsi64286.2025.10985009',
-      },
-      {
-        label: 'Code',
-        href: 'https://github.com/nameerakhter/Vibration_signal_analysis',
-      },
-    ],
     wall: '#1f7c86',
   },
   {

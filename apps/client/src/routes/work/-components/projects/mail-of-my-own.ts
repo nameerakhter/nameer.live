@@ -34,7 +34,6 @@ export const MAIL_OF_MY_OWN: readonly Mail[] = [
   },
   {
     ...study('research'),
-    links: [{ label: 'Site', href: BEARING_SITE }, ...study('research').links],
     form: 'Book post',
     from: 'IIT Roorkee, January to August 2024',
     result:

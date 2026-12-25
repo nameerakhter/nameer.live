@@ -24,6 +24,10 @@
   background: var(--color-paper-wheat);
 }
 
+.work-page main :is(a, button) {
+  scroll-margin-block: 6rem;
+}
+
 .work-page::after {
   position: fixed;
   inset: 0;
