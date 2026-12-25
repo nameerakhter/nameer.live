@@ -20,7 +20,7 @@ let warmed = false
 export async function warmPaper() {
   if (warmed) return
   warmed = true
-  const { warmUp } = await loadPaper()
+  const [{ warmUp }] = await Promise.all([import('./warm-up'), loadPaper()])
   await warmUp()
 }
 
