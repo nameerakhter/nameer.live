@@ -21,8 +21,8 @@
   --stamp: 13.5cqw;
 }
 
-[data-mail='apuni-sarkar'] :is(.mail-form, .mail-inside) {
-  font-size: 2.8cqw;
+[data-mail='apuni-sarkar'] {
+  --label: 2.8cqw;
 }
 
 [data-mail='apuni-sarkar'] .mail-form {
@@ -36,7 +36,7 @@
 }
 
 [data-mail='apuni-sarkar'] .mail-words {
-  bottom: 7.4cqw;
+  bottom: max(7.4cqw, 28px);
   left: 3cqw;
   right: 33cqw;
 }
@@ -150,7 +150,7 @@
   right: 0;
   border-top: 0.8cqw solid var(--color-ink);
   background: var(--color-paper-cream);
-  padding: 4.5cqw 6cqw 15.5cqw;
+  padding: 4.5cqw 6cqw max(15.5cqw, 30px);
 }
 
 [data-mail='kumbh-2027'] .mail-form {
@@ -162,9 +162,9 @@
   bottom: 6.5cqw;
 }
 
-[data-mail='kumbh-2027'] :is(.mail-inside, .mail-form),
-[data-mail='nhm'] :is(.mail-inside, .mail-form) {
-  font-size: 5.4cqw;
+[data-mail='kumbh-2027'],
+[data-mail='nhm'] {
+  --label: 5.4cqw;
 }
 
 [data-mail='ai-assistant'] {
@@ -206,7 +206,7 @@
   --y: 44;
   --w: 12.6;
   --r: 3deg;
-  --title: 16cqw;
+  --title: 14.5cqw;
   --text: 8.3cqw;
   --stamp: 44cqw;
 }
@@ -215,8 +215,8 @@
   bottom: 22cqw;
 }
 
-[data-mail='research'] :is(.mail-inside, .mail-form) {
-  font-size: 7.8cqw;
+[data-mail='research'] {
+  --label: 7.8cqw;
 }
 
 [data-mail='research'] .mail-form {

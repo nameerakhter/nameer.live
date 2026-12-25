@@ -142,7 +142,7 @@ export function postOfficeShot(drawings: Drawings): Shot {
     update(m) {
       const p = m.progress
       const arrive = smooth(0, 0.9, p)
-      const tall = m.aspect < 1.4
+      const tall = m.aspect < 2.1
       runner.pose = p > 0.88 ? 'give' : 'auto'
       runner.place(lerp(-7.5, 1.25, arrive), 0, -0.3, p > 0.88 ? 0.5 : 0, m)
       dog.pose = p > 0.8 ? 'sit' : 'run'

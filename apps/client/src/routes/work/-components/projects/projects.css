@@ -6,9 +6,9 @@
 }
 
 .post-title {
-  bottom: 5.6vw;
-  left: 2.6vw;
-  max-width: 25rem;
+  top: 6.4rem;
+  left: 1.5rem;
+  max-width: 32rem;
 }
 
 .post-title h1 {
@@ -90,6 +90,18 @@
   }
 }
 
+@media (max-width: 900px) {
+  .mail-area {
+    aspect-ratio: 100 / 144;
+  }
+
+  .mail-slip {
+    --x: 70.5;
+    --y: 109;
+    --w: 28;
+  }
+}
+
 @media (max-width: 767px) {
   .post-scene {
     height: max(56svh, 29rem);
@@ -98,7 +110,6 @@
   .post-title {
     top: 4.6rem;
     right: 0.75rem;
-    bottom: auto;
     left: 0.75rem;
   }
 
@@ -110,19 +121,33 @@
     margin-top: 0.3rem;
     font-size: 1rem;
   }
+}
 
+@media (max-width: 640px) {
   .mail-area {
-    aspect-ratio: 100 / 552;
+    aspect-ratio: 100 / 562;
   }
 
   .mail-slip {
     --x: 48;
-    --y: 326;
+    --y: 335;
     --w: 50;
     padding: 0.6rem 0.7rem;
   }
 
   .mail-slip p + p {
     font-size: 0.85rem;
+  }
+}
+
+@media (min-width: 641px) and (max-height: 520px) {
+  .post-title {
+    top: 1.25rem;
+    left: 7rem;
+    max-width: 23rem;
+  }
+
+  .post-title h1 {
+    font-size: 1.8rem;
   }
 }

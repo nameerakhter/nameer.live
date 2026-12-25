@@ -45,8 +45,12 @@ export function PostScene({ paused }: PostSceneProps) {
     <div data-shot="cover" className="post-scene relative overflow-hidden">
       <picture>
         <source
-          media="(max-aspect-ratio: 1/1)"
+          media="(max-width: 640px)"
           srcSet="/work/post/scene-tall.webp"
+        />
+        <source
+          media="(max-aspect-ratio: 11/10)"
+          srcSet="/work/post/scene-mid.webp"
         />
         <img
           src="/work/post/scene.webp"

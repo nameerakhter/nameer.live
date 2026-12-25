@@ -17,6 +17,12 @@ import {
   wrapper,
 } from './marks'
 
+declare module 'react' {
+  interface CSSProperties {
+    '--shape'?: string
+  }
+}
+
 type MailPieceProps = {
   mail: Mail
   away: boolean
@@ -66,7 +72,7 @@ export function MailPiece({ mail, away, onTouch }: MailPieceProps) {
         onPointerEnter={onTouch}
         onFocus={onTouch}
         aria-label={`${mail.title}. ${mail.result} ${INSIDE[mail.inside]}.`}
-        style={{ aspectRatio: `${width} / ${height}` }}
+        style={{ '--shape': `${width} / ${height}` }}
         className={`mail-link relative block text-ink ${away ? 'invisible' : ''}`}
       >
         <span aria-hidden className="mail-shadow absolute inset-0 bg-ink/45" />

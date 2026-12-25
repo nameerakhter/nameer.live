@@ -54,7 +54,67 @@
   }
 }
 
-@media (max-width: 767px) {
+@media (max-width: 900px) {
+  [data-mail='taxida'] {
+    --x: 2;
+    --y: 3;
+    --w: 45;
+  }
+
+  [data-mail='chat-forge'] {
+    --x: 51;
+    --y: 4;
+    --w: 46;
+  }
+
+  [data-mail='apuni-sarkar'] {
+    --x: 2;
+    --y: 38;
+    --w: 60;
+  }
+
+  [data-mail='ml-explainer'] {
+    --x: 65;
+    --y: 40;
+    --w: 33;
+  }
+
+  [data-mail='kumbh-2027'] {
+    --x: 2;
+    --y: 63;
+    --w: 30;
+  }
+
+  [data-mail='ai-assistant'] {
+    --x: 34;
+    --y: 67;
+    --w: 36;
+  }
+
+  [data-mail='nhm'] {
+    --x: 72;
+    --y: 69;
+    --w: 26.5;
+  }
+
+  [data-mail='research'] {
+    --x: 47;
+    --y: 95;
+    --w: 21;
+  }
+
+  [data-mail='stray-reporter'] {
+    --x: 2;
+    --y: 107;
+    --w: 43;
+  }
+
+  [data-mail='stray-reporter'] .mail-words {
+    right: 24cqw;
+  }
+}
+
+@media (max-width: 640px) {
   [data-mail='taxida'] {
     --x: 2;
     --y: 4;
@@ -68,23 +128,26 @@
     --title: 7.8cqw;
     --text: 3.6cqw;
     --r: 1deg;
+    --tall-shape: 580 / 275;
   }
 
-  [data-mail='apuni-sarkar'] :is(.mail-form, .mail-inside),
-  [data-mail='stray-reporter'] :is(.mail-form, .mail-inside) {
-    font-size: 3.8cqw;
+  [data-mail='apuni-sarkar'],
+  [data-mail='stray-reporter'] {
+    --label: 3.8cqw;
   }
 
   [data-mail='kumbh-2027'] {
     --x: 1;
-    --y: 113;
+    --y: 121;
     --w: 47.5;
+    --tall-shape: 300 / 430;
   }
 
   [data-mail='nhm'] {
     --x: 51.5;
-    --y: 119;
+    --y: 126;
     --w: 47;
+    --tall-shape: 312 / 430;
   }
 
   [data-mail='kumbh-2027'],
@@ -93,39 +156,51 @@
     --title: 12.5cqw;
   }
 
-  [data-mail='kumbh-2027'] :is(.mail-inside, .mail-form),
-  [data-mail='nhm'] :is(.mail-inside, .mail-form) {
-    font-size: 6.8cqw;
+  [data-mail='kumbh-2027'],
+  [data-mail='nhm'] {
+    --label: 6.8cqw;
   }
 
   [data-mail='chat-forge'] {
     --x: 3;
-    --y: 186;
+    --y: 195;
     --w: 92;
   }
 
   [data-mail='ai-assistant'] {
     --x: 9;
-    --y: 256;
+    --y: 265;
     --w: 89;
   }
 
   [data-mail='research'] {
     --x: 2;
-    --y: 322;
+    --y: 331;
     --w: 42;
+    --tall-shape: 220 / 480;
   }
 
   [data-mail='ml-explainer'] {
     --x: 9;
-    --y: 414;
+    --y: 432;
     --w: 82;
   }
 
   [data-mail='stray-reporter'] {
     --x: 2;
-    --y: 490;
+    --y: 503;
     --w: 95;
     --text: 4.4cqw;
+  }
+
+  [data-mail='nhm'] .mail-seal {
+    top: 27cqw;
+    left: 40cqw;
+    width: 20cqw;
+  }
+
+  [data-mail='nhm'] .mail-form {
+    width: 62cqw;
+    line-height: 1.15;
   }
 }
