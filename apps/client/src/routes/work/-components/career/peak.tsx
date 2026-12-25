@@ -9,12 +9,12 @@ const BLANK = '#fffaf0'
 type PeakProps = {
   mountain: Mountain
   tall: number
+  block: number
 }
 
-export const Peak = memo(function Peak({ mountain, tall }: PeakProps) {
+export const Peak = memo(function Peak({ mountain, tall, block }: PeakProps) {
   const { width, phone, ruler, face, silhouette } = mountain
   const start = silhouette(0)
-  const middle = width * 0.59
   const snow: Point[] = Array.from({ length: 60 }, (_, i) => {
     const x = start + ((width + 30 - start) * i) / 59
     return [x, -7 + rough(x / 60, 4) * 6] as const
@@ -37,13 +37,7 @@ export const Peak = memo(function Peak({ mountain, tall }: PeakProps) {
             right={width * 0.3}
             seed={3}
           />
-          <Summit
-            x={middle}
-            up={tall * 0.98}
-            left={middle - start - 6}
-            right={width * 0.56}
-            seed={5}
-          />
+          <Ahead width={width} foot={start + 6} tall={tall} block={block} />
         </>
       )}
       <g
@@ -65,6 +59,77 @@ export const Peak = memo(function Peak({ mountain, tall }: PeakProps) {
     </svg>
   )
 })
+
+type AheadProps = {
+  width: number
+  foot: number
+  tall: number
+  block: number
+}
+
+function Ahead({ width, foot, tall, block }: AheadProps) {
+  const top = -tall * 0.98
+  const text = width * 0.36
+  const shoulder = block + 26
+  const apex = width * 0.6
+  const gap = -top - shoulder
+  const line = trace(
+    [
+      [foot, 0],
+      [foot + (text - foot) * 0.78, -shoulder * 0.46],
+      [text - 6, -shoulder],
+      [apex, top],
+      [width + 40, -shoulder * 0.98],
+    ],
+    { step: 13 },
+  ).map(([x, y], i): Point => {
+    const near = Math.min(1, Math.hypot(x - apex, y - top) / 60)
+    return [
+      x - Math.abs(rough(i / 7, 5)) * 13 * near * (x < apex ? 1 : -1),
+      y - Math.abs(rough(i / 5, 9)) * 9 * near,
+    ]
+  })
+  const creases = Array.from({ length: 34 }, (_, i) => {
+    const down = 0.08 + chance(i * 5 + 2) * 0.76
+    const left = (apex - text) * down
+    const right = (width - apex) * down
+    const x = apex + (chance(i * 3 + 8) * (left + right) - left) * 0.84
+    const y = top + down * gap
+    const long = Math.min(12 + chance(i + 4) * 58, gap * 0.16)
+    const lean = ((x - apex) / width) * 60
+    return stroke(
+      trace(
+        [
+          [x, y],
+          [x + lean * 0.3 + 4, y + long * 0.5],
+          [x + lean, y + long],
+        ],
+        { shake: 2.4, seed: i },
+      ),
+      2.4,
+      { seed: i },
+    )
+  })
+  const way = Array.from({ length: 60 }, (_, i) => {
+    const up = i / 59
+    const x = apex + Math.sin(up * 13 + 4) * (apex - text) * 0.5 * (1 - up)
+    return `${x.toFixed(1)} ${(-shoulder - 6 - up * (gap - 24)).toFixed(1)}`
+  })
+  return (
+    <>
+      <path d={area([...line, [width + 40, 6], [foot, 6]])} fill={BLANK} />
+      <path
+        d={`M${way.join('L')}`}
+        fill="none"
+        stroke={INK}
+        strokeWidth={4}
+        strokeLinecap="round"
+        strokeDasharray="0.1 13"
+      />
+      <path d={stroke(line, 4) + creases.join('')} fill={INK} />
+    </>
+  )
+}
 
 type CrestProps = {
   width: number

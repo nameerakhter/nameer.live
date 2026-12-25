@@ -146,6 +146,14 @@
   gap: 0.9rem;
 }
 
+.climb-shelf {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
 .climb-layer {
   scroll-margin-top: 3rem;
   padding-block: 1.1rem;
@@ -303,6 +311,39 @@ html:has(.climb-sheet[open]) {
     transform: translateX(3.5rem);
   }
 }
+@media (min-width: 560px) {
+  .climb-shelf {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0 1.75rem;
+    align-items: center;
+  }
+
+  .climb-stairs {
+    grid-template-rows: repeat(8, 1fr);
+  }
+
+  .climb-stairs > li {
+    grid-row: var(--at) / span 2;
+  }
+
+  .climb-stairs > li:nth-child(even) {
+    grid-column: 2;
+  }
+}
+
+@media (min-width: 560px) and (max-width: 767px) and (max-height: 500px) {
+  .climb-sheet-body {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5rem;
+  }
+
+  .climb-sheet-body > * + * {
+    margin-top: 0;
+  }
+}
+
 @media (min-width: 768px) {
   .climb-sky {
     padding-top: 4.5rem;
@@ -343,11 +384,16 @@ html:has(.climb-sheet[open]) {
     padding-block: 2.2rem 2.4rem;
   }
 
+  .climb-layer-tight {
+    padding-block: 1.2rem 1.4rem;
+  }
+
+  .climb-layer-tight .climb-find-row {
+    grid-template-columns: 8rem 1fr;
+  }
+
   .climb-foot {
-    flex-direction: row;
-    gap: 3rem;
-    align-items: center;
-    padding: 3.5rem 3rem 5rem 1.75rem;
+    padding: 3rem 1.75rem 4rem;
   }
 
   .climb-reading {
@@ -394,6 +440,64 @@ html:has(.climb-sheet[open]) {
 
   .climb-sheet-nav {
     padding: 0.5rem 3rem 1.4rem 6.5vw;
+  }
+}
+
+@media (min-width: 1024px) {
+  .climb-intro > * {
+    max-width: 27vw;
+  }
+}
+
+@media (min-width: 1100px) {
+  .climb-foot {
+    flex-direction: row;
+    gap: 3rem;
+    align-items: center;
+    padding: 3.5rem 3rem 5rem 1.75rem;
+  }
+}
+
+@media (min-width: 768px) and (max-height: 620px) {
+  .climb-name {
+    font-size: 3.2rem;
+    white-space: nowrap;
+  }
+
+  .climb-intro {
+    padding-top: 1.4rem;
+  }
+
+  .climb-intro > p {
+    margin-top: 0.6rem;
+    font-size: 1rem;
+  }
+
+  .climb-now {
+    padding-top: 0.5rem;
+  }
+
+  .climb-camp {
+    margin-top: 1rem;
+  }
+
+  .climb-sheet-body {
+    gap: 2rem;
+    align-items: start;
+    padding-top: 1.25rem;
+  }
+
+  .climb-sheet-body h2 {
+    font-size: 1.9rem;
+  }
+
+  .climb-sheet-body > .climb-boil {
+    position: sticky;
+    top: 0;
+  }
+
+  .climb-sheet-nav {
+    padding-bottom: 0.4rem;
   }
 }
 

@@ -1,4 +1,4 @@
-import { useRef, useState } from 'react'
+import { useCallback, useRef, useState } from 'react'
 
 import { cue } from '../../../-components/sound/cues'
 
@@ -33,7 +33,7 @@ import './machines/machines.css'
 declare module 'react' {
   interface CSSProperties {
     '--tall'?: string
-    '--span'?: string
+    '--at'?: number
     '--rock'?: string
   }
 }
@@ -55,7 +55,19 @@ export function ClimbSection({
   onClose,
 }: ClimbSectionProps) {
   const [date] = useState(() => new Date(Math.max(Date.now(), +FIRST_DAY)))
-  const { width, height: view, rem } = useViewport()
+  const { width, rem } = useViewport()
+  const [size, setSize] = useState({ sky: 810, block: 370 })
+  const measure = useCallback((sky: HTMLElement | null) => {
+    const block = sky?.querySelector<HTMLElement>('[data-block]')
+    if (!sky || !block) return
+    const read = () =>
+      setSize({ sky: sky.offsetHeight, block: block.offsetHeight })
+    read()
+    const observer = new ResizeObserver(read)
+    observer.observe(sky)
+    observer.observe(block)
+    return () => observer.disconnect()
+  }, [])
   const foot = useRef<HTMLElement>(null)
   const now = momentOf(date)
   const mountain = createMountain(width, rem, now)
@@ -72,16 +84,17 @@ export function ClimbSection({
 
   return (
     <section aria-labelledby="climb-title" className="climb relative">
-      <header data-shot="cover" className="climb-sky relative">
+      <header ref={measure} data-shot="cover" className="climb-sky relative">
         <Peak
           mountain={mountain}
-          tall={phone ? 60 : Math.min(895, Math.max(560, view * 0.9 - 65))}
+          tall={phone ? 60 : Math.max(size.block + 60, size.sky - 65)}
+          block={size.block}
         />
         <div className="climb-top relative">
           <div className="climb-intro">
-            <h2 id="climb-title" className="climb-name font-display">
+            <h1 id="climb-title" className="climb-name font-display">
               The climb
-            </h2>
+            </h1>
             <p className="mt-3 max-w-[36ch] text-pretty text-lg/snug font-medium md:mt-5 md:text-xl/snug">
               My career as a mountain, cut open. Height is time, and every month
               is the same height. The white peak is blank because it has not
@@ -114,14 +127,16 @@ export function ClimbSection({
             className="climb-now relative"
           >
             {phone && <Crest width={width} />}
-            <PostHeading post={CURRENT} />
-            <ul className="climb-camp">
-              {findsOf(CURRENT.id).map((find) => (
-                <li key={find.id}>
-                  <SurfaceFind find={find} onOpen={onOpen} />
-                </li>
-              ))}
-            </ul>
+            <div data-block>
+              <PostHeading post={CURRENT} />
+              <ul className="climb-camp">
+                {findsOf(CURRENT.id).map((find) => (
+                  <li key={find.id}>
+                    <SurfaceFind find={find} onOpen={onOpen} />
+                  </li>
+                ))}
+              </ul>
+            </div>
           </article>
         </div>
       </header>
@@ -192,12 +207,11 @@ export function ClimbSection({
       </div>
       <footer ref={foot} className="climb-foot relative">
         <div>
-          <h3 className="font-display text-[1.6rem]/tight md:text-[2.6rem]/tight">
-            Two finds with no date
-          </h3>
+          <h2 className="font-display text-[1.6rem]/tight md:text-[2.6rem]/tight">
+            Two projects of my own
+          </h2>
           <p className="mt-1.5 max-w-[38ch] text-[15px]/snug md:text-lg/snug">
-            These are my own projects. I have no exact months for them, so they
-            lie here at the foot and not in a layer.
+            I made these beside the jobs, so they sit outside the time scale.
           </p>
           <button
             type="button"
