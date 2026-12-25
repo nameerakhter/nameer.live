@@ -27,7 +27,10 @@ export function WorkHeader({ sound }: WorkHeaderProps) {
           aria-label="Main"
           className="flex items-center gap-4 text-[15px] font-semibold whitespace-nowrap md:gap-6 md:text-base"
         >
-          <Link to="/" className="underline-offset-4 hover:underline">
+          <Link
+            to="/"
+            className="inline-flex min-h-11 items-center underline-offset-4 hover:underline"
+          >
             Back to the story
           </Link>
           <SoundButton sound={sound} />
