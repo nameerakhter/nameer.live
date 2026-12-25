@@ -75,8 +75,8 @@ Both fonts use the SIL Open Font License and ship with the site through Fontsour
 - Wide screens: the panel takes 47% of the width and swaps sides. Phones: it rises to 62% of the height.
 - Scenes change through a slanted comic-panel cut with a cream gutter.
 - The header shows the logo on the left. It links to the cover.
-- The header always offers All work, Experience, Contact and the sound button. All work lists the eight projects at once.
-- Ways to `/work`: "Work page" in the header from 768px, a line at the top of All work, "More on this project" at the end of each panel, and "See every job up close" beside "How I got here". A phone header has no room for a fourth word.
+- The header offers Work, Chapters, Experience, Contact and the sound button. Work opens `/work`. Chapters lists the eight projects of the story at once.
+- Ways to `/work`: "Work" in the header, a line at the top of Chapters, "More on this project" at the end of each panel, and "See every job up close" beside "How I got here". Below 384px the header has no room for Work, so Chapters is the way in there.
 
 ## Demos
 

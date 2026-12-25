@@ -37,14 +37,20 @@ export function StoryHeader({ sound }: StoryHeaderProps) {
       <Caption className="relative py-0! pr-0.5! pl-3! md:pr-2! md:pl-4!">
         <nav
           aria-label="Main"
-          className="flex items-center gap-3 text-[15px] font-semibold whitespace-nowrap max-[23.5rem]:text-sm max-[21rem]:gap-2 max-[21rem]:text-[13px] md:gap-6 md:text-base"
+          className="flex items-center gap-3 text-[15px] font-semibold whitespace-nowrap max-[26rem]:gap-2 max-[26rem]:text-[13px] max-[23.99rem]:gap-3 max-[23.99rem]:text-sm max-[21rem]:gap-2 max-[21rem]:text-[13px] md:gap-6 md:text-base"
         >
+          <Link
+            to="/work"
+            className="underline-offset-4 hover:underline max-[23.99rem]:hidden"
+          >
+            Work
+          </Link>
           <button
             type="button"
             className="underline-offset-4 hover:underline"
             onClick={openIndex}
           >
-            All work
+            Chapters
           </button>
           <a href="#experience" className="underline-offset-4 hover:underline">
             Experience
@@ -52,12 +58,6 @@ export function StoryHeader({ sound }: StoryHeaderProps) {
           <a href="#contact" className="underline-offset-4 hover:underline">
             Contact
           </a>
-          <Link
-            to="/work"
-            className="underline-offset-4 hover:underline max-md:hidden"
-          >
-            Work page
-          </Link>
           <SoundButton sound={sound} />
         </nav>
       </Caption>
