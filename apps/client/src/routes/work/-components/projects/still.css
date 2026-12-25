@@ -1,0 +1,84 @@
+.bench[data-mode='still'] .page {
+  height: auto;
+  background: var(--paper);
+}
+
+.bench[data-mode='still'] .plate-frame {
+  position: static;
+  display: grid;
+  height: auto;
+  min-height: 100svh;
+  gap: 1.25rem;
+  padding: 5rem 1rem 2rem;
+}
+
+.bench[data-mode='still'] .plate-frame::before {
+  display: none;
+}
+
+.bench[data-mode='still'] .plate-title {
+  border: 0;
+  padding: 0;
+}
+
+.bench[data-mode='still'] .plate-text {
+  display: grid;
+  gap: 1rem;
+}
+
+.bench[data-mode='still']
+  .plate-frame
+  :is(
+    .plate-text,
+    .plate-title,
+    .plate-summary,
+    .plate-actions,
+    .plate-stage,
+    .notes
+  ) {
+  position: static;
+  width: auto;
+  height: auto;
+  opacity: 1;
+}
+
+.bench[data-mode='still'] .notes {
+  display: grid;
+  gap: 1.1rem;
+}
+
+.bench[data-mode='still'] .note {
+  position: static;
+  opacity: 1;
+  transform: none;
+  visibility: visible;
+}
+
+.bench[data-mode='still'] .note-text {
+  display: block;
+}
+
+.bench[data-mode='still'] .note-line {
+  display: none;
+}
+
+.bench[data-mode='still'] .note-name {
+  pointer-events: none;
+}
+
+@media (min-width: 1000px) and (min-aspect-ratio: 1/1) {
+  .bench[data-mode='still'] .plate-frame {
+    grid-template: 1fr / 25vw 1fr 22vw;
+    align-items: center;
+    column-gap: 2.5rem;
+    padding: 5rem 3rem 3rem;
+  }
+
+  .bench[data-mode='still'] .plate-stage {
+    grid-area: 1 / 2;
+  }
+
+  .bench[data-mode='still'] .notes {
+    grid-area: 1 / 3;
+  }
+}
