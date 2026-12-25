@@ -1,10 +1,6 @@
 import { HeadContent, Outlet, createRootRoute } from '@tanstack/react-router'
 
-const DESCRIPTION =
-  'Nameer Akhter is Lead Product Engineer at Taxida. An illustrated walk through eight projects: taxi booking alerts, government services, chat assistants, the 2027 Kumbh, a stray animal app and published research.'
-
 export const Route = createRootRoute({
-  head: () => ({ meta: [{ name: 'description', content: DESCRIPTION }] }),
   component: Root,
   errorComponent: RootError,
 })
