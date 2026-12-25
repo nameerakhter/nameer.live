@@ -93,10 +93,8 @@ export function startFlight(
     stage('open')
     const finished = player
     window.setTimeout(() => {
-      if (closing && player === finished) return
-      finished?.dispose()
       if (player !== finished) return
-      player = undefined
+      drop()
       holder.replaceChildren()
     }, COLOUR_ARRIVES)
   }
@@ -123,7 +121,7 @@ export function startFlight(
     if (dialog.dataset.stage === 'open') {
       if (item && !inSight(item))
         item.scrollIntoView({ block: 'center', behavior: 'instant' })
-      player?.dispose()
+      drop()
       player = await prepare().catch(() => undefined)
       if (!player) {
         post.cue(paperSound(mail), { rate: 0.9 })
@@ -151,8 +149,13 @@ export function startFlight(
 
   function dispose() {
     gone = true
-    player?.dispose()
+    drop()
     holder.replaceChildren()
+  }
+
+  function drop() {
+    player?.dispose()
+    player = undefined
   }
 
   return { open, show, close, dispose, skip }
