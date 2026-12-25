@@ -1,12 +1,9 @@
 import { createFileRoute, useRouter } from '@tanstack/react-router'
 
-import { useSound } from '../-components/use-sound'
-
 import { ClimbSection } from './-components/career/climb-section'
 import { climb } from './-components/career/sound/climb'
 import { Crossing } from './-components/crossing/crossing'
 import { ProjectsSection } from './-components/projects/projects-section'
-import { WorkHeader } from './-components/work-header'
 
 import './-components/work.css'
 
@@ -33,7 +30,6 @@ function WorkPage() {
   const { project, find } = Route.useSearch()
   const navigate = Route.useNavigate()
   const { history } = useRouter()
-  const sound = useSound()
 
   function close() {
     if (history.location.state.fromPage) return stepBack()
@@ -42,7 +38,6 @@ function WorkPage() {
 
   return (
     <div className="work-page font-body text-ink antialiased">
-      <WorkHeader sound={sound} />
       <main>
         <ProjectsSection
           openId={project}

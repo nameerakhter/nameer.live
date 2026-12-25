@@ -3,14 +3,12 @@ import { ChapterStill } from './chapter-still'
 import { CASE_STUDIES } from './portfolio-data'
 import { SoundInvitation } from './sound-button'
 import { projectAnchor } from './story-data'
-import type { SoundControl } from './use-sound'
 
 type CoverSectionProps = {
   still: boolean
-  sound: SoundControl
 }
 
-export function CoverSection({ still, sound }: CoverSectionProps) {
+export function CoverSection({ still }: CoverSectionProps) {
   return (
     <section id="top" data-shot="cover" className="relative h-[190svh]">
       <div className="sticky top-0 h-svh overflow-hidden">
@@ -27,7 +25,7 @@ export function CoverSection({ still, sound }: CoverSectionProps) {
             eight things I have built.
           </p>
           <div className="mt-3 flex flex-wrap items-center gap-x-6 gap-y-2.5">
-            <SoundInvitation sound={sound} />
+            <SoundInvitation />
             <a
               href={`#${projectAnchor(CASE_STUDIES[0].id)}`}
               className="ink-link font-semibold"
