@@ -12,8 +12,9 @@ const DETOURS: readonly (readonly [Month, Month])[] = [
 export function createMountain(width: number, rem: number, now: number) {
   const phone = width < 768
   const month = Math.round(rem * (width < 360 ? 7 : phone ? 6 : 5.25))
+  const compact = width < 1024
   const height = (now - START) * month
-  const ruler = phone ? Math.min(46, width * 0.125) : 104
+  const ruler = phone ? Math.min(52, Math.max(46, width * 0.14)) : 104
   const cut = phone ? width * 0.31 : Math.min(620, Math.max(250, width * 0.345))
   const face = cut - ruler
   const wide = width * (phone ? 0.68 : 0.7)
@@ -82,6 +83,7 @@ export function createMountain(width: number, rem: number, now: number) {
   return {
     width,
     phone,
+    compact,
     now,
     month,
     height,

@@ -71,15 +71,17 @@ export const Ruler = memo(function Ruler({ mountain, posts }: RulerProps) {
                   fill={INK}
                 />
               ))}
-            <text
-              x={phone ? 9 : 34}
-              y={middle + 4}
-              fontSize={phone ? 12 : 14}
-              fontWeight={500}
-              fill={INK}
-            >
-              {monthName(moment)}
-            </text>
+            {(!phone || moment % 3 === 0) && (
+              <text
+                x={phone ? 9 : 34}
+                y={middle + 4}
+                fontSize={phone ? 13 : 14}
+                fontWeight={500}
+                fill={INK}
+              >
+                {monthName(moment)}
+              </text>
+            )}
           </g>
         )
       })}

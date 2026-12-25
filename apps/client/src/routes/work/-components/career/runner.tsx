@@ -14,7 +14,7 @@ const FRAMES = 12
 const REST = 160
 
 export function Runner({ mountain }: RunnerProps) {
-  const { phone, height, detour, at, now } = mountain
+  const { phone, compact, height, detour, at, now } = mountain
   const tall = phone ? 82 : 148
   const pace = tall * 0.13
 
@@ -50,7 +50,8 @@ export function Runner({ mountain }: RunnerProps) {
         const x = detour(depth)
         const down = last >= 0 && depth < last ? -1 : 1
         const heading = (detour(depth + 4) - detour(depth - 4)) * down
-        if (last >= 0 && Math.abs(heading) > 0.8) facing = Math.sign(heading)
+        if (!compact && last >= 0 && Math.abs(heading) > 0.8)
+          facing = Math.sign(heading)
         const walked = reach[Math.min(reach.length - 1, Math.round(depth / 6))]
         const frame = Math.floor(walked / pace)
         figure.style.transform = `translateX(${x.toFixed(1)}px) scaleX(${facing})`
@@ -80,7 +81,7 @@ export function Runner({ mountain }: RunnerProps) {
         window.clearTimeout(rest)
       }
     },
-    [at, detour, height, now, pace],
+    [at, compact, detour, height, now, pace],
   )
 
   return (
