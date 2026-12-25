@@ -1,0 +1,413 @@
+.m-swing {
+  animation: m-swing 1.6s steps(1) infinite;
+}
+.m-blink {
+  animation: m-blink 1.6s steps(1) infinite;
+}
+.m-light {
+  animation: m-light 3.2s steps(1) infinite both;
+}
+.m-drop {
+  animation: m-drop 2.4s steps(14) infinite;
+}
+.m-print {
+  animation: m-print 4s steps(16) infinite;
+}
+.m-spin {
+  animation: m-spin 9s steps(108) infinite;
+}
+.m-back {
+  animation-direction: reverse;
+}
+.m-hour {
+  animation: m-spin 54s steps(216) infinite;
+}
+.m-slew {
+  animation: m-slew 6s steps(18) infinite alternate;
+}
+.m-carry {
+  animation: m-carry 6s steps(36) infinite alternate;
+}
+.m-door {
+  animation: m-door 5s infinite;
+}
+.m-sway {
+  animation: m-tilt 2.4s steps(5) infinite alternate;
+  --tilt: 1.6deg;
+}
+.m-nod {
+  animation: m-nod 3.6s infinite;
+}
+.m-leaf {
+  animation: m-leaf 3.6s infinite;
+}
+.m-stamp {
+  animation: m-stamp 1.6s infinite;
+}
+.m-belt {
+  animation: m-belt 1.6s infinite;
+}
+.m-drawer {
+  animation: m-drawer 4.8s infinite;
+}
+.m-bar {
+  animation: m-bar 2.8s steps(8) infinite alternate;
+}
+.m-flame {
+  animation: m-flame 0.5s steps(3) infinite alternate;
+}
+.m-hammer {
+  animation: m-hammer 1.6s infinite;
+}
+.m-rise {
+  animation: m-rise 3.2s steps(20) infinite both;
+}
+.m-flow {
+  animation: m-flow 2.8s steps(10) infinite alternate;
+}
+.m-pilgrims {
+  animation: m-pilgrims 0.8s steps(2) infinite alternate;
+}
+.m-flag {
+  animation: m-flag 0.7s steps(4) infinite alternate;
+}
+.m-wave {
+  animation: m-wave 3s steps(36) infinite;
+}
+.m-bubble {
+  animation: m-bubble 2.1s steps(12) infinite;
+}
+.m-slide {
+  animation: m-slide 3s steps(16) infinite alternate;
+}
+.m-stretch {
+  animation: m-stretch 5s infinite;
+}
+.m-fit {
+  animation: m-fit 5s infinite;
+}
+.m-turn {
+  animation: m-turn 5s infinite;
+}
+.m-rain {
+  animation: m-rain 0.5s steps(5) infinite;
+}
+.m-tail {
+  animation: m-tilt 0.5s steps(4) infinite alternate;
+  --tilt: 16deg;
+}
+
+@keyframes m-swing {
+  0%,
+  50% {
+    transform: rotate(0);
+  }
+  8%,
+  42% {
+    transform: rotate(9deg);
+  }
+  17%,
+  33% {
+    transform: rotate(15deg);
+  }
+  25% {
+    transform: rotate(17deg);
+  }
+  58%,
+  92% {
+    transform: rotate(-9deg);
+  }
+  67%,
+  83% {
+    transform: rotate(-15deg);
+  }
+  75% {
+    transform: rotate(-17deg);
+  }
+}
+@keyframes m-blink {
+  0%,
+  20%,
+  55% {
+    opacity: 1;
+  }
+  45%,
+  90% {
+    opacity: 0;
+  }
+}
+@keyframes m-light {
+  0% {
+    opacity: 0;
+  }
+  8%,
+  72% {
+    opacity: 1;
+  }
+  78%,
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes m-drop {
+  0% {
+    transform: translateY(-26px);
+  }
+  60%,
+  100% {
+    transform: translateY(34px);
+  }
+}
+@keyframes m-print {
+  0% {
+    transform: translateX(-74px);
+  }
+  55%,
+  92% {
+    transform: none;
+  }
+  100% {
+    transform: translate(10px, 14px);
+  }
+}
+@keyframes m-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@keyframes m-slew {
+  from {
+    transform: rotate(-0.8deg);
+  }
+  to {
+    transform: rotate(0.8deg);
+  }
+}
+@keyframes m-carry {
+  0%,
+  10% {
+    transform: translate(-58px, 0);
+  }
+  35%,
+  60% {
+    transform: translate(40px, -22px);
+  }
+  90%,
+  100% {
+    transform: translate(200px, -26px);
+  }
+}
+@keyframes m-door {
+  0%,
+  30%,
+  90%,
+  100% {
+    transform: none;
+    animation-timing-function: steps(4);
+  }
+  40%,
+  80% {
+    transform: skewY(-7deg) scaleX(0.18);
+    animation-timing-function: steps(4);
+  }
+}
+@keyframes m-tilt {
+  from {
+    transform: rotate(calc(var(--tilt) * -1));
+  }
+  to {
+    transform: rotate(var(--tilt));
+  }
+}
+@keyframes m-nod {
+  0%,
+  45%,
+  100% {
+    transform: none;
+    animation-timing-function: steps(4);
+  }
+  12%,
+  32% {
+    transform: rotate(16deg);
+    animation-timing-function: steps(4);
+  }
+}
+@keyframes m-leaf {
+  0%,
+  48% {
+    transform: none;
+    animation-timing-function: steps(7);
+  }
+  72%,
+  100% {
+    transform: scaleX(-1);
+  }
+}
+@keyframes m-stamp {
+  0%,
+  100% {
+    transform: none;
+    animation-timing-function: steps(3);
+  }
+  22%,
+  36% {
+    transform: translateY(26px);
+    animation-timing-function: steps(5);
+  }
+  60% {
+    transform: none;
+  }
+}
+@keyframes m-belt {
+  0%,
+  45% {
+    transform: none;
+    animation-timing-function: steps(7);
+  }
+  100% {
+    transform: translateX(52px);
+  }
+}
+@keyframes m-drawer {
+  0%,
+  8%,
+  42%,
+  100% {
+    transform: none;
+    animation-timing-function: steps(4);
+  }
+  16%,
+  34% {
+    transform: translateX(16px);
+    animation-timing-function: steps(4);
+  }
+}
+@keyframes m-bar {
+  from {
+    transform: scaleY(0.62);
+  }
+}
+@keyframes m-flame {
+  to {
+    transform: scale(0.94, 1.14);
+  }
+}
+@keyframes m-hammer {
+  0%,
+  100% {
+    transform: rotate(26deg);
+    animation-timing-function: steps(3);
+  }
+  22%,
+  30% {
+    transform: none;
+    animation-timing-function: steps(6);
+  }
+}
+@keyframes m-rise {
+  0% {
+    opacity: 0;
+    transform: translate(-40px, 16px) scale(0.4);
+  }
+  12% {
+    opacity: 1;
+  }
+  80% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(6px, -132px);
+  }
+}
+@keyframes m-flow {
+  to {
+    transform: translateX(-26px);
+  }
+}
+@keyframes m-pilgrims {
+  to {
+    transform: translate(-1px, -3px);
+  }
+}
+@keyframes m-flag {
+  from {
+    transform: skewY(-7deg);
+  }
+  to {
+    transform: skewY(8deg) scaleX(0.9);
+  }
+}
+@keyframes m-wave {
+  to {
+    transform: translateX(-192px);
+  }
+}
+@keyframes m-bubble {
+  to {
+    transform: translate(4px, -52px) scale(0.5);
+  }
+}
+@keyframes m-slide {
+  to {
+    transform: translateX(32px);
+  }
+}
+@keyframes m-stretch {
+  0%,
+  25%,
+  100% {
+    transform: none;
+    animation-timing-function: steps(8);
+  }
+  45%,
+  80% {
+    transform: scaleX(0.46);
+    animation-timing-function: steps(8);
+  }
+}
+@keyframes m-fit {
+  0%,
+  100% {
+    transform: rotate(-22deg) translateY(-14px);
+    animation-timing-function: steps(9);
+  }
+  30% {
+    transform: rotate(12deg) translateY(8px);
+    animation-timing-function: steps(6);
+  }
+  50% {
+    transform: rotate(-5deg);
+    animation-timing-function: steps(4);
+  }
+  62%,
+  90% {
+    transform: none;
+    animation-timing-function: steps(5);
+  }
+}
+@keyframes m-turn {
+  0%,
+  100% {
+    transform: rotate(-120deg);
+    animation-timing-function: steps(9);
+  }
+  30% {
+    transform: rotate(60deg);
+    animation-timing-function: steps(6);
+  }
+  50% {
+    transform: rotate(-20deg);
+    animation-timing-function: steps(4);
+  }
+  62%,
+  90% {
+    transform: none;
+    animation-timing-function: steps(5);
+  }
+}
+@keyframes m-rain {
+  to {
+    transform: translate(-9px, 28px);
+  }
+}

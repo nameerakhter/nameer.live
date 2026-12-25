@@ -199,6 +199,49 @@ Files are mono MP3 in `apps/client/public/story/sound/`. All recordings are CC0,
 
 `tick`, `breath` and the cricket chirps were made for this site. Nobody else's music is used.
 
+## The climb
+
+`/work` shows the career as one mountain, cut open. Code lives in `apps/client/src/routes/work/-components/career/`.
+
+1. Height is time. `time.ts` turns a month into a number and `mountain.ts` turns that number into a height. Never place a dated thing by hand.
+2. The top is today, read from the clock. The page grows a little every day.
+3. Everything above today is blank paper. Current work stands on the ridge. Older work sits in hollows in the rock.
+4. The internships are pockets inside the degree layer, because they happened during it.
+5. A project without an exact date must not sit next to a date. Prodios Labs says this in words. Personal projects lie below the foot.
+6. `ink.ts` draws every line in code. `drawn.tsx` gives `Shape`, `Line` and `Shade`. Machines are drawn on a 400 by 240 sheet with the floor at 214.
+7. `public/climb/runner.webp` holds 17 frames of the real story figures: 12 running, 4 standing, then the dog. They were rendered from `story/figures.ts` with a clear background.
+
+To add a job, add it to `career-data.ts`. To add a machine, add a find there and a drawing in `machines/`.
+
+### Sound of the climb
+
+Code: `career/sound/` in the work section. Files: `public/work/climb/sound/`.
+
+- **Height** comes from the runner. Ridge: thin wind and flags. Prodios Labs: lower wind and a far herd. Internships: forest and a stream. First years: garden birds, then a far town. `sound/height.ts` blends them.
+- **Opening a find** slides the stone and moves the listener into a dry cave room. Taxida tents open with cloth, and the ridge stays outside, softer.
+- **Machines** each have one working sound. `sound/works.ts` lists it, and `sound/machine-sound.ts` reads the CSS animation clock of the drawing, so a hammer sounds when the hammer lands. After 10 seconds a machine slowly gets quieter.
+- **Pages**: Previous and Next turn a page. Closing slides the stone back.
+- With reduced motion the machines are still, so they are silent. The room and the stone remain.
+
+| File         | Source on archive.org                                 | Recording                                   | Author                                     | Licence            |
+| ------------ | ----------------------------------------------------- | ------------------------------------------- | ------------------------------------------ | ------------------ |
+| flags        | https://archive.org/details/Red_Library_Foley_Props_5 | R27-32 Heavy Cloth Fluttering or Torch      | USC Cinema and Sunset Editorial Collection | CC0 1.0            |
+| stream       | https://archive.org/details/SSE_Library_WATER         | Gentle river or stream flowing              | USC Cinema and Sunset Editorial Collection | CC0 1.0            |
+| garden       | https://archive.org/details/aporee_58685_67336        | Punakha, Bhutan, ambient                    | mrpantherchanglu1995                       | Public domain mark |
+| herd         | https://archive.org/details/aporee_73060_85291        | Chaudes-Aigues, cowbells and grasshoppers   | Toto Godefroy                              | Public domain mark |
+| stone, shut  | https://archive.org/details/Red_Library_Foley_Props_5 | R30-08 Big Wooden Scrape and Quick Movement | USC Cinema and Sunset Editorial Collection | CC0 1.0            |
+| stone, shut  | https://archive.org/details/SSE_Library_ROCKS         | Heavy stone falling onto stone              | USC Cinema and Sunset Editorial Collection | CC0 1.0            |
+| fire         | https://archive.org/details/Red_Library_Fire          | R09-68 Slightly Muffled Fire                | USC Cinema and Sunset Editorial Collection | CC0 1.0            |
+| hammer       | https://archive.org/details/SSE_Library_METAL         | Blacksmith hitting anvil with hammer        | USC Cinema and Sunset Editorial Collection | CC0 1.0            |
+| press        | https://archive.org/details/SSE_Library_TOOLS         | Striking chisel with wooden hammer          | USC Cinema and Sunset Editorial Collection | CC0 1.0            |
+| press, latch | https://archive.org/details/SSE_Library_DOORS         | Short door latch                            | USC Cinema and Sunset Editorial Collection | CC0 1.0            |
+| rope         | https://archive.org/details/Red_Library_Foley_Props_1 | R12-62 Bridle and Leather Foley             | USC Cinema and Sunset Editorial Collection | CC0 1.0            |
+| drawer       | https://archive.org/details/Red_Library_Foley_Props_2 | R21-44 Bureau Drawer                        | USC Cinema and Sunset Editorial Collection | CC0 1.0            |
+| coin         | https://archive.org/details/Red_Library_Foley_Props_1 | R15-81 Metal Clanking Coins                 | USC Cinema and Sunset Editorial Collection | CC0 1.0            |
+| cloth        | https://archive.org/details/Red_Library_Foley_Props_3 | R24-18 Tent or Tarp Whoosh                  | USC Cinema and Sunset Editorial Collection | CC0 1.0            |
+
+Checked on 25 December 2026. `bell`, `bubbles` and `cave` were made for this site.
+
 ## How the drawing works
 
 Code lives in `apps/client/src/routes/-components/story/`.
