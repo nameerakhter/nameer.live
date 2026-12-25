@@ -1,10 +1,14 @@
 import { Link } from '@tanstack/react-router'
+import { useCallback } from 'react'
 
 import { projectAnchor } from '../../../-components/story-data'
 
-import { type Find, linksOf, postById } from './career-data'
+import { type Find, findById, linksOf, postById } from './career-data'
 import { Hollow } from './hollow'
 import { Machine } from './machines/machine'
+import { climb } from './sound/climb'
+import { enter } from './sound/height'
+import { playMachine } from './sound/machine-sound'
 import { period } from './time'
 
 type FindDialogProps = {
@@ -18,6 +22,19 @@ const BOILS = [0, 1, 2]
 export function FindDialog({ find, onClose, onStep }: FindDialogProps) {
   const post = postById(find.post)
   const links = linksOf(find)
+
+  const listen = useCallback(
+    (machine: HTMLElement | null) => {
+      if (!machine) return
+      enter(find.id)
+      const stop = playMachine(find.id, machine)
+      return () => {
+        stop()
+        enter(undefined)
+      }
+    },
+    [find.id],
+  )
 
   function onKeyDown(event: React.KeyboardEvent) {
     if (event.key === 'ArrowRight') onStep(1)
@@ -40,7 +57,7 @@ export function FindDialog({ find, onClose, onStep }: FindDialogProps) {
     >
       <div className="climb-sheet-paper">
         <div className="climb-sheet-body">
-          <div className="climb-boil">
+          <div ref={listen} className="climb-boil">
             <Hollow wall={find.wall} seed={find.id.length + find.title.length}>
               {BOILS.map((boil) => (
                 <g key={boil}>
@@ -125,9 +142,12 @@ export function FindDialog({ find, onClose, onStep }: FindDialogProps) {
 }
 
 function show(dialog: HTMLDialogElement | null) {
+  const rock = findById(dialog?.dataset.find)?.post !== 'taxida'
+  climb.cue(rock ? 'stone' : 'cloth')
   dialog?.showModal()
   dialog?.querySelector<HTMLElement>('h2')?.focus()
   return () => {
+    climb.cue(rock ? 'shut' : 'cloth')
     dialog?.close()
     document.getElementById(`climb-${dialog?.dataset.find}`)?.focus()
   }
