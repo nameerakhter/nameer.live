@@ -23,6 +23,7 @@ const FULL_SPEED = 150
 const CROWDED = 0.19
 const WHISTLE = 0.5
 const AGAIN = 25
+const IRON_AGAIN = 1.5
 const BREATH = 5.6
 const REACH = 7
 
@@ -105,9 +106,9 @@ export class RideSound {
     })
   }
 
-  private fresh(name: string) {
+  private fresh(name: string, again = AGAIN) {
     const last = this.heard.get(name) ?? -Infinity
-    if (this.clock - last < AGAIN) return false
+    if (this.clock - last < again) return false
     this.heard.set(name, this.clock)
     return true
   }
@@ -134,8 +135,10 @@ export class RideSound {
   }
 
   private iron(before: number, train: number) {
-    if (crosses(POINTS, before, train)) railway.cue('points', { pan: 0.2 })
+    if (crosses(POINTS, before, train) && this.fresh('points', IRON_AGAIN))
+      railway.cue('points', { pan: 0.2 })
     if (!crosses(COUPLINGS, before, train)) return
+    if (!this.fresh('couple', IRON_AGAIN)) return
     const level = train > before ? 1 : 0.6
     railway.cue('couple', { level, pan: -0.3 })
     railway.cue('couple', { level: level * 0.45, pan: -0.45, delay: 0.24 })
