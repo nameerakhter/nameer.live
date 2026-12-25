@@ -138,6 +138,21 @@ Files are mono MP3 in `apps/client/public/story/sound/`. All recordings are CC0,
 
 `tick`, `breath` and the cricket chirps were made for this site. Nobody else's music is used.
 
+## The climb
+
+`/work` shows the career as one mountain, cut open. Code lives in `apps/client/src/routes/work/-components/career/`.
+
+1. Height is time. `time.ts` turns a month into a number and `mountain.ts` turns that number into a height. Never place a dated thing by hand.
+2. The top is today, read from the clock. The page grows a little every day.
+3. Everything above today is blank paper. Current work stands on the ridge. Older work sits in hollows in the rock.
+4. The internships are pockets inside the degree layer, because they happened during it.
+5. A project without an exact date must not sit next to a date. Prodios Labs says this in words. Personal projects lie below the foot.
+6. `ink.ts` draws every line in code. `drawn.tsx` gives `Shape`, `Line` and `Shade`. Machines are drawn on a 400 by 240 sheet with the floor at 214.
+7. `public/climb/runner.webp` holds 17 frames of the real story figures: 12 running, 4 standing, then the dog. They were rendered from `story/figures.ts` with a clear background.
+8. Sound uses three existing places: `cover` at the top, `doors` at Prodios Labs and `road` in the degree layer.
+
+To add a job, add it to `career-data.ts`. To add a machine, add a find there and a drawing in `machines/`.
+
 ## How the drawing works
 
 Code lives in `apps/client/src/routes/-components/story/`.
