@@ -1,6 +1,6 @@
 import type { Cue } from './cues'
 
-type Sample = {
+export type Sample = {
   files: readonly string[]
   rates: readonly number[]
   level: number
@@ -119,7 +119,8 @@ export class SampleShelf {
   }
 
   private async fetch(name: string): Promise<Sound> {
-    const response = await fetch(`/story/sound/${name}.mp3`)
+    const path = name.startsWith('/') ? name : `/story/sound/${name}`
+    const response = await fetch(`${path}.mp3`)
     if (!response.ok) throw new Error(`No sound file: ${name}`)
     const data = await response.arrayBuffer()
     const buffer = await this.context.decodeAudioData(data)

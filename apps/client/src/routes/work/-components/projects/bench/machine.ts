@@ -9,6 +9,7 @@ import {
 import { block, matrix } from '../../../../-components/story/kit'
 import { clamp, lerp, smooth } from '../../../../-components/story/math'
 import type { Look, Moment, Shot } from '../../../../-components/story/types'
+import { bench } from '../sound/world'
 
 import { COLOR, type Floor, colour, letter, paint } from './parts'
 import { printedSheet } from './sheet'
@@ -22,6 +23,7 @@ const FRONT = 1.75
 const SIDE = 4.1
 const FOV = 22
 const RUNNER = 1.05
+const VOICES = [8, 7, 5, 4, 3, 2, 0]
 
 export type MachineOptions = {
   paper: string
@@ -154,7 +156,10 @@ export function buildMachine(options: MachineOptions): Machine {
     if (falling) runner.treadmill(x, y, FRONT, heading, m, 0.9)
     else runner.place(x, y, FRONT, heading, m)
     if (!falling && floor !== landed) {
-      if (floor > landed) cue('knock')
+      if (floor > landed) {
+        bench.cue('land')
+        bench.note(VOICES[floor % VOICES.length], 0.8)
+      }
       landed = floor
     }
     const rise = smooth(0, 1, frame.step - last)

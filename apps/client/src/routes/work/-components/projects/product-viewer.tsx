@@ -41,6 +41,7 @@ export function ProductViewer({ product, onClose }: ProductViewerProps) {
     cue('page')
     return () => {
       element?.close()
+      cue('page')
       const button =
         opener instanceof HTMLButtonElement
           ? opener

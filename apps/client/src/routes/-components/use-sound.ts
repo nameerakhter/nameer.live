@@ -48,11 +48,17 @@ export function useSound(): SoundControl {
       abort.abort()
       const { target } = event
       if (target instanceof Element && target.closest('[data-sound]')) return
-      turnOn()
+      if (context.current) void context.current.resume()
+      else turnOn()
     }
     if (recall() === 'on') {
       window.addEventListener('pointerup', wake, { signal })
       window.addEventListener('keydown', wake, { signal })
+      if (
+        'userActivation' in navigator &&
+        navigator.userActivation.hasBeenActive
+      )
+        turnOn()
     }
     return () => {
       abort.abort()

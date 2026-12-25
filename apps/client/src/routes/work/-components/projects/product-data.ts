@@ -1,5 +1,4 @@
 import { CASE_STUDIES } from '../../../-components/portfolio-data'
-import type { ShotName } from '../../../-components/story/player'
 
 export type Share = 'built' | 'prepared' | 'other'
 
@@ -24,7 +23,6 @@ export type Product = {
   result?: { figure: string; text: string }
   line: string
   paper: string
-  place: ShotName
   reply?: string
   whole?: string
   layers: readonly Layer[]
@@ -53,7 +51,6 @@ const EXTRAS: readonly Extra[] = [
     },
     line: 'Booking alerts in about 3 seconds, down from 5 minutes.',
     paper: '#b9ead2',
-    place: 'taxi',
     live: { label: 'Taxida', href: 'https://taxida.in/' },
     layers: [
       {
@@ -103,7 +100,6 @@ const EXTRAS: readonly Extra[] = [
     },
     line: 'Services behind a state portal used by over 1 crore people.',
     paper: '#ffe9b8',
-    place: 'doors',
     layers: [
       {
         name: 'The citizen portal',
@@ -156,7 +152,6 @@ const EXTRAS: readonly Extra[] = [
     whole: 'I worked on this product',
     line: 'Turns any website into a support chat.',
     paper: '#ffc4c6',
-    place: 'tree',
     reply: 'The reply goes back up to the visitor.',
     live: { label: 'Chat Forge', href: 'https://chatforge.prodioslabs.in/' },
     layers: [
@@ -205,7 +200,6 @@ const EXTRAS: readonly Extra[] = [
     },
     line: 'Looks things up before it replies. Queries resolved 30 to 40% faster.',
     paper: '#ffe39a',
-    place: 'giant',
     reply: 'The answer goes back up to the chat window.',
     live: { label: 'PGETA', href: 'https://www.pgeta.in/' },
     layers: [
@@ -249,7 +243,6 @@ const EXTRAS: readonly Extra[] = [
     whole: 'I worked on this product',
     line: 'Website and staff tools for the 2027 Kumbh in Haridwar.',
     paper: '#ffd2b8',
-    place: 'river',
     reply: 'The place goes back up to the map.',
     live: {
       label: 'Kumbh 2027',
@@ -301,7 +294,6 @@ const EXTRAS: readonly Extra[] = [
     },
     line: 'More than 50,000 training hours, checked automatically.',
     paper: '#b9dcf8',
-    place: 'sundial',
     layers: [
       {
         name: 'Sign in',
@@ -343,7 +335,6 @@ const EXTRAS: readonly Extra[] = [
     id: 'stray-reporter',
     line: 'One photo calls a rescue team to a stray animal.',
     paper: '#ffd94d',
-    place: 'rain',
     reply: 'The news goes back up to the phone.',
     links: [],
     layers: [
@@ -409,7 +400,6 @@ const EXTRAS: readonly Extra[] = [
     },
     line: 'Finds a cracked bearing by its vibration. IEEE paper, 2025.',
     paper: '#ffbfa3',
-    place: 'mill',
     reply: 'The name of the fault goes back up.',
     layers: [
       {
@@ -469,7 +459,6 @@ const EXPLAINER: Product = {
   },
   line: 'Teaches machine learning with models you can drag.',
   paper: '#b9ead2',
-  place: 'road',
   reply: 'The new line goes back up to the page.',
   live: { label: 'ML Explainer', href: 'https://ml-explainer.nameer.live/' },
   layers: [
