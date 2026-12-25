@@ -11,6 +11,7 @@ export type Look = {
   fog: readonly [number, number, number]
   light: readonly [number, number, number]
   rain?: number
+  line?: number
 }
 
 export type Moment = {

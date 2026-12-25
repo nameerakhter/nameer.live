@@ -92,6 +92,7 @@ export class Stage {
   width = 1
   height = 1
   ratio = 1
+  private line = 2
 
   constructor(canvas: HTMLCanvasElement) {
     THREE.ColorManagement.enabled = false
@@ -174,7 +175,7 @@ export class Stage {
     this.ink.uniforms.uAspect.value = width / height
     const line =
       Math.max(1.5, Math.min(2.5, Math.min(width, height * 1.4) / 620)) * ratio
-    this.ink.uniforms.uWidth.value = line
+    this.line = line
     shared.uPixel.value = ratio * 1.05
   }
 
@@ -216,6 +217,7 @@ export class Stage {
     u.uSunPos.value.set(...look.sun)
     u.uHorizon.value = look.horizon
     u.uRain.value = look.rain ?? 0
+    u.uWidth.value = this.line * (look.line ?? 1)
     u.uWipeSide.value = side
     if (wipe) {
       const nx = Math.cos(wipe.angle)
