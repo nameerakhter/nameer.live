@@ -38,7 +38,9 @@ export function ProductPlate({ product, onOpen, onLayer }: ProductPlateProps) {
           <div data-summary className="plate-summary *:pointer-events-auto">
             {result && (
               <p className="max-w-[34ch] text-[15px]/snug md:text-lg/snug">
-                <strong className="font-display block text-2xl/tight font-normal md:text-[1.9rem]/tight">
+                <strong
+                  className={`font-display block font-normal ${result.figure.length > 30 ? 'text-xl/tight lg:text-[1.45rem]/tight' : 'text-2xl/tight md:text-[1.9rem]/tight'}`}
+                >
                   {result.figure}
                 </strong>
                 {result.text}

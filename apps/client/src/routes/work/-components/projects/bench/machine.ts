@@ -283,7 +283,7 @@ export function buildMachine(options: MachineOptions): Machine {
 }
 
 function spacing(count: number, last: number) {
-  const total = GAP * (count - 1) + 0.6
+  const total = GAP * (count - 1) * (count > 4 ? 0.88 : 1) + 0.6
   const narrow = (total - WIDE_GAP) / Math.max(1, count - 2)
   return (above: number, step: number) => {
     let at = 0

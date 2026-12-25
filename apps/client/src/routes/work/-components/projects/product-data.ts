@@ -38,9 +38,8 @@ export const SHARES: Record<Share, string> = {
   other: 'Around my work',
 }
 
-type Extra = Omit<Product, 'title' | 'role' | 'summary' | 'links' | 'tags'> & {
-  links?: Product['links']
-}
+type Extra = Omit<Product, 'title' | 'role' | 'summary' | 'links' | 'tags'> &
+  Partial<Pick<Product, 'summary' | 'links' | 'tags'>>
 
 const EXTRAS: readonly Extra[] = [
   {
@@ -394,53 +393,75 @@ const EXTRAS: readonly Extra[] = [
   },
   {
     id: 'research',
+    summary:
+      'A site about finding a damaged bearing from its vibration, made from our IEEE paper. Listen to the signal, see its frequencies and run the model in your browser. That model was made again in 2026.',
     result: {
-      figure: '25% better',
-      text: 'performance, after comparing more than 10 models.',
+      figure:
+        'Adding PCA cut the model’s errors by at least half at every motor load.',
+      text: 'Accuracy reached 99.27% in the published tests.',
     },
-    line: 'Finds a cracked bearing by its vibration. IEEE paper, 2025.',
+    line: 'Finds a damaged bearing by its vibration. IEEE paper, 2025.',
     paper: '#ffbfa3',
     reply: 'The name of the fault goes back up.',
+    live: { label: 'Bearing study', href: 'https://vsa.nameer.live/' },
+    links: [
+      { label: 'Bearing study', href: 'https://vsa.nameer.live/' },
+      {
+        label: 'Paper',
+        href: 'https://doi.org/10.1109/iatmsi64286.2025.10985009',
+      },
+      {
+        label: 'Code',
+        href: 'https://github.com/nameerakhter/Vibration_signal_analysis',
+      },
+    ],
+    tags: ['1D CNN', 'PCA', 'SVM', 'TypeScript', 'React', 'Python'],
     layers: [
       {
-        name: 'The signal viewer',
-        text: 'I wrote this small app to look at the recordings one piece at a time.',
+        name: 'The site',
+        text: 'Three pages: the study, a signal explorer and the model. There is no server. Every layer below runs in your browser.',
         share: 'built',
       },
       {
-        name: 'The vibration',
-        text: 'The recordings come from a public data set by Case Western Reserve University. I cut each one into short pieces.',
+        name: 'The recording',
+        text: 'Real recordings from Case Western Reserve University, cut into pieces of 1,024 samples. The site tests only on pieces kept out of training.',
         share: 'prepared',
       },
       {
         name: '1D CNN',
-        text: 'Two rounds of filters, first 32 and then 64, learn which shapes in the signal matter.',
+        text: 'Three rounds of filters, 32, then 64, then 128, find the shapes in the signal. Trained in Python, run in TypeScript.',
         share: 'built',
       },
       {
         name: 'PCA, then SVM',
-        text: 'PCA keeps only the numbers that count. The SVM draws the border between a healthy bearing and each kind of fault.',
+        text: 'PCA turns 1,024 numbers into 50. SVMs draw a border between each pair of conditions. The condition with the most votes wins.',
         share: 'built',
+      },
+      {
+        name: 'The signal explorer',
+        text: 'A separate page, so the runner does not come here. It reads a recording, or your own MATLAB or CSV file, and shows its frequencies. Your file stays on your computer.',
+        share: 'built',
+        aside: true,
       },
     ],
     replay: {
       kind: 'pictures',
       steps: [
         {
-          image: '/work/research/07-segment-plot.webp',
-          text: 'The signal viewer. The tall lines are where the bearing shakes most.',
+          image: '/taken-apart/bearing-study.webp',
+          text: 'The study. The red ring is the damaged part, and the line below is its real recording.',
         },
         {
-          image: '/work/research/08-segment-fft.webp',
-          text: 'The same recording, cut into one short piece.',
+          image: '/taken-apart/bearing-explorer.webp',
+          text: 'The signal explorer. The tall lines repeat where the damage knocks.',
         },
         {
-          image: '/work/research/02-cnn-block-diagram.webp',
-          text: 'The method as printed in the paper.',
+          image: '/taken-apart/bearing-model.webp',
+          text: 'The model page shows what each layer of the network sees.',
         },
         {
-          image: '/work/research/04-results-metrics.webp',
-          text: 'The results, with and without PCA.',
+          image: '/taken-apart/bearing-phone.webp',
+          text: 'The study on a phone.',
         },
       ],
     },
@@ -508,9 +529,9 @@ export const PRODUCTS: readonly Product[] = [
       ...extra,
       title: study.title,
       role: study.role,
-      summary: study.scope,
+      summary: extra.summary ?? study.scope,
       links: extra.links ?? study.links,
-      tags: study.tags,
+      tags: extra.tags ?? study.tags,
     })),
   ),
   EXPLAINER,
