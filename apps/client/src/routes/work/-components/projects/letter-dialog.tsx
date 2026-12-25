@@ -3,6 +3,7 @@ import { useEffect, useRef } from 'react'
 import { LetterSheet } from './letter-sheet'
 import type { Mail } from './mail-parts'
 import { type Flight, startFlight } from './paper/flight'
+import { post } from './sound/world'
 
 import { useMountEffect } from '@/hooks/use-mount-effect'
 
@@ -30,6 +31,7 @@ export function LetterDialog({
     const element = dialog.current
     if (!element) return
     element.showModal()
+    post.blend({ letter: 1 })
     element
       .querySelector<HTMLElement>('[data-sheet]')
       ?.focus({ preventScroll: true })
@@ -39,6 +41,7 @@ export function LetterDialog({
     else current.show()
     return () => {
       current.dispose()
+      post.blend({ office: 1 })
       element.close()
       document
         .querySelector<HTMLElement>(`[data-mail="${mail.id}"] a`)

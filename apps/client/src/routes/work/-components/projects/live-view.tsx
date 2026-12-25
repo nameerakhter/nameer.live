@@ -1,5 +1,7 @@
 import { useState } from 'react'
 
+import { post } from './sound/world'
+
 import { useMountEffect } from '@/hooks/use-mount-effect'
 
 import './live-view.css'
@@ -15,6 +17,15 @@ const SLOW_AFTER = 12_000
 export function LiveView({ title, site, onClose }: LiveViewProps) {
   const [state, setState] = useState<'loading' | 'slow' | 'ready'>('loading')
   const address = new URL(site).host
+
+  useMountEffect(function giveTheSiteTheStage() {
+    post.cue('stamp')
+    post.hush(1)
+    return () => {
+      post.hush(0)
+      post.cue('photo')
+    }
+  })
 
   useMountEffect(function watchForSlowSite() {
     const timer = window.setTimeout(

@@ -126,6 +126,27 @@ A place can have a `scatter` and a second, `rare` one. A sample with the name of
 
 `bed` sets how loud each of the seven reed voices, the strings and the air are, where 1 is the home level. `paper` sets the scroll rustle, where 0 is off.
 
+### Sound of the post office
+
+The world is in `work/-components/projects/sound/`. Files are in `public/work/sound/post/`.
+
+- **Office**: morning birds in a Himalayan village, a slow wooden clock, and a pen now and then.
+- **Letter**: the birds stay, quieter. The clock and the pen stop, so reading is calm.
+- **Paper**: each crease has its own fold sound as it starts to swing, placed left or right where the crease is. Telegram and cards are crisp, inland letter and stamps are thin, parcel and book post are kraft, the map is wide and soft. Folding back plays the creases again, lower.
+- **Parcel**: the string comes off first. **Back on the table**: a soft stamp.
+- **Live site**: everything falls to near silence, and returns on close.
+
+All recordings were checked on their source pages on 25 December 2026.
+
+| File                             | Source                                                | Author                                     | Licence                |
+| -------------------------------- | ----------------------------------------------------- | ------------------------------------------ | ---------------------- |
+| hill                             | https://archive.org/details/aporee_43628_49678        | matherinep                                 | Public domain mark 1.0 |
+| tick, tock                       | https://archive.org/details/Red_Library_Machines_2    | USC Cinema and Sunset Editorial Collection | CC0 1.0                |
+| crisp, thin, kraft, photo, stamp | https://archive.org/details/Red_Library_Foley_Props_2 | USC Cinema and Sunset Editorial Collection | CC0 1.0                |
+| map, pen, string                 | https://archive.org/details/Red_Library_Foley_Props_1 | USC Cinema and Sunset Editorial Collection | CC0 1.0                |
+
+### Home sound files
+
 Files are mono MP3 in `apps/client/public/story/sound/`. All recordings are CC0, checked on each source page on 24 December 2026. They were cut, filtered, tuned and levelled.
 
 | File                      | Source                                                             | Author                 | Licence |

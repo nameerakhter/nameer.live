@@ -1,4 +1,6 @@
 import type { Mail } from '../mail-parts'
+import { liftSound, paperSound } from '../sound/papers'
+import { post } from '../sound/world'
 
 import type { PaperPlayer } from './paper-player'
 import { picturesReady, printPage } from './print'
@@ -61,6 +63,7 @@ export function startFlight(
     return new PaperPlayer({
       canvas,
       plan: tall ? mail.tall : mail.wide,
+      sound: paperSound(mail),
       paper: Number.parseInt(mail.paper.slice(1), 16),
       inside: printPage(page, ratio),
       face: printPage(item, ratio * 1.6),
@@ -73,6 +76,7 @@ export function startFlight(
 
   function onRest(opened: boolean) {
     if (!opened) {
+      post.cue('stamp', { level: 0.5 })
       rested?.()
       return
     }
@@ -91,10 +95,12 @@ export function startFlight(
     player = await prepare().catch(() => undefined)
     if (gone) return
     if (!player || closing) {
+      post.cue(paperSound(mail))
       show()
       return
     }
     stage('moving')
+    post.cue(liftSound(mail))
     player.open()
     onLifted()
   }
@@ -109,7 +115,10 @@ export function startFlight(
         item.scrollIntoView({ block: 'center', behavior: 'instant' })
       player?.dispose()
       player = await prepare().catch(() => undefined)
-      if (!player) return
+      if (!player) {
+        post.cue(paperSound(mail), { rate: 0.9 })
+        return
+      }
       stage('moving')
       player.close(1)
     } else player?.close()

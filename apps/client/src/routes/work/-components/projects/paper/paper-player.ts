@@ -1,7 +1,8 @@
 import * as THREE from 'three'
 
-import { cue } from '../../../../-components/sound/cues'
 import { clamp, lerp, smooth } from '../../../../-components/story/math'
+import type { PaperSound } from '../sound/papers'
+import { post } from '../sound/world'
 
 import { type Axis, creaseAngle } from './folds'
 import { lineMaterial, paperMaterial, shadowMaterial } from './materials'
@@ -13,6 +14,7 @@ type PaperOptions = {
   canvas: HTMLCanvasElement
   plan: FoldPlan
   paper: number
+  sound: PaperSound
   inside: HTMLCanvasElement
   face: HTMLCanvasElement
   sheet: Box
@@ -30,6 +32,7 @@ const SECOND_FOLD = [0.42, 0.93] as const
 const ONLY_FOLD = [0.2, 0.93] as const
 const DRAG = 0.13
 const AWAY = 260
+const SWING = 0.12
 
 export class PaperPlayer {
   private readonly renderer: THREE.WebGLRenderer
@@ -41,7 +44,7 @@ export class PaperPlayer {
   private readonly shadow = shadowMaterial()
   private readonly line = lineMaterial()
   private readonly start: { box: Box; turn: number }
-  private readonly heard = new Set<string>()
+  private readonly unfolded = new Set<string>()
   private progress = 0
   private direction = 0
   private last = 0
@@ -86,13 +89,14 @@ export class PaperPlayer {
   }
 
   open() {
-    this.heard.clear()
     this.go(1)
   }
 
   close(from = this.progress) {
     this.progress = from
-    this.heard.clear()
+    if (from === 1)
+      for (const axis of ['x', 'y'] as const)
+        this.sheet[axis].creases.forEach((_, i) => this.unfolded.add(axis + i))
     this.go(-1)
   }
 
@@ -186,7 +190,7 @@ export class PaperPlayer {
     uniforms.uBoil.value = boil
     this.group.updateMatrixWorld()
     sheet.ink(this.camera.position, this.group.matrixWorld, boil)
-    this.listen(outer, inner, p)
+    this.listen(angles)
     this.renderer.render(this.scene, this.camera)
   }
 
@@ -244,15 +248,25 @@ export class PaperPlayer {
     this.shadow.uniforms.uAlpha.value = 0.42 * (1 - smooth(0.12, 0.4, p))
   }
 
-  private listen(outer: number, inner: number, p: number) {
-    const moments = { lift: p, outer, inner }
-    for (const [name, at] of Object.entries(moments)) {
-      const passed = this.direction > 0 ? at > 0.3 : at < 0.7
-      if (!passed || this.heard.has(name) || (name === 'lift' && p > 0.6))
-        continue
-      this.heard.add(name)
-      cue(name === 'lift' ? 'letter' : 'page')
-    }
+  private listen(angles: Pose['angles']) {
+    if (!this.direction) return
+    const { sound } = this.options
+    const count = angles.x.length + angles.y.length
+    const level = 1 / Math.sqrt(Math.max(1, count / 2))
+    for (const axis of ['x', 'y'] as const)
+      angles[axis].forEach((angle, i) => {
+        const open = 1 - Math.abs(angle) / Math.PI
+        const opening = this.direction > 0
+        const crease = axis + i
+        const swung = opening ? open > SWING : open < 1 - SWING
+        if (!swung || this.unfolded.has(crease) === opening) return
+        if (opening) this.unfolded.add(crease)
+        else this.unfolded.delete(crease)
+        const { at } = this.sheet[axis].creases[i]
+        const side = axis === 'x' ? at / this.sheet.x.length - 0.5 : 0
+        const rate = opening ? 1 + i * 0.03 : 0.9 - i * 0.02
+        post.cue(sound, { level, rate, pan: side * 0.8 })
+      })
   }
 }
 

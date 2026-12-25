@@ -3,6 +3,7 @@ import { useEffect, useRef, useState } from 'react'
 import { Caption } from '../../../-components/caption'
 
 import type { PostPlayer } from './scene/post-player'
+import { post } from './sound/world'
 
 import { useMountEffect } from '@/hooks/use-mount-effect'
 
@@ -42,7 +43,7 @@ export function PostScene({ paused }: PostSceneProps) {
   )
 
   return (
-    <div data-shot="cover" className="post-scene relative overflow-hidden">
+    <div ref={post.attach} className="post-scene relative overflow-hidden">
       <picture>
         <source
           media="(max-aspect-ratio: 1/1)"
