@@ -41,6 +41,7 @@ export const MAIL_OF_MY_OWN: readonly Mail[] = [
       "Adding PCA cut the model's errors by at least half at every motor load.",
     inside: 'live',
     site: BEARING_SITE,
+    savesFiles: true,
     what: 'A way to find a damaged bearing in a machine from its vibration alone. IEEE published the paper in 2025. This site goes with it: play with real recordings, or open your own file, which stays on your computer.',
     did: 'I compared more than 10 models. In the paper we use a neural network (1D CNN) to read the signal, PCA to shrink it and an SVM to name the fault. I built the site too. Its model is a new version from 2026, so its numbers are not the ones in the paper.',
     changed:

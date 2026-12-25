@@ -138,7 +138,12 @@ export function LetterSheet({ mail, onClose }: LetterSheetProps) {
         )}
       </div>
       {live && mail.site && (
-        <LiveView title={mail.title} site={mail.site} onClose={leaveLive} />
+        <LiveView
+          title={mail.title}
+          site={mail.site}
+          savesFiles={mail.savesFiles}
+          onClose={leaveLive}
+        />
       )}
     </article>
   )

@@ -9,9 +9,11 @@ import './live-view.css'
 type LiveViewProps = {
   title: string
   site: string
+  savesFiles?: boolean
   onClose: () => void
 }
 
+const SANDBOX = 'allow-scripts allow-same-origin allow-forms allow-popups'
 const SLOW_AFTER = 12_000
 
 const WORDS = {
@@ -20,7 +22,7 @@ const WORDS = {
   failed: 'The live site did not load',
 } as const
 
-export function LiveView({ title, site, onClose }: LiveViewProps) {
+export function LiveView({ title, site, savesFiles, onClose }: LiveViewProps) {
   const [answer, setAnswer] = useState<'waiting' | 'slow' | 'here' | 'failed'>(
     'waiting',
   )
@@ -88,7 +90,7 @@ export function LiveView({ title, site, onClose }: LiveViewProps) {
           <iframe
             src={site}
             title={`${title}, live site`}
-            sandbox="allow-scripts allow-same-origin allow-forms allow-popups"
+            sandbox={savesFiles ? `${SANDBOX} allow-downloads` : SANDBOX}
             referrerPolicy="strict-origin-when-cross-origin"
             onLoad={() => setLoaded(true)}
             className={`absolute inset-0 size-full border-0 ${drawn ? '' : 'invisible'}`}

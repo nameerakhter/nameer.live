@@ -71,8 +71,8 @@ export function PostScene({ paused }: PostSceneProps) {
             The work, by post
           </h1>
           <p>
-            Nine things I have built. Pick up a piece of post and it opens into
-            the product.
+            Nine products I built or worked on. Pick up a piece of post and it
+            opens into the product.
           </p>
         </Caption>
       </div>

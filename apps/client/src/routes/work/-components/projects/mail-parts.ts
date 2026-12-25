@@ -20,6 +20,7 @@ export type Mail = {
   result: string
   inside: 'live' | 'replay' | 'pictures'
   site?: string
+  savesFiles?: boolean
   links: CaseStudy['links']
   what: string
   did: string
