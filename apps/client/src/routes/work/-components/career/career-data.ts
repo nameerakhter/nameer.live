@@ -31,6 +31,7 @@ export type Job = {
   ballast: number
   summary: string
   points: readonly string[]
+  links?: readonly { name: string; href: string }[]
   wagons: readonly Wagon[]
 }
 
@@ -93,9 +94,15 @@ export const CAREER: readonly Job[] = [
     summary:
       'I looked for a way to find a damaged bearing in a machine from its vibration.',
     points: [
-      'Compared more than 10 models and improved performance by 25%.',
-      'IEEE published the paper in 2025.',
-      'Worked on a virtual laboratory simulator.',
+      'In our 2025 IEEE paper, adding PCA cut the model’s errors by at least half at every motor load. Accuracy reached 99.27% in the published tests.',
+      'Compared more than 10 models, and worked on a virtual laboratory simulator.',
+    ],
+    links: [
+      { name: 'Live site, rebuilt in 2026', href: 'https://vsa.nameer.live/' },
+      {
+        name: 'IEEE paper',
+        href: 'https://doi.org/10.1109/iatmsi64286.2025.10985009',
+      },
     ],
     wagons: [
       {

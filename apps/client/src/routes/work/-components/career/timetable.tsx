@@ -2,7 +2,7 @@ import { Link } from '@tanstack/react-router'
 
 import { LineMap } from './line-map'
 import { projectHref } from './project-link'
-import { Points } from './ticket'
+import { JobLinks, Points } from './ticket'
 import { type Section, NOW, SECTIONS, dateName, monthsLong } from './timeline'
 
 type TimetableProps = {
@@ -63,7 +63,6 @@ type RowProps = {
 
 function Row({ section }: RowProps) {
   const { job, from, to } = section
-  const single = job.wagons.length === 1 ? job.wagons[0] : undefined
   return (
     <li
       id={job.id}
@@ -86,15 +85,8 @@ function Row({ section }: RowProps) {
       <div className="text-base/normal">
         <p>{job.summary}</p>
         <Points points={job.points} />
-        {single?.project && (
-          <a
-            href={projectHref(single.project)}
-            className="ink-link mt-3 inline-block py-1 font-semibold"
-          >
-            Open the project
-          </a>
-        )}
-        {!single && (
+        <JobLinks job={job} />
+        {job.wagons.length > 1 && (
           <dl className="mt-4 grid gap-x-8 gap-y-4 xl:grid-cols-2">
             {job.wagons.map((wagon) => (
               <div key={wagon.id} id={wagon.id} className="scroll-mt-24">

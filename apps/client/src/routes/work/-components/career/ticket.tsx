@@ -1,6 +1,8 @@
-import type { Wagon } from './career-data'
+import type { Job, Wagon } from './career-data'
 import { projectHref } from './project-link'
 import { type Section, dateName, monthsLong } from './timeline'
+
+const LINK = 'ink-link inline-block py-1 font-semibold'
 
 type JobTicketProps = {
   section: Section
@@ -8,7 +10,6 @@ type JobTicketProps = {
 
 export function JobTicket({ section }: JobTicketProps) {
   const { job } = section
-  const project = job.wagons.length === 1 ? job.wagons[0].project : undefined
   return (
     <div className="ticket">
       <span aria-hidden className={`ticket-paper ink-box ${job.paper}`} />
@@ -28,7 +29,7 @@ export function JobTicket({ section }: JobTicketProps) {
         </p>
         <Points points={job.points} />
       </div>
-      {project && <ProjectLink id={project} />}
+      <JobLinks job={job} />
     </div>
   )
 }
@@ -58,7 +59,11 @@ export function WagonTicket({ section, wagon }: WagonTicketProps) {
       <p className="ticket-body mt-2 text-[15px]/snug md:text-lg/normal">
         {wagon.text}
       </p>
-      {wagon.project && <ProjectLink id={wagon.project} />}
+      {wagon.project && (
+        <p className="ticket-link mt-3">
+          <ProjectLink id={wagon.project} />
+        </p>
+      )}
     </div>
   )
 }
@@ -78,16 +83,38 @@ export function Points({ points }: PointsProps) {
   )
 }
 
+type JobLinksProps = {
+  job: Job
+}
+
+export function JobLinks({ job }: JobLinksProps) {
+  const project = job.wagons.length === 1 ? job.wagons[0].project : undefined
+  if (!project && !job.links) return null
+  return (
+    <p className="ticket-link mt-3 flex flex-wrap gap-x-5">
+      {project && <ProjectLink id={project} />}
+      {job.links?.map(({ name, href }) => (
+        <a
+          key={href}
+          href={href}
+          target="_blank"
+          rel="noreferrer"
+          className={LINK}
+        >
+          {name}
+        </a>
+      ))}
+    </p>
+  )
+}
+
 type ProjectLinkProps = {
   id: string
 }
 
-export function ProjectLink({ id }: ProjectLinkProps) {
+function ProjectLink({ id }: ProjectLinkProps) {
   return (
-    <a
-      href={projectHref(id)}
-      className="ticket-link ink-link mt-3 inline-block py-1 font-semibold"
-    >
+    <a href={projectHref(id)} className={LINK}>
       Open the project
     </a>
   )
