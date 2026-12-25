@@ -32,8 +32,11 @@ export function ProductPlate({ product, onOpen, onLayer }: ProductPlateProps) {
             <p className="mt-1 text-[13px]/snug min-[360px]:text-sm/snug font-medium text-balance md:mt-2 md:text-base/snug">
               {role}
             </p>
+            {product.whole && (
+              <p className="note-share mt-1.5! mb-0! w-fit">{product.whole}</p>
+            )}
           </div>
-          <div className="plate-summary *:pointer-events-auto">
+          <div data-summary className="plate-summary *:pointer-events-auto">
             {result && (
               <p className="max-w-[34ch] text-[15px]/snug md:text-lg/snug">
                 <strong className="font-display block text-2xl/tight font-normal md:text-[1.9rem]/tight">
@@ -45,7 +48,7 @@ export function ProductPlate({ product, onOpen, onLayer }: ProductPlateProps) {
             <p className="mt-2 first:mt-0 max-w-[44ch] text-[15px]/snug md:not-first:mt-4 md:text-base/normal">
               {summary}
             </p>
-            <p className="mt-3 hidden max-w-[40ch] text-sm md:block">
+            <p className="mt-2 max-w-[44ch] text-[13px]/snug md:mt-3 md:max-w-[40ch] md:text-sm">
               {product.tags.join(' · ')}
             </p>
           </div>
@@ -83,6 +86,10 @@ export function ProductPlate({ product, onOpen, onLayer }: ProductPlateProps) {
 }
 
 function actionName({ live, replay }: Product) {
-  if (live) return 'Use the live site here'
-  return replay.kind === 'replay' ? 'Try the replay' : 'See the pictures'
+  const pictures = replay.kind === 'replay' ? 'replay' : 'pictures'
+  if (live)
+    return pictures === 'replay'
+      ? 'Replay and live site'
+      : 'Pictures and live site'
+  return pictures === 'replay' ? 'Try the replay' : 'See the pictures'
 }

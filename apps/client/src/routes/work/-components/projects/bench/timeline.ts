@@ -1,7 +1,7 @@
 import { clamp } from '../../../../-components/story/math'
 import type { Product } from '../product-data'
 
-export const LIFTED = 0.17
+export const LIFTED = 0.2
 export const SETTLED = 0.85
 const DONE = 0.82
 

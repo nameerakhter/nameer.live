@@ -13,7 +13,7 @@ import { printedSheet } from './sheet'
 const COLUMNS = 3
 const WIDE = 4.6
 const DEEP = 2.5
-const PITCH = [5.5, 3.7] as const
+const PITCH = [5.15, 3.2] as const
 const SLABS = [COLOR.violet, COLOR.lamp, COLOR.teal, COLOR.orange, COLOR.pink]
 
 export type Shelf = Shot & {
@@ -74,7 +74,7 @@ export function buildShelf(
   const shelf: Shelf = {
     scene,
     camera,
-    look: drawnLook(paper),
+    look: { ...drawnLook(paper), line: 0.68 },
     shadow: { center: new THREE.Vector3(), size: 11 },
     frame,
     lids,
@@ -102,12 +102,12 @@ export function buildShelf(
       runner.place(stand.x, 0, stand.z, 0, m)
       const { area, screen } = frame
       const units = Math.max(
-        15 / (area.height / screen.height),
-        ((20.5 / (area.width / screen.width)) * screen.height) / screen.width,
+        13.5 / (area.height / screen.height),
+        ((18 / (area.width / screen.width)) * screen.height) / screen.width,
       )
       const distance = units / 2 / Math.tan((20 * Math.PI) / 360)
-      const elevation = 0.82 + m.pointer.y * -0.04
-      const azimuth = 0.5 + frame.turn + m.pointer.x * 0.05
+      const elevation = 0.95 + m.pointer.y * -0.04
+      const azimuth = 0.34 + frame.turn + m.pointer.x * 0.05
       target.set(0.3, 0.6, 0)
       back.set(
         Math.sin(azimuth) * Math.cos(elevation),

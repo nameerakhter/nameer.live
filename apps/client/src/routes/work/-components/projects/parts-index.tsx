@@ -37,7 +37,7 @@ export function PartsIndex({ products }: PartsIndexProps) {
           <img
             src="/taken-apart/stills/index.webp"
             alt=""
-            width={1195}
+            width={1310}
             height={874}
             fetchPriority="high"
             className="still-picture"
@@ -71,7 +71,7 @@ function Legend() {
     <p className="mt-3 flex flex-wrap gap-x-6 gap-y-1 text-sm font-medium md:text-base">
       <span className="flex items-center gap-2">
         <Swatch className="fill-paper-lamp" />
-        Full colour: my work
+        Full colour: what I built or worked on
       </span>
       <span className="flex items-center gap-2">
         <Swatch className="fill-none opacity-55" />

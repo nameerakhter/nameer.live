@@ -310,15 +310,17 @@ export class BenchPlayer {
     const { frame, camera } = machine
     const progress = clamp((this.scroll - this.start - page.top) / page.travel)
     frame.open =
-      smooth(0.02, LIFTED, progress) * (1 - smooth(SETTLED, 0.96, progress))
+      smooth(0.06, LIFTED, progress) * (1 - smooth(SETTLED, 0.96, progress))
     frame.step = travelled(product, progress)
     const loose = 1 - frame.open
+    const covered = Math.max(0, stage.y + stage.height - page.summaryTop)
     this.aimAt(frame, {
       ...stage,
+      height: stage.height - covered * loose,
       width:
         stage.width + Math.max(0, page.right - stage.x - stage.width) * loose,
     })
-    frame.follow = moment.aspect < 1
+    frame.follow = moment.aspect < 1 || this.height < 541
     camera.aspect = moment.aspect
     camera.updateProjectionMatrix()
     machine.update(moment)

@@ -25,10 +25,16 @@ export function WorkHeader({ sound }: WorkHeaderProps) {
           aria-label="Main"
           className="flex items-center gap-4 text-[15px] font-semibold whitespace-nowrap md:gap-6 md:text-base"
         >
-          <a href="#projects" className="underline-offset-4 hover:underline">
+          <a
+            href="#projects"
+            className="flex min-h-11 items-center underline-offset-4 hover:underline"
+          >
             All projects
           </a>
-          <a href="/" className="underline-offset-4 hover:underline">
+          <a
+            href="/"
+            className="flex min-h-11 items-center underline-offset-4 hover:underline"
+          >
             The story
           </a>
           <SoundButton sound={sound} />

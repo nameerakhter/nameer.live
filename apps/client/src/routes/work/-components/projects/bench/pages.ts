@@ -17,6 +17,7 @@ export type Page = {
   active: number
   tall: number[]
   right: number
+  summaryTop: number
 }
 
 const NOTE_GAP = 12
@@ -36,6 +37,12 @@ export function measurePages(
       const list = element
         .querySelector('[data-notes]')
         ?.getBoundingClientRect()
+      const summary = element
+        .querySelector('[data-summary]')
+        ?.getBoundingClientRect()
+      const covers =
+        summary && summary.right > area.left && summary.left < area.right
+      const summaryTop = covers ? summary.top : area.bottom
       return {
         element,
         product: products.find(({ id }) => id === element.dataset.page),
@@ -51,6 +58,7 @@ export function measurePages(
         active: -1,
         tall: [],
         notesLeft: (list?.left ?? 0) - frame.left,
+        summaryTop: Math.max(area.top + 90, summaryTop) - frame.top,
         right: (list?.right ?? area.right) - frame.left,
       }
     },

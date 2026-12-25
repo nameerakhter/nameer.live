@@ -16,12 +16,13 @@
   display: none;
 }
 
-.bench[data-mode='still'] .plate-title {
+.bench[data-mode='still'] :is(.plate-title, .plate-summary) {
   border: 0;
   padding: 0;
 }
 
 .bench[data-mode='still'] .plate-text {
+  border: 0;
   display: grid;
   gap: 1rem;
 }
@@ -39,6 +40,7 @@
   position: static;
   width: auto;
   height: auto;
+  min-height: 0;
   opacity: 1;
 }
 
@@ -66,7 +68,7 @@
   pointer-events: none;
 }
 
-@media (min-width: 1000px) and (min-aspect-ratio: 1/1) {
+@media (min-width: 1000px) and (min-aspect-ratio: 1/1) and (min-height: 541px) {
   .bench[data-mode='still'] .plate-frame {
     grid-template: 1fr / 25vw 1fr 22vw;
     align-items: center;
@@ -80,5 +82,11 @@
 
   .bench[data-mode='still'] .notes {
     grid-area: 1 / 3;
+  }
+}
+
+@media (min-width: 768px) {
+  .bench[data-mode='still'] .plate-frame {
+    padding-top: 6.6rem;
   }
 }
