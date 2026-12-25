@@ -9,8 +9,8 @@ type Loop = {
   rates: readonly [number, number]
 }
 
-export type Scatter = {
-  cues: readonly Cue[]
+export type Scatter<Name extends string = Cue> = {
+  cues: readonly Name[]
   every: readonly [number, number]
 }
 

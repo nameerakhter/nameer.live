@@ -4,18 +4,24 @@ import { Ambience } from './ambience'
 import { Bed } from './bed'
 import { type Cue, type CuePlace, onCue } from './cues'
 import { type Mixer, createMixer, glide } from './mixer'
+import { Moments } from './moments'
 import { Paper } from './paper'
 import { PLACES, type Scatter } from './places'
 import { SAMPLES, SampleShelf } from './samples'
+import { attached } from './world'
+import { WorldPlayer } from './world-player'
 
 const NAMES = Object.keys(PLACES) as ShotName[]
 const VOLUME = 0.7
 const BED_LEVEL = 0.22
 const BED_DIP = 0.36
-const HUSH = 0.15
+const DIALOG_HUSH = 0.15
+const HUSH = 0.18
 const AHEAD = 0.12
 
-type Section = { name: ShotName; top: number }
+type Section = { top: number; name?: ShotName; mark?: WorldMark }
+
+type WorldMark = { player: WorldPlayer; place: string | undefined }
 
 export class SoundEngine {
   private readonly mixer: Mixer
@@ -24,7 +30,8 @@ export class SoundEngine {
   private readonly paper: Paper
   private readonly ambiences: Record<ShotName, Ambience>
   private readonly resizer = new ResizeObserver(() => this.measure())
-  private readonly played = new Map<Cue, { at: number; turn: number }>()
+  private readonly moments: Moments
+  private worlds: WorldPlayer[] = []
   private readonly due = new Map<Scatter, number>()
   private weights: Partial<Record<ShotName, number>> = {}
   private sections: Section[] = []
@@ -44,6 +51,7 @@ export class SoundEngine {
     this.shelf = new SampleShelf(context)
     this.bed = new Bed(context, this.mixer, this.shelf)
     this.paper = new Paper(context, this.mixer, this.shelf)
+    this.moments = new Moments(context, this.mixer, this.shelf)
     const { mixer, shelf } = this
     this.ambiences = Object.fromEntries(
       NAMES.map((name) => [
@@ -71,7 +79,8 @@ export class SoundEngine {
     this.stop()
     document.removeEventListener('visibilitychange', this.listen)
     window.clearTimeout(this.sleep)
-    void this.context.close()
+    this.worlds.forEach((player) => player.dispose())
+    window.setTimeout(() => void this.context.close(), 700)
   }
 
   private readonly listen = () => {
@@ -79,6 +88,7 @@ export class SoundEngine {
     window.clearTimeout(this.sleep)
     window.cancelAnimationFrame(this.request)
     onCue(awake ? this.hear : undefined)
+    this.worlds.forEach((player) => player.listen(awake))
     const { gain } = this.mixer.master
     if (awake) {
       this.scroll = window.scrollY
@@ -95,10 +105,41 @@ export class SoundEngine {
 
   private measure() {
     this.height = window.innerHeight
+    const top = (element: HTMLElement) =>
+      element.getBoundingClientRect().top + window.scrollY
     this.sections = this.elements.map((element) => ({
       name: element.dataset.shot as ShotName,
-      top: element.getBoundingClientRect().top + window.scrollY,
+      top: top(element),
     }))
+    for (const player of this.worlds) {
+      const { element } = player.world
+      if (!element) continue
+      const marks = [...element.querySelectorAll<HTMLElement>('[data-place]')]
+      const starts = marks.length ? marks : [element]
+      for (const start of starts)
+        this.sections.push({
+          top: top(start),
+          mark: { player, place: start.dataset.place },
+        })
+    }
+    this.sections.sort((a, b) => a.top - b.top)
+  }
+
+  private meet() {
+    const known = this.worlds.filter(({ world }) => attached.has(world))
+    if (known.length === this.worlds.length && known.length === attached.size)
+      return
+    const { context, mixer, shelf, bed, moments } = this
+    const studio = { context, mixer, shelf, bed, moments }
+    const gone = this.worlds.filter((player) => !known.includes(player))
+    gone.forEach((player) => player.dispose())
+    const met = [...attached]
+      .filter((world) => !known.some((player) => player.world === world))
+      .map((world) => new WorldPlayer(world, studio))
+    met.forEach((player) => player.listen(true))
+    this.worlds = [...known, ...met]
+    this.shown = -1
+    this.measure()
   }
 
   private readonly tick = (time: number) => {
@@ -106,37 +147,66 @@ export class SoundEngine {
     const delta = Math.min(0.1, Math.max(0.004, (time - this.last) / 1000))
     this.last = time
     const { scrollY } = window
-    this.paper.tick((scrollY - this.scroll) / this.height, delta)
+    this.meet()
+    const { worlds } = this
+    const hush = worlds.reduce(
+      (most, { world, presence }) => Math.max(most, world.hushed * presence),
+      0,
+    )
+    const rustle = worlds.reduce(
+      (sum, { sound, presence }) => sum + presence * ((sound?.paper ?? 1) - 1),
+      1 - hush,
+    )
+    const screens = (scrollY - this.scroll) / this.height
+    this.paper.tick(screens, delta, Math.max(0, rustle))
     this.scroll = scrollY
     const calm = this.weigh()
-    glide(this.mixer.bed.gain, BED_LEVEL * (1 - BED_DIP * calm), 0.5)
+    const quiet = 1 - (1 - HUSH) * hush
+    const level = BED_LEVEL * (1 - BED_DIP * calm) * quiet
+    glide(this.mixer.bed.gain, level, 0.5)
     for (const name of NAMES) this.ambiences[name].tick(this.weights[name] ?? 0)
     const hushed = document.querySelector('[data-hush]') !== null
-    glide(this.mixer.scene.gain, hushed ? HUSH : 1, 0.4)
+    glide(this.mixer.scene.gain, hushed ? DIALOG_HUSH : 1, 0.4)
     if (!hushed) this.scatter()
-    this.bed.tick(this.context.currentTime)
+    worlds.forEach((player) => player.tick(delta))
+    if (worlds.length) this.bed.colour(worlds)
+    if (hush < 0.5) this.bed.tick(this.context.currentTime)
   }
 
   private weigh() {
     const { sections, scroll, height } = this
+    this.weights = {}
+    this.worlds.forEach((player) => player.clear())
+    if (!sections.length) return 1
     const below = sections.findIndex(({ top }) => top > scroll)
     const next = below < 0 ? sections.length : Math.max(1, below)
     const start = sections[next]?.top ?? Infinity
     const amount = Math.min(1, Math.max(0, (scroll - start) / height + 1))
-    this.weights = { [sections[next - 1].name]: 1 - amount }
-    if (amount) this.weights[sections[next].name] = amount
+    this.weight(sections[next - 1], 1 - amount)
+    if (amount) this.weight(sections[next], amount)
+    const reach = scroll + height * 2
+    sections.forEach(({ mark, top }, i) => {
+      if (mark && i >= next - 1 && top < reach) void mark.player.prepare()
+    })
     this.turn(amount > 0.5 ? next : next - 1)
     return Math.abs(1 - 2 * amount)
   }
 
+  private weight({ name, mark }: Section, amount: number) {
+    if (name) this.weights[name] = amount
+    mark?.player.place(mark.place, amount)
+  }
+
   private turn(index: number) {
     if (index === this.shown) return
-    if (this.shown >= 0) this.hear('page', 'page', 0)
+    const home = this.sections[index].name && this.sections[this.shown]?.name
+    if (home) this.hear('page', 'page', 0)
     this.shown = index
     void this.prepare(index)
   }
 
   private async prepare(index: number) {
+    if (!this.sections[index].name) return
     const near = [index, index + 1, index - 1].flatMap(
       (i) => this.sections[i]?.name ?? [],
     )
@@ -183,36 +253,12 @@ export class SoundEngine {
     at = this.context.currentTime,
   ) => {
     if (place === 'nowhere') return
+    if (this.worlds.some((player) => player.answers(cue))) return
     const weight = place === 'page' ? 1 : (this.weights[place] ?? 0)
     if (weight < 0.12) return
     if (cue === 'stone') return this.bed.strum(note, 0.11)
     if (cue === 'arrive') return this.bed.strum(0, 0.34)
-    void this.play(cue, weight, at)
-  }
-
-  private async play(cue: keyof typeof SAMPLES, weight: number, at: number) {
-    const { files, rates, level, gap, echo } = SAMPLES[cue]
-    const before = this.played.get(cue) ?? { at: -Infinity, turn: 0 }
-    if (at - before.at < gap) return
-    this.played.set(cue, { at, turn: before.turn + 1 })
-    const sound = await this.shelf.load(files[before.turn % files.length])
-    const { context, mixer } = this
-    if (!sound || context.currentTime - at > 0.25) return
-    const playbackRate = rates[Math.floor(Math.random() * rates.length)]
-    const source = new AudioBufferSourceNode(context, {
-      buffer: sound.buffer,
-      playbackRate,
-    })
-    const gain = new GainNode(context, {
-      gain: level * weight * (0.8 + Math.random() * 0.2),
-    })
-    const pan = new StereoPannerNode(context, {
-      pan: Math.random() * 0.9 - 0.45,
-    })
-    const send = new GainNode(context, { gain: echo * 0.4 })
-    source.connect(gain).connect(pan).connect(mixer.moments)
-    pan.connect(send).connect(mixer.echo)
-    source.start(Math.max(at, context.currentTime), sound.start)
+    void this.moments.play(SAMPLES[cue], weight, at)
   }
 }
 
