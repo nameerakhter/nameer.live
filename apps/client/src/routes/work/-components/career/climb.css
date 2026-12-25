@@ -244,6 +244,12 @@ html:has(.climb-sheet[open]) {
   animation: climb-cloud 38s ease-in-out infinite alternate;
 }
 
+@media (max-width: 767px) {
+  .climb-cloud {
+    --drift: 0.75rem;
+  }
+}
+
 @keyframes climb-rest {
   0% {
     --rest: 0;
@@ -274,7 +280,7 @@ html:has(.climb-sheet[open]) {
 }
 @keyframes climb-cloud {
   to {
-    transform: translateX(3.5rem);
+    transform: translateX(var(--drift, 3.5rem));
   }
 }
 @media (min-width: 560px) {
