@@ -2,6 +2,7 @@ import { Link } from '@tanstack/react-router'
 
 import { Caption } from '../../-components/caption'
 import { SoundButton } from '../../-components/sound-button'
+import { StarLink } from '../../-components/star-link'
 import type { SoundControl } from '../../-components/use-sound'
 
 type WorkHeaderProps = {
@@ -47,6 +48,7 @@ export function WorkHeader({ sound }: WorkHeaderProps) {
           >
             Contact
           </Link>
+          <StarLink />
           <SoundButton sound={sound} />
         </nav>
       </Caption>

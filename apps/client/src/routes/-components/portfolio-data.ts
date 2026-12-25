@@ -320,6 +320,7 @@ export const EXPERIENCE: readonly ExperienceItem[] = [
 export const CONTACT = {
   email: 'akhtarnameer@gmail.com',
   github: 'https://github.com/nameerakhter',
+  repository: 'https://github.com/nameerakhter/nameer.live',
   linkedin: 'https://linkedin.com/in/nameerakhter',
   explainer: 'https://ml-explainer.nameer.live',
 } as const

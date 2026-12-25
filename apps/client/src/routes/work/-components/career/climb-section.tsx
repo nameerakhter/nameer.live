@@ -1,5 +1,7 @@
 import { useCallback, useRef, useState } from 'react'
 
+import { StarButton } from '../../../-components/star-link'
+
 import { Camps } from './camps'
 import {
   FINDS,
@@ -220,18 +222,21 @@ export function ClimbSection({
           <p className="mt-1.5 max-w-[38ch] text-[15px]/snug md:text-lg/snug">
             I made these beside the jobs, so they sit outside the time scale.
           </p>
-          <button
-            type="button"
-            className="work-button mt-4 bg-paper-cream"
-            onClick={(event) => {
-              climb.cue('cloth')
-              event.currentTarget
-                .closest('section')
-                ?.scrollIntoView({ behavior: pace() })
-            }}
-          >
-            Back to today
-          </button>
+          <div className="mt-4 flex flex-wrap gap-3">
+            <button
+              type="button"
+              className="work-button bg-paper-cream"
+              onClick={(event) => {
+                climb.cue('cloth')
+                event.currentTarget
+                  .closest('section')
+                  ?.scrollIntoView({ behavior: pace() })
+              }}
+            >
+              Back to today
+            </button>
+            <StarButton />
+          </div>
         </div>
         <ul className="grid flex-1 gap-x-8 gap-y-6 md:grid-cols-2">
           {loose.map((find) => (

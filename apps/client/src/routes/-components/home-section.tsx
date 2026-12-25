@@ -3,6 +3,7 @@ import { useRef } from 'react'
 import { Caption } from './caption'
 import { ChapterStill } from './chapter-still'
 import { CONTACT } from './portfolio-data'
+import { StarButton } from './star-link'
 
 type HomeSectionProps = {
   still: boolean
@@ -72,6 +73,9 @@ export function HomeSection({ still }: HomeSectionProps) {
             >
               ML explainer ↗
             </a>
+          </p>
+          <p className="mt-3 md:mt-5">
+            <StarButton />
           </p>
         </Caption>
       </div>

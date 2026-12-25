@@ -1,5 +1,7 @@
 # nameer.live
 
+If you like this site, [star it on GitHub](https://github.com/nameerakhter/nameer.live).
+
 Personal portfolio site with a fullstack monorepo scaffold. **Right now only the client portfolio is in active use** — the public site at `/` is a static React page with no API calls. The server (`apps/server`) ships with the starter template (Hono, Better Auth, Drizzle, workers) but **is not wired into the live portfolio yet** and does not need to run for portfolio work.
 
 | Area | Status | Notes |

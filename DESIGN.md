@@ -76,6 +76,7 @@ Both fonts use the SIL Open Font License and ship with the site through Fontsour
 - Scenes change through a slanted comic-panel cut with a cream gutter.
 - The header shows the logo on the left. It links to the cover.
 - The header offers Work, Chapters, Experience, Contact and the sound button. Work opens `/work`. Chapters lists the eight projects of the story at once.
+- Star link: "Star" in both headers from 640px up. Phones have no room for it there. A button sits at the end of Chapters, in the contact letter and at the end of `/work`.
 - Ways to `/work`: "Work" in the header, a line at the top of Chapters, "More on this project" at the end of each panel, and "See every job up close" beside "How I got here". Below 384px the header has no room for Work, so Chapters is the way in there.
 
 ## Demos

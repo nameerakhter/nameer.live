@@ -5,6 +5,7 @@ import { Caption } from './caption'
 import { CASE_STUDIES } from './portfolio-data'
 import { cue } from './sound/cues'
 import { SoundButton } from './sound-button'
+import { StarButton, StarLink } from './star-link'
 import { CHAPTERS, projectAnchor } from './story-data'
 import type { SoundControl } from './use-sound'
 
@@ -58,6 +59,7 @@ export function StoryHeader({ sound }: StoryHeaderProps) {
           <a href="#contact" className="underline-offset-4 hover:underline">
             Contact
           </a>
+          <StarLink />
           <SoundButton sound={sound} />
         </nav>
       </Caption>
@@ -114,6 +116,9 @@ export function StoryHeader({ sound }: StoryHeaderProps) {
               </li>
             ))}
           </ul>
+          <p className="border-t-[2.5px] border-ink pt-5">
+            <StarButton />
+          </p>
         </div>
       </dialog>
     </header>
