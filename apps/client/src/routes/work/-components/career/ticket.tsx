@@ -1,0 +1,102 @@
+import type { Wagon } from './career-data'
+import { projectHref } from './project-link'
+import { type Section, dateName, monthsLong } from './timeline'
+
+type JobTicketProps = {
+  section: Section
+}
+
+export function JobTicket({ section }: JobTicketProps) {
+  const { job } = section
+  const project = job.wagons.length === 1 ? job.wagons[0].project : undefined
+  return (
+    <div className="ticket">
+      <span aria-hidden className={`ticket-paper ink-box ${job.paper}`} />
+      <Journey section={section} />
+      <h3 className="font-display text-3xl/tight md:text-[2.6rem]/tight">
+        {job.place}
+      </h3>
+      <p className="font-semibold">
+        {job.role}
+        {job.city && `, ${job.city.name}`}
+      </p>
+      <p className="mt-2 text-[15px]/snug md:mt-3 md:text-base/normal">
+        {job.summary}
+      </p>
+      <Points points={job.points} />
+      {project && <ProjectLink id={project} />}
+    </div>
+  )
+}
+
+type WagonTicketProps = {
+  section: Section
+  wagon: Wagon
+}
+
+export function WagonTicket({ section, wagon }: WagonTicketProps) {
+  const { job } = section
+  const place = job.wagons.indexOf(wagon) + 1
+  return (
+    <div className="ticket tag">
+      <span aria-hidden className={`tag-paper ${job.paper}`} />
+      <p className="ticket-stub">
+        <span>{job.place}</span>
+        <span>
+          Wagon {place} of {job.wagons.length}
+        </span>
+      </p>
+      <h3 className="font-display text-3xl/tight md:text-[2.6rem]/tight">
+        {wagon.name}
+      </h3>
+      <p className="mt-2 text-[15px]/snug md:text-lg/normal">{wagon.text}</p>
+      {wagon.project && <ProjectLink id={wagon.project} />}
+    </div>
+  )
+}
+
+type PointsProps = {
+  points: readonly string[]
+}
+
+export function Points({ points }: PointsProps) {
+  if (!points.length) return null
+  return (
+    <ul className="mt-2 list-['–__'] space-y-1.5 pl-4 text-[15px]/snug md:mt-3 md:text-base/snug">
+      {points.map((point) => (
+        <li key={point}>{point}</li>
+      ))}
+    </ul>
+  )
+}
+
+type ProjectLinkProps = {
+  id: string
+}
+
+export function ProjectLink({ id }: ProjectLinkProps) {
+  return (
+    <a
+      href={projectHref(id)}
+      className="ink-link mt-3 inline-block py-1 font-semibold"
+    >
+      Open the project
+    </a>
+  )
+}
+
+type JourneyProps = {
+  section: Section
+}
+
+function Journey({ section }: JourneyProps) {
+  const { job, from, to } = section
+  return (
+    <p className="ticket-stub">
+      <span>
+        {dateName(from)} to {job.end ? dateName(to - 1) : 'now'}
+      </span>
+      <span>{monthsLong(section)}</span>
+    </p>
+  )
+}
