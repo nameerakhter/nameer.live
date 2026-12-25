@@ -269,5 +269,6 @@ export class Stage {
     this.edgeTarget.dispose()
     this.shadowTarget.dispose()
     this.renderer.dispose()
+    this.renderer.forceContextLoss()
   }
 }
