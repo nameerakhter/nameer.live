@@ -57,9 +57,12 @@ export function OperatorDemo() {
   }
 
   function closeOnEscape(event: React.SyntheticEvent<HTMLIFrameElement>) {
-    event.currentTarget.contentWindow?.addEventListener('keydown', (press) => {
-      if (press.key === 'Escape') dialog.current?.close()
-    })
+    event.currentTarget.contentDocument?.addEventListener(
+      'keydown',
+      (press) => {
+        if (press.key === 'Escape') dialog.current?.close()
+      },
+    )
   }
 
   return (
@@ -169,5 +172,9 @@ export function OperatorDemo() {
 }
 
 function silenceOnRemoval(frame: HTMLIFrameElement) {
-  return () => frame.contentWindow?.speechSynthesis.cancel()
+  return () => {
+    // A frame that failed to load has no readable document.
+    const view = frame.contentDocument?.defaultView
+    if (view && 'speechSynthesis' in view) view.speechSynthesis.cancel()
+  }
 }
