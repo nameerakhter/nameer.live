@@ -1,0 +1,550 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Phatak: one taxi at the gate</title>
+<link href="fonts.css" rel="stylesheet">
+<style>
+:root{
+  --ink:#121A3E; --paper:#FFF6DF; --yellow:#FFC61A; --tomato:#FF5F40; --teal:#45C7BC; --blue:#62B9FF; --green:#187A4B;
+  --display:'Mogra','Yatra One',serif; --body:'Baloo 2',sans-serif;
+}
+*{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
+button,input{font:inherit;color:inherit;border:0;background:none;padding:0}
+button{cursor:pointer}
+body{min-height:100vh;background:#DDE3EA;color:#121A3E;font-family:var(--body);display:flex;gap:44px;justify-content:center;align-items:center;padding:24px;flex-wrap:wrap}
+body.bare{padding:0;display:block;background:none}
+body.bare .side{display:none}
+body.bare .phone{border-radius:0;box-shadow:none}
+
+.side{width:270px;font-size:15px;line-height:1.35}
+.side h1{font:400 46px/1 var(--display);margin-bottom:10px}
+.side p{margin-bottom:18px}
+.side h2{font-size:14px;font-weight:700;margin:16px 0 6px}
+.side .row{display:flex;flex-wrap:wrap;gap:6px}
+.side button{border:2px solid #121A3E;border-radius:8px;min-height:38px;padding:4px 12px;font-weight:700;background:#fff}
+.side button[aria-pressed=true]{background:#121A3E;color:#fff}
+
+.phone{
+  --sky:var(--tomato); --ray:#FF7757; --ground:#E9492C; --road:#FFE7AE; --text:var(--ink); --shade:var(--paper);
+  --line:var(--ink); --bodyc:#1B2553; --bodyhi:#33407E; --roof:var(--yellow); --glass:#BFEDEA; --seat:#7A8FC0; --lamp:#FFF6DF; --chrome:#FFF6DF;
+  --panel:var(--paper); --panelText:var(--ink); --soft:#4A5077; --plateText:var(--ink); --btn:var(--ink); --btnText:var(--paper);
+  --fs:1;
+  position:relative;width:390px;height:844px;overflow:hidden;border-radius:36px;background:var(--sky);color:var(--text);
+  box-shadow:0 30px 60px rgba(18,26,62,.28);transition:background-color .6s;user-select:none;flex:none;font-size:calc(16px*var(--fs))
+}
+.phone.teal{--sky:var(--teal);--ray:#5FD5CA;--ground:#22A598}
+.phone.blue{--sky:var(--blue);--ray:#7CC6FF;--ground:#3A9BEA}
+.phone.clear{--sky:#FFCB2E;--ray:#FFD85E;--ground:#F2AE00;--road:#FFF1C9}
+.phone.dark{
+  --sky:#0E1433;--ray:#141B43;--ground:#090E26;--road:#222C5E;--text:#FFF1CF;--shade:#C43A22;
+  --line:#050817;--bodyc:#2C3872;--bodyhi:#46559C;--roof:#F0B414;--glass:#FFD88A;--seat:#B0702B;--lamp:#FFF9DC;--chrome:#C9CDE0;
+  --panel:#202A5C;--panelText:#FFF1CF;--soft:#C4C9E6;--btn:#FFC61A;--btnText:#121A3E;--glow:#FF5F40
+}
+.phone.dark.teal{--shade:#0F7C73;--glow:#45C7BC}
+.phone.dark.blue{--shade:#1B62A5;--glow:#62B9FF}
+.phone.dark.clear{--sky:#1A1740;--ray:#231E50;--ground:#0D0E2B;--shade:#8A5A00;--glow:#FFC61A}
+
+.rays{position:absolute;left:-60%;top:-40%;width:220%;height:130%;transition:transform .8s cubic-bezier(.3,.9,.3,1)}
+.rays path{fill:var(--ray);transition:fill .6s}
+.glow{position:absolute;left:-20%;right:-20%;top:150px;height:320px;background:radial-gradient(closest-side,var(--glow),transparent);opacity:0;pointer-events:none}
+.dark .glow{opacity:.5}
+.status{position:absolute;z-index:80;left:0;right:0;top:0;height:40px;padding:12px 24px 0;display:flex;justify-content:space-between;font-weight:700;font-size:14px;color:var(--text)}
+.world{position:absolute;inset:0;width:200%;transition:transform .8s cubic-bezier(.3,.9,.3,1)}
+.lane{position:absolute;top:0;width:50%;height:100%}
+.lane.new{left:50%}
+.lane>svg.land{position:absolute;inset:0;width:100%;height:100%}
+.land .g{fill:var(--ground);transition:fill .6s}.land .r{fill:var(--road)}.land .l{fill:none;stroke:var(--line);stroke-width:3}
+.land .t{fill:none;stroke:var(--line);stroke-width:2.5;stroke-linecap:round}
+.dark .land .t{stroke:#33407E}.dark .land .l{stroke:#46559C}
+
+.say{position:absolute;left:22px;right:22px;top:50px;z-index:4;transition:opacity .25s,transform .35s}
+.say.swap{opacity:0;transform:translateY(-14px)}
+.left{display:inline-flex;align-items:baseline;gap:6px;font-weight:700;font-size:1em;line-height:1.2;margin-bottom:4px}
+.left b{font:400 1.5em/1 var(--display)}
+.say h2{font:400 calc(74px*var(--k,1)*min(var(--fs),1.12))/.92 var(--display);letter-spacing:-.5px;text-shadow:3px 3px 0 var(--shade);text-wrap:balance}
+.say h2.mid{font-size:calc(52px*min(var(--fs),1.12))}
+.say h2.low{font-size:calc(43px*min(var(--fs),1.12))}
+.phone[lang=hi] .say h2{line-height:1.12;font-size:calc(66px*min(var(--fs),1.12))}
+.phone[lang=hi] h3{line-height:1.3!important;padding-top:4px}
+.phone[lang=hi] .say h2.mid,.phone[lang=hi] .say h2.low{font-size:calc(40px*min(var(--fs),1.12))}
+.say .when{font-weight:800;font-size:1.62em;line-height:1.15;margin-top:8px}
+.say .where{font-weight:700;font-size:1.12em;line-height:1.25;margin-top:2px}
+.say .meta{font-weight:600;font-size:.9em;line-height:1.3}
+
+.car,.guy{position:absolute;left:0;top:0;transform-origin:0 0;transition:transform .75s cubic-bezier(.25,1.15,.4,1),opacity .4s;will-change:transform}
+.car svg,.guy svg{display:block;overflow:visible}
+.car.go{transition:transform .8s cubic-bezier(.6,0,.9,.6)}
+.car.front.idle svg .shake{animation:shake .28s infinite alternate}
+@keyframes shake{to{transform:translateY(1.4px)}}
+.missing{animation:blink 1.1s infinite alternate ease-in-out}
+@keyframes blink{from{opacity:1}to{opacity:.72}}
+.beam{opacity:0}.dark .lit .beam{opacity:.85}
+.dark .off .lamp{fill:#59628F}
+.off .lamp{fill:#A9AFC4}
+
+.peek{position:absolute;z-index:6;width:98px;height:132px;transition:opacity .3s}
+.peek .board{position:absolute;left:0;right:0;bottom:14px;min-height:52px;background:var(--paper);border:3px solid var(--ink);border-radius:6px;color:var(--ink);font-weight:800;font-size:15px;line-height:1.02;display:flex;flex-direction:column;align-items:center;justify-content:center;transform:rotate(-3deg);box-shadow:3px 3px 0 var(--ink)}
+.peek .board b{font:400 25px/.95 var(--display)}
+.peek svg{position:absolute;left:14px;top:0}
+.peek.hail .arm{transform-origin:62px 66px;animation:wave 2.4s infinite ease-in-out}
+@keyframes wave{0%,55%,100%{transform:rotate(0)}65%,85%{transform:rotate(16deg)}75%{transform:rotate(-8deg)}}
+.lay{position:absolute;z-index:6;left:4px;width:72px;min-height:62px;background:var(--ink);color:var(--paper);border:3px solid var(--paper);border-radius:8px;font-weight:800;font-size:13px;line-height:1.05;padding:5px 2px;text-align:center;transition:opacity .3s,transform .4s}
+.dark .lay{background:#33407E}
+.lay b{display:block;font:400 22px/1 var(--display);color:var(--yellow)}
+.hide{opacity:0!important;pointer-events:none!important;visibility:hidden;transition:opacity .25s,visibility 0s .25s!important}
+
+.gate{position:absolute;z-index:40;left:0;right:0;top:690px;height:66px;transition:transform .45s cubic-bezier(.3,1,.4,1)}
+.gate.away{transform:translateY(180px)}.gate.lift:not(.away){transform:translateY(-78px)}
+.post{position:absolute;left:2px;top:-20px;width:44px;height:170px}
+.arm{position:absolute;left:14px;right:-10px;top:0;height:66px;border:4px solid var(--ink);border-radius:10px 0 0 10px;transform-origin:14px 33px;
+  background:repeating-linear-gradient(112deg,#E8321A 0 26px,#FFF6DF 26px 52px);transition:transform .6s cubic-bezier(.5,-.2,.4,1.25);text-align:center;overflow:hidden;touch-action:none;display:block}
+.dark .arm{border-color:#050817}
+.arm.up{transform:rotate(-82deg)}
+.arm:active .lab:not(.slide){transform:translateY(2px)}
+.lab{position:absolute;left:30px;right:22px;top:4px;bottom:4px;border-radius:6px;background:var(--ink);color:#FFF6DF;font-weight:800;font-size:calc(22px*min(var(--fs),1.15));line-height:1.05;display:flex;align-items:center;justify-content:center;gap:10px;padding:0 10px}
+.lab svg{flex:none}
+.lab.slide{left:22px;right:14px;padding-left:66px;font-size:calc(17px*min(var(--fs),1.15));background:var(--green)}
+.knob{position:absolute;left:3px;top:3px;bottom:3px;width:58px;border-radius:5px;background:var(--yellow);display:grid;place-items:center;touch-action:none}
+.lab.wait{background:#4A5077}
+.dots i{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--yellow);margin:0 3px;animation:blink .4s infinite alternate}
+.dots i:nth-child(2){animation-delay:.15s}.dots i:nth-child(3){animation-delay:.3s}
+
+.foot{position:absolute;z-index:41;left:16px;right:16px;top:768px;display:flex;gap:10px;transition:opacity .25s}
+.foot button{flex:1;min-height:52px;border-radius:10px;background:var(--panel);color:var(--panelText);border:3px solid var(--line);font-weight:800;font-size:calc(17px*min(var(--fs),1.2));line-height:1.1;padding:2px 8px}
+.foot button:active{transform:translateY(2px)}
+.foot button.solid{background:var(--btn);color:var(--btnText);border-color:var(--btn)}
+.foot.high{top:694px;flex-direction:column}
+.foot.high button{flex:none;min-height:60px}
+.foot.high button.solid{min-height:64px;font-size:calc(22px*min(var(--fs),1.15))}
+
+.tray{position:absolute;z-index:30;left:0;right:0;top:470px;bottom:0;background:var(--panel);color:var(--panelText);border-top:4px solid var(--line);padding:12px 16px 0;transform:translateY(105%);transition:transform .5s cubic-bezier(.3,1,.4,1);display:flex;flex-direction:column}
+.tray.open{transform:none}
+.top{display:flex;gap:8px;flex:none}.top button{min-width:76px;border:3px solid var(--panelText);border-radius:10px;font-weight:800;padding:0 10px}
+.find{flex:1;min-width:0;display:flex;gap:8px;align-items:center;border:3px solid var(--panelText);border-radius:10px;height:52px;padding:0 12px}
+.find input{flex:1;min-width:0;height:100%;outline:0;font-weight:600;font-size:1em;user-select:text}
+.find input::placeholder{color:var(--soft);opacity:1}
+.crew{overflow:auto;flex:1;margin:10px -16px 0;padding:0 16px 20px;display:grid;grid-template-columns:1fr 1fr;gap:10px;align-content:start;scrollbar-width:none}
+.crew button{position:relative;border:3px solid var(--panelText);border-radius:12px;min-height:calc(128px*var(--fs));text-align:left;padding:8px 10px;display:flex;flex-direction:column;justify-content:flex-end;overflow:hidden;background:color-mix(in srgb,var(--panel),var(--sky) 18%)}
+.crew button svg{position:absolute;right:-2px;top:2px}
+.crew button b{font-weight:800;font-size:1.15em;line-height:1.1}
+.crew button span{font-weight:600;font-size:.82em;line-height:1.25;color:var(--panelText)}
+.crew button[disabled]{opacity:.62;cursor:not-allowed;background:none}
+.crew .temp{grid-column:1/-1;min-height:54px;text-align:center;align-items:center;justify-content:center;border-style:dashed;background:none}
+.crew p{grid-column:1/-1;font-weight:600;padding:12px 0}
+.plate{display:inline-block;align-self:flex-start;background:var(--yellow);color:var(--ink)!important;border:2px solid var(--ink);border-radius:4px;padding:1px 5px;font-weight:800!important;letter-spacing:.2px;white-space:nowrap}
+.sure{font-weight:600;line-height:1.35;overflow:auto;padding-bottom:160px}
+.sure h3{font:400 calc(31px*min(var(--fs),1.12))/1.05 var(--display);margin-bottom:8px}
+.sure .ln{display:flex;gap:8px;align-items:center;padding:3px 0;flex-wrap:wrap}
+.tick{display:flex;gap:12px;align-items:center;text-align:left;width:100%;min-height:52px;font-weight:700;line-height:1.2;margin-top:4px}
+.tick i{width:30px;height:30px;border:3px solid var(--panelText);border-radius:6px;display:grid;place-items:center;flex:none}
+
+.sign{position:absolute;z-index:20;left:28px;right:28px;perspective:1100px;transition:transform .6s cubic-bezier(.25,1.15,.4,1),opacity .3s}
+.sign .face{position:relative;background:var(--paper);color:var(--ink);border:4px solid var(--ink);border-radius:10px;padding:16px 18px 16px;box-shadow:5px 5px 0 var(--ink);transform:rotate(-1.2deg);transition:transform .28s ease-in}
+.dark .sign .face{background:#FFE9B4}
+.sign.turn .face{transform:rotateY(90deg)}
+.sign .head{position:absolute;left:50%;top:-92px;margin-left:-62px}
+.sign .hand{position:absolute;width:30px;height:50px;border-radius:12px;background:#A5633B;border:4px solid var(--ink);bottom:74px}
+.sign .hand.l{left:-17px}.sign .hand.r{right:-17px}
+.sign .way{font:400 calc(31px*min(var(--fs),1.1))/1.04 var(--display);display:grid;grid-template-columns:18px 1fr;gap:0 10px;align-items:center}
+.sign .way i{width:14px;height:14px;border:4px solid var(--ink);border-radius:50%;justify-self:center}
+.sign .way i.sq{border-radius:2px;background:var(--ink)}
+.sign .fare{font:400 calc(84px*min(var(--fs),1.05))/.95 var(--display);margin:10px 0 6px;letter-spacing:-1px}
+.sign .fare.tight{font-size:calc(74px*min(var(--fs),1.05))}
+.sign .big{font-weight:800;font-size:1.25em;line-height:1.2}
+.sign p{font-weight:600;font-size:.97em;line-height:1.3}
+.sign h3{font:400 calc(30px*min(var(--fs),1.1))/1.05 var(--display);margin-bottom:10px}
+.step{display:flex;align-items:center;gap:8px;margin-bottom:8px}
+.step button{width:60px;height:60px;border-radius:50%;border:4px solid var(--ink);background:var(--yellow);font:800 34px/1 var(--body);flex:none;display:grid;place-items:center}
+.step button:disabled{opacity:.35}
+.step label{flex:1;min-width:0;display:flex;align-items:center;justify-content:center;border-bottom:4px solid var(--ink);font:400 42px/1.2 var(--display)}
+.step input{width:100%;min-width:0;text-align:center;outline:0;font:inherit;user-select:text}
+.step.bad label{border-color:#C02310;color:#B01E0C}
+.chips{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:12px}
+.chips button{min-height:48px;border:3px solid var(--ink);border-radius:8px;font-weight:800;font-size:calc(15px*min(var(--fs),1.1))}
+.chips button[aria-pressed=true]{background:var(--ink);color:var(--paper)}
+.err{background:#FFD9CC;border:3px solid #B01E0C;color:#8A1405;border-radius:8px;padding:6px 10px;font-weight:700;font-size:.95em;line-height:1.25;margin-top:10px}
+.warn{background:var(--yellow);border:3px solid var(--ink);border-radius:8px;padding:6px 10px;font-weight:700;font-size:.95em;line-height:1.25;margin:8px 0}
+.stamp{position:absolute;right:8px;top:14px;border:6px solid var(--green);color:var(--green);border-radius:12px;font:400 44px/1 var(--display);padding:8px 14px 6px;transform:rotate(-12deg);background:rgba(255,246,223,.9);animation:stamp .35s cubic-bezier(.3,1.4,.5,1) both}
+.stamp.no{border-color:#C02310;color:#C02310}
+@keyframes stamp{from{transform:rotate(-26deg) scale(2.6);opacity:0}}
+
+.toast{position:absolute;z-index:90;left:16px;right:16px;top:6px;background:var(--ink);color:#FFF6DF;border:3px solid #FFF6DF;border-radius:12px;padding:9px 14px;font-weight:700;font-size:1em;line-height:1.25;transform:translateY(-340%);transition:transform .4s cubic-bezier(.3,1.2,.4,1);pointer-events:none}
+.toast.on{transform:none}
+.ask{position:absolute;z-index:60;left:0;right:0;bottom:0;background:var(--panel);color:var(--panelText);border-top:4px solid var(--line);padding:20px 16px 20px;transform:translateY(105%);transition:transform .45s cubic-bezier(.3,1,.4,1)}
+.ask.on{transform:none}
+.ask h3{font:400 calc(32px*min(var(--fs),1.1))/1.05 var(--display);margin-bottom:6px}
+.ask p{font-weight:600;line-height:1.3;margin-bottom:14px}
+.ask button{display:block;width:100%;min-height:58px;border-radius:10px;border:3px solid var(--panelText);font-weight:800;font-size:calc(19px*min(var(--fs),1.15));margin-top:8px;line-height:1.1;padding:4px 8px}
+.ask button.solid{background:var(--btn);color:var(--btnText);border-color:var(--btn)}
+
+.above{position:absolute;z-index:65;inset:0;background:var(--ground);color:var(--text);display:flex;flex-direction:column;padding-top:44px;opacity:0;visibility:hidden;transform:scale(1.35);transition:opacity .3s,transform .5s cubic-bezier(.3,1,.4,1),visibility 0s .5s}
+.above.on{opacity:1;visibility:visible;transform:none;transition:opacity .3s,transform .5s cubic-bezier(.3,1,.4,1)}
+.phone.up .world,.phone.up .gate,.phone.up .foot{transition-duration:.5s}
+.tabs{display:flex;gap:8px;padding:6px 16px 12px}
+.tabs button{flex:1;min-height:56px;border:3px solid var(--line);border-radius:10px;font-weight:800;line-height:1.1;font-size:1em;background:var(--panel);color:var(--panelText);padding:2px 6px}
+.tabs button[aria-pressed=true]{background:var(--btn);color:var(--btnText);border-color:var(--btn)}
+.lot{flex:1;overflow:auto;position:relative;scrollbar-width:none}
+.lot .strip{position:relative;padding:4px 0 12px}
+.lot .strip::before{content:"";position:absolute;left:16px;top:0;bottom:0;width:92px;background:linear-gradient(var(--line),var(--line)) center/0 0,repeating-linear-gradient(transparent 0 16px,var(--yellow) 16px 38px,transparent 38px 54px) 43px 0/5px 100% no-repeat,var(--road);border-inline:4px solid var(--line)}
+.lot .it{position:relative;display:grid;grid-template-columns:92px 1fr;gap:12px;width:100%;padding:0 14px 0 16px;min-height:92px;text-align:left;align-items:center}
+.lot .it svg{justify-self:center;position:relative}
+.lot .it:nth-child(odd) svg{left:-12px}.lot .it:nth-child(even) svg{left:12px}
+.lot .it .c{background:var(--panel);color:var(--panelText);border:3px solid var(--line);border-radius:10px;padding:7px 12px 8px;line-height:1.2}
+.lot .it b{display:flex;justify-content:space-between;gap:8px;font-weight:800;font-size:1.12em}
+.lot .it b em.hot{align-self:flex-start;background:#FF5F40;color:#121A3E;border-radius:5px;padding:0 6px}.above.sky{background:#3A9BEA}.dark .above.sky{background:var(--ground)}
+.lot .it b em{font-style:normal;white-space:nowrap}
+.lot .it span{font-weight:600;font-size:.92em}
+.lot h4{font:400 1.45em/1.1 var(--display);padding:14px 16px 8px}
+.above .back{margin:10px 16px 16px;min-height:60px;border-radius:10px;background:var(--btn);color:var(--btnText);font-weight:800;font-size:1.2em;flex:none}
+.rest{margin:4px 16px 16px;width:calc(100% - 32px);min-height:52px;border:3px dashed var(--text);border-radius:10px;font-weight:700;line-height:1.2;padding:6px}
+
+.dog{position:absolute;left:50%;margin-left:-105px;z-index:5;transition:opacity .5s .2s,transform .6s cubic-bezier(.3,1.3,.4,1) .2s}
+.dog.hide{transform:translateY(30px)}
+.dog .belly{transform-origin:105px 100px;animation:breath 2.6s infinite ease-in-out alternate}
+@keyframes breath{to{transform:scaleY(1.035)}}
+.dog text{animation:blink 1.6s infinite alternate}
+.fly{position:absolute;z-index:75;pointer-events:none;left:0;top:0}
+button:focus-visible,input:focus-visible{outline:4px solid #2E6BFF;outline-offset:2px}
+@media (prefers-reduced-motion:reduce){.phone *,.phone{animation:none!important;transition-duration:.01s!important}}
+</style>
+</head>
+<body>
+<main class="phone" id="ph" lang="en"></main>
+<aside class="side">
+  <h1>Phatak</h1>
+  <p>Taxis wait at your gate, one at a time. Fix the one in front, the gate lifts, it drives off.</p>
+  <h2>Jump to</h2>
+  <div class="row"><button data-m="1">1 Open</button><button data-m="2">2 New booking</button><button data-m="3">3 No driver</button><button data-m="4">All clear</button></div>
+  <h2>Look</h2>
+  <div class="row"><button data-o="dark">Night</button><button data-o="hi">हिन्दी</button><button data-o="big">Text 1.3x</button><button data-o="slim">360 wide</button><button data-o="grey">Greyscale</button></div>
+  <h2>Demo switches</h2>
+  <div class="row"><button data-o="sound">Sound</button><button data-o="lose">Lose next booking</button></div>
+</aside>
+<script>
+const Q=new URLSearchParams(location.search);
+const opt={dark:Q.get('theme')==='dark',hi:Q.get('lang')==='hi',big:Q.get('font')==='1.3',slim:Q.get('w')==='360',grey:Q.has('grey'),sound:false,lose:false};
+if(Q.has('bare'))document.body.classList.add('bare');
+const HI={
+'trips to fix':'ट्रिप ठीक करनी हैं','trip to fix':'ट्रिप ठीक करनी है','No driver':'ड्राइवर नहीं','{n} has not started':'{n}: गाड़ी नहीं निकली','{n} has not reached':'{n}: गाड़ी नहीं पहुँची','You got it':'ट्रिप आपकी','Not this time':'इस बार नहीं','Customer not in car':'कस्टमर गाड़ी में नहीं',
+'Pickup in {t}':'पिकअप {t} में','Pickup was {t} ago':'पिकअप {t} पहले था','Choose a driver':'ड्राइवर चुनें','Call {n}':'{n} को कॉल करें','Not now':'अभी नहीं','See all {n}':'सभी {n} देखें',
+'new':'नई','to fix':'ठीक करें','on the side':'किनारे','New trip':'नई ट्रिप','{n} open. First to accept gets it.':'{n} खुली हैं। जो पहले एक्सेप्ट करे, ट्रिप उसकी।','Accept {p}':'{p} पर एक्सेप्ट','Skip this one':'इसे छोड़ें',
+'Toll, state tax, parking extra':'टोल, स्टेट टैक्स, पार्किंग अलग','Your price':'आपका रेट','Fare is {p}. You can go lower, not higher.':'किराया {p} है। कम कर सकते हैं, ज़्यादा नहीं।','Fare':'किराया','Continue':'आगे बढ़ें','Cancel':'रद्द करें','Back':'वापस',
+'Enter a price above ₹0.':'₹0 से ज़्यादा रेट डालें।',"Your price can't be more than the fare ({p}).":'आपका रेट किराये ({p}) से ज़्यादा नहीं हो सकता।','You accept at':'आप एक्सेप्ट कर रहे हैं','{p} below the fare':'किराये से {p} कम','This is {p} below the fare. Please check it is correct.':'यह किराये से {p} कम है। एक बार जाँच लें।',
+'Sent at once. You cannot change it or take it back.':'तुरंत भेजा जाएगा। बदल या वापस नहीं ले सकते।','Slide to accept {p}':'{p} के लिए स्लाइड करें',"Can't slide? Tap":'स्लाइड नहीं हो रहा? दबाएँ','Tap to accept {p}':'{p} पर एक्सेप्ट करने के लिए दबाएँ','Accepting':'एक्सेप्ट हो रहा है','Yours':'आपकी','Lost':'गई',
+'Accepted at {p}':'{p} पर एक्सेप्ट हुई','It now needs a driver.':'अब इसे ड्राइवर चाहिए।','Give it a driver now':'अभी ड्राइवर दें','Next booking':'अगली बुकिंग','Not accepted':'एक्सेप्ट नहीं हुई','This booking is no longer available.':'यह बुकिंग अब उपलब्ध नहीं है।',
+'Who will drive?':'कौन चलाएगा?','Name, phone or plate':'नाम, फ़ोन या नंबर प्लेट','No vehicle on file':'गाड़ी दर्ज नहीं','Temporary driver':'टेम्परेरी ड्राइवर','No driver matches "{q}".':'"{q}" से कोई ड्राइवर नहीं मिला।','Assign {n}?':'{n} को असाइन करें?','Assign {n}':'{n} को असाइन करें','Change driver':'ड्राइवर बदलें','Pickup {t}':'पिकअप {t}','Add-ons: {a}':'ऐड-ऑन: {a}','I have checked the add-ons':'मैंने ऐड-ऑन जाँच लिए हैं','Assigning':'असाइन हो रहा है',
+'{n} has the trip.':'{n} को ट्रिप मिल गई।','Did {n} answer?':'{n} ने फ़ोन उठाया?','If yes, the car waits on the side. It leaves by itself when the trip moves.':'हाँ, तो गाड़ी किनारे रुकेगी। ट्रिप चलते ही अपने आप हट जाएगी।','Yes, on it':'हाँ, हो जाएगा','No answer, call again':'नहीं उठाया, फिर कॉल करें','The phone app calls {n}':'फ़ोन ऐप {n} को कॉल कर रहा है',
+'Parked. Back 30 min before pickup.':'किनारे लगाई। पिकअप से 30 मिनट पहले वापस।','Pickup is close. It goes to the back of the line.':'पिकअप पास है। यह लाइन में पीछे गई।','{n}: trip is moving.':'{n}: ट्रिप चल पड़ी।','Road is clear':'रास्ता साफ़','1 trip sent off. Nothing needs you.':'1 ट्रिप रवाना। अभी कोई काम नहीं।','Bring it back':'वापस लाएँ','{n} trips sent off. Nothing needs you.':'{n} ट्रिप रवाना। अभी कोई काम नहीं।','Next pickup {t}':'अगला पिकअप {t}','See {n} new bookings':'{n} नई बुकिंग देखें','Line is empty':'लाइन खाली','{n} still on the side.':'{n} अभी किनारे हैं।','Bring them back':'वापस लाएँ','This is the only one waiting.':'बस यही एक बाकी है।',
+'Trips to fix {n}':'ठीक करें {n}','New bookings {n}':'नई बुकिंग {n}','Parked on the side':'किनारे खड़ी','Back to the gate':'फाटक पर वापस','All trips, drivers, money, settings':'सभी ट्रिप, ड्राइवर, पैसा, सेटिंग','These screens open from here. They are not part of this prototype.':'ये स्क्रीन यहाँ से खुलेंगी। इस प्रोटोटाइप में नहीं हैं।','This opens the form: phone, name, vehicle.':'यहाँ फ़ॉर्म खुलेगा: फ़ोन, नाम, गाड़ी।','No new bookings':'नई बुकिंग नहीं','They show up here when they come.':'आते ही यहाँ दिखेंगी।','NO CAR':'गाड़ी नहीं','waiting':'इंतज़ार','late':'लेट','Back to trips':'ट्रिप पर वापस'};
+const t=(s,v={})=>((opt.hi&&HI[s])||s).replace(/\{(\w+)\}/g,(_,k)=>v[k]);
+const rs=n=>'₹'+Number(n).toLocaleString('en-IN');
+const dur=m=>{m=Math.abs(m);const h=Math.floor(m/60),r=m%60,H=opt.hi?' घंटे':' h',M=opt.hi?' मिनट':' min';return h>=24?Math.floor(h/24)+(opt.hi?' दिन':h<48?' day':' days'):h?h+H+(r?' '+r+M:''):r+M};
+const NOW=22*60+18;
+const clock=m=>{const x=((NOW+m)%1440+1440)%1440,h=Math.floor(x/60);return (h%12||12)+':'+String(x%60).padStart(2,'0')+(h<12?' am':' pm')};
+
+const DRIVERS=[
+ {id:1,n:'Ramesh',ph:'00000 00001',v:'Maruti Dzire',p:'KA 01 DM 1001',k:'sedan'},
+ {id:2,n:'Farida',ph:'00000 00002',v:'Toyota Etios',p:'KA 05 DM 2002',k:'sedan'},
+ {id:3,n:'Joseph',ph:'00000 00003',v:'Maruti Ertiga',p:'KA 03 DM 3003',k:'suv'},
+ {id:4,n:'Gurpreet',ph:'00000 00004',v:'Hyundai Xcent',p:'KA 09 DM 4004',k:'sedan'},
+ {id:5,n:'Lakshmi',ph:'00000 00005',v:'Maruti WagonR',p:'KA 02 DM 5005',k:'hatch'},
+ {id:6,n:'Prakash',ph:'00000 00006',v:'',p:'',k:'sedan'},
+ {id:7,n:'Salim',ph:'00000 00007',v:'Toyota Innova',p:'KA 51 DM 7007',k:'suv'}];
+const seedTrips=()=>[
+ {id:4821,why:'none',m:18,a:'Indiranagar',b:'Airport Terminal 2',k:'sedan',veh:'Sedan'},
+ {id:4809,why:'board',m:-6,a:'Koramangala',b:'Whitefield',k:'suv',veh:'Ertiga',d:{id:8,n:'Imran'},p:'KA 04 DM 8118'},
+ {id:4815,why:'reach',m:9,a:'Jayanagar',b:'Majestic Station',k:'hatch',veh:'WagonR',d:{id:9,n:'Anita'},p:'KA 02 DM 9119'},
+ {id:4828,why:'start',m:35,a:'HSR Layout',b:'Electronic City',k:'sedan',veh:'Dzire',d:{id:10,n:'Suresh'},p:'KA 01 DM 1212'},
+ {id:4833,why:'none',m:110,a:'Bengaluru',b:'Mysuru',k:'suv',veh:'SUV 6+1',add:'Roof carrier, CNG'},
+ {id:4836,why:'start',m:130,a:'Hebbal',b:'Tumakuru',k:'sedan',veh:'Etios',d:{id:11,n:'Manoj'},p:'KA 53 DM 1313'},
+ {id:4840,why:'none',m:300,a:'Kochi',b:'Munnar',k:'suv',veh:'Innova'}];
+const seedNew=()=>[['Chennai','Bengaluru','One way','Etios',345,4200,40],['Bengaluru','Mysuru','One way','Ertiga',150,2650,95],['Hyderabad','Hyderabad','Local 8 h','Innova',80,3200,175],['Pune','Mumbai','One way','WagonR',150,2450,300],['Kochi','Munnar','Round trip','SUV 6+1',260,7000,560],['Delhi','Agra','One way','Innova Crysta',230,5650,640],['Chennai','Puducherry','One way','Etios',150,2400,1250],['Mumbai','Pune','Airport','Ertiga',150,3150,1800],['Chennai','Bengaluru','One way','Etios',345,4600,2200],['Bengaluru','Mysuru','One way','Ertiga',150,3050,2900],['Jaipur','Udaipur','One way','Sedan',395,6100,3600],['Pune','Nashik','One way','WagonR',210,2850,4300]]
+ .map(([a,b,ty,veh,km,f,m],i)=>({id:'B-'+(3101+i),a,b,ty,veh,km,f,m,look:i%4,k:/WagonR/.test(veh)?'hatch':/Ertiga|Innova|SUV/.test(veh)?'suv':'sedan'}));
+
+const CAP=['#FF5F40','#45C7BC','#62B9FF','#FFC61A'];
+function driverArt(d,x=0,y=0,s=1){const c=CAP[d.id%4];return `<g transform="translate(${x} ${y}) scale(${s})" stroke="#121A3E" stroke-width="3" stroke-linejoin="round">
+<path d="M-34 52C-34 30-20 22 0 22S34 30 34 52Z" fill="#D9A648"/><path d="M-10 22L0 36L10 22" fill="#FFF6DF"/>
+<ellipse cy="2" rx="19" ry="21" fill="#A5633B"/><path d="M-21-6C-20-28 20-28 21-6Z" fill="${c}"/><path d="M-23-5H23" stroke-width="6" stroke-linecap="round"/>
+<circle cx="-7" cy="4" r="1.6" fill="#121A3E"/><circle cx="7" cy="4" r="1.6" fill="#121A3E"/><path d="M-6 13Q0 17 6 13" fill="none" stroke-linecap="round"/>
+<text y="-10" text-anchor="middle" font-family="Baloo 2" font-weight="800" font-size="12" fill="#121A3E" stroke="none">${d.n[0]}</text></g>`}
+const ghost=(x,y,s,q=true)=>`<g class="missing" transform="translate(${x} ${y}) scale(${s})"><path d="M-34 52C-34 30-22 24-13 20A21 23 0 1 1 13 20C22 24 34 30 34 52Z" fill="#FFF6DF" stroke="#E8321A" stroke-width="5" stroke-dasharray="9 7"/>${q?'<text y="14" text-anchor="middle" font-family="Mogra" font-size="36" fill="#E8321A">?</text>':''}</g>`;
+const rider=(x,y,s)=>`<g transform="translate(${x} ${y}) scale(${s})" stroke="#121A3E" stroke-width="3"><path d="M-30 52C-30 32-18 24 0 24S30 32 30 52Z" fill="#FF8FA8"/><path d="M-22 8C-24-28 24-28 22 8L20 20H-20Z" fill="#121A3E"/><ellipse cy="6" rx="16" ry="18" fill="#C07A4C"/><path d="M-16-2Q0-12 16-2Q12-18 0-18T-16-2Z" fill="#121A3E"/><circle cx="-6" cy="7" r="1.5" fill="#121A3E"/><circle cx="6" cy="7" r="1.5" fill="#121A3E"/></g>`;
+
+function carArt(c){
+  const g={sedan:{r:40,tl:78,bl:50,w:6},suv:{r:12,tl:64,bl:44,w:2},hatch:{r:28,tl:88,bl:58,w:20}}[c.k],R=320;
+  const r=g.r,tl=g.tl,bl=g.bl,w=g.w,m=x=>R-x;
+  const cab=`M${bl} 158L${tl-8} ${r+16}Q${tl-3} ${r} ${tl+16} ${r}H${m(tl+16)}Q${m(tl-3)} ${r} ${m(tl-8)} ${r+16}L${m(bl)} 158Z`;
+  const sh=`M${bl+17} 150L${tl+8} ${r+26}Q${tl+10} ${r+18} ${tl+20} ${r+18}H${m(tl+20)}Q${m(tl+10)} ${r+18} ${m(tl+8)} ${r+26}L${m(bl+17)} 150Z`;
+  const hy=c.k==='suv'?104:112, id='g'+c.k;
+  const lit=c.why!=='start'&&(c.d);
+  return `<svg width="320" height="300" viewBox="0 0 320 300" class="${lit?'lit':'off'}" aria-hidden="true">
+<defs><clipPath id="${id}"><path d="${sh}"/></clipPath><linearGradient id="bm" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFE9A0" stop-opacity=".75"/><stop offset="1" stop-color="#FFE9A0" stop-opacity="0"/></linearGradient></defs>
+<ellipse cx="160" cy="292" rx="158" ry="12" fill="#121A3E" opacity=".35"/>
+<g stroke="var(--line)" stroke-width="5" stroke-linejoin="round">
+<rect x="${w+24}" y="232" width="50" height="62" rx="12" fill="#0B1030"/><rect x="${m(w+74)}" y="232" width="50" height="62" rx="12" fill="#0B1030"/>
+<g class="shake">
+${c.k==='suv'?`<rect x="104" y="-10" width="50" height="22" rx="5" fill="#E8321A"/><rect x="158" y="-16" width="58" height="28" rx="5" fill="#2F9C93"/><path d="M${tl+4} 8H${m(tl+4)}" stroke-width="6"/>`:`<rect x="122" y="${r-27}" width="76" height="28" rx="6" fill="#FFF6DF"/><text x="160" y="${r-6}" text-anchor="middle" font-family="Baloo 2" font-weight="800" font-size="20" fill="#121A3E" stroke="none">TAXI</text>`}
+<path d="${cab}" fill="var(--roof)"/><path d="${sh}" fill="var(--glass)"/>
+<g clip-path="url(#${id})" stroke-width="3"><path d="M92 170V108Q92 92 118 92T144 108V170ZM178 170V108Q178 92 204 92T230 108V170Z" fill="var(--seat)"/>
+${c.d?driverArt(c.d,118,hy,.86):ghost(118,hy-2,1.02)}
+${c.why==='board'?ghost(204,hy+6,.74):c.why==='reach'||c.why==='start'||c.why==='none'?'':rider(204,hy+6,.74)}
+<path d="M236 40L196 160M252 40L212 160" stroke="#fff" stroke-width="7" opacity=".45"/>
+<path d="M88 158A30 30 0 0 1 148 158" fill="none" stroke-width="7"/><path d="M40 150H280" stroke-width="14"/></g>
+<path d="${sh}" fill="none"/>
+<path d="M${bl-6} 132h-20q-8 0-8 10t8 10h22zM${m(bl-6)} 132h20q8 0 8 10t-8 10h-22z" fill="var(--bodyc)"/>
+<path d="M${bl-4} 154H${m(bl-4)}L${m(w+10)} 172Q${m(w)} 178 ${m(w)} 200V250Q${m(w)} 260 ${m(w+12)} 260H${w+12}Q${w} 260 ${w} 250V200Q${w} 178 ${w+10} 172Z" fill="var(--bodyc)"/>
+<path d="M${bl+16} 160H${m(bl+16)}L232 178H88Z" fill="var(--bodyhi)" stroke="none"/>
+<rect x="98" y="182" width="124" height="38" rx="9" fill="var(--chrome)"/><path d="M106 192H214M106 201H214M106 210H214M160 184V218" stroke-width="3.5"/>
+<circle cx="${w+48}" cy="203" r="31" fill="var(--chrome)"/><circle class="lamp" cx="${w+48}" cy="203" r="21" fill="var(--lamp)"/>
+<circle cx="${m(w+48)}" cy="203" r="31" fill="var(--chrome)"/><circle class="lamp" cx="${m(w+48)}" cy="203" r="21" fill="var(--lamp)"/>
+<path d="M${w+36} 195q6-8 16-8M${m(w+60)} 195q6-8 16-8" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"/>
+<rect x="${w+2}" y="238" width="${R-2*w-4}" height="19" rx="9" fill="var(--chrome)"/>
+<rect x="84" y="${226}" width="152" height="36" rx="6" fill="${c.p?'#FFC61A':'#FFF6DF'}" ${c.p?'':'stroke-dasharray="9 6"'}/>
+<text class="pl" x="160" y="251" text-anchor="middle" font-family="Baloo 2" font-weight="800" font-size="${c.p?18.5:20}" fill="${c.p?'#121A3E':'#C02310'}" stroke="none">${c.p||t('NO CAR')}</text>
+</g></g>
+<g class="beam" stroke="none"><circle cx="${w+48}" cy="203" r="52" fill="#FFE9A0" opacity=".32"/><circle cx="${m(w+48)}" cy="203" r="52" fill="#FFE9A0" opacity=".32"/><path d="M${w+28} 208L-70 420H150L${w+68} 208ZM${m(w+28)} 208L390 420H170L${m(w+68)} 208Z" fill="url(#bm)"/></g>
+</svg>`}
+
+const HAIR=['M22 58C10 10 114 10 102 58L96 46Q62 30 28 46Z','M16 92C4 4 120 4 108 92L98 90V52Q62 34 26 52V90Z','M20 50C20 12 104 12 104 50L108 54H16Z','M22 56C14 26 30 14 40 20C46 6 78 6 84 20C94 14 110 26 102 56L94 44H30Z'];
+const HCOL=['#121A3E','#121A3E','#E8321A','#121A3E'],SKIN='#A5633B';
+const headArt=(l)=>`<svg class="head" width="124" height="96" viewBox="0 0 124 96" aria-hidden="true"><g stroke="#121A3E" stroke-width="5" stroke-linejoin="round"><path d="M0 100Q10 74 62 74T124 100Z" fill="${CAP[l]}"/><ellipse cx="62" cy="58" rx="36" ry="42" fill="${SKIN}"/><path d="${HAIR[l]}" fill="${HCOL[l]}"/></g><g fill="#fff" stroke="#121A3E" stroke-width="3"><circle cx="48" cy="66" r="8"/><circle cx="76" cy="66" r="8"/></g><g class="eyes" fill="#121A3E"><circle cx="49" cy="68" r="4"/><circle cx="77" cy="68" r="4"/></g></svg>`;
+const guyArt=(b)=>`<svg width="140" height="240" viewBox="0 0 140 240" aria-hidden="true"><ellipse cx="70" cy="234" rx="52" ry="7" fill="#121A3E" opacity=".3"/><g stroke="#121A3E" stroke-width="6" stroke-linejoin="round"><path d="M44 170V228H64V180H76V228H96V170Z" fill="#33407E"/><path d="M26 180V112Q28 92 70 92T114 112V180Z" fill="${CAP[b.look]}"/><g transform="translate(8 0)"><ellipse cx="62" cy="58" rx="34" ry="40" fill="${SKIN}"/><path d="${HAIR[b.look]}" fill="${HCOL[b.look]}"/></g><rect x="8" y="114" width="124" height="58" rx="6" fill="#FFF6DF"/></g><text x="70" y="154" text-anchor="middle" font-family="Mogra" font-size="31" fill="#121A3E">${rs(b.f)}</text></svg>`;
+const hailer=`<svg width="76" height="124" viewBox="0 0 76 124" aria-hidden="true"><g stroke="#121A3E" stroke-width="4" stroke-linejoin="round"><g class="arm"><path d="M56 68L64 26" stroke="#121A3E" stroke-width="17" stroke-linecap="round"/><path d="M56 68L64 26" stroke="${SKIN}" stroke-width="9" stroke-linecap="round"/></g><path d="M12 124V78Q14 60 36 60T60 78V124Z" fill="#FFC61A"/><ellipse cx="36" cy="36" rx="19" ry="22" fill="${SKIN}"/><path d="M15 38C8 4 64 4 57 38L52 28Q36 20 20 28Z" fill="#121A3E"/></g><circle cx="29" cy="38" r="2.4"/><circle cx="43" cy="38" r="2.4"/><path d="M30 47Q36 52 42 47" fill="none" stroke="#121A3E" stroke-width="3" stroke-linecap="round"/></svg>`;
+const dogArt=`<svg width="210" height="130" viewBox="0 0 210 130" aria-hidden="true"><ellipse cx="105" cy="118" rx="98" ry="10" fill="#121A3E" opacity=".25"/><g stroke="#121A3E" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"><g class="belly"><path d="M22 112C6 70 44 34 100 36S196 66 190 112Z" fill="#D98A3D"/><path d="M96 38C120 34 150 44 160 60C140 74 110 66 96 38Z" fill="#FFF6DF"/></g><path d="M186 108C204 92 200 66 184 62" fill="none" stroke-width="13"/><path d="M186 108C204 92 200 66 184 62" fill="none" stroke="#D98A3D" stroke-width="6"/><path d="M40 114C70 104 120 106 140 114Z" fill="#FFF6DF"/><path d="M20 104C8 84 30 66 54 70C74 74 84 90 78 106C70 118 30 120 20 104Z" fill="#D98A3D"/><path d="M58 72C74 60 88 72 82 94C70 92 62 84 58 72Z" fill="#8A4F1C"/><path d="M34 92q6 5 12 0" fill="none"/><ellipse cx="17" cy="100" rx="6" ry="5" fill="#121A3E"/></g><g font-family="Mogra" fill="var(--text)"><text x="6" y="58" font-size="26">z</text><text x="26" y="34" font-size="34">z</text></g></svg>`;
+const topCar=k=>`<svg width="42" height="76" viewBox="0 0 42 76" aria-hidden="true"><g stroke="#121A3E" stroke-width="3.5"><rect x="2" y="2" width="38" height="72" rx="12" fill="#1B2553"/><rect x="6" y="${k==='suv'?18:22}" width="30" height="${k==='hatch'?44:38}" rx="6" fill="#FFC61A"/></g><rect x="9" y="${k==='suv'?48:50}" width="24" height="8" rx="3" fill="#BFEDEA"/><circle cx="9" cy="70" r="3" fill="#FFF6DF"/><circle cx="33" cy="70" r="3" fill="#FFF6DF"/></svg>`;
+const topGuy=b=>`<svg width="56" height="62" viewBox="0 0 56 62" aria-hidden="true"><g stroke="#121A3E" stroke-width="3.5"><ellipse cx="28" cy="24" rx="25" ry="13" fill="${CAP[b.look]}"/><circle cx="28" cy="21" r="12" fill="${HCOL[b.look]}"/><rect x="6" y="38" width="44" height="18" rx="3" fill="#FFF6DF"/></g></svg>`;
+const ICON={phone:'<svg width="24" height="24" viewBox="0 0 24 24" fill="#FFC61A"><path d="M6.6 2.5 10 7.6 7.9 10c1.200 2.600 3.500 4.900 6.100 6.100l2.400-2.100 5.100 3.400-1.200 3.700c-.2.6-.8.9-1.400.9C10.300 21.700 2.300 13.700 2 5.100c0-.6.300-1.200.900-1.400z"/></svg>',seat:'<svg width="24" height="24" viewBox="0 0 24 24" fill="#FFC61A"><circle cx="12" cy="7" r="5"/><path d="M2 22c0-6 4-9 10-9s10 3 10 9z"/></svg>',arrow:'<svg width="30" height="26" viewBox="0 0 30 26" fill="none" stroke="#121A3E" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 13h20M15 4l10 9-10 9"/></svg>',search:'<svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><circle cx="9" cy="9" r="6.500"/><path d="M14 14l6 6"/></svg>',tick:'<svg width="20" height="18" viewBox="0 0 20 18" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M2 9l6 6L18 2"/></svg>'};
+const POST=`<svg class="post" viewBox="0 0 44 170" style="clip-path:inset(0 0 71px 0)" aria-hidden="true"><g stroke="#121A3E" stroke-width="4"><rect x="12" y="24" width="28" height="146" fill="#FFC61A"/><path d="M12 80l28-16M12 104l28-16M12 128l28-16" /><circle class="bulb" cx="26" cy="13" r="11" fill="#E8321A"/></g></svg>`;
+
+const ph=document.getElementById('ph');
+ph.innerHTML=`
+<svg class="rays" id="rays" viewBox="-430 -550 860 1100" preserveAspectRatio="none" aria-hidden="true">${Array.from({length:14},(_,i)=>{const a=i*Math.PI/7,b=a+Math.PI/14,R=1200;return `<path d="M0 0L${R*Math.cos(a)} ${R*Math.sin(a)}L${R*Math.cos(b)} ${R*Math.sin(b)}Z"/>`}).join('')}</svg>
+<div class="glow"></div>
+<div class="status"><span>10:18</span><span>4G 71%</span></div>
+<div class="world" id="world">
+ <section class="lane fix" id="fix"><svg class="land" id="landF" preserveAspectRatio="none"></svg><div class="say" id="sayF"></div><div id="cars"></div>
+  <button class="peek hail" id="toNew" data-a="lane:new"></button><button class="lay hide" id="lay" data-a="above:fix"></button><div class="dog hide" id="dog">${dogArt}</div></section>
+ <section class="lane new" id="new"><svg class="land" id="landN" preserveAspectRatio="none"></svg><div class="say" id="sayN"></div><div id="guys"></div>
+  <button class="peek" id="toFix" data-a="lane:fix"></button><div class="sign" id="sign"></div></section>
+</div>
+<div class="tray" id="tray"></div>
+<div class="gate" id="gate">${POST}<button class="arm" id="arm"></button></div>
+<div class="foot" id="foot"></div>
+<div class="above" id="above"></div>
+<div class="ask" id="ask" role="dialog"></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>`;
+const $=id=>document.getElementById(id);
+
+let S,trips,news,els,gEls;
+const wait=ms=>new Promise(r=>setTimeout(r,ms));
+let run=0;
+function reset(){
+  run++;trips=seedTrips();news=seedNew();els={};gEls={};
+  S={lane:'fix',step:'gate',q:trips.map(x=>x.id),side:[],nq:news.map(x=>x.id),done:0,pick:null,ack:false,price:0,tap:false,find:'',above:null,busy:false};
+  $('cars').innerHTML='';$('guys').innerHTML='';$('ask').classList.remove('on');$('toast').classList.remove('on');$('above').classList.remove('on');$('arm').classList.remove('up');$('sign').style.transform='';$('sign').style.opacity='';$('sign').dataset.f='';
+}
+const T=id=>trips.find(x=>x.id===id),B=id=>news.find(x=>x.id===id);
+const cur=()=>T(S.q[0]),curB=()=>B(S.nq[0]);
+const urgent=x=>x.m<30;
+const WHY={none:'No driver',start:'{n} has not started',reach:'{n} has not reached',board:'Customer not in car'};
+const why=x=>t(WHY[x.why],{n:x.d?x.d.n:''});
+const route=x=>x.a+' → '+x.b;
+const when=x=>x.m<0?t('Pickup was {t} ago',{t:dur(x.m)}):t('Pickup in {t}',{t:dur(x.m)});
+const W=()=>ph.clientWidth;
+
+function land(svg,h,mir){
+  const w=390,x=v=>mir?w-v:v,H=844;svg.setAttribute('viewBox',`0 0 ${w} ${H}`);
+  const L=`M${x(-90)} ${H}C${x(-60)} 640 ${x(-10)} ${h+215} ${x(48)} ${h+142}C${x(100)} ${h+84} ${x(212)} ${h+86} ${x(210)} ${h+56}C${x(206)} ${h+34} ${x(120)} ${h+24} ${x(96)} ${h}`,R=`L${x(116)} ${h}C${x(160)} ${h+16} ${x(292)} ${h+22} ${x(296)} ${h+62}C${x(298)} ${h+96} ${x(262)} ${h+104} ${x(268)} ${h+134}C${x(285)} ${h+215} ${x(430)} 640 ${x(470)} ${H}`;
+  const tuft=(a,b,s)=>`<path class="t" transform="translate(${x(a)} ${b}) scale(${s})" d="M-14 0q4-10 2-16M-5 0q1-12 6-20M4 0q4-12 12-16M-20 1h38"/>`;
+  svg.innerHTML=`<path class="g" d="M0 ${h+4}Q${w*.25} ${h-8} ${w*.5} ${h+2}T${w} ${h}V${H}H0Z"/><path class="l" d="M0 ${h+4}Q${w*.25} ${h-8} ${w*.5} ${h+2}T${w} ${h}"/><path class="r" d="${L}${R}Z"/><path class="l" d="${L}"/><path class="l" d="${R.replace('L','M')}"/>${tuft(40,h+66,.8)}${tuft(362,h+200,1.1)}${tuft(338,h+128,.8)}${tuft(140,h+58,.5)}${tuft(330,h+26,.5)}`;
+}
+const place=(el,cx,by,s,w,h)=>{el.style.transform=`translate(${cx-w*s/2}px,${by-h*s}px) scale(${s})`};
+let hF=296,sF=1.03;
+const SLOT=[[.33,134,.37],[.53,98,.275],[.655,68,.205],[.59,42,.155],[.46,26,.12],[.355,15,.095],[.29,8,.075]];
+function layout(){
+  const w=W(),picking=S.lane==='fix'&&['pick','sure','assigning'].includes(S.step);
+  const bot=picking?0:$('sayF').offsetTop+$('sayF').offsetHeight;
+  if(!picking||!$('landF').firstChild){hF=Math.max(286,bot+18);sF=Math.min(w/372,(716-hF-92)/300);land($('landF'),hF,false)}
+  Object.values(els).forEach(e=>{if(!S.q.includes(+e.dataset.id)&&!e.classList.contains('go')){e.style.opacity=0}});
+  S.q.forEach((id,i)=>{
+    let e=els[id];const c=T(id);
+    if(!e){e=document.createElement('div');e.className='car';e.dataset.id=id;els[id]=e;$('cars').append(e);place(e,w*.5,hF+6,.05,320,300);e.style.opacity=0;e.offsetWidth}
+    const sig=[c.why,c.p,c.d&&c.d.id,c.k,opt.hi].join();if(e.dataset.sig!==sig){e.innerHTML=carArt(c);e.dataset.sig=sig}
+    e.style.zIndex=30-i;e.style.opacity=i>7?0:picking&&i?0:1;e.className='car'+(i?'':' front'+(c.d&&c.why!=='start'?' idle':''));
+    if(!i){if(picking){const by=(parseInt($('tray').style.top)||470)+(S.step==='pick'?50:34),hd=$('sayF').offsetTop+$('sayF').offsetHeight;place(e,w/2,by,Math.min(w/390*1.16,(by-hd-8)/(c.k==='suv'?320:290)),320,300)}else place(e,w/2,716,sF,320,300)}
+    else{const s=SLOT[Math.min(i-1,6)];place(e,w*s[0],hF+s[1],s[2],320,300)}
+  });
+  $('toNew').style.cssText=`left:${w-103}px;top:${hF-20}px`;$('lay').style.top=hF+44+'px';$('dog').style.top='560px';
+  $('toNew').classList.toggle('hide',picking);$('lay').classList.toggle('hide',picking||!S.side.length||!S.q.length);
+
+  const sg=$('sign'),top=674-sg.offsetHeight;sg.style.top=top+'px';
+  const hN=Math.max(178,$('sayN').offsetTop+$('sayN').offsetHeight+34);land($('landN'),hN,true);
+  $('toFix').style.cssText=`left:6px;top:${Math.min(hN-14,top-128)}px`;
+  const z=top-hN,G=[[.86,top+44,.62],[.7,hN+z*.72,.42],[.5,hN+z*.47,.33],[.36,hN+z*.36,.265],[.42,hN+z*.25,.21],[.55,hN+z*.17,.17],[.66,hN+z*.1,.14],[.73,hN+z*.05,.11]];
+  Object.values(gEls).forEach(e=>{if(!S.nq.includes(e.dataset.id))e.style.opacity=0});
+  S.nq.forEach((id,i)=>{let e=gEls[id];if(!e){e=document.createElement('div');e.className='guy';e.dataset.id=id;e.innerHTML=guyArt(B(id));gEls[id]=e;$('guys').append(e);place(e,w*.8,hN+4,.05,140,240);e.style.opacity=0;e.offsetWidth}
+    e.style.zIndex=20-i;const s=G[Math.min(Math.max(i-1,0),7)];e.style.opacity=i===0||i>8?0:1;if(i)place(e,w*s[0],s[1],s[2],140,240);else place(e,w*.5,top+60,.8,140,240)});
+}
+function html(el,h){if(el._h!==h){el._h=h;el.innerHTML=h}}
+function say(el,h,anim){if(el._h===h)return;if(!anim||!el._h){html(el,h);return}el._h=h;el.innerHTML=h;el.animate([{opacity:0,transform:'translateY(-16px)'},{opacity:1,transform:'none'}],{duration:380,easing:'cubic-bezier(.3,1.2,.4,1)'})}
+
+function render(){
+  const c=cur(),b=curB(),clear=!c,fix=S.lane==='fix';
+  ph.lang=opt.hi?'hi':'en';ph.style.setProperty('--fs',opt.big?1.3:1);ph.style.width=opt.slim?'360px':'';ph.style.filter=opt.grey?'grayscale(1)':'';
+  ph.className='phone'+(opt.dark?' dark':'')+(fix?(clear?(S.side.length?' teal':' clear'):urgent(c)?'':' teal'):' blue');
+  $('world').style.transform=fix?'':'translateX(-50%)';$('rays').style.transform=fix?'':'translateX(-7%) rotate(9deg)';
+  const picking=['pick','sure','assigning'].includes(S.step)&&fix,n=S.q.length;
+  if(clear)say($('sayF'),S.side.length?`<h2 class="mid">${t('Line is empty')}</h2><div class="when">${t('{n} still on the side.',{n:S.side.length})}</div>`:`<h2 class="mid" style="font-size:calc(62px*min(var(--fs),1.1))">${t('Road is clear')}</h2><div class="when" style="font-size:1.3em">${t(S.done===1?'1 trip sent off. Nothing needs you.':'{n} trips sent off. Nothing needs you.',{n:S.done})}</div><div class="meta" style="margin-top:6px;font-size:1em">${t('Next pickup {t}',{t:clock(395)})}: HSR Layout → Airport</div>`,1);
+  else if(S.step==='leaving')say($('sayF'),`<h2 class="mid">${t('{n} has the trip.',{n:c.d.n})}</h2><div class="where">${route(c)}</div>`,1);
+  else if(picking)say($('sayF'),`<h2 class="low">${t('Who will drive?')}</h2><div class="where">${route(c)}</div><div class="meta">${when(c)} · ${c.veh}</div>`,1);
+  else say($('sayF'),`<div class="left"><b>${n}</b> ${t(n===1?'trip to fix':'trips to fix')}</div><h2 class="${c.why==='none'?'':'low" style="max-width:330px'}">${why(c)}</h2><div class="when">${when(c)}</div><div class="where">${route(c)}</div><div class="meta">${clock(c.m)} · ${c.d?c.d.n+' · ':''}${c.veh} · #${c.id}</div>`,1);
+  html($('toNew'),`${hailer}<span class="board"><b>${S.nq.length}</b>${t('new')}</span>`);$('toNew').setAttribute('aria-label',t('See {n} new bookings',{n:S.nq.length}));
+  html($('lay'),`<b>${S.side.length}</b>${t('on the side')}`);
+  html($('toFix'),`<span style="position:absolute;left:0;top:0;width:98px;height:80px;overflow:visible"><span style="display:block;transform:scale(.29);transform-origin:0 0;width:320px;margin-left:2px">${carArt(trips[0])}</span></span><span class="board"><b>${n}</b>${t('to fix')}</span>`);$('toFix').querySelector('svg').style.cssText='position:static';$('toFix').setAttribute('aria-label',t('Back to trips'));
+  $('dog').classList.toggle('hide',!(clear&&!S.side.length));
+
+  const over=S.step==='yours'||S.step==='lost';say($('sayN'),b&&over&&!fix?`<h2 class="mid">${t(S.step==='yours'?'You got it':'Not this time')}</h2><div class="where">${b.a} → ${b.b}</div>`:b?`<h2 class="mid">${t('New trip')}</h2><div class="where">${t('{n} open. First to accept gets it.',{n:S.nq.length})}</div>`:`<h2 class="mid">${t('No new bookings')}</h2><div class="where">${t('They show up here when they come.')}</div>`);
+  if(b)sign(b);else $('sign').innerHTML='';
+  tray(c,picking);gate(c,b,fix,picking,clear);layout();
+  document.querySelectorAll('[data-o]').forEach(x=>x.setAttribute('aria-pressed',!!opt[x.dataset.o]));
+}
+
+function priceErr(b){return !S.price||S.price<=0?t('Enter a price above ₹0.'):S.price>b.f?t("Your price can't be more than the fare ({p}).",{p:rs(b.f)}):''}
+function sign(b){
+  const f=S.lane==='new'&&['price','final','sending','yours','lost'].includes(S.step)?S.step:'board';let h;
+  const way=`<div class="way"><i></i><span>${b.a}</span><i class="sq"></i><span>${b.b}</span></div>`,cut=b.f-S.price,er=priceErr(b);
+  if(f==='board')h=`${way}<div class="fare">${rs(b.f)}</div><p class="big">${when(b)}</p><p>${clock(b.m)} · ${b.veh} · ${b.ty}</p><p>${b.km} km · ₹${(b.f/b.km).toFixed(1)}/km · #${b.id}</p><p>${t('Toll, state tax, parking extra')}</p>`;
+  else if(f==='price')h=`<h3>${t('Your price')}</h3><div class="step ${er?'bad':''}"><button data-hold="-10" aria-label="Lower price by ₹10" ${S.price<=1?'disabled':''}>−</button><label>₹<input id="price" inputmode="numeric" maxlength="9" aria-label="Your price in rupees" value="${S.price||''}"></label><button data-hold="10" aria-label="Raise price by ₹10" ${S.price>=b.f?'disabled':''}>+</button></div><p>${t('Fare is {p}. You can go lower, not higher.',{p:rs(b.f)})}</p><div class="chips">${[0,50,100,200].map(d=>`<button data-a="price:${b.f-d}" aria-pressed="${S.price===b.f-d}">${d?'− ₹'+d:t('Fare')}</button>`).join('')}</div>${er?`<div class="err" role="alert">${er}</div>`:''}`;
+  else if(f==='yours')h=`<p class="big">${b.a} → ${b.b}</p><div class="fare tight" style="margin-top:78px">${rs(S.price)}</div><p class="big">${t('Accepted at {p}',{p:rs(S.price)})}</p><p>#${b.id}. ${t('It now needs a driver.')}</p><div class="stamp" style="top:44px">${t('Yours')}</div>`;
+  else if(f==='lost')h=`<p class="big">${b.a} → ${b.b}</p><h3 style="margin-top:84px">${t('Not accepted')}</h3><p class="big">${t('This booking is no longer available.')}</p><div class="stamp no" style="top:44px">${t('Lost')}</div>`;
+  else h=`<p class="big">${b.a} → ${b.b}</p><p style="margin-top:10px">${t('You accept at')}</p><div class="fare tight" style="margin:0">${rs(S.price)}</div>${cut>100?`<div class="warn">${t('This is {p} below the fare. Please check it is correct.',{p:rs(cut)})}</div>`:cut>0?`<p>${t('{p} below the fare',{p:rs(cut)})}</p>`:''}<p style="margin-top:6px">${t('Sent at once. You cannot change it or take it back.')}</p>`;
+  const full=`${headArt(b.look)}<div class="face">${h}</div><i class="hand l"></i><i class="hand r"></i>`,sg=$('sign'),key=b.id+f.replace('sending','final');
+  if(sg.dataset.f===key||!sg.dataset.f||sg.dataset.f.slice(0,6)!==key.slice(0,6)){const inp=document.activeElement&&document.activeElement.id==='price',nw=sg.dataset.f!==key;sg.dataset.f=key;
+    if(sg._h!==full){sg._h=full;sg.innerHTML=full;if(inp&&$('price')){const p=$('price');p.focus();p.setSelectionRange(9,9)}
+      if(nw)sg.animate([{transform:'translate(150px,-90px) scale(.5)',opacity:0},{transform:'none',opacity:1}],{duration:480,easing:'cubic-bezier(.25,1.15,.4,1)'})}}
+  else{sg.dataset.f=key;sg._h=full;sg.classList.add('turn');setTimeout(()=>{sg.innerHTML=full;const fc=sg.querySelector('.face');fc.style.transition='none';sg.classList.remove('turn');fc.animate([{transform:'rotateY(-90deg)'},{transform:'rotate(-1.2deg)'}],{duration:300,easing:'cubic-bezier(.2,1.2,.4,1)'});fc.style.transition='';layout()},260)}
+}
+
+function tray(c,on){
+  const el=$('tray');el.classList.toggle('open',on);if(!on||!c)return;el.style.top=S.step!=='pick'&&!c.add&&!opt.big?'540px':opt.big&&S.step!=='pick'?(c.add?'400px':'500px'):'';
+  if(S.step==='pick'){
+    if(!el.querySelector('.find'))el.innerHTML=el._h=`<div class="top"><button data-a="unpick">${t('Back')}</button><label class="find">${ICON.search}<input id="find" placeholder="${t('Name, phone or plate')}" aria-label="${t('Name, phone or plate')}" autocomplete="off"></label></div><div class="crew" id="crew"></div>`;
+    const q=S.find.trim().toLowerCase(),L=DRIVERS.filter(d=>(d.n+d.ph+d.p+d.ph.replace(/ /g,'')+d.p.replace(/ /g,'')).toLowerCase().includes(q.replace(/ /g,'')));
+    $('crew').innerHTML=(L.length?L.map(d=>`<button data-a="driver:${d.id}" ${d.p?'':'disabled'}><svg width="74" height="78" viewBox="-37 -30 74 82">${driverArt(d)}</svg><b>${d.n}</b><span>${d.v||t('No vehicle on file')}</span>${d.p?`<span class="plate">${d.p}</span>`:`<span>${d.ph}</span>`}</button>`).join(''):`<p>${t('No driver matches "{q}".',{q:S.find.replace(/[<>&"]/g,'')})}</p>`)+`<button class="temp" data-a="temp"><b>${t('Temporary driver')}</b></button>`;
+  }else{const d=S.pick;html(el,`<div class="sure"><h3>${t('Assign {n}?',{n:d.n})}</h3><div class="ln">${d.v} <span class="plate">${d.p}</span></div><div class="ln">${t('Pickup {t}',{t:clock(c.m)})}, ${c.a}</div>${c.add?`<div class="ln">${t('Add-ons: {a}',{a:c.add})}</div><button class="tick" data-a="ack" role="checkbox" aria-checked="${S.ack}"><i>${S.ack?ICON.tick:''}</i>${t('I have checked the add-ons')}</button>`:''}</div>`)}
+}
+
+function gate(c,b,fix,picking,clear){
+  const arm=$('arm'),f=$('foot');let lab='',foot='',away=false,high=false;const L=(x,i='')=>`<span class="lab">${i}${x}</span>`;arm.disabled=false;arm.dataset.a='';
+  const wt=x=>`<span class="lab wait">${t(x)}<span class="dots"><i></i><i></i><i></i></span></span>`;
+  if(fix){
+    if(clear){lab=' ';high=true;foot=S.side.length?`<button class="solid" data-a="recall">${t(S.side.length===1?'Bring it back':'Bring them back')}</button><button data-a="lane:new">${t('See {n} new bookings',{n:S.nq.length})}</button>`:`<button class="solid" data-a="lane:new">${t('See {n} new bookings',{n:S.nq.length})}</button><button data-a="above:fix">${t('All trips, drivers, money, settings')}</button>`}
+    else if(S.step==='pick'){away=true;foot='';lab=arm._h}
+    else if(S.step==='sure'){lab=L(t('Assign {n}',{n:S.pick.n}));arm.dataset.a='assign';arm.disabled=!!c.add&&!S.ack;if(arm.disabled)lab=lab.replace('"lab"','"lab wait"');foot=`<button data-a="repick">${t('Change driver')}</button>`}
+    else if(S.step==='assigning'){lab=wt('Assigning');arm.disabled=true}
+    else if(S.step==='leaving'){lab=' ';arm.disabled=true}
+    else{lab=c.why==='none'?L(t('Choose a driver'),ICON.seat):L(t('Call {n}',{n:c.d.n}),ICON.phone);arm.dataset.a=c.why==='none'?'pick':'call';foot=`<button data-a="later">${t('Not now')}</button><button data-a="above:fix">${t('See all {n}',{n:S.q.length+S.side.length})}</button>`}
+  }else if(!b){lab=arm._h;high=true;foot=`<button class="solid" data-a="lane:fix">${t('Back to trips')}</button>`}
+  else if(S.step==='price'){lab=L(t('Continue'));arm.dataset.a='toFinal';arm.disabled=!!priceErr(b);if(arm.disabled)lab=lab.replace('"lab"','"lab wait"');foot=`<button data-a="toBoard">${t('Cancel')}</button>`}
+  else if(S.step==='final'){const p=rs(S.price);lab=S.tap?L(t('Tap to accept {p}',{p})).replace('"lab"','"lab" style="background:var(--green)"'):`<span class="lab slide" id="slide">${t('Slide to accept {p}',{p})}<i class="knob" id="knob">${ICON.arrow}</i></span>`;arm.dataset.a=S.tap?'send':'';foot=`<button data-a="price">${t('Back')}</button>${S.tap?'':`<button data-a="tapmode">${t("Can't slide? Tap")}</button>`}`}
+  else if(S.step==='sending'){lab=wt('Accepting');arm.disabled=true}
+  else if(S.step==='yours'||S.step==='lost'){lab=arm._h;high=true;away=true;foot=S.step==='yours'?`<button class="solid" data-a="giveDriver">${t('Give it a driver now')}</button><button data-a="nextB">${t('Next booking')}</button>`:`<button class="solid" data-a="nextB">${t('Next booking')}</button>`}
+  else{lab=L(t('Accept {p}',{p:rs(b.f)}));arm.dataset.a='price';foot=`<button data-a="skipB">${t('Skip this one')}</button><button data-a="above:new">${t('See all {n}',{n:S.nq.length})}</button>`}
+  if(lab)html(arm,lab);html(f,foot);f.classList.toggle('high',high);$('gate').classList.toggle('away',away);$('gate').classList.toggle('lift',high);
+  if(high&&!away)arm.classList.add('up');else if(!S.busy)arm.classList.remove('up');
+  $('gate').querySelector('.bulb').setAttribute('fill',arm.classList.contains('up')?'#22B573':'#E8321A');
+  $('gate').style.zIndex=arm.classList.contains('up')?12:40;
+}
+
+function above(tab){
+  S.above=tab;const el=$('above');if(!tab){el.classList.remove('on');return}
+  const row=(x,extra='')=>`<button class="it" data-a="jump:${x.id}">${topCar(x.k)}<span class="c"><b><span style="font:inherit">${why(x)}</span><em class="${urgent(x)?'hot':''}">${x.m<0?dur(x.m)+' '+t('late'):dur(x.m)}</em></b><span>${route(x)}${extra}</span></span></button>`;
+  const F=S.q.map(id=>row(T(id))).join(''),D=S.side.map(s=>row(T(s.id),s.wait?' · '+t('waiting'):'')).join('');
+  const N=S.nq.map(B).map(x=>`<button class="it" data-a="jumpB:${x.id}">${topGuy(x)}<span class="c"><b><span style="font:inherit">${rs(x.f)}</span><em>${dur(x.m)}</em></b><span>${route(x)} · ${x.veh}</span></span></button>`).join('');
+  el.innerHTML=`<div class="tabs"><button data-a="above:fix" aria-pressed="${tab==='fix'}">${t('Trips to fix {n}',{n:S.q.length+S.side.length})}</button><button data-a="above:new" aria-pressed="${tab==='new'}">${t('New bookings {n}',{n:S.nq.length})}</button></div><div class="lot">${tab==='fix'?`<div class="strip">${F}</div>${D?`<h4>${t('Parked on the side')}</h4><div class="strip">${D}</div>`:''}`:`<div class="strip">${N}</div>`}<button class="rest" data-a="rest">${t('All trips, drivers, money, settings')}</button></div><button class="back" data-a="above:">${t('Back to the gate')}</button>`;
+  el.classList.toggle('sky',tab==='new');requestAnimationFrame(()=>el.classList.add('on'));
+}
+
+let tt;function toast(m,ms=2600){$('toast').textContent=m;$('toast').classList.add('on');clearTimeout(tt);tt=setTimeout(()=>$('toast').classList.remove('on'),ms)}
+let ac;function snd(k){
+  if(navigator.vibrate)navigator.vibrate({tap:12,thunk:[30,30,60],go:[20,40,20,40,90],no:[80,60,80]}[k]||10);
+  if(!opt.sound)return;ac=ac||new AudioContext();const beep=(f,at,d,ty='square',v=.05)=>{const o=ac.createOscillator(),g=ac.createGain(),s=ac.currentTime+at;o.type=ty;o.frequency.value=f;g.gain.setValueAtTime(v,s);g.gain.exponentialRampToValueAtTime(.0001,s+d);o.connect(g).connect(ac.destination);o.start(s);o.stop(s+d)};
+  if(k==='go'){[0,.17].forEach(a=>{beep(415,a,.13);beep(523,a,.13)})}else if(k==='thunk')beep(90,0,.18,'triangle',.3);else if(k==='no')beep(140,0,.35,'sawtooth');else beep(620,0,.05,'triangle',.1)}
+
+async function driveOff(id,r){
+  const e=els[id];S.busy=true;$('arm').classList.add('up');$('gate').style.zIndex=12;$('gate').querySelector('.bulb').setAttribute('fill','#22B573');snd('go');await wait(380);if(r!==run)return;
+  e.className='car go';e.style.zIndex=60;place(e,W()/2,1560,2.5,320,300);await wait(480);if(r!==run)return;
+  S.q=S.q.filter(x=>x!==id);S.step='gate';S.pick=null;S.ack=false;if(S.q.length)S.busy=false;render();setTimeout(()=>{if(r===run){e.remove();delete els[id];S.busy=false;render()}},420);
+}
+function toSide(id,waiting){
+  const e=els[id];e.className='car';e.style.zIndex=31;place(e,46,hF+92,.2,320,300);S.q=S.q.filter(x=>x!==id);S.side.push({id,wait:waiting});S.step='gate';
+  setTimeout(()=>{if(els[id]===e&&!S.q.includes(id)){e.remove();delete els[id]}},700);render();
+}
+function moving(id,r){setTimeout(()=>{if(r!==run||!S.side.some(s=>s.id===id))return;S.side=S.side.filter(s=>s.id!==id);S.done++;toast(t('{n}: trip is moving.',{n:T(id).d.n}));snd('tap');render();if(S.above)above(S.above)},7000)}
+function frontTrip(id){S.side=S.side.filter(s=>s.id!==id);S.q=[id,...S.q.filter(x=>x!==id)];S.lane='fix';S.step='gate'}
+const goLane=l=>{S.lane=l;S.step=l==='fix'?'gate':'board';S.tap=false;S.pick=null;S.find='';render()};
+
+const A={
+  lane:l=>goLane(l),
+  pick(){S.step='pick';S.find='';$('tray').innerHTML='';render()},
+  unpick(){S.step='gate';render()},
+  repick(){const c=cur();c.d=null;c.p='';if(c.k0)c.k=c.k0;A.pick()},
+  driver(id,btn){const d=DRIVERS.find(x=>x.id==id),c=cur(),src=btn.querySelector('svg'),a=src.getBoundingClientRect(),z=ph.getBoundingClientRect(),fly=src.cloneNode(true);fly.classList.add('fly');ph.append(fly);snd('tap');
+    const x0=a.left-z.left,y0=a.top-z.top;const an=fly.animate([{transform:`translate(${x0}px,${y0}px)`},{transform:`translate(${W()*.24}px,${y0*.45}px) scale(1.25)`,offset:.55},{transform:`translate(${W()/2-86}px,264px) scale(1)`}],{duration:460,easing:'cubic-bezier(.4,0,.3,1)',fill:'forwards'});
+    S.pick=d;S.ack=false;S.step='sure';c.k0=c.k0||c.k;tray(c,true);gate(c,curB(),true,true,false);
+    const r=run;an.onfinish=()=>{fly.remove();if(r!==run||S.pick!==d)return;c.d=d;c.p=d.p;c.k=d.k;snd('thunk');render();const p=els[c.id].querySelector('.pl');let i=0;const iv=setInterval(()=>{p.textContent=d.p.slice(0,++i);if(i>=d.p.length)clearInterval(iv)},22)}},
+  ack(){S.ack=!S.ack;snd('tap');render()},
+  async assign(){const r=run,c=cur(),d=S.pick;if(!d||c.d!==d)return;S.step='assigning';snd('tap');render();await wait(900);if(r!==run)return;c.why='ok';S.done++;S.step='leaving';S.busy=true;render();await wait(560);if(r===run)driveOff(c.id,r)},
+  call(){const c=cur();snd('tap');toast(t('The phone app calls {n}',{n:c.d.n}),1500);const r=run;setTimeout(()=>{if(r!==run)return;const el=$('ask');el.innerHTML=`<h3>${t('Did {n} answer?',{n:c.d.n})}</h3><p>${t('If yes, the car waits on the side. It leaves by itself when the trip moves.')}</p><button class="solid" data-a="yes">${t('Yes, on it')}</button><button data-a="again">${t('No answer, call again')}</button><button data-a="swap">${t('Change driver')}</button>`;el.classList.add('on')},1100)},
+  yes(){$('ask').classList.remove('on');const c=cur();snd('thunk');toSide(c.id,true);moving(c.id,run)},
+  again(){$('ask').classList.remove('on');A.call()},
+  swap(){$('ask').classList.remove('on');const c=cur();c.d=null;c.p='';c.why='none';A.pick()},
+  later(){const c=cur();snd('tap');if(S.q.length===1&&!S.side.length&&urgent(c)){toast(t('This is the only one waiting.'));return}
+    if(urgent(c)){toast(t('Pickup is close. It goes to the back of the line.'));const e=els[c.id];if(S.q.length>1){e.style.zIndex=1;S.q=[...S.q.slice(1),c.id]}render()}else{toast(t('Parked. Back 30 min before pickup.'));toSide(c.id,false)}},
+  recall(){S.q=S.side.map(s=>s.id);S.side=[];S.step='gate';render()},
+  above:x=>above(x||null),
+  rest(){toast(t('These screens open from here. They are not part of this prototype.'))},
+  temp(){toast(t('This opens the form: phone, name, vehicle.'))},
+  jump(id){above(null);frontTrip(+id);render()},
+  jumpB(id){above(null);S.nq=[id,...S.nq.filter(x=>x!==id)];S.lane='new';S.step='board';render()},
+  price(p){const b=curB();if(p)S.price=+p;else if(S.step==='board')S.price=b.f;S.step='price';S.tap=false;snd('tap');render()},
+  toBoard(){S.step='board';render()},
+  toFinal(){if(priceErr(curB()))return;S.step='final';snd('tap');render()},
+  tapmode(){S.tap=true;render()},
+  async send(){const r=run,b=curB();S.step='sending';snd('thunk');render();await wait(1300);if(r!==run)return;const lost=opt.lose||b.id==='B-3103';opt.lose=false;S.step=lost?'lost':'yours';snd(lost?'no':'go');render()},
+  skipB(){const id=S.nq[0];snd('tap');S.nq=[...S.nq.slice(1),id];render()},
+  nextB(){const b=curB(),won=S.step==='yours';if(won)addTrip(b,false);S.nq=S.nq.slice(1);S.step='board';S.tap=false;$('arm').classList.remove('up');render()},
+  giveDriver(){const b=curB();addTrip(b,true);S.nq=S.nq.slice(1);goLane('fix')}
+};
+function addTrip(b,front){const id=+b.id.slice(2);trips.push({id,why:'none',m:b.m,a:b.a,b:b.b,k:b.k,veh:b.veh});S.q=front?[id,...S.q]:[...S.q,id].sort((x,y)=>S.q.indexOf(x)<0||S.q.indexOf(y)<0?T(x).m-T(y).m:0)}
+
+let hold,dragged=false;
+const act=(s,el)=>{const i=s.indexOf(':'),k=i<0?s:s.slice(0,i);A[k](i<0?undefined:s.slice(i+1),el)};
+ph.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(dragged){dragged=false;return}if(!b||b.disabled||!b.dataset.a||S.busy)return;act(b.dataset.a,b)});
+ph.addEventListener('input',e=>{if(e.target.id==='price'){S.price=Number(e.target.value.replace(/\D/g,''))||0;render()}if(e.target.id==='find'){S.find=e.target.value;tray(cur(),true)}});
+const bump=d=>{const b=curB();S.price=Math.min(b.f,Math.max(1,(S.price||b.f)+d));snd('tap');render()};
+ph.addEventListener('pointerdown',e=>{
+  const h=e.target.closest('[data-hold]');if(h&&!h.disabled){const d=+h.dataset.hold;bump(d);hold=setTimeout(()=>{hold=setInterval(()=>bump(d),120)},400);return}
+  const k=e.target.closest('#knob,#slide');if(k){const kn=$('knob'),max=$('slide').offsetWidth-kn.offsetWidth-6,x0=e.clientX;let dx=0;
+    const mv=v=>{dx=Math.max(0,Math.min(max,v.clientX-x0));kn.style.transform=`translateX(${dx}px)`},up=()=>{removeEventListener('pointermove',mv);removeEventListener('pointerup',up);removeEventListener('pointercancel',up);if(dx>max*.85)A.send();else kn.animate([{transform:`translateX(${dx}px)`},{transform:'none'}],{duration:220}).onfinish=()=>kn.style.transform=''};
+    addEventListener('pointermove',mv);addEventListener('pointerup',up);addEventListener('pointercancel',up);return}
+  const c=e.target.closest('.car.front,.sign .face');if(c&&!S.busy&&!e.target.closest('button,input')&&['gate','board'].includes(S.step)&&!S.above){const x0=e.clientX,el=c.closest('.sign')||c.firstElementChild;let dx=0;
+    const mv=v=>{dx=v.clientX-x0;el.style.transition='none';el.style.transform=`translateX(${dx}px) rotate(${dx/30}deg)`},up=()=>{removeEventListener('pointermove',mv);removeEventListener('pointerup',up);removeEventListener('pointercancel',up);el.style.transition='';el.style.transform='';if(Math.abs(dx)>90)S.lane==='fix'?A.later():A.skipB()};
+    addEventListener('pointermove',mv);addEventListener('pointerup',up);addEventListener('pointercancel',up)}
+});
+const stop=()=>{clearTimeout(hold);clearInterval(hold)};addEventListener('pointerup',stop);addEventListener('pointercancel',stop);
+ph.addEventListener('keydown',e=>{const h=e.target.closest('[data-hold]');if(h&&(e.key==='Enter'||e.key===' '))bump(+h.dataset.hold)});
+
+function moment(n){reset();
+  if(n==2){S.lane='new';S.step='board'}
+  if(n==3)S.step='pick';
+  if(n==4){S.q=[];S.done=7}
+  $('tray').innerHTML='';render();document.querySelectorAll('[data-m]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m==n))}
+document.querySelector('.side').addEventListener('click',e=>{const m=e.target.dataset.m,o=e.target.dataset.o;if(m)moment(m);if(o){opt[o]=!opt[o];$('tray').innerHTML='';$('sign').dataset.f='';['sign','tray'].forEach(i=>$(i)._h='');render();if(S.above)above(S.above)}});
+moment(Q.get('moment')||1);
+document.fonts.ready.then(layout);document.fonts.load('40px Mogra').then(()=>setTimeout(layout,60));addEventListener('load',()=>setTimeout(layout,100));
+</script>
+</body>
+</html>

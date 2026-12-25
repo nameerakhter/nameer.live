@@ -1,0 +1,1078 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Every trip is a poster</title><link href="fonts.css" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
+:root{--K:#17132B;--P:#FFF6E0;--act:#FFCB2E;--red:#CF1020;--good:#0A7038;--fs:1}
+body{background:#DAD6CC;color:var(--K);font-family:'Anek Latin','Anek Devanagari',sans-serif;display:flex;gap:44px;justify-content:center;align-items:flex-start;padding:28px;min-height:100vh}
+body.night{background:#0B0A12;color:#FFF1CF}
+button,input{font:inherit;color:inherit;border:0;background:none;padding:0}
+button{cursor:pointer;touch-action:manipulation}
+button:focus-visible,input:focus-visible{outline:4px solid #1747C9;outline-offset:3px}
+.night button:focus-visible,.night input:focus-visible{outline-color:#8FD0FF}
+#phone{--panel:#FFF6E0;--ptext:#17132B;--pline:#17132B;--psoft:#EFE3C6;--pmute:#5B5468;--wallA:#D3E8E1;--wallB:#6FB3A7;--wallText:#17132B;position:relative;width:390px;height:844px;overflow:hidden;border-radius:44px;flex:none;box-shadow:0 0 0 10px #17132B,0 30px 60px #0004;user-select:none;background:var(--wallA);color:var(--K);font-size:calc(16px*var(--fs));line-height:1.25}
+.night #phone{--panel:#211D33;--ptext:#FFF1CF;--pline:#FFF1CF;--psoft:#322C4A;--pmute:#BDB4CB;--wallA:#17302F;--wallB:#0C1D1F;--wallText:#FFF1CF;--good:#4BE08A}
+#phone.narrow{width:360px;height:780px}
+.shot{background:none;padding:0;display:block}.shot #side{display:none}.shot #phone{border-radius:0;box-shadow:none}
+.t{font-size:calc(var(--s,16)*1px*var(--fs))}
+.abs{position:absolute}
+.wall{position:absolute;inset:0;background:var(--wallA)}
+.wall svg{width:100%;height:100%;display:block}
+.status{position:absolute;z-index:19;top:0;left:0;right:0;height:34px;padding:9px 22px 0;display:flex;justify-content:space-between;font-weight:700;font-size:14px;pointer-events:none;color:var(--stc,#17132B);transition:color .2s}
+.status svg{height:13px}
+.pile{position:absolute;inset:0 0 84px 0;transition:transform .42s cubic-bezier(.2,.9,.25,1.04)}
+.edge{position:absolute;top:0;bottom:0;border-right:2px solid #17132B}
+.card{position:absolute;left:0;top:0;bottom:0;right:10px;overflow:hidden;background:var(--g);border-right:2px solid #17132B;touch-action:none;transform-origin:50% 120%;will-change:transform}
+.card .art{position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none}
+.hd{position:absolute;top:56px;left:24px;right:22px;display:flex;justify-content:space-between;align-items:flex-start;color:var(--on);transition:opacity .2s;z-index:3}
+.count{font-weight:800;font-size:calc(19px*var(--fs));line-height:1}
+.tabs{display:flex;gap:3px;margin-top:8px}.tabs i{width:var(--tw,18px);height:11px;border:2px solid var(--on);display:block}.tabs i.on{background:var(--on)}
+.find{height:48px;padding:0 14px 0 11px;margin-top:-8px;background:#17132B;color:#FFF6E0;border:2.5px solid #FFF6E0;display:flex;align-items:center;gap:7px;font-weight:800;font-size:calc(16px*var(--fs));position:relative}
+.night .find{background:#08070F}
+.find svg{width:20px}
+.low{position:absolute;left:23px;right:23px;bottom:22px;color:var(--low);z-index:3}
+.band{display:flex;align-items:center;justify-content:space-between;gap:6px;height:58px;margin-bottom:10px}
+.time{font-weight:800;font-stretch:112%;font-size:calc(38px*min(var(--fs),1.12));line-height:1;letter-spacing:-.5px;white-space:nowrap}
+.time small{font-size:.5em;margin-left:3px;letter-spacing:0}
+.when{font-weight:700;font-size:calc(15px*var(--fs));line-height:1.1;flex:1;padding-left:5px}
+.late{color:#FF9A9E}
+.quietlink{min-height:48px;min-width:48px;padding:0 4px;font-weight:700;text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:2px;font-size:calc(16px*var(--fs))}
+.row{display:flex;gap:9px}
+.main{flex:1;min-height:64px;background:var(--act);color:#17132B;font-weight:800;font-size:calc(22px*var(--fs));line-height:1.05;padding:6px 10px;border:3px solid #FFF6E0;box-shadow:inset 0 0 0 2px #17132B;transition:transform .12s}
+.main:active,.arrow:active,.find:active,.step:active{transform:scale(.95)}
+.arrow{width:56px;min-height:64px;border:3px solid var(--low);display:grid;place-items:center;transition:transform .12s;flex:none}.arrow svg{width:24px}
+.lip{position:absolute;left:0;right:0;bottom:0;height:84px;z-index:10;text-align:left;overflow:hidden;transition:transform .35s}
+.lip svg{position:absolute;inset:0;width:100%;height:100%}
+.lip .lt{position:absolute;left:22px;right:20px;top:22px;display:flex;align-items:center;gap:12px;font-weight:800;font-size:calc(20px*var(--fs));line-height:1.05}
+.lip .lt b{font:400 calc(34px*min(var(--fs),1.15))/1 'Bungee'}
+.lip .lt span{flex:1}.lip .lt svg{position:static;width:28px;height:28px;flex:none}
+.stamp{position:absolute;left:50%;top:44%;width:268px;height:268px;margin:-134px 0 0 -134px;transform:rotate(-11deg);z-index:4;pointer-events:none}
+.stamp.side{width:224px;height:224px;left:33%;top:42%;margin:-112px 0 0 -112px}
+.other{align-self:flex-start;margin:-6px 0 -8px;padding:0}
+.layer{position:absolute;inset:0;z-index:4}
+.panel{position:absolute;left:0;right:0;bottom:0;z-index:20;background:var(--panel);color:var(--ptext);transform:translateY(calc(100% + 24px));transition:transform .38s cubic-bezier(.2,.9,.25,1);padding:30px 22px 20px;display:flex;flex-direction:column;gap:12px}
+.panel.up{transform:none}
+.panel::before{content:"";position:absolute;left:0;right:0;top:-10px;height:12px;background:radial-gradient(circle at 10px 12px,var(--panel) 9.5px,transparent 10px) 0 0/20px 12px}
+.panel h2{font-size:calc(21px*var(--fs));font-weight:800;line-height:1.12}
+.mute{color:var(--pmute);font-size:calc(15px*var(--fs));font-weight:500;line-height:1.3}
+.pricebox{display:flex;align-items:center;gap:10px}
+.step{width:64px;height:64px;border-radius:50%;border:3.5px solid var(--pline);font-weight:800;font-size:38px;line-height:1;flex:none;transition:transform .12s;touch-action:none}
+.step:disabled{opacity:.35}
+.amt{flex:1;display:flex;justify-content:center;align-items:center;border-bottom:4px solid var(--pline);font-family:Shrikhand;font-size:46px;min-width:0;height:72px}
+.amt input{width:3.4em;text-align:left;font-family:Shrikhand;font-size:46px;min-width:0;outline:0}
+.bad .amt{border-color:var(--red)}
+.chips{display:flex;gap:7px}
+.chip{flex:1;min-height:48px;border:2.5px solid var(--pline);font-weight:700;font-size:calc(16px*var(--fs));white-space:nowrap}
+.chip.on{background:var(--pline);color:var(--panel)}
+.alarm{background:#FFFDF6;color:#A50D19;border-left:8px solid var(--red);padding:10px 12px;font-weight:700;font-size:calc(15px*var(--fs));line-height:1.25}
+.second{min-height:60px;border:3px solid var(--pline);font-weight:800;font-size:calc(18px*var(--fs));padding:4px 16px}
+.panel .main{border-color:#17132B;box-shadow:none}
+.big{font-family:Shrikhand;font-size:54px;line-height:1}
+.rail{position:relative;height:78px;background:var(--psoft);border:3px solid var(--pline);overflow:hidden;touch-action:none}
+.rail .ink{position:absolute;inset:0;right:auto;width:0;background:var(--good)}
+.rail span{position:absolute;inset:0 12px 0 88px;display:grid;place-items:center;text-align:center;font-weight:800;font-size:calc(17px*var(--fs));line-height:1.1}
+.thumb{position:absolute;left:3px;top:2px;width:70px;height:68px;cursor:grab;touch-action:none}
+.thumb svg{width:100%;height:100%;pointer-events:none}
+.pick{top:296px;padding:22px 16px 0;gap:10px}
+.search{display:flex;align-items:center;gap:8px;border:3px solid var(--pline);height:52px;padding:0 12px;background:var(--panel);color:var(--ptext)}
+.search svg{width:22px;flex:none}.search input{flex:1;min-width:0;height:100%;font-weight:600;outline:0;font-size:calc(17px*var(--fs))}
+.search input::placeholder{color:var(--pmute);opacity:1}
+.grid{flex:1;overflow-y:auto;display:grid;grid-template-columns:1fr 1fr;gap:10px;align-content:start;padding-bottom:20px;margin:0 -2px;touch-action:pan-y}
+.drv{position:relative;height:calc(108px + 30px*var(--fs));text-align:left;border:3px solid #17132B;overflow:hidden;color:#17132B}
+.drv svg{position:absolute;right:-2px;top:3px;width:84px;height:91px}
+.drv .n{position:absolute;left:9px;top:8px;font-size:23px;line-height:1.05;color:#17132B}
+.drv .c{position:absolute;left:0;right:0;bottom:0;background:#17132B;color:#FFF6E0;padding:5px 9px 5px;font-weight:600;font-size:calc(14px*var(--fs));line-height:1.18}
+.drv .c b{display:block;font-weight:800}
+.drv:disabled{opacity:.55;cursor:default}
+.wide{grid-column:1/-1}
+.wv{position:absolute;inset:0;z-index:18;display:flex;flex-direction:column;padding-top:40px;transform:translateY(100%);visibility:hidden;transition:transform .36s cubic-bezier(.2,.9,.25,1),visibility 0s .36s;background:var(--wallA);color:var(--wallText)}
+.wv.up{transform:none;visibility:visible;transition-delay:0s}
+.wv .top{padding:4px 14px 8px;display:flex;flex-direction:column;gap:8px}
+.wv .line{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.wv h1{font:400 calc(25px*min(var(--fs),1.1))/1 Bungee,'Anek Devanagari'}
+.wv .chip{border-color:var(--wallText);font-size:calc(15px*var(--fs));padding:0 9px;flex:none}
+.wv .chips{overflow-x:auto;scrollbar-width:none;margin:0 -14px;padding:0 14px}
+.wv .chip.on{background:var(--wallText);color:var(--wallA)}
+.wv .chip.red{background:#FFFDF6;border-color:var(--red);color:var(--red)}.wv .chip.red.on{background:var(--red);color:#fff}
+.labels{flex:1;overflow-y:auto;padding:2px 12px 24px;touch-action:pan-y}
+.labels h3{font-size:calc(16px*var(--fs));font-weight:800;padding:12px 2px 6px;border-top:4px solid var(--wallB);margin-top:12px}.labels h3:first-child{border:0;margin:0}
+.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.large .g3{grid-template-columns:1fr 1fr}
+.lab{position:relative;background:var(--g);border:2.5px solid var(--k);height:calc(100px + 46px*var(--fs));overflow:hidden;text-align:center;color:var(--on)}
+.night .lab{border-color:var(--a)}
+.lab>svg{position:absolute;left:50%;top:calc(4px + 23px*var(--fs));width:84px;height:84px;margin-left:-42px}
+.lab .h{position:absolute;left:0;right:0;top:4px;font-weight:800;font-size:calc(18px*var(--fs));line-height:1.1}
+.lab .c{position:absolute;left:0;right:0;bottom:0;background:var(--k);color:var(--p);font-weight:700;font-size:calc(13.5px*var(--fs));line-height:1.1;padding:5px 2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lab .x{position:absolute;left:-6px;right:-6px;bottom:calc(8px + 19px*var(--fs));background:#FFFDF6;color:var(--red);font-weight:800;font-size:calc(13px*var(--fs));line-height:1;padding:5px 0;transform:rotate(-4deg)}
+.li{display:flex;gap:12px;align-items:center;width:100%;min-height:58px;text-align:left;border-top:2px solid var(--wallB);padding:6px 2px}
+.li b{width:calc(76px*var(--fs));font-weight:800;font-size:calc(17px*var(--fs));flex:none}.li span{flex:1;font-weight:600;line-height:1.2}.li em{font-style:normal;font-weight:800;color:var(--red);display:block}.night .li em{color:#FF9A9E}
+.li i{width:16px;height:40px;background:var(--g);border:2px solid var(--wallText);flex:none}
+.clear{position:absolute;inset:0;color:var(--wallText);text-align:center}
+.clear p{position:absolute;left:30px;right:30px;top:476px;font-weight:700;font-size:calc(19px*var(--fs));line-height:1.3}
+.clear .find{position:absolute;right:22px;top:48px;margin:0}
+.clear .quietlink{position:absolute;left:50%;transform:translateX(-50%);top:590px;white-space:nowrap}
+.back{position:absolute;inset:0;z-index:5;background:#F7EEDB;color:#17132B;padding:60px 24px 20px;display:flex;flex-direction:column}
+.night .back{background:#211D33;color:#FFF1CF}
+.back h2{font-size:calc(24px*var(--fs));font-weight:800;line-height:1.1;margin-bottom:10px}
+.back dl{flex:1;overflow-y:auto}
+.back dl div{display:flex;justify-content:space-between;gap:16px;padding:10px 0;border-top:2px dashed #17132B55;font-size:calc(16px*var(--fs))}.night .back dl div{border-color:#FFF1CF55}
+.back dt{font-weight:500}.back dd{font-weight:800;text-align:right}
+.back .second{border-color:currentColor}
+.res{font-weight:800;font-size:calc(20px*var(--fs));line-height:1.2;margin-bottom:16px;min-height:58px}
+.res small{display:block;margin-top:4px;font-weight:500;font-size:calc(15px*var(--fs))}
+.toast{position:absolute;left:16px;right:16px;bottom:100px;z-index:50;background:#FFFDF6;color:#17132B;border:3px solid #17132B;padding:13px 16px;font-weight:700;transform:translateY(200px);transition:transform .3s}.toast.up{transform:none}
+.air{position:absolute;z-index:45;pointer-events:none;width:180px;height:180px;left:50%;margin-left:-90px;top:60px}
+#side{width:300px;padding-top:8px;font-size:15px;line-height:1.4;display:flex;flex-direction:column;gap:18px}
+#side h1{font:400 30px/1.02 Bungee}#side .set{display:flex;flex-wrap:wrap;gap:8px}
+#side .set button,#side select{min-height:44px;padding:0 13px;border:2.5px solid currentColor;font-weight:700;background:none;color:inherit;font-family:inherit;font-size:15px}
+#side select option{color:#17132B}
+#side .set button.on{background:var(--K);color:var(--P)}.night #side .set button.on{background:#FFF1CF;color:#17132B}
+#side h2{font-size:15px;font-weight:800;margin-bottom:7px}
+#mk{display:grid;grid-template-columns:1fr 1fr;gap:8px}#mk select{width:100%;padding:0 6px}#mkout{width:190px;height:380px;overflow:hidden;margin-top:10px;background:var(--g)}#mkout svg{width:100%;height:100%;display:block}
+@media(max-width:760px){body{padding:0;gap:0;display:block}#phone{border-radius:0;box-shadow:none;width:100vw;height:100dvh}#side{display:none}}
+@media(prefers-reduced-motion:reduce){*{transition-duration:.01s!important}}
+.calm{position:absolute;left:24px;right:24px;top:72%;z-index:3;color:var(--low);font-weight:800;font-size:calc(19px*var(--fs))}
+.count b{font:400 calc(29px*min(var(--fs),1.1))/1 Bungee;vertical-align:-3px;margin-right:2px}
+.large .tabs{display:none}
+</style><style>body{display:block!important;padding:0!important;overflow:hidden}#side{display:none}#phone{border-radius:0!important;box-shadow:none!important}</style>
+</head><body>
+<main id="phone"><div class="status"><span>5:45</span><svg viewBox="0 0 46 14" fill="currentColor"><path d="M0 9h3v5H0zM5 6h3v8H5zM10 3h3v11h-3zM15 0h3v14h-3z"/><path d="M25 1h17v12H25zm17 3h3v6h-3z"/></svg></div><div class="wall"></div><div class="pile"></div><button class="lip" data-do="swap"></button><section class="panel" inert></section><section class="wv"></section><div class="toast" role="status"></div></main>
+<aside id="side"></aside>
+<script>
+const PALETTES = {
+  marigold: { n: '#0F2A6B', g: '#FFB800', a: '#E8357F', b: '#1747C9', ink: '#7A4B00', light: true },
+  pink:     { n: '#07423A', g: '#FF7DAA', a: '#FFD21F', b: '#0B6E5F', ink: '#99225A', light: true },
+  turquoise:{ n: '#4A0F30', g: '#1FBDC1', a: '#FFD21F', b: '#D3246C', ink: '#0B6068', light: true },
+  cobalt:   { n: '#0E1A57', g: '#2148D8', a: '#FFC81A', b: '#FF7FAE', ink: '#1E3A9E', light: false },
+  green:    { n: '#06352A', g: '#0A7F54', a: '#FFD21F', b: '#FF8FB3', ink: '#0A5E3F', light: false },
+  orange:   { n: '#0C1E5E', g: '#FF8130', a: '#FFE14A', b: '#14379E', ink: '#96400A', light: true },
+  sky:      { n: '#10245E', g: '#93D3F6', a: '#FF7A3D', b: '#1747C9', ink: '#1B4F86', light: true },
+  lime:     { n: '#07324C', g: '#C9DB2E', a: '#E8357F', b: '#0B5B8A', ink: '#55600A', light: true },
+};
+const PAL_KEYS = Object.keys(PALETTES);
+const HANDS = ['Shrikhand', 'Rozha One', 'Yatra One', 'Bungee', 'Lilita One', 'Rakkas'];
+const CITIES = {
+  Mumbai:    ['cobalt', 'Bungee', 'train', 'arch', 'label'],
+  Pune:      ['lime', 'Lilita One', 'bicycle', 'circle', 'giant'],
+  Nashik:    ['pink', 'Shrikhand', 'grapes', 'scallop', 'giant'],
+  Goa:       ['turquoise', 'Rakkas', 'fish', 'circle', 'giant'],
+  Jaipur:    ['orange', 'Rozha One', 'kite', 'diamond', 'slash'],
+  Mysuru:    ['marigold', 'Shrikhand', 'fan', 'arch', 'giant'],
+  Bengaluru: ['green', 'Yatra One', 'tumbler', 'circle', 'slash'],
+  Chennai:   ['sky', 'Rozha One', 'lighthouse', 'arch', 'label'],
+  Hyderabad: ['turquoise', 'Shrikhand', 'shell', 'scallop', 'label'],
+  Kochi:     ['cobalt', 'Rakkas', 'boat', 'circle', 'giant'],
+  Munnar:    ['green', 'Shrikhand', 'tea', 'diamond', 'label'],
+  Delhi:     ['marigold', 'Bungee', 'kettle', 'circle', 'slash'],
+  Agra:      ['sky', 'Lilita One', 'shoe', 'scallop', 'giant'],
+  Lonavala:  ['turquoise', 'Lilita One', 'umbrella', 'arch', 'label'],
+  Surat:     ['pink', 'Bungee', 'gem', 'diamond', 'giant'],
+  Ahmedabad: ['orange', 'Yatra One', 'bobbin', 'circle', 'slash'],
+  Airport:   ['sky', 'Bungee', 'plane', 'circle', 'slash'],
+};
+const SHAPES = ['circle', 'arch', 'scallop', 'diamond'];
+
+function hash(text) {
+  let h = 2166136261;
+  for (const c of text) h = Math.imul(h ^ c.charCodeAt(0), 16777619);
+  return h >>> 0;
+}
+function random(seed) {
+  let s = seed || 1;
+  return () => ((s = Math.imul(s ^ (s >>> 15), 2246822507) + 0x6d2b79f5 | 0) >>> 0) / 4294967296;
+}
+function cityStyle(name) {
+  const known = Object.keys(CITIES).find((city) => name.includes(city));
+  if (known) return CITIES[known];
+  const h = hash(name);
+  return [PAL_KEYS[h % 8], HANDS[(h >>> 4) % 6], 'rosette', SHAPES[(h >>> 8) % 4], ['label', 'giant', 'slash'][(h >>> 6) % 3]];
+}
+
+const f = (v) => `fill="var(--${v})"`;
+const line = 'fill="none"';
+const EMBLEMS = {
+  train: () => `<path ${f('a')} d="M44 44Q46 20 100 18Q154 20 156 44L160 138Q160 152 146 152H54Q40 152 40 138Z"/><path ${f('p')} d="M56 50 94 47V90H54ZM106 47 144 50 146 90H106Z"/><path ${f('b')} d="M41 102H159L160 122H40Z"/><circle ${f('p')} cx="62" cy="136" r="9"/><circle ${f('p')} cx="138" cy="136" r="9"/><path ${f('k')} d="M84 132H116V146H84Z"/><circle ${f('p')} cx="100" cy="33" r="6"/><path ${line} d="M64 154 42 188M136 154 158 188M52 172H148"/>`,
+  bicycle: () => `<g stroke-width="7"><circle ${f('p')} cx="50" cy="128" r="36"/><circle ${f('p')} cx="150" cy="128" r="36"/></g><path ${line} stroke-width="2.5" d="M50 92V164M14 128H86M25 103 75 153M75 103 25 153M150 92V164M114 128H186M125 103 175 153M175 103 125 153"/><path ${line} stroke="var(--a)" stroke-width="13" d="M50 128 82 76H132L150 128M82 76 104 128H50M104 128 132 76 128 54"/><path ${line} stroke-width="3" d="M50 121 78 71H130"/><path ${line} stroke-width="8" d="M128 54Q146 46 158 60M68 68H98"/><circle ${f('b')} cx="104" cy="128" r="12"/>`,
+  grapes: () => {
+    const rows = [[58, 86], [86, 86], [114, 86], [142, 86], [72, 110], [100, 110], [128, 110], [86, 134], [114, 134], [100, 158]];
+    return `<path ${line} stroke-width="8" d="M100 74Q98 50 112 34"/><path ${f('b')} d="M100 66Q58 74 44 40Q62 42 66 26Q84 24 92 38Q98 50 100 66Z"/><path ${line} d="M100 66Q80 56 64 44"/>` + rows.map(([x, y]) => `<circle ${f('a')} cx="${x}" cy="${y}" r="17"/><path ${line} stroke="var(--p)" stroke-width="4" d="M${x - 8} ${y - 3}Q${x - 6} ${y - 9} ${x} ${y - 9}"/>`).join('');
+  },
+  fish: () => `<path ${f('a')} d="M12 98Q52 38 124 78Q146 56 182 48Q172 84 176 98Q174 116 184 148Q148 142 124 120Q56 160 12 98Z"/><path ${f('b')} d="M64 63Q88 28 116 74ZM70 137Q90 164 106 130Z"/><path ${line} d="M62 66Q80 98 62 132M84 78Q92 86 84 98Q92 108 84 118M104 78Q112 86 104 98Q112 108 104 118M142 72 166 62M146 98H164M142 122 166 134"/><circle ${f('p')} cx="40" cy="90" r="8"/><circle ${f('k')} cx="40" cy="90" r="2"/>`,
+  kite: () => `<path ${f('a')} d="M100 14 168 78 100 142 32 78Z"/><path ${f('b')} d="M100 14 168 78H32Z"/><circle ${f('p')} cx="100" cy="78" r="22"/><path ${line} d="M100 14V142M32 78Q100 40 168 78"/><path ${f('b')} d="M100 142 122 164H78Z"/><path ${line} d="M100 164Q70 174 92 184T130 194"/><path ${f('p')} d="M84 176 70 168V184ZM84 176 98 168V184Z"/>`,
+  fan: () => {
+    let s = '';
+    for (let i = 0; i < 9; i++) {
+      const p = (d, r) => `${(100 + r * Math.cos(d)).toFixed(1)} ${(126 + r * Math.sin(d)).toFixed(1)}`;
+      const d0 = Math.PI * (1 + i / 9), d1 = Math.PI * (1 + (i + 1) / 9);
+      s += `<path ${f(['a', 'p', 'b'][i % 3])} d="M100 126 ${p(d0, 88)}Q${p((d0 + d1) / 2, 106)} ${p(d1, 88)}Z"/>`;
+    }
+    return s + `<path ${f('b')} d="M66 126A34 34 0 0 1 134 126Z"/><path ${f('a')} d="M92 126H108L112 188H88Z"/><circle ${f('p')} cx="100" cy="126" r="9"/>`;
+  },
+  tumbler: () => `<path ${line} stroke-width="7" d="M80 34Q70 24 80 12M102 34Q92 24 102 12M124 34Q114 24 124 12"/><path ${f('p')} d="M58 46H142L128 136H72Z"/><path ${f('b')} d="M61 62H139L136 82H64Z"/><path ${f('p')} d="M52 40H148V52H52Z"/><path ${line} stroke-width="4" d="M82 94 88 128M100 94V128"/><path ${f('a')} d="M28 122H172L152 172H48Z"/><path ${f('p')} d="M22 114H178V126H22Z"/><path ${line} stroke="var(--p)" d="M52 142 58 160"/>`,
+  lighthouse: () => `<path ${f('a')} d="M118 38 192 14V74L118 52ZM82 38 8 14V74L82 52Z"/><path ${f('p')} d="M80 64H120L136 160H64Z"/><path ${f('b')} d="M76 88H124L128 112H72ZM68 136H132L136 160H64Z"/><path ${f('k')} d="M74 58H126V68H74Z"/><path ${f('p')} d="M84 32H116V58H84Z"/><path ${f('b')} d="M78 32 100 10 122 32Z"/><path ${f('a')} d="M16 166Q32 150 48 166T80 166T112 166T144 166T184 166V188H16Z"/>`,
+  shell: () => {
+    let s = `<path ${f('a')} d="M100 146Q30 144 20 84Q30 66 46 70Q48 46 70 46Q80 28 100 30Q120 28 130 46Q152 46 154 70Q170 66 180 84Q170 144 100 146Z"/>`;
+    s += `<path ${line} d="M100 146 46 70M100 146 70 46M100 146V30M100 146 130 46M100 146 154 70"/>`;
+    return s + `<path ${f('b')} d="M30 146Q100 118 170 146Q152 184 100 184Q48 184 30 146Z"/><circle ${f('p')} cx="100" cy="142" r="21"/><path ${line} stroke-width="4" d="M88 140Q90 130 99 129"/>`;
+  },
+  boat: () => `<path ${f('a')} d="M104 16Q170 60 164 118H104Z"/><path ${f('p')} d="M94 34Q92 90 44 118H94Z"/><path ${line} stroke-width="7" d="M99 12V130"/><path ${line} stroke-width="4" d="M108 66 150 68M108 92H160"/><path ${f('b')} d="M16 126H184Q172 164 146 168H54Q28 160 16 126Z"/><path ${line} stroke="var(--p)" d="M46 142H154"/><path ${line} stroke-width="6" d="M14 184Q28 172 42 184T70 184T98 184T126 184T154 184T182 184"/>`,
+  tea: () => `<path ${line} stroke-width="8" d="M100 188V96"/><path ${f('a')} d="M100 146Q26 148 16 72Q88 70 100 146Z"/><path ${f('p')} d="M100 146Q174 148 184 72Q112 70 100 146Z"/><path ${f('b')} d="M100 112Q66 70 100 14Q134 70 100 112Z"/><path ${line} d="M32 84Q72 104 92 138M50 95 44 110M70 108 62 128M168 84Q128 104 108 138M150 95 156 110M130 108 138 128M100 34V96"/>`,
+  kettle: () => `<path ${line} stroke-width="16" d="M58 74Q60 20 100 20T142 74"/><path ${line} stroke="var(--a)" stroke-width="7" d="M58 74Q60 20 100 20T142 74"/><path ${f('p')} d="M142 112Q166 104 172 74L190 78Q188 130 146 148Z"/><path ${f('b')} d="M50 84Q100 60 150 84Q176 166 146 176H54Q24 166 50 84Z"/><path ${f('a')} d="M36 124H164Q167 140 165 152H35Q33 140 36 124Z"/><path ${f('p')} d="M62 80Q100 54 138 80Q100 92 62 80Z"/><circle ${f('a')} cx="100" cy="58" r="9"/>`,
+  shoe: () => `<path ${f('a')} d="M22 60Q50 74 76 54L122 100Q184 108 186 140H18Q12 96 22 60Z"/><path ${f('b')} d="M20 72Q14 110 18 140H62Q58 100 20 72ZM150 107Q184 114 186 140H134Q136 118 150 107Z"/><path ${f('p')} d="M12 140H190Q192 160 178 160H74L68 172H14Z"/><path ${line} stroke="var(--p)" stroke-width="7" d="M82 80 98 66M96 93 112 80M110 106 126 94"/>`,
+  umbrella: () => `<path ${line} stroke-width="8" d="M100 100V166Q100 186 82 184Q68 182 70 168"/><path ${f('a')} d="M12 104Q20 24 100 20Q180 24 188 104Q170 88 150 104Q126 84 100 104Q74 84 50 104Q30 88 12 104Z"/><path ${f('p')} d="M100 20Q58 48 50 104Q74 84 100 104Z"/><path ${f('b')} d="M100 20Q142 48 150 104Q126 84 100 104Z"/><path ${line} stroke-width="7" d="M100 20V8M30 130 24 146M56 134 50 150M136 134 130 150M168 130 162 146M150 162 144 178"/>`,
+  gem: () => `<path ${f('a')} d="M54 34H146L186 82 100 178 14 82Z"/><path ${f('p')} d="M54 34 72 82 100 34ZM146 34 128 82 100 34Z"/><path ${f('b')} d="M14 82H72L100 178ZM186 82H128L100 178Z"/><path ${line} d="M14 82H186M72 82 100 178 128 82M72 82 100 34 128 82"/>`,
+  bobbin: () => `<path ${f('p')} d="M66 48H134V152H66Z"/><path ${f('a')} d="M58 56H142V144H58Z"/><path ${line} d="M58 74 142 64M58 92 142 82M58 110 142 100M58 128 142 118M66 142 142 134"/><path ${f('b')} d="M44 24H156Q160 52 142 54H58Q40 52 44 24ZM58 146H142Q160 148 156 176H44Q40 148 58 146Z"/><path ${line} stroke-width="5" d="M142 120Q184 116 176 146T194 180"/>`,
+  plane: () => `<g transform="rotate(38 100 100)"><path ${f('a')} d="M86 74 8 122V140L88 118ZM114 74 192 122V140L112 118Z"/><path ${f('b')} d="M90 150 58 176V188L100 176 142 188V176L110 150Z"/><path ${f('p')} d="M100 6Q118 24 118 62L112 164Q106 182 100 182T88 164L82 62Q82 24 100 6Z"/><path ${f('b')} d="M88 34Q100 24 112 34L114 46H86Z"/><path ${line} stroke-width="4" d="M100 66V140"/></g>`,
+  rosette: (name) => {
+    const n = 6 + (name.length % 6);
+    let s = '';
+    for (let i = 0; i < n; i++) s += `<path ${f(i % 2 ? 'b' : 'a')} transform="rotate(${(360 / n) * i} 100 100)" d="M100 92Q70 50 100 12Q130 50 100 92Z"/>`;
+    for (let i = 0; i < n; i++) s += `<circle ${f('p')} transform="rotate(${(360 / n) * (i + 0.5)} 100 100)" cx="100" cy="44" r="8"/>`;
+    return s + `<circle ${f('p')} cx="100" cy="100" r="30"/><circle ${f('a')} cx="100" cy="100" r="15"/>`;
+  },
+};
+
+const CARS = {
+  Sedan: { seat: [181, 42], back: [126, 42], body: 'M8 84Q8 66 30 62L68 56 98 25Q106 18 120 18H182Q194 18 203 27L232 56 272 62Q292 66 292 86V96Q292 100 286 100H14Q8 100 8 94Z', glass: ['M84 54 108 31Q112 28 120 28H146V54Z', 'M155 28H181Q189 28 195 34L214 54H155Z'], wheels: [68, 234] },
+  Hatchback: { seat: [172, 42], back: [112, 42], body: 'M26 82Q24 60 42 54L58 26Q64 16 80 16H168Q182 16 191 25L220 54 262 61Q280 65 280 86V96Q280 100 274 100H32Q26 100 26 94Z', glass: ['M56 53 70 32Q73 27 82 27H128V53Z', 'M138 27H167Q176 27 183 34L201 53H138Z'], wheels: [78, 226] },
+  SUV: { seat: [186, 34], back: [118, 34], body: 'M10 82V36Q10 8 36 8H184Q196 8 204 17L230 46 276 53Q294 57 294 78V94Q294 100 288 100H16Q10 100 10 94Z', glass: ['M24 44V32Q24 19 38 19H76V44Z', 'M86 19H146V44H86Z', 'M156 19H183Q191 19 197 25L213 44H156Z'], wheels: [66, 236], rack: true },
+  Tempo: { seat: [232, 36], back: [150, 36], body: 'M8 94V14Q8 0 24 0H230Q248 0 257 13L282 50Q294 57 294 72V94Q294 100 288 100H14Q8 100 8 94Z', glass: ['M22 14H68V42H22Z', 'M78 14H128V42H78Z', 'M138 14H190V42H138Z', 'M202 14H228Q239 14 245 23L258 42H202Z'], wheels: [64, 236] },
+};
+
+function carArt(type, { noWheels = false } = {}) {
+  const car = CARS[type];
+  const wheel = (x) => noWheels
+    ? `<path fill="var(--b)" d="M${x - 24} 104H${x + 24}V118H${x - 24}Z"/><path fill="var(--a)" d="M${x - 16} 90H${x + 32 - 8}V104H${x - 16}Z"/><path fill="var(--b)" d="M${x - 24} 118H${x + 24}V132H${x - 24}Z"/><path fill="none" stroke-width="3" d="M${x} 104V118M${x + 5} 90V104M${x - 8} 118V132"/>`
+    : `<circle fill="var(--k)" cx="${x}" cy="106" r="25"/><circle fill="var(--p)" cx="${x}" cy="106" r="13"/>${[0, 60, 120].map((d) => `<path fill="none" stroke-width="3" transform="rotate(${d} ${x} 106)" d="M${x - 12} 106H${x + 12}"/>`).join('')}<circle fill="var(--a)" cx="${x}" cy="106" r="5"/>`;
+  const mid = (car.wheels[0] + car.wheels[1]) / 2;
+  return `${car.rack ? '<path fill="none" stroke-width="5" d="M34 8V-4H176V8M80 8V-4M128 8V-4"/>' : ''}
+    <path fill="var(--cb)" d="${car.body}"/>
+    <path fill="var(--b)" stroke="none" d="M12 78H290V90H12Z"/><path fill="none" stroke-width="3" d="M10 78H291M10 90H291"/>
+    ${car.glass.map((d) => `<path fill="var(--p)" d="${d}"/>`).join('')}
+    <g stroke-width="3"><path fill="var(--a)" d="M${mid} 84Q${mid - 22} 58 ${mid - 44} 70Q${mid - 30} 86 ${mid} 84ZM${mid} 84Q${mid + 22} 58 ${mid + 44} 70Q${mid + 30} 86 ${mid} 84Z"/><circle fill="var(--p)" cx="${mid}" cy="74" r="8"/></g>
+    <circle fill="var(--a)" cx="280" cy="74" r="8"/>
+    ${car.wheels.map(wheel).join('')}`;
+}
+
+function jagged(points, amount, rnd, step = 9) {
+  const out = [];
+  points.forEach(([x0, y0], i) => {
+    const [x1, y1] = points[(i + 1) % points.length];
+    const len = Math.hypot(x1 - x0, y1 - y0), n = Math.max(1, Math.round(len / step));
+    for (let k = 0; k < n; k++) {
+      const t = k / n, j = (rnd() - 0.5) * 2 * amount;
+      out.push(`${(x0 + (x1 - x0) * t - ((y1 - y0) / len) * j).toFixed(1)} ${(y0 + (y1 - y0) * t + ((x1 - x0) / len) * j).toFixed(1)}`);
+    }
+  });
+  return `M${out.join('L')}Z`;
+}
+const ringPoints = (cx, cy, r, n = 14) => Array.from({ length: n }, (_, i) => [cx + r * Math.cos((i / n) * 6.283), cy + r * Math.sin((i / n) * 6.283)]);
+
+function bust(x, y, s, driver) {
+  const skin = ['#8C5A3C', '#B77B52', '#6E432C'][hash(driver.name) % 3];
+  const p = PALETTES[PAL_KEYS[(hash(driver.name) >>> 9) % 8]];
+  return `<g transform="translate(${x} ${y}) scale(${s})" stroke="#17132B" stroke-width="5" stroke-linejoin="round">
+    <path fill="${p.b}" d="M-46 62Q-44 14 -14 10H14Q44 14 46 62Z"/><path fill="#FFF6E0" d="M-16 9 0 30 16 9Z"/>
+    <path fill="${skin}" d="M-22 -22Q-22 -50 0 -50T22 -22Q22 12 0 14T-22 -22Z"/>
+    <path fill="#17132B" d="M-25 -20Q-32 -58 0 -60Q32 -58 25 -20Q22 -38 6 -40Q-18 -38 -25 -20Z"/>
+    <text x="0" y="55" text-anchor="middle" stroke="none" fill="#FFF6E0" font-family="Bungee" font-size="25">${driver.name[0]}</text></g>`;
+}
+
+const measureCtx = document.createElement('canvas').getContext('2d');
+function fit(text, font, maxW, maxH, cap = 200) {
+  measureCtx.font = `100px "${font}"`;
+  const m = measureCtx.measureText(text);
+  const w = Math.max(m.width, m.actualBoundingBoxRight + m.actualBoundingBoxLeft);
+  return { size: Math.min((maxW / w) * 100, (maxH / m.actualBoundingBoxAscent) * 100, cap), asc: m.actualBoundingBoxAscent / 100 };
+}
+
+let uid = 0;
+let textScale = 1;
+function lettered(text, { font, x, y, w, h, cap, depth = 7, shade = 'b', split = true, stroke = 7, anchor = 'middle', id }) {
+  const { size } = fit(text, font, w, h, cap);
+  const at = (dx, dy, extra) => `<text x="${x + dx}" y="${y + dy}" text-anchor="${anchor}" font-family="${font}" font-size="${size.toFixed(1)}" ${extra}>${text}</text>`;
+  let s = '';
+  for (let i = depth; i > 0; i--) s += at(i * 0.8, i, `fill="var(--k)" stroke="var(--k)" stroke-width="${stroke}" stroke-linejoin="round"`);
+  for (let i = depth - 2; i > 0; i -= 1) s += at(i * 0.8, i, `fill="var(--${shade})" stroke="var(--${shade})" stroke-width="${stroke - 5}" stroke-linejoin="round"`);
+  s += at(0, 0, `fill="var(--k)" stroke="var(--k)" stroke-width="${stroke - 2}" stroke-linejoin="round"`);
+  return s + at(0, 0, `fill="${split ? `url(#${id})` : 'var(--p)'}"`);
+}
+
+function borderArt(type, x0, y0, x1, y1, w) {
+  const motif = {
+    oneway: () => `<path fill="var(--a)" stroke="none" d="M-5 -5 3 -5 7 0 3 5 -5 5 -1 0Z"/>`,
+    round: () => `<circle fill="var(--a)" stroke="none" r="6"/><circle fill="var(--k)" stroke="none" r="2.6"/>`,
+    local: () => `<circle fill="var(--p)" stroke="none" r="3.6"/>`,
+    airport: () => `<path fill="var(--p)" stroke="none" d="M-7 8 1 -8 7 -8 -1 8Z"/>`,
+  }[type]();
+  const step = { oneway: 14, round: 15, local: 11, airport: 14 }[type];
+  let s = `<path fill="var(--k)" stroke="none" fill-rule="evenodd" d="M${x0} ${y0}H${x1}V${y1}H${x0}ZM${x0 + w} ${y0 + w}V${y1 - w}H${x1 - w}V${y0 + w}Z"/>`;
+  const run = (ax, ay, bx, by, rot) => {
+    const len = Math.hypot(bx - ax, by - ay), n = Math.floor(len / step);
+    for (let i = 0; i <= n; i++) s += `<g transform="translate(${(ax + ((bx - ax) * i) / n).toFixed(1)} ${(ay + ((by - ay) * i) / n).toFixed(1)}) rotate(${rot})">${motif}</g>`;
+  };
+  const h = w / 2, c = w + 8;
+  run(x0 + c, y0 + h, x1 - c, y0 + h, 0);
+  run(x1 - h, y0 + c, x1 - h, y1 - c, 90);
+  run(x1 - c, y1 - h, x0 + c, y1 - h, 180);
+  run(x0 + h, y1 - c, x0 + h, y0 + c, 270);
+  for (const [cx, cy] of [[x0 + h, y0 + h], [x1 - h, y0 + h], [x1 - h, y1 - h], [x0 + h, y1 - h]]) s += `<path fill="var(--b)" stroke="none" d="M${cx} ${cy - h}L${cx + h} ${cy} ${cx} ${cy + h} ${cx - h} ${cy}Z"/><circle fill="var(--p)" stroke="none" cx="${cx}" cy="${cy}" r="2.5"/>`;
+  return s;
+}
+
+function discPath(shape, cx, cy, r) {
+  if (shape === 'circle') return `M${cx - r} ${cy}A${r} ${r} 0 1 1 ${cx + r} ${cy}A${r} ${r} 0 1 1 ${cx - r} ${cy}Z`;
+  if (shape === 'diamond') return `M${cx} ${cy - r * 1.12}L${cx + r * 1.35} ${cy} ${cx} ${cy + r * 1.12} ${cx - r * 1.35} ${cy}Z`;
+  if (shape === 'arch') return `M${cx - r * 1.05} ${cy + r}V${cy - r * 0.05}Q${cx - r} ${cy - r * 0.6} ${cx - r * 0.55} ${cy - r * 0.66}Q${cx - r * 0.35} ${cy - r} ${cx} ${cy - r * 1.06}Q${cx + r * 0.35} ${cy - r} ${cx + r * 0.55} ${cy - r * 0.66}Q${cx + r} ${cy - r * 0.6} ${cx + r * 1.05} ${cy - r * 0.05}V${cy + r}Z`;
+  const n = 14, p = [];
+  for (let i = 0; i < n; i++) p.push([cx + r * Math.cos((i / n) * 6.2832), cy + r * Math.sin((i / n) * 6.2832)]);
+  return `M${p[0].map((v) => v.toFixed(1)).join(' ')}` + p.map((_, i) => `A${r * 0.2} ${r * 0.2} 0 0 1 ${p[(i + 1) % n].map((v) => v.toFixed(1)).join(' ')}`).join('') + 'Z';
+}
+
+function skyArt(trip) {
+  const night = trip.h >= 20 || trip.h < 5;
+  const t = Math.min(1, Math.max(0, (trip.h + trip.m / 60 - 5) / 15));
+  const sx = 40 + 300 * t, sy = 420 - 230 * Math.sin(Math.PI * t);
+  let s = '';
+  if (night) {
+    const rnd = random(hash(trip.id));
+    for (let r = 420; r > 90; r -= 55) s += `<circle cx="312" cy="262" r="${r}" fill="${(r / 55 | 0) % 2 ? 'var(--ray)' : 'var(--g)'}"/>`;
+    for (let i = 0; i < 16; i++) s += `<path fill="var(--a)" transform="translate(${30 + rnd() * 320} ${236 + rnd() * 160}) scale(${0.5 + rnd() * 0.7})" d="M0 -9 2 -2 9 0 2 2 0 9 -2 2 -9 0 -2 -2Z"/>`;
+    return s + `<path fill="var(--a)" stroke="var(--k)" stroke-width="4" d="M306 236A30 30 0 1 0 336 274A24 24 0 1 1 306 236Z"/>`;
+  }
+  const n = Math.min(28, Math.max(12, Math.round((trip.km || 160) / 12)));
+  for (let i = 0; i < n; i++) {
+    const a0 = (i / n) * 6.2832, a1 = ((i + 0.5) / n) * 6.2832;
+    s += `<path fill="var(--ray)" d="M${sx} ${sy}L${(sx + 700 * Math.cos(a0)).toFixed(0)} ${(sy + 700 * Math.sin(a0)).toFixed(0)} ${(sx + 700 * Math.cos(a1)).toFixed(0)} ${(sy + 700 * Math.sin(a1)).toFixed(0)}Z"/>`;
+  }
+  return s + `<circle cx="${sx}" cy="${sy}" r="30" fill="var(--a)" stroke="var(--k)" stroke-width="4"/>`;
+}
+
+function splitName(name) {
+  if (name.length <= 10 || !name.includes(' ')) return [name];
+  const words = name.split(' ');
+  let best = 1, gap = 99;
+  for (let i = 1; i < words.length; i++) {
+    const d = Math.abs(words.slice(0, i).join(' ').length - words.slice(i).join(' ').length);
+    if (d < gap) { gap = d; best = i; }
+  }
+  return [words.slice(0, best).join(' '), words.slice(best).join(' ')];
+}
+
+const TORN = '#FFFDF6', ALARM = '#CF1020';
+
+function posterArt(trip, { quiet = false, patch = null, words = {}, gone = false } = {}) {
+  const id = `p${++uid}`;
+  const [, hand, emblem, shape, layout] = cityStyle(trip.to);
+  const h = hash(trip.id);
+  const rnd = random(h);
+  const trouble = quiet ? null : trip.trouble;
+  const lines = splitName(trip.to);
+  const slant = lines.length === 1 && layout === 'slash' ? -5 : 0;
+  const car = CARS[trip.car];
+  const carX = 190 - 151, carY = 398;
+  const seat = [carX + car.seat[0], carY + car.seat[1]];
+  const back = [carX + car.back[0], carY + car.back[1]];
+
+  const title = lines.length === 1
+    ? lettered(lines[0], { font: hand, x: 187, y: slant ? 230 : 226, w: slant ? 300 : 312, h: 84, cap: 150, id: `${id}t` })
+    : lettered(lines[0], { font: hand, x: 188, y: 178, w: 290, h: 40, cap: 66, depth: 5, stroke: 6, id: `${id}t` }) + lettered(lines[1], { font: hand, x: 188, y: 232, w: 310, h: 42, cap: 70, depth: 5, stroke: 6, id: `${id}t` });
+
+  const emblemArt = (x, y, scale, width) => `<g transform="translate(${x} ${y}) scale(${scale})" stroke="var(--k)" stroke-width="${width}" stroke-linejoin="round" stroke-linecap="round">${EMBLEMS[emblem](trip.to)}</g>`;
+  const disc = (cx, cy, r) => `<path d="${discPath(shape, cx + 5, cy + 6, r)}" fill="var(--k)"/><path d="${discPath(shape, cx, cy, r)}" fill="var(--disc)" stroke="var(--k)" stroke-width="5"/><path d="${discPath(shape, cx, cy, r - 11)}" fill="url(#${id}d)" stroke="var(--k)" stroke-width="1.5"/>`;
+  const backdrop = {
+    label: () => disc(190, 340, 98) + emblemArt(110, 247, 0.8, 6),
+    giant: () => `<circle cx="205" cy="372" r="168" fill="var(--ray)"/><circle cx="205" cy="372" r="168" fill="url(#${id}d)"/>${emblemArt(46, 228, 1.6, 3.6)}`,
+    slash: () => `<path d="M0 470 380 250V620H0Z" fill="var(--slash)"/><path d="M0 470 380 250V274L0 494Z" fill="var(--k)"/><path d="M0 500 380 280V290L0 510Z" fill="var(--a)"/><path d="M0 510 380 290V620H0Z" fill="url(#${id}d)"/>` + disc(190, 340, 94) + emblemArt(113, 253, 0.77, 6),
+  }[layout]();
+  const road = '<path d="M0 508H380V620H0Z" fill="var(--block)"/><path d="M0 523H380" stroke="var(--a)" stroke-width="4" stroke-dasharray="22 14"/>';
+  const scene = `${backdrop}${road}
+    <g transform="translate(${carX} ${trouble === 'notleft' ? carY - 16 : carY})" stroke="var(--k)" stroke-width="5" stroke-linejoin="round" stroke-linecap="round">${carArt(trip.car, { noWheels: trouble === 'notleft' })}</g>`;
+
+  let broken = scene;
+  let extra = '';
+  if (trouble === 'notreached') {
+    const cut = [];
+    for (let y = 236; y <= 600; y += 12) cut.push([232 + (y - 236) * -0.12 + (rnd() - 0.5) * 16, y]);
+    const left = `M0 230L${cut.map((p) => `${(p[0] - 12).toFixed(1)} ${p[1]}`).join('L')}L0 600Z`;
+    const leftRim = `M0 230L${cut.map((p) => `${(p[0] - 5 + rnd() * 5).toFixed(1)} ${p[1]}`).join('L')}L0 600Z`;
+    const right = `M380 230L${cut.map((p) => `${(p[0] + 14).toFixed(1)} ${p[1]}`).join('L')}L380 600Z`;
+    const rightRim = `M380 230L${cut.map((p) => `${(p[0] + 6 - rnd() * 5).toFixed(1)} ${p[1]}`).join('L')}L380 600Z`;
+    const pin = `<g transform="translate(300 352)" stroke="var(--k)" stroke-width="5" stroke-linejoin="round"><path fill="${ALARM}" d="M0 92Q-54 26 -42 -8Q-30 -44 0 -44T42 -8Q54 26 0 92Z"/><circle fill="var(--p)" r="17"/></g>`;
+    broken = `<defs><clipPath id="${id}l"><path d="${left}"/></clipPath><clipPath id="${id}r"><path d="${right}"/></clipPath></defs>
+      <path d="M150 236H290V600H150Z" fill="var(--wall)"/>
+      <g transform="translate(0 -6)"><path d="${leftRim}" fill="${TORN}"/><g clip-path="url(#${id}l)"><rect y="230" width="380" height="370" fill="var(--g)"/><g transform="translate(-92 0)">${scene}</g></g></g>
+      <g transform="translate(0 12)"><path d="${rightRim}" fill="${TORN}"/><g clip-path="url(#${id}r)"><rect y="230" width="380" height="370" fill="var(--g)"/>${road}${pin}</g></g>`;
+  }
+  const hole = (cx, cy, r) => `<g class="hole" data-cx="${cx}" data-cy="${cy}"><path d="${jagged(ringPoints(cx, cy, r + 8), 6, rnd, 11)}" fill="${TORN}" stroke="var(--k)" stroke-width="2"/><path d="${jagged(ringPoints(cx, cy, r - 1), 5, rnd, 8)}" fill="var(--wall)"/>
+      <g fill="none" stroke="${ALARM}" stroke-width="5" stroke-dasharray="9 8" stroke-linecap="round" transform="translate(${cx} ${cy}) scale(${r / 60})"><path d="M-20 -18Q-20 -44 0 -44T20 -18Q20 8 0 10T-20 -18ZM-42 46Q-38 16 -14 13M14 13Q38 16 42 46"/></g></g>`;
+  if (trouble === 'nodriver' && !patch) extra = hole(seat[0], seat[1] - 6, 56);
+  if (trouble === 'nocustomer') extra = hole(back[0] - 14, back[1] - 4, 48) + `<g transform="translate(306 446)" stroke="var(--k)" stroke-width="5" stroke-linejoin="round"><path fill="none" d="M-14 -22V-36H14V-22"/><path fill="var(--a)" d="M-32 -22H32V42H-32Z"/><path fill="var(--b)" d="M-32 -2H32V16H-32Z"/><circle fill="var(--p)" cx="0" cy="7" r="6"/></g>`;
+  if (patch) {
+    const dp = PALETTES[PAL_KEYS[(hash(patch.name) >>> 5) % 8]];
+    extra += `<g class="patch" transform="rotate(-5 ${seat[0]} ${seat[1]})"><circle cx="${seat[0]}" cy="${seat[1] - 6}" r="60" fill="#FFF6E0" stroke="#17132B" stroke-width="4"/><clipPath id="${id}c"><circle cx="${seat[0]}" cy="${seat[1] - 6}" r="52"/></clipPath><circle cx="${seat[0]}" cy="${seat[1] - 6}" r="52" fill="${dp.g}"/><g clip-path="url(#${id}c)">${bust(seat[0], seat[1] - 2, 0.8, patch)}</g><circle cx="${seat[0]}" cy="${seat[1] - 6}" r="52" fill="none" stroke="#17132B" stroke-width="4"/></g>`;
+  }
+
+  let slot = '';
+  if (trouble && !patch) {
+    slot = strip(words.trouble, words.sub, rnd);
+  } else if (gone) {
+    slot = strip(words.trouble, words.sub, rnd);
+  } else if (trip.fare && !quiet) {
+    slot = pricePlate(words.price, words.rate);
+  }
+
+  return `<svg class="art" viewBox="0 0 380 760" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <defs><linearGradient id="${id}t" x1="0" y1="0" x2="0" y2="1"><stop offset=".56" stop-color="var(--p)"/><stop offset=".56" stop-color="var(--a)"/></linearGradient>
+    <pattern id="${id}d" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><circle cx="4.5" cy="4.5" r="1.7" fill="var(--dot)"/></pattern>
+    <clipPath id="${id}f"><path d="M0 34H380V640H0Z"/></clipPath></defs>
+    <rect width="380" height="760" fill="var(--g)"/>
+    <g clip-path="url(#${id}f)">${skyArt(trip)}</g>
+    ${broken}${extra}
+    <text x="187" y="126" text-anchor="middle" fill="var(--on)" font-family="Anek Latin, Anek Devanagari" font-weight="800" font-size="${19 * textScale}">${words.from}</text>
+    <g transform="rotate(${slant} 190 190)">${title}</g>
+    <path d="M0 586H380V760H0Z" fill="var(--block)"/>
+    ${borderArt(trip.type, 3, 36, 377, 757, 16)}
+    ${slot}
+    <path d="M0 379H380M190 0V760" stroke="#000" stroke-opacity=".07" stroke-width="1.5"/><path d="M0 381H380M192 0V760" stroke="#fff" stroke-opacity=".16" stroke-width="1.5"/>
+  </svg>`;
+}
+
+function strip(text, sub, rnd) {
+  const shape = jagged([[-14, 520], [394, 496], [394, 566], [-14, 590]], 2.2, rnd, 13);
+  const { size } = fit(text, 'Bungee', 330, 34, 52);
+  return `<g class="strip"><path d="${shape}" transform="translate(3 6)" fill="#17132B" opacity=".35"/><path d="${shape}" fill="${TORN}"/><g transform="rotate(-3.4 190 543)" text-anchor="middle"><text x="190" y="548" font-family="Bungee, Anek Devanagari" font-size="${size}" font-weight="800" fill="${ALARM}">${text}</text><text x="190" y="569" font-family="Anek Latin, Anek Devanagari" font-weight="700" font-size="${16 * textScale}" fill="#17132B">${sub}</text></g></g>`;
+}
+
+function pricePlate(price, rate) {
+  const pts = [];
+  for (let i = 0; i < 44; i++) {
+    const a = (i / 44) * 6.2832, r = i % 2 ? 1 : 0.9;
+    pts.push(`${(190 + 160 * r * Math.sign(Math.cos(a)) * Math.abs(Math.cos(a)) ** 0.62).toFixed(1)} ${(538 + 50 * r * Math.sign(Math.sin(a)) * Math.abs(Math.sin(a)) ** 0.62).toFixed(1)}`);
+  }
+  const shape = `M${pts.join('L')}Z`;
+  const { size } = fit(price, 'Shrikhand', 240, 42, 66);
+  return `<g class="price" transform="rotate(-3 190 538)"><path d="${shape}" transform="translate(4 7)" fill="var(--k)"/><path d="${shape}" fill="var(--plate)" stroke="var(--k)" stroke-width="4"/><g text-anchor="middle"><text class="amount" x="188" y="553" font-family="Shrikhand" font-size="${size}" fill="var(--plateink)">${price}</text><text x="190" y="573" font-family="Anek Latin, Anek Devanagari" font-weight="700" font-size="${14.5 * textScale}" fill="var(--plateink)">${rate}</text></g></g>`;
+}
+
+function stampArt(word, small) {
+  const id = `s${++uid}`;
+  const { size } = fit(word, 'Bungee', 196, 44, 56);
+  return `<svg viewBox="0 0 260 260" aria-hidden="true"><defs><path id="${id}" d="M130 130m-96 0a96 96 0 1 1 192 0a96 96 0 1 1 -192 0"/><filter id="${id}n"><feTurbulence baseFrequency=".09" numOctaves="2" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="4"/></filter></defs>
+    <g filter="url(#${id}n)" fill="none" stroke="var(--stamp)"><circle cx="130" cy="130" r="122" stroke-width="7"/><circle cx="130" cy="130" r="84" stroke-width="3"/><path d="M14 98H246V166H14Z" fill="var(--g)" stroke-width="6"/>
+    <g fill="var(--stamp)" stroke="none" text-anchor="middle"><text x="130" y="${132 + size * 0.35}" font-family="Bungee, Anek Devanagari" font-weight="800" font-size="${size}">${word}</text>
+    <text font-family="Anek Latin, Anek Devanagari" font-weight="800" font-size="20" letter-spacing="1"><textPath href="#${id}" startOffset="25%">${small}</textPath></text></g>
+    ${[0, 1, 2, 3, 4].map((i) => `<path fill="var(--stamp)" stroke="none" transform="translate(${82 + i * 24} ${194 + [0, 9, 12, 9, 0][i]})" d="M0 -7 2 -2 7 0 2 2 0 7 -2 2 -7 0 -2 -2Z"/>`).join('')}</g></svg>`;
+}
+
+function mix(c1, c2, t) {
+  const n = (c) => [1, 3, 5].map((i) => parseInt(c.slice(i, i + 2), 16));
+  const a = n(c1), b = n(c2);
+  return '#' + a.map((v, i) => Math.round(v * t + b[i] * (1 - t)).toString(16).padStart(2, '0')).join('');
+}
+
+function posterVars(trip, { quiet = false, dark = false } = {}) {
+  const base = PALETTES[cityStyle(trip.to)[0]];
+  const night = trip.h >= 20 || trip.h < 5;
+  const K = '#17132B', P = '#FFF6E0';
+  let v;
+  if (quiet && !dark) {
+    const paper = '#F4EAD5', ink = base.ink;
+    v = { g: paper, ray: mix(ink, paper, 0.06), a: mix(ink, paper, 0.3), b: mix(ink, paper, 0.62), k: ink, p: paper, on: ink, slash: mix(ink, paper, 0.12), disc: mix(ink, paper, 0.12), dot: mix(ink, paper, 0.25), cb: paper, plate: paper, plateink: ink };
+  } else if (quiet) {
+    const paper = '#1A1922', ink = mix(base.g, '#C9C3B4', 0.45);
+    v = { g: paper, ray: mix(ink, paper, 0.06), a: mix(ink, paper, 0.35), b: mix(ink, paper, 0.55), k: ink, p: paper, on: ink, slash: mix(ink, paper, 0.12), disc: mix(ink, paper, 0.1), block: mix(ink, paper, 0.16), low: '#FFF1CF', dot: mix(ink, paper, 0.2), cb: paper, plate: paper, plateink: ink };
+  } else if (dark) {
+    const g = mix(base.g, '#0C0A18', 0.3);
+    v = { g, ray: mix(base.g, '#0C0A18', 0.42), a: base.g, b: mix(base.b, '#FFF6E0', 0.7), k: '#08070F', slash: mix(base.g, '#0C0A18', 0.5), p: '#FFF1CF', on: '#FFF1CF', disc: mix(base.g, '#0C0A18', 0.16), dot: mix(base.g, '#0C0A18', 0.5), cb: mix(base.g, '#0C0A18', 0.62), plate: '#FFCB2E', plateink: K };
+    if (base.g === PALETTES.cobalt.g) Object.assign(v, { a: '#6E8DFF', cb: '#3A5BE0' });
+    if (base.g === PALETTES.green.g) Object.assign(v, { a: '#2FC48C', cb: '#159466' });
+  } else if (night) {
+    const g = base.n;
+    v = { g, ray: mix('#ffffff', base.n, 0.1), a: '#FFD21F', b: base.light ? base.g : base.b, k: '#0B0A20', slash: mix(base.g, base.n, 0.35), p: P, on: P, disc: base.g, dot: mix(base.g, '#ffffff', 0.7), cb: base.g, plate: '#FFD21F', plateink: K };
+  } else {
+    v = { g: base.g, ray: mix(base.g, '#ffffff', base.light ? 0.78 : 0.89), a: base.a, b: base.b, k: K, slash: mix(base.g, base.light ? '#ffffff' : '#000000', base.light ? 0.45 : 0.6), p: P, on: base.light ? K : P, disc: P, dot: mix(base.g, P, 0.45), cb: base.light ? P : base.a, plate: '#FFF6E0', plateink: K };
+    if (!base.light) v.cb = '#FFF6E0';
+  }
+  v.block ??= v.k;
+  v.low ??= v.p;
+  v.wall = dark ? '#16302F' : '#C4DED6';
+  v.stamp = dark ? '#4BE08A' : '#0A7038';
+  return Object.entries(v).map(([k, c]) => `--${k}:${c}`).join(';');
+}
+
+const NOW = 17 * 60 + 45;
+const FIX = [
+  { id: 'T-7101', from: 'Pune', to: 'Mumbai', h: 18, m: 20, car: 'Sedan', type: 'oneway', km: 150, trouble: 'nodriver' },
+  { id: 'T-7102', from: 'Thane', to: 'Lonavala', h: 17, m: 40, car: 'SUV', type: 'round', km: 80, trouble: 'notreached', driver: 'Imran', plate: 'MH 00 XX 1002' },
+  { id: 'T-7103', from: 'Hubballi', to: 'Goa', h: 17, m: 30, car: 'Hatchback', type: 'oneway', km: 160, trouble: 'nocustomer', driver: 'Joseph', plate: 'KA 00 XX 1003' },
+  { id: 'T-7104', from: 'Hassan', to: 'Mysuru', h: 18, m: 5, car: 'Sedan', type: 'oneway', km: 120, trouble: 'notleft', driver: 'Suresh', plate: 'KA 00 XX 1005' },
+  { id: 'T-7105', from: 'Ajmer', to: 'Jaipur', h: 18, m: 45, car: 'Tempo', type: 'round', km: 135, trouble: 'nodriver' },
+  { id: 'T-7106', from: 'Salem', to: 'Bengaluru', h: 18, m: 30, car: 'SUV', type: 'oneway', km: 200, trouble: 'notleft', driver: 'Selvam', plate: 'TN 00 XX 1009' },
+  { id: 'T-7107', from: 'Baner', to: 'Pune Airport', h: 20, m: 15, car: 'Hatchback', type: 'airport', km: 18, trouble: 'nodriver' },
+];
+const NEW = [
+  { id: 'DEMO-B-004', from: 'Mumbai', to: 'Nashik', h: 19, m: 30, car: 'Sedan', type: 'oneway', km: 165, fare: 2690, days: 1 },
+  { id: 'DEMO-B-005', from: 'Kochi', to: 'Munnar', h: 6, m: 0, day: 1, car: 'SUV', type: 'round', km: 260, fare: 7000, days: 2 },
+  { id: 'DEMO-B-006', from: 'Agra', to: 'Delhi', h: 21, m: 0, car: 'Sedan', type: 'oneway', km: 230, fare: 3450, days: 1, lost: true },
+  { id: 'DEMO-B-007', from: 'Vellore', to: 'Chennai', h: 7, m: 15, day: 1, car: 'Hatchback', type: 'oneway', km: 140, fare: 2150, days: 1 },
+  { id: 'DEMO-B-008', from: 'Warangal', to: 'Hyderabad', h: 9, m: 0, day: 1, car: 'Tempo', type: 'round', km: 150, fare: 6200, days: 1 },
+  { id: 'DEMO-B-009', from: 'Coimbatore', to: 'Kochi', h: 22, m: 30, car: 'SUV', type: 'oneway', km: 190, fare: 4300, days: 1 },
+  { id: 'DEMO-B-010', from: 'Delhi', to: 'Agra', h: 5, m: 30, day: 1, car: 'Tempo', type: 'round', km: 460, fare: 9800, days: 1 },
+  { id: 'DEMO-B-011', from: 'Vadodara', to: 'Surat', h: 11, m: 0, day: 1, car: 'Sedan', type: 'oneway', km: 155, fare: 2480, days: 1 },
+  { id: 'DEMO-B-012', from: 'Rajkot', to: 'Ahmedabad', h: 13, m: 45, day: 1, car: 'Hatchback', type: 'oneway', km: 215, fare: 2900, days: 1 },
+  { id: 'DEMO-B-013', from: 'Indiranagar', to: 'Electronic City', h: 8, m: 30, day: 1, car: 'Hatchback', type: 'local', km: 80, fare: 1650, days: 1 },
+  { id: 'DEMO-B-014', from: 'Mumbai', to: 'Pune', h: 16, m: 0, day: 1, car: 'SUV', type: 'oneway', km: 150, fare: 3600, days: 1 },
+  { id: 'DEMO-B-015', from: 'Kolhapur', to: 'Satara', h: 10, m: 15, day: 1, car: 'Sedan', type: 'oneway', km: 125, fare: 2050, days: 1 },
+];
+const DRIVERS = [
+  { name: 'Ramesh', phone: '90000 01001', car: 'Swift Dzire', plate: 'MH 00 XX 1001' },
+  { name: 'Gurpreet', phone: '90000 01004', car: 'Innova Crysta', plate: 'DL 00 XX 1004' },
+  { name: 'Farid', phone: '90000 01006', car: 'WagonR', plate: 'MH 00 XX 1006' },
+  { name: 'Manoj', phone: '90000 01007', car: 'Etios', plate: 'RJ 00 XX 1007' },
+  { name: 'Anil', phone: '90000 01008', car: 'Ertiga', plate: 'KA 00 XX 1008' },
+  { name: 'Dinesh', phone: '90000 01010', car: '', plate: '' },
+  { name: 'Vikram', phone: '90000 01011', car: 'Force Traveller', plate: 'MH 00 XX 1011' },
+  { name: 'Nitin', phone: '90000 01012', car: 'Swift Dzire', plate: 'GJ 00 XX 1012' },
+  { name: 'Prakash', phone: '90000 01013', car: 'Innova', plate: 'TN 00 XX 1013' },
+  { name: 'Salim', phone: '90000 01014', car: 'WagonR', plate: 'UP 00 XX 1014' },
+];
+const EXTRA_DRIVER = { name: 'Lokesh', phone: '90000 01020', car: 'Swift Dzire', plate: 'MH 00 XX 1020' };
+
+function makeDay() {
+  const cities = ['Mumbai', 'Pune', 'Nashik', 'Goa', 'Jaipur', 'Mysuru', 'Bengaluru', 'Chennai', 'Hyderabad', 'Kochi', 'Delhi', 'Agra', 'Lonavala', 'Surat', 'Satara', 'Mumbai Airport', 'Whitefield'];
+  const cars = ['Sedan', 'Hatchback', 'SUV', 'Tempo'], types = ['oneway', 'round', 'airport', 'local'];
+  const trips = [...FIX];
+  for (let i = 0; i < 33; i++) {
+    const mins = 5 * 60 + 20 + i * 33;
+    const to = cities[(i * 5 + 3) % cities.length], from = cities[(i * 7 + 1) % cities.length];
+    trips.push({ id: `T-70${10 + i}`, from: from === to ? 'Baramati' : from, to, h: Math.floor(mins / 60), m: Math.floor((mins % 60) / 5) * 5, car: cars[i % 4], type: to.includes('Airport') ? 'airport' : types[i % 2], km: 60 + ((i * 37) % 260), driver: DRIVERS[i % 5].name, plate: DRIVERS[i % 5].plate });
+  }
+  return trips.sort((a, b) => a.h * 60 + a.m - b.h * 60 - b.m);
+}
+
+const TEXT = {
+  en: {
+    fix: 'to fix', fixLip: 'trips to fix', news: 'new bookings', newLip: 'new bookings', of: 'of', find: 'Find', to: 'to', from: (c) => `${c} to`,
+    nodriver: 'NO DRIVER', notleft: 'NOT LEFT', notreached: 'NOT REACHED', nocustomer: 'NO CUSTOMER', gone: 'GONE',
+    sub: { nodriver: () => 'Nobody is driving this trip yet', notleft: (d) => `${d} has not started yet`, notreached: (d) => `${d} is not at the pickup yet`, nocustomer: (d) => `Customer is not in ${d}’s car yet` },
+    putDriver: 'Put a driver', call: (d) => `Call ${d}`, take: 'Take this trip', details: 'Details', inMin: (t) => `in ${t}`, late: (t) => `${t} late`, tomorrow: 'Tomorrow', today: 'Today',
+    perKm: (r) => `${r} per km`, perDay: (r) => `${r} per day`, yourPrice: (f) => `Your price (fare ${f})`, hint: 'Take it at the fare, or lower it. It can’t be more than the fare.',
+    zero: 'Enter a price greater than ₹0.', above: (f) => `Your price can’t be more than the fare (${f}).`, fare: 'Fare', cancel: 'Cancel', cont: 'Continue', back: 'Back',
+    youTake: 'You take this trip at', below: (a) => `${a} below the fare`, warn: (a) => `Your price is ${a} below the fare. Please check it is correct.`,
+    note: 'This is sent immediately and cannot be changed or withdrawn. The first operator to accept gets the booking.', slide: (p) => `Slide the stamp to take it at ${p}`, hold: 'Can’t slide? Press and hold here', sending: 'Sending…',
+    yours: 'YOURS', yoursLong: (id, p) => `Booking ${id} accepted at ${p}.`, nextNew: 'Next booking', toFix: (n) => `${n} to fix`, lost: 'Not accepted.', lostSub: 'This booking is no longer available. Another operator took it.', lostStrip: 'Another operator took this trip',
+    who: (t) => `Who drives ${t.from} to ${t.to}, ${clock(t).join(' ')}?`, search: 'Name, phone or plate', noVehicle: 'No vehicle on file', other: 'Someone else, or another car', noMatch: 'No driver matches this.', 
+    assignQ: (d, t) => `${d.name} drives ${t.from} to ${t.to}?`, assign: (d) => `Assign ${d.name}`, change: 'Change', pickup: 'Pickup', vehicle: 'Vehicle', driver: 'Driver', set: 'DRIVER SET', setLong: (d) => `${d.name} assigned.`, setSub: 'This poster is now one colour. It needs nothing from you.', nextFix: (n) => (n ? `Next: ${n} to fix` : 'See the wall'),
+    phoneQ: 'Driver phone (+91)', findDriver: 'Find driver', found: (d) => `Found: ${d.name}, ${d.car}`, badPhone: 'Enter digits only, up to 15.',
+    calling: (d) => `Calling ${d}…`, clear1: 'ALL', clear2: 'CLEAR', clearSub: 'Every trip has a driver and is on time.', next: 'Next pickup 7:05 pm, Surat', needs: 'Needs you', early: 'Morning', noon: 'Afternoon', eve: 'Evening', night: 'Night', listV: 'Plain list', labV: 'Posters', close: 'Close', allTrips: 'trips today', nothing: 'No trip matches this.',
+    car: 'Car', trip: 'Trip', dist: 'Distance', type: { oneway: 'One way', round: 'Round trip', airport: 'Airport', local: 'Local' }, id: 'Booking', excl: 'Not included', exclV: 'Toll, state tax, parking', turn: 'Turn back', price: 'Fare', fine: 'All fine', cars: { Sedan: 'Sedan', Hatchback: 'Hatchback', SUV: 'SUV', Tempo: 'Tempo Traveller' }, noNew: 'No new bookings now', later: 'Coming up', earlier: 'Earlier today', drives: (d) => `${d} drives`,
+  },
+  hi: {
+    fix: 'ठीक करें', fixLip: 'ट्रिप ठीक करें', news: 'नई बुकिंग', newLip: 'नई बुकिंग', of: '/', find: 'खोजें', to: 'से', from: (c) => `${c} से`,
+    nodriver: 'ड्राइवर नहीं', notleft: 'निकला नहीं', notreached: 'पहुँचा नहीं', nocustomer: 'ग्राहक नहीं बैठा', gone: 'चली गई',
+    sub: { nodriver: () => 'इस ट्रिप का ड्राइवर तय नहीं है', notleft: (d) => `${d} अभी निकला नहीं है`, notreached: (d) => `${d} अभी पिकअप पर नहीं पहुँचा`, nocustomer: (d) => `ग्राहक ${d} की गाड़ी में नहीं बैठा` },
+    putDriver: 'ड्राइवर लगाएँ', call: (d) => `${d} को कॉल करें`, take: 'यह ट्रिप लें', details: 'जानकारी', inMin: (t) => `${t} में`, late: (t) => `${t} देर`, tomorrow: 'कल', today: 'आज',
+    perKm: (r) => `${r} प्रति किमी`, perDay: (r) => `${r} प्रति दिन`, yourPrice: (f) => `आपका दाम (किराया ${f})`, hint: 'किराए पर लें या दाम घटाएँ। किराए से ज़्यादा नहीं हो सकता।',
+    zero: '₹0 से ज़्यादा दाम लिखें।', above: (f) => `दाम किराए (${f}) से ज़्यादा नहीं हो सकता।`, fare: 'किराया', cancel: 'रद्द करें', cont: 'आगे बढ़ें', back: 'वापस',
+    youTake: 'आप यह ट्रिप इस दाम पर लेंगे', below: (a) => `किराए से ${a} कम`, warn: (a) => `आपका दाम किराए से ${a} कम है। एक बार जाँच लें।`,
+    note: 'यह तुरंत भेजा जाएगा। बाद में बदल या वापस नहीं ले सकते। जो पहले लेगा, बुकिंग उसी की।', slide: (p) => `${p} पर लेने के लिए मुहर खिसकाएँ`, hold: 'खिसका नहीं पा रहे? यहाँ दबाकर रखें', sending: 'भेज रहे हैं…',
+    yours: 'आपकी', yoursLong: (id, p) => `बुकिंग ${id} ${p} पर मिली।`, nextNew: 'अगली बुकिंग', toFix: (n) => `${n} ठीक करें`, lost: 'बुकिंग नहीं मिली।', lostSub: 'यह बुकिंग दूसरे ऑपरेटर ने ले ली।', lostStrip: 'दूसरे ऑपरेटर ने ले ली',
+    who: (t) => `${t.from} से ${t.to}, ${clock(t).join(' ')}: कौन चलाएगा?`, search: 'नाम, फ़ोन या गाड़ी नंबर', noVehicle: 'गाड़ी दर्ज नहीं', other: 'कोई और, या दूसरी गाड़ी', noMatch: 'कोई ड्राइवर नहीं मिला।',
+    assignQ: (d, t) => `${t.from} से ${t.to}, ${d.name} चलाएगा?`, assign: (d) => `${d.name} को लगाएँ`, change: 'बदलें', pickup: 'पिकअप', vehicle: 'गाड़ी', driver: 'ड्राइवर', set: 'ड्राइवर तय', setLong: (d) => `${d.name} को ट्रिप मिल गई।`, setSub: 'पोस्टर अब एक रंग का है। अब कुछ नहीं करना।', nextFix: (n) => (n ? `अगली: ${n} बाकी` : 'दीवार देखें'),
+    phoneQ: 'ड्राइवर का फ़ोन (+91)', findDriver: 'ड्राइवर खोजें', found: (d) => `मिला: ${d.name}, ${d.car}`, badPhone: 'सिर्फ़ अंक लिखें, 15 तक।',
+    calling: (d) => `${d} को कॉल लग रही है…`, clear1: 'सब', clear2: 'ठीक', clearSub: 'हर ट्रिप में ड्राइवर है और सब समय पर है।', next: 'अगला पिकअप 7:05 pm, Surat', needs: 'ध्यान दें', early: 'सुबह', noon: 'दोपहर', eve: 'शाम', night: 'रात', listV: 'सादी सूची', labV: 'पोस्टर', close: 'बंद करें', allTrips: 'ट्रिप आज', nothing: 'कोई ट्रिप नहीं मिली।',
+    car: 'गाड़ी', trip: 'ट्रिप', dist: 'दूरी', type: { oneway: 'एक तरफ़', round: 'आना-जाना', airport: 'एयरपोर्ट', local: 'लोकल' }, id: 'बुकिंग', excl: 'शामिल नहीं', exclV: 'टोल, राज्य टैक्स, पार्किंग', turn: 'पलटें', price: 'किराया', fine: 'सब ठीक', cars: { Sedan: 'सेडान', Hatchback: 'हैचबैक', SUV: 'एसयूवी', Tempo: 'टेम्पो ट्रैवलर' }, noNew: 'अभी नई बुकिंग नहीं', later: 'आगे की ट्रिप', earlier: 'आज पहले की', drives: (d) => `ड्राइवर ${d}`,
+  },
+};
+const params = new URLSearchParams(location.search);
+const $ = (s, root = document) => root.querySelector(s);
+const phone = $('#phone');
+const state = { dark: params.get('theme') === 'dark', lang: params.get('lang') === 'hi' ? 'hi' : 'en', pile: 'fix', fix: FIX.map((t) => ({ ...t })), news: NEW.map((t) => ({ ...t })), i: { fix: 0, new: 0 }, price: null, driver: null, plain: false, chip: '', query: '', single: null, busy: false };
+const day = makeDay();
+let T = TEXT[state.lang];
+
+const money = (n) => '₹' + n.toLocaleString('en-IN');
+function clock(t) { return [`${t.h % 12 || 12}:${String(t.m).padStart(2, '0')}`, t.h < 12 ? 'am' : 'pm']; }
+function when(t) {
+  if (t.day) return T.tomorrow;
+  const d = t.h * 60 + t.m - NOW, a = Math.abs(d);
+  const text = a < 60 ? `${a} min` : `${Math.floor(a / 60)} h${a % 60 ? ` ${a % 60} min` : ''}`;
+  if (d < 0 && !t.trouble) return T.earlier;
+  return d < 0 ? `<span class="late">${T.late(text)}</span>` : T.inMin(text);
+}
+const buzz = (p) => navigator.vibrate?.(p);
+const svgIcon = (d) => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="square"><path d="${d}"/></svg>`;
+const ICON = { next: 'M8 4l8 8-8 8', prev: 'M16 4l-8 8 8 8', find: 'M10.5 4a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13ZM15.5 15.5 21 21', up: 'M12 20V5M5 11l7-7 7 7', phone: 'M6 3' };
+const pileTrips = () => (state.single ? [state.single] : state.pile === 'fix' ? state.fix : state.news);
+const index = () => (state.single ? 0 : state.i[state.pile]);
+const current = () => pileTrips()[index()];
+
+function words(t) {
+  return {
+    from: T.from(t.from),
+    trouble: t.trouble ? T[t.trouble] : T.gone, sub: t.trouble ? T.sub[t.trouble](t.driver) : T.lostStrip,
+    price: t.fare ? money(t.fare) : '', rate: t.fare ? (t.days > 1 ? T.perDay(money(Math.round(t.fare / t.days))) : T.perKm('₹' + (t.fare / t.km).toFixed(1))) : '',
+  };
+}
+const mainLabel = (t) => (t.fare ? T.take : t.trouble === 'nodriver' ? T.putDriver : T.call(t.driver));
+const timeHtml = (t) => { const [c, a] = clock(t); return `<div class="time">${c}<small>${a}</small></div>`; };
+
+function cardHtml(t, i, n) {
+  const quiet = !t.trouble && !t.fare;
+  const calm = quiet && t.driver ? `${T.drives(t.driver)} · ${t.plate}` : '';
+  const wide = Math.min(18, Math.floor((phone.clientWidth - 190 - n * 3) / n));
+  const [title, tabs] = state.single ? [T.fine, ''] : [`<b>${n}</b> ${state.pile === 'fix' ? T.fix : T.news}`, `<div class="tabs" role="img" aria-label="${i + 1} / ${n}" style="--tw:${wide}px">${Array.from({ length: n }, (_, k) => `<i class="${k === i ? 'on' : ''}"></i>`).join('')}</div>`];
+  return `<article class="card" data-id="${t.id}" style="${posterVars(t, { quiet, dark: state.dark })}" aria-label="${T.from(t.from)} ${t.to}, ${clock(t).join(' ')}, ${t.trouble ? T[t.trouble] : t.fare ? money(t.fare) : T.fine}">
+    ${posterArt(t, { quiet, words: words(t) })}
+    ${calm ? `<div class="calm">${calm}</div>` : ''}<div class="hd"><div><div class="count">${title}</div>${tabs}</div><button class="find" data-do="wall">${svgIcon(ICON.find)}${T.find}</button></div>
+    <div class="low"><div class="band">${timeHtml(t)}<div class="when">${when(t)}</div><button class="quietlink" data-do="details">${T.details}</button></div>
+    <div class="row">${n > 1 ? `<button class="arrow" data-do="prev" aria-label="Previous">${svgIcon(ICON.prev)}</button>` : ''}<button class="main" data-do="main">${mainLabel(t)}</button>${n > 1 ? `<button class="arrow" data-do="next" aria-label="Next">${svgIcon(ICON.next)}</button>` : ''}</div></div></article>`;
+}
+
+function wallArt() {
+  return `<svg viewBox="0 0 390 844" preserveAspectRatio="xMidYMax slice"><rect width="390" height="844" fill="var(--wallA)"/>
+    <path d="M0 560H390V844H0Z" fill="var(--wallB)"/><path d="M0 548H390V558H0Z" fill="${state.dark ? '#D9A514' : '#17132B'}"/>
+    <g fill="#fff" opacity="${state.dark ? 0.04 : 0.28}"><path d="M20 120Q90 90 150 130T300 110 390 150V190Q300 160 200 190T20 170ZM0 420Q120 380 220 430T390 400V440Q260 470 160 450T0 470Z"/></g></svg>`;
+}
+function scrap(x, y, rot, color, seed, w = 96, h = 70) {
+  const rnd = random(seed);
+  return `<g transform="translate(${x} ${y}) rotate(${rot})"><path d="${jagged([[0, 0], [w, 0], [w * 0.7, h], [0, h * 0.8]], 6, rnd, 10)}" fill="#FFFDF6"/><path d="${jagged([[2, 2], [w - 14, 3], [w * 0.6, h - 14], [3, h * 0.66]], 5, rnd, 9)}" fill="${color}"/><path d="M8 12H${w * 0.6}" stroke="#17132B" stroke-width="7" stroke-dasharray="7 5"/></g>`;
+}
+function clearHtml() {
+  const id = 'clr';
+  const l = (text, y) => {
+    const { size } = fit(text, state.lang === 'hi' ? 'Anek Devanagari' : 'Bungee', 330, 118, 170);
+    const face = `x="195" y="${y}" text-anchor="middle" font-family="Bungee, Anek Devanagari" font-weight="800" font-size="${size}"`;
+    return `<text ${face} fill="var(--good)" transform="translate(8 9)">${text}</text><text ${face} fill="${state.dark ? '#17302F' : '#FFF6E0'}" stroke="var(--wallText)" stroke-width="7" paint-order="stroke" stroke-linejoin="round">${text}</text>`;
+  };
+  return `<div class="clear"><svg class="abs" style="inset:0;width:100%;height:100%" viewBox="0 0 390 844" preserveAspectRatio="xMidYMin meet">${scrap(-14, 96, 8, PALETTES.cobalt.g, 3)}${scrap(316, 680, -10, PALETTES.pink.g, 8)}${scrap(-24, 640, -12, PALETTES.turquoise.g, 11)}${l(T.clear1, 292)}${l(T.clear2, 424)}</svg>
+    <button class="find" data-do="wall">${svgIcon(ICON.find)}${T.find}</button><p>${T.clearSub}<br>${T.next}</p></div>`;
+}
+
+function lipHtml() {
+  const other = state.single || state.pile === 'new' ? 'fix' : 'new';
+  const list = other === 'fix' ? state.fix : state.news;
+  const colors = list.slice(0, 3).map((t) => PALETTES[cityStyle(t.to)[0]]);
+  const ink = '#17132B';
+  const red = other === 'fix' && list.length > 0;
+  const face = red ? '#FFFDF6' : list.length ? (state.dark ? mix(colors[0].g, '#0C0A18', 0.45) : colors[0].g) : 'var(--wallB)';
+  const text = red ? '#CF1020' : list.length && (state.dark || !colors[0].light) ? '#FFF6E0' : ink;
+  let edge = 'M0 22';
+  for (let x = 0; x < 400; x += 13) edge += `L${x + 6} ${20 + (hash(other + x) % 5)}L${x + 13} ${23 + (hash('b' + x) % 4)}`;
+  const label = list.length ? `<b>${list.length}</b><span>${other === 'fix' ? T.fixLip : T.newLip}</span>${svgIcon(ICON.up)}` : `<span>${other === 'fix' ? `${T.clear1} ${T.clear2}` : T.noNew}</span>`;
+  return `<svg viewBox="0 0 390 84" preserveAspectRatio="none">${colors[2] ? `<path d="M0 4H390V84H0Z" fill="${colors[2].g}" stroke="${ink}" stroke-width="2"/>` : ''}${colors[1] ? `<path d="M-4 13 394 10V84H-4Z" fill="${colors[1].g}" stroke="${ink}" stroke-width="2"/>` : ''}<path d="${red ? edge : 'M-4 21H394'}V90H-4Z" fill="${face}" stroke="${ink}" stroke-width="2.5"/></svg><div class="lt" style="color:${text}">${label}</div>`;
+}
+
+function render() {
+  T = TEXT[state.lang];
+  document.body.classList.toggle('night', state.dark);
+  const list = pileTrips(), n = list.length;
+  if (n && index() >= n) state.i[state.pile] = 0;
+  const i = index();
+  const pile = $('.pile');
+  pile.style.transform = '';
+  $('.wall').innerHTML = wallArt();
+  if (!n) {
+    pile.innerHTML = clearHtml();
+    phone.style.setProperty('--stc', state.dark ? '#FFF1CF' : '#17132B');
+  } else {
+    const under = [2, 1].filter((k) => k < n).map((k) => `<div class="edge" style="left:0;right:${10 - k * 5}px;background:${PALETTES[cityStyle(list[(i + k) % n].to)[0]].g}"></div>`).join('');
+    pile.innerHTML = under + (n > 1 ? '<div class="under"></div>' : '') + cardHtml(list[i], i, n);
+    attachDrag($('.card:last-child', pile));
+    phone.style.setProperty('--stc', `${getComputedStyle($('.card:last-child', pile)).getPropertyValue('--on')}`);
+  }
+  $('.lip').innerHTML = lipHtml();
+  $('.lip').style.transform = '';
+  closePanel();
+}
+
+function showUnder(dir) {
+  const slot = $('.under');
+  if (!slot || slot.dataset.dir === String(dir)) return;
+  const list = pileTrips(), n = list.length, k = (index() + dir + n) % n;
+  slot.dataset.dir = dir;
+  slot.innerHTML = cardHtml(list[k], k, n);
+}
+function flick(dir, from = 0) {
+  const card = $('.pile > .card'), n = pileTrips().length;
+  if (state.busy || !card || n < 2) return;
+  state.busy = true;
+  showUnder(dir);
+  buzz(12);
+  const out = -dir * (phone.clientWidth + 90);
+  const spin = -dir * 13;
+  const end = () => { state.i[state.pile] = (index() + dir + n) % n; state.busy = false; render(); };
+  card.animate([{ transform: `translateX(${from}px) rotate(${from * 0.035}deg)` }, { transform: `translate(${out}px,-20px) rotate(${spin}deg)` }], { duration: 300, easing: 'cubic-bezier(.35,0,.7,1)', fill: 'forwards' }).onfinish = end;
+}
+function attachDrag(card) {
+  let x0, y0, dx = 0, dy = 0, live = false;
+  card.addEventListener('pointerdown', (e) => {
+    if (e.target.closest('button,.back') || state.busy || card.classList.contains('locked')) return;
+    x0 = e.clientX; y0 = e.clientY; dx = dy = 0; live = true;
+    card.setPointerCapture(e.pointerId);
+  });
+  card.addEventListener('pointermove', (e) => {
+    if (!live) return;
+    dx = e.clientX - x0; dy = e.clientY - y0;
+    if (Math.abs(dx) > 6 && Math.abs(dx) > Math.abs(dy) && pileTrips().length > 1) { showUnder(dx < 0 ? 1 : -1); card.style.transform = `translateX(${dx}px) rotate(${dx * 0.035}deg)`; }
+  });
+  const end = () => {
+    if (!live) return;
+    live = false;
+    if (Math.abs(dx) > 76 && Math.abs(dx) > Math.abs(dy)) { card.style.transform = ''; flick(dx < 0 ? 1 : -1, dx); }
+    else if (dy < -80) swapPile();
+    else { card.animate([{ transform: card.style.transform || 'none' }, { transform: 'none' }], { duration: 220, easing: 'cubic-bezier(.2,.9,.25,1.2)' }); card.style.transform = ''; }
+  };
+  card.addEventListener('pointerup', end);
+  card.addEventListener('pointercancel', () => { live = false; card.style.transform = ''; });
+}
+function swapPile(target) {
+  if (state.busy) return;
+  const next = target || (state.single || state.pile === 'new' ? 'fix' : 'new');
+  if (next === 'new' && !state.news.length) return;
+  state.single = null; state.pile = next;
+  buzz(18);
+  render();
+  $('.pile').animate([{ transform: 'translateY(70%)' }, { transform: 'none' }], { duration: 380, easing: 'cubic-bezier(.2,.9,.25,1)' });
+}
+
+function openPanel(html, cls, shift) {
+  const p = $('.panel');
+  p.className = `panel ${cls}`;
+  p.innerHTML = html;
+  p.inert = false;
+  void p.offsetHeight;
+  p.classList.add('up');
+  const card = $('.pile > .card');
+  card.classList.add('locked');
+  $('.hd', card).style.opacity = 0;
+  $('.hd', card).inert = true; $('.low', card).inert = true;
+  $('.pile').style.transform = `translateY(${-shift}px)`;
+  $('.status').style.background = getComputedStyle(card).getPropertyValue('--g');
+}
+function closePanel() {
+  const p = $('.panel');
+  p.classList.remove('up');
+  p.inert = true;
+  $('.pile').style.transform = '';
+  $('.status').style.background = '';
+  const card = $('.pile > .card');
+  if (!card) return;
+  card.classList.remove('locked');
+  $('.hd', card).style.opacity = ''; $('.hd', card).inert = false; $('.low', card).inert = false;
+}
+
+const priceError = (p, fare) => (p === null || p <= 0 ? 'zero' : p > fare ? 'above' : null);
+function pricePanel() {
+  const t = current();
+  state.price ??= t.fare;
+  openPanel(`<h2>${T.yourPrice(money(t.fare))}</h2>
+    <div class="pricebox"><button class="step" data-step="-10" aria-label="− ₹10">−</button><label class="amt">₹<input inputmode="numeric" maxlength="7" aria-label="${T.yourPrice(money(t.fare))}"></label><button class="step" data-step="10" aria-label="+ ₹10">+</button></div>
+    <div class="chips"><button class="chip" data-drop="0">${T.fare}</button>${[50, 100, 200].map((d) => `<button class="chip" data-drop="${d}">− ₹${d}</button>`).join('')}</div>
+    <div class="msg" aria-live="polite"></div>
+    <div class="row"><button class="second" data-do="cancel">${T.cancel}</button><button class="main" data-do="confirm">${T.cont}</button></div>`, 'price', 108);
+  const input = $('.panel input');
+  input.addEventListener('input', () => { const d = input.value.replace(/\D/g, ''); state.price = d ? Number(d) : null; paintPrice(true); });
+  paintPrice();
+}
+function paintPrice(typing) {
+  const { fare } = current(), p = $('.panel'), err = priceError(state.price, fare);
+  const input = $('input', p);
+  input.value = state.price ?? '';
+  input.style.width = `${Math.max(2, String(state.price ?? '').length) * 0.66 + 0.2}em`;
+  p.classList.toggle('bad', !!err);
+  $('.msg', p).innerHTML = err ? `<div class="alarm">${err === 'zero' ? T.zero : T.above(money(fare))}</div>` : `<div class="mute">${T.hint}</div>`;
+  p.querySelectorAll('.chip').forEach((c) => c.classList.toggle('on', state.price === fare - c.dataset.drop));
+  $('[data-step="10"]', p).disabled = state.price !== null && state.price >= fare;
+  $('[data-step="-10"]', p).disabled = state.price !== null && state.price <= 1;
+  $('[data-do=confirm]', p).disabled = !!err;
+  $('[data-do=confirm]', p).style.opacity = err ? 0.4 : 1;
+  const amount = $('.pile > .card .amount');
+  if (amount && !err) amount.textContent = money(state.price);
+}
+function stepPrice(d) {
+  const { fare } = current();
+  state.price = Math.min(fare, Math.max(1, (state.price ?? fare) + d));
+  buzz(8);
+  paintPrice();
+}
+
+const STAMP_THUMB = `<svg viewBox="0 0 70 68"><path d="M27 6H43L41 32H52V46H18V32H29Z" fill="#E8357F" stroke="#17132B" stroke-width="4" stroke-linejoin="round"/><path d="M9 46H61V60H9Z" fill="#0A7038" stroke="#17132B" stroke-width="4"/></svg>`;
+function confirmPanel() {
+  const t = current(), drop = t.fare - state.price;
+  openPanel(`<div><div class="mute">${T.youTake}</div><div class="big">${money(state.price)}</div>${drop > 0 && drop <= 100 ? `<div class="mute">${T.below(money(drop))}</div>` : ''}</div>
+    ${drop > 100 ? `<div class="alarm">${T.warn(money(drop))}</div>` : ''}
+    <div class="mute">${T.note}</div>
+    <div class="rail" role="button" tabindex="0" aria-label="${T.slide(money(state.price))}"><div class="ink"></div><span>${T.slide(money(state.price))}</span><div class="thumb">${STAMP_THUMB}</div></div>
+    <div class="row" style="justify-content:space-between"><button class="quietlink" data-do="price">${T.back}</button><button class="quietlink" data-hold>${T.hold}</button></div>`, 'confirm', 0);
+  attachRail($('.rail'), $('[data-hold]'), send);
+}
+function attachRail(rail, hold, done) {
+  const thumb = $('.thumb', rail), ink = $('.ink', rail), max = () => rail.clientWidth - 76;
+  let x0 = null, x = 0, fired = false, timer;
+  const put = (v) => { x = Math.max(0, Math.min(max(), v)); thumb.style.transform = `translateX(${x}px) translateY(${-6 * Math.sin((x / max()) * Math.PI)}px)`; ink.style.width = `${x + 36}px`; };
+  const fire = () => { if (!fired) { fired = true; put(max()); done(); } };
+  const reset = () => { if (!fired) { put(0); ink.style.width = 0; } };
+  thumb.addEventListener('pointerdown', (e) => { x0 = e.clientX; thumb.setPointerCapture(e.pointerId); buzz(10); });
+  thumb.addEventListener('pointermove', (e) => { if (x0 !== null && !fired) put(e.clientX - x0); });
+  const up = () => { if (x0 === null) return; x0 = null; x > max() * 0.88 ? fire() : reset(); };
+  thumb.addEventListener('pointerup', up); thumb.addEventListener('pointercancel', up);
+  const press = () => { let k = 0; clearInterval(timer); timer = setInterval(() => { put((max() * ++k) / 30); if (k >= 30) { clearInterval(timer); fire(); } }, 30); };
+  const release = () => { clearInterval(timer); reset(); };
+  hold.addEventListener('pointerdown', press);
+  ['pointerup', 'pointerleave', 'pointercancel'].forEach((n) => hold.addEventListener(n, release));
+  rail.addEventListener('keydown', (e) => { if (e.key === 'Enter') fire(); });
+}
+
+function send() {
+  $('.panel').innerHTML = `<div class="big" style="font-size:38px;padding:34px 0 44px" aria-live="polite">${T.sending}</div>`;
+  setTimeout(() => { closePanel(); current().lost ? lose() : win(); }, 700);
+}
+function settle(low, { word, small, patch, gone }) {
+  const t = current(), card = $('.pile > .card');
+  const layer = document.createElement('div');
+  layer.className = 'layer';
+  layer.style.cssText = `${posterVars(t, { quiet: true, dark: state.dark })};background:var(--g)`;
+  layer.innerHTML = posterArt(t, { quiet: true, patch, gone, words: { ...words({ ...t, trouble: null }) } }) + (word ? `<div class="stamp ${patch ? 'side' : ''}">${stampArt(word, small)}</div>` : '') + `<div class="low">${low}</div>`;
+  card.classList.add('locked');
+  $('.hd', card).style.display = 'none';
+  const show = () => {
+    card.append(layer);
+    layer.animate([{ clipPath: 'circle(30px at 50% 44%)' }, { clipPath: 'circle(120% at 50% 44%)' }], { duration: 560, easing: 'cubic-bezier(.3,0,.3,1)' });
+    phone.style.setProperty('--stc', getComputedStyle(layer).getPropertyValue('--on'));
+    if (word) card.animate([{ transform: 'translateY(0)' }, { transform: 'translateY(7px) rotate(.5deg)' }, { transform: 'none' }], { duration: 200 });
+  };
+  if (!word) { buzz([30, 60, 30]); return show(); }
+  const air = document.createElement('div');
+  air.className = 'air';
+  air.innerHTML = STAMP_THUMB;
+  phone.append(air);
+  air.animate([{ transform: 'translateY(-40px) scale(1.5) rotate(-8deg)', opacity: 0 }, { transform: 'translateY(-30px) scale(1.5) rotate(-8deg)', opacity: 1, offset: 0.35 }, { transform: 'translateY(200px) scale(1.15) rotate(-11deg)', opacity: 1 }], { duration: 380, easing: 'cubic-bezier(.6,0,.9,.5)' }).onfinish = () => { buzz([60]); show(); air.animate([{ transform: 'translateY(200px) scale(1.15) rotate(-11deg)' }, { transform: 'translateY(-260px) scale(1.3)', opacity: 0 }], { duration: 300 }).onfinish = () => air.remove(); };
+}
+const ring = (t) => `${t.from} ${T.to} ${t.to}`.toUpperCase();
+function win() {
+  const t = current();
+  settle(`<div class="res" aria-live="polite">${T.yoursLong(t.id, money(state.price))}</div><div class="row">${state.fix.length ? `<button class="second" style="border-color:var(--p)" data-do="takenFix">${T.toFix(state.fix.length)}</button>` : ''}<button class="main" data-do="takenNext">${T.nextNew}</button></div>`, { word: T.yours, small: ring(t) });
+}
+function lose() {
+  settle(`<div class="res" aria-live="polite">${T.lost}<small>${T.lostSub}</small></div><div class="row"><button class="main" data-do="takenNext">${T.nextNew}</button></div>`, { gone: true });
+}
+function removeCurrent() {
+  const list = pileTrips(), i = index();
+  list.splice(i, 1);
+  state.i[state.pile] = i >= list.length ? 0 : i;
+  state.price = state.driver = null;
+}
+function peelAway(then) {
+  const card = $('.pile > .card');
+  const list = pileTrips(), n = list.length;
+  if (n > 1) showUnder(1);
+  state.busy = true;
+  card.animate([{ transform: 'none' }, { transform: 'translate(-60px,-30px) rotate(-6deg)', offset: 0.3 }, { transform: `translate(-${phone.clientWidth + 120}px,60px) rotate(-22deg)` }], { duration: 460, easing: 'cubic-bezier(.4,0,.8,1)', fill: 'forwards' }).onfinish = () => { state.busy = false; removeCurrent(); then?.(); render(); };
+}
+
+function driverCard(d) {
+  const p = PALETTES[PAL_KEYS[(hash(d.name) >>> 5) % 8]], hand = HANDS[hash(d.name + 'h') % 6];
+  return `<button class="drv" data-driver="${d.name}" style="background:${p.g}" ${d.car ? '' : 'disabled'} aria-label="${d.name}, ${d.car || T.noVehicle}, ${d.plate}"><svg viewBox="-60 -66 120 130">${bust(0, 0, 0.95, d)}</svg><span class="n" style="font-family:'${hand}';${p.light ? '' : 'color:#FFF6E0'}">${d.name}</span><span class="c">${d.car ? `<b>${d.car}</b>${d.plate}` : `<b>${T.noVehicle}</b>${d.phone}`}</span></button>`;
+}
+function pickPanel() {
+  const t = current();
+  openPanel(`<h2>${T.who(t)}</h2><label class="search">${svgIcon(ICON.find)}<input placeholder="${T.search}" aria-label="${T.search}"></label><button class="quietlink other" data-do="other">${T.other}</button><div class="grid"></div>`, 'pick', 226 * (phone.clientHeight / 844));
+  const paint = (q) => {
+    const rows = DRIVERS.filter((d) => `${d.name} ${d.phone} ${d.plate}`.toLowerCase().includes(q));
+    $('.panel .grid').innerHTML = (rows.map(driverCard).join('') || `<p class="wide mute" style="padding:8px 2px">${T.noMatch}</p>`);
+  };
+  paint('');
+  $('.panel input').addEventListener('input', (e) => paint(e.target.value.trim().toLowerCase()));
+}
+function otherPanel() {
+  openPanel(`<h2>${T.other}</h2><div class="mute">${T.phoneQ}</div><label class="search"><input inputmode="numeric" maxlength="15" value="90000 01020" aria-label="${T.phoneQ}"></label><div class="msg"></div><div class="row"><button class="second" data-do="pick">${T.back}</button><button class="main" data-do="lookup">${T.findDriver}</button></div>`, 'other', 40);
+}
+function lookup() {
+  const digits = $('.panel input').value.replace(/\s/g, '');
+  if (!/^[0-9]{1,15}$/.test(digits)) { $('.panel .msg').innerHTML = `<div class="alarm">${T.badPhone}</div>`; return; }
+  chooseDriver(EXTRA_DRIVER);
+}
+function repaint(patch) {
+  const t = current(), old = $('.pile > .card .art');
+  old.outerHTML = posterArt(patch ? { ...t, trouble: t.trouble } : t, { patch, words: words(t) });
+}
+function chooseDriver(d, source) {
+  state.driver = d;
+  const from = source?.getBoundingClientRect(), hole = $('.pile > .card .hole')?.getBoundingClientRect();
+  assignPanel();
+  const place = () => {
+    repaint(d);
+    const g = $('.pile > .card .patch');
+    g.style.transformBox = 'fill-box'; g.style.transformOrigin = 'center';
+    g.animate([{ transform: 'scale(1.35) rotate(8deg)' }, { transform: 'scale(.95) rotate(-7deg)' }, { transform: 'scale(1) rotate(-5deg)' }], { duration: 260 });
+    buzz(30);
+  };
+  if (!from || !hole) return place();
+  const home = phone.getBoundingClientRect(), fly = source.cloneNode(true);
+  fly.removeAttribute('data-driver');
+  fly.style.cssText += `;position:absolute;z-index:60;left:${from.left - home.left}px;top:${from.top - home.top}px;width:${from.width}px;margin:0`;
+  phone.append(fly);
+  const dx = hole.left + hole.width / 2 - from.left - from.width / 2, dy = hole.top + hole.height / 2 - from.top - from.height / 2 + 226 * (phone.clientHeight / 844) - 40;
+  fly.animate([{ transform: 'none' }, { transform: `translate(${dx}px,${dy}px) scale(.62) rotate(-5deg)` }], { duration: 380, easing: 'cubic-bezier(.3,0,.2,1)' }).onfinish = () => { fly.remove(); place(); };
+}
+function assignPanel() {
+  const t = current(), d = state.driver;
+  openPanel(`<h2>${T.assignQ(d, t)}</h2><div class="t" style="--s:17;font-weight:600;line-height:1.5">${T.vehicle}: <b>${d.car}, ${d.plate}</b><br>${T.pickup}: <b>${clock(t).join(' ')}, ${t.day ? T.tomorrow : T.today}</b></div>
+    <div class="row"><button class="second" data-do="pick">${T.change}</button><button class="main" data-do="assign">${T.assign(d)}</button></div>`, 'assign', 40);
+}
+function assignDone() {
+  const t = current(), d = state.driver, left = state.fix.length - 1;
+  closePanel();
+  settle(`<div class="res" aria-live="polite">${T.setLong(d)}<small>${T.setSub}</small></div><div class="row"><button class="main" data-do="fixedNext">${T.nextFix(left)}</button></div>`, { word: T.set, small: ring(t), patch: d });
+  const row = day.find((x) => x.id === t.id);
+  if (row) { delete row.trouble; row.driver = d.name; row.plate = d.plate; }
+}
+
+function detailsBack() {
+  const t = current(), card = $('.pile > .card');
+  const rows = [[T.trip, `${t.from} ${state.lang === 'hi' ? 'से' : 'to'} ${t.to}`], [T.pickup, `${clock(t).join(' ')}, ${t.day ? T.tomorrow : T.today}`], [T.car, T.cars[t.car]], [T.type[t.type], `${t.km} km`]];
+  if (t.fare) rows.push([T.price, money(t.fare)], [T.excl, T.exclV]);
+  if (t.driver) rows.push([T.driver, t.driver], [T.vehicle, t.plate]);
+  rows.push([T.id, t.id]);
+  card.classList.add('locked');
+  card.animate([{ transform: 'none' }, { transform: 'scaleX(0)' }], { duration: 150, easing: 'ease-in' }).onfinish = () => {
+    const b = document.createElement('div');
+    b.className = 'back';
+    b.innerHTML = `<h2>${T.details}</h2><dl>${rows.map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')}</dl><div class="row"><button class="second" data-do="turn">${T.turn}</button>${state.single ? '' : `<button class="main" data-do="main">${mainLabel(t)}</button>`}</div>`;
+    card.append(b);
+    phone.style.setProperty('--stc', state.dark ? '#FFF1CF' : '#17132B');
+    card.animate([{ transform: 'scaleX(0)' }, { transform: 'none' }], { duration: 170, easing: 'ease-out' });
+  };
+}
+
+const PARTS = [['early', 0, 12], ['noon', 12, 16], ['eve', 16, 20], ['night', 20, 24]];
+const minutes = (t) => t.h * 60 + t.m;
+function labelHtml(t) {
+  const quiet = !t.trouble, [, , emblem] = cityStyle(t.to);
+  return `<button class="lab" data-trip="${t.id}" style="${posterVars(t, { quiet, dark: state.dark })}" aria-label="${clock(t).join(' ')}, ${t.from} to ${t.to}, ${t.trouble ? T[t.trouble] : T.fine}"><span class="h">${clock(t).join(' ')}</span><svg viewBox="0 0 200 200" stroke="var(--k)" stroke-width="7" stroke-linejoin="round" stroke-linecap="round">${EMBLEMS[emblem](t.to)}</svg>${t.trouble ? `<span class="x">${T[t.trouble]}</span>` : ''}<span class="c">${t.to}</span></button>`;
+}
+function rowHtml(t) {
+  return `<button class="li" data-trip="${t.id}" style="--g:${PALETTES[cityStyle(t.to)[0]].g}"><i></i><b>${clock(t).join(' ')}</b><span>${t.from} – ${t.to}${t.trouble ? `<em>${T[t.trouble]}</em>` : `<br>${t.driver}`}</span></button>`;
+}
+function wallView() {
+  const v = $('.wv');
+  v.innerHTML = `<div class="top"><div class="line"><h1>${day.length} ${T.allTrips}</h1><button class="quietlink" data-do="closeWall">${T.close}</button></div><label class="search">${svgIcon(ICON.find)}<input value="${state.query}" placeholder="${{ en: 'City, time, driver or plate', hi: 'शहर, समय, ड्राइवर या नंबर' }[state.lang]}" aria-label="${T.find}"></label><div class="chips"></div></div><div class="labels"></div>`;
+  $('input', v).addEventListener('input', (e) => { state.query = e.target.value; paintWall(); });
+  paintWall();
+  v.classList.add('up');
+  phone.style.setProperty('--stc', state.dark ? '#FFF1CF' : '#17132B');
+}
+function paintWall() {
+  const v = $('.wv'), q = state.query.trim().toLowerCase();
+  const bad = day.filter((t) => t.trouble).length;
+  $('.chips', v).innerHTML = `<button class="chip red ${state.chip === 'needs' ? 'on' : ''}" data-chip="needs">${T.needs} ${bad}</button><button class="chip" data-do="plain">${state.plain ? T.labV : T.listV}</button>${PARTS.map(([k]) => `<button class="chip ${state.chip === k ? 'on' : ''}" data-chip="${k}">${T[k]}</button>`).join('')}`;
+  const hit = (t) => (!q || `${t.from} ${t.to} ${clock(t).join(' ')} ${t.driver ?? ''} ${t.plate ?? ''} ${t.id}`.toLowerCase().includes(q)) && (state.chip !== 'needs' || t.trouble);
+  const part = PARTS.find(([k]) => k === state.chip);
+  const groups = part
+    ? [[T[part[0]], day.filter((t) => t.h >= part[1] && t.h < part[2])]]
+    : [[T.needs, day.filter((t) => t.trouble)], [T.later, day.filter((t) => !t.trouble && minutes(t) >= NOW)], [T.earlier, day.filter((t) => !t.trouble && minutes(t) < NOW).reverse()]];
+  const html = groups.map(([title, all]) => {
+    const rows = all.filter(hit);
+    if (!rows.length) return '';
+    return `<h3>${title} · ${rows.length}</h3>${state.plain ? rows.map(rowHtml).join('') : `<div class="g3">${rows.map(labelHtml).join('')}</div>`}`;
+  }).join('');
+  $('.labels', v).innerHTML = html || `<p style="padding:20px 4px;font-weight:700">${T.nothing}</p>`;
+}
+function openTrip(id) {
+  const i = state.fix.findIndex((t) => t.id === id);
+  state.single = i < 0 ? day.find((t) => t.id === id) : null;
+  if (i >= 0) { state.pile = 'fix'; state.i.fix = i; }
+  $('.wv').classList.remove('up');
+  render();
+  $('.pile').animate([{ transform: 'scale(.35)', opacity: 0 }, { transform: 'none', opacity: 1 }], { duration: 300, easing: 'cubic-bezier(.2,.9,.25,1)' });
+}
+function toast(text) {
+  const el = $('.toast');
+  el.textContent = text; el.classList.add('up');
+  clearTimeout(toast.timer); toast.timer = setTimeout(() => el.classList.remove('up'), 2200);
+}
+
+const ACTIONS = {
+  wall: wallView, next: () => flick(1), prev: () => flick(-1), details: detailsBack, turn: render, swap: () => swapPile(),
+  closeWall: () => { $('.wv').classList.remove('up'); render(); },
+  plain: () => { state.plain = !state.plain; paintWall(); },
+  main: () => {
+    const t = current();
+    $('.back')?.remove();
+    if (t.fare) { state.price = null; pricePanel(); } else if (t.trouble === 'nodriver') pickPanel(); else { toast(T.calling(t.driver)); $('.pile > .card').classList.remove('locked'); }
+  },
+  price: pricePanel, confirm: () => { if (!priceError(state.price, current().fare)) confirmPanel(); }, cancel: () => { state.price = null; render(); },
+  pick: () => { if (state.driver) { state.driver = null; repaint(null); } pickPanel(); }, other: otherPanel, lookup, assign: assignDone,
+  takenNext: () => peelAway(), takenFix: () => { removeCurrent(); swapPile('fix'); }, fixedNext: () => peelAway(),
+};
+phone.addEventListener('click', (e) => {
+  const b = e.target.closest('button');
+  if (!b || state.busy) return;
+  if (b.dataset.do) return ACTIONS[b.dataset.do]();
+  if (b.dataset.drop !== undefined) { state.price = current().fare - b.dataset.drop; buzz(8); return paintPrice(); }
+  if (b.dataset.driver) return chooseDriver(DRIVERS.find((d) => d.name === b.dataset.driver), b);
+  if (b.dataset.trip) return openTrip(b.dataset.trip);
+  if (b.dataset.chip) { state.chip = state.chip === b.dataset.chip ? '' : b.dataset.chip; paintWall(); }
+});
+let holdDelay, holdRepeat;
+phone.addEventListener('pointerdown', (e) => {
+  const b = e.target.closest('[data-step]');
+  if (!b || b.disabled) return;
+  const d = Number(b.dataset.step);
+  stepPrice(d);
+  holdDelay = setTimeout(() => { holdRepeat = setInterval(() => stepPrice(d), 120); }, 400);
+});
+['pointerup', 'pointercancel'].forEach((n) => addEventListener(n, () => { clearTimeout(holdDelay); clearInterval(holdRepeat); }));
+phone.addEventListener('keydown', (e) => { if (e.target.dataset.step && (e.key === 'Enter' || e.key === ' ')) stepPrice(Number(e.target.dataset.step)); });
+
+function moment(m) {
+  state.fix = FIX.map((t) => ({ ...t })); state.news = NEW.map((t) => ({ ...t }));
+  FIX.forEach((t) => Object.assign(day.find((x) => x.id === t.id), t));
+  state.i = { fix: 0, new: 0 }; state.single = state.driver = state.price = null; state.busy = false;
+  state.pile = m === '2' ? 'new' : 'fix';
+  if (m === 'clear') { state.fix = []; day.forEach((t) => { delete t.trouble; }); }
+  $('.wv').classList.remove('up');
+  document.querySelectorAll('.air').forEach((a) => a.remove());
+  render();
+  if (m === '3') pickPanel();
+}
+
+function setLarge() {
+  const on = phone.classList.contains('large');
+  phone.style.setProperty('--fs', on ? 1.3 : 1);
+  textScale = on ? 1.2 : 1;
+}
+function side() {
+  const on = (c) => (c ? 'on' : '');
+  $('#side').innerHTML = `<h1>Every trip is a poster</h1>
+    <div><h2>Open at</h2><div class="set"><button data-m="1">1 Open the app</button><button data-m="2">2 New booking</button><button data-m="3">3 No driver</button><button data-m="clear">All clear</button></div></div>
+    <div><h2>Look</h2><div class="set"><button data-s="light" class="${on(!state.dark)}">Light</button><button data-s="dark" class="${on(state.dark)}">Dark</button><button data-s="lang" class="${on(state.lang === 'hi')}">हिन्दी</button><button data-s="large" class="${on(phone.classList.contains('large'))}">Text 1.3×</button><button data-s="narrow" class="${on(phone.classList.contains('narrow'))}">360 wide</button></div></div>
+    <div><h2>Poster maker: change the trip, see the poster</h2><div id="mk"><select data-k="to">${[...Object.keys(CITIES), 'Satara', 'Whitefield', 'Electronic City'].map((c) => `<option>${c}</option>`).join('')}</select><select data-k="h">${[6, 9, 13, 17, 19, 22].map((h) => `<option value="${h}">${h % 12 || 12} ${h < 12 ? 'am' : 'pm'}</option>`).join('')}</select><select data-k="car">${Object.keys(CARS).map((c) => `<option>${c}</option>`).join('')}</select><select data-k="type"><option value="oneway">One way</option><option value="round">Round trip</option><option value="airport">Airport</option><option value="local">Local</option></select><select data-k="trouble" style="grid-column:1/-1"><option value="">New booking, ₹3,200</option><option value="nodriver">No driver</option><option value="notleft">Not left</option><option value="notreached">Not reached</option><option value="nocustomer">No customer</option><option value="ok">All fine (one ink)</option></select></div><div id="mkout"></div></div>`;
+  $('#mk').addEventListener('change', maker);
+  maker();
+}
+function maker() {
+  const v = Object.fromEntries([...document.querySelectorAll('#mk select')].map((s) => [s.dataset.k, s.value]));
+  const quiet = v.trouble === 'ok';
+  const t = { id: `M-${v.to}`, from: 'Pune', to: v.to, h: Number(v.h), m: 0, car: v.car, type: v.type, km: 180, days: 1, driver: 'Suresh', ...(quiet ? {} : v.trouble ? { trouble: v.trouble } : { fare: 3200 }) };
+  $('#mkout').style.cssText = posterVars(t, { quiet, dark: state.dark });
+  $('#mkout').innerHTML = posterArt(t, { quiet, words: words(t) });
+}
+$('#side').addEventListener('click', (e) => {
+  const { m, s } = e.target.dataset;
+  if (m) return moment(m);
+  if (!s) return;
+  if (s === 'light' || s === 'dark') state.dark = s === 'dark';
+  if (s === 'lang') state.lang = state.lang === 'hi' ? 'en' : 'hi';
+  if (s === 'large') { phone.classList.toggle('large'); setLarge(); }
+  if (s === 'narrow') phone.classList.toggle('narrow');
+  state.price = state.driver = null; $('.wv').classList.remove('up');
+  render(); side();
+});
+
+if (params.has('shot')) document.body.classList.add('shot');
+if (params.has('large')) { phone.classList.add('large'); setLarge(); }
+if (params.has('narrow')) phone.classList.add('narrow');
+Promise.all([...HANDS.map((h) => document.fonts.load(`40px "${h}"`, 'Aa₹2')), document.fonts.load('800 20px "Anek Latin"', 'Aa₹2'), document.fonts.load('800 20px "Anek Devanagari"', 'ड')]).finally(() => { T = TEXT[state.lang]; side(); moment(params.get('moment') || '1'); document.body.dataset.ready = '1'; });
+</script></body></html>

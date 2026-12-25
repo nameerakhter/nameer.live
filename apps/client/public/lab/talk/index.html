@@ -1,0 +1,589 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Munshi ji: the app that talks</title>
+<link href="fonts.css" rel="stylesheet">
+<style>
+:root{--ink:#17120a;--paper:#fff;--ink2:#5a5143;--line:#17120a;--desk:#e9e6e0;--deskInk:#2b2720}
+*{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
+button,input{font:inherit;color:inherit;border:0;background:none;padding:0}
+button{cursor:pointer;touch-action:manipulation}
+body{min-height:100vh;background:var(--desk);color:var(--deskInk);font-family:"Anek Latin","Anek Devanagari",sans-serif;display:flex;flex-wrap:wrap;gap:48px;align-items:center;justify-content:center;padding:32px 20px}
+body.bare{padding:0;display:block;overflow:hidden}
+body.bare .desk{display:none}
+body.bare .phone{border-radius:0;box-shadow:none}
+
+.phone{--flood:#ffcf0d;--face:var(--flood);--fg:var(--ink);--sheet:#fff;--sheetFg:#17120a;--sheet2:#5a5143;--rule:#17120a;--slotBg:#fff;--slotFg:#17120a;--mainBg:#17120a;--mainFg:#fff;--lens:#fff;--lensFg:#17120a;--warn:#a81e0b;
+ --k:1;position:relative;width:390px;height:844px;border-radius:44px;overflow:hidden;background:var(--face);color:var(--fg);display:flex;flex-direction:column;box-shadow:0 0 0 10px #17120a,0 40px 80px -30px #0008;transition:background-color .28s;user-select:none;flex:none}
+.phone.narrow{width:360px;height:720px}
+.phone.big{--k:1.3}
+.phone[data-c=fix]{--flood:#ff7350}
+.phone[data-c=book]{--flood:#4cc7ea}
+.phone[data-c=good]{--flood:#4fd38d}
+.phone[data-c=rest]{--flood:#ffa9c9}
+.phone[data-c=lost]{--flood:#c9c3b7}
+.phone.dark{--face:#14110b;--fg:var(--flood);--sheet:#242018;--sheetFg:#fbf4e4;--sheet2:#c3b9a5;--rule:#4a4335;--slotBg:var(--flood);--slotFg:#14110b;--mainBg:var(--flood);--mainFg:#14110b;--lens:#242018;--lensFg:var(--flood);--warn:#ff9a80}
+
+.status{height:40px;flex:none;display:flex;justify-content:space-between;align-items:center;padding:0 26px;font-size:15px;font-weight:700}
+.status svg{display:block}
+
+.specs{height:92px;flex:none;position:relative;display:flex;justify-content:center;align-items:center;gap:22px}
+.specs .arm{position:absolute;top:36px;height:7px;background:var(--fg);left:0;right:0}
+.specs .bridge{position:absolute;left:50%;top:24px;width:34px;height:20px;margin-left:-17px;border:7px solid var(--fg);border-bottom:0;border-radius:20px 20px 0 0;background:var(--face);transition:background-color .28s}
+.specs .gap{position:absolute;left:50%;top:36px;width:34px;height:7px;margin-left:-17px;background:var(--face);transition:background-color .28s}
+.lens{position:relative;width:86px;height:86px;border-radius:50%;border:7px solid var(--fg);background:var(--lens);color:var(--lensFg);display:flex;flex-direction:column;align-items:center;justify-content:center;overflow:hidden;z-index:1;transition:transform .12s}
+.lens:active{transform:scale(.94)}
+.lens .n{font:400 36px/34px "Rozha One",serif;font-variant-numeric:lining-nums}
+.lens .l{font-size:13px;line-height:14px;font-weight:800}
+.lens .look{display:flex;flex-direction:column;align-items:center;transition:transform .3s cubic-bezier(.3,1.6,.5,1)}
+.lens.off{background:var(--face);color:var(--fg)}
+.lens.shut{background:var(--face)}
+.lens.shut .n{display:none}
+.lens.shut .l{color:var(--fg);margin-top:3px}
+.lens svg.lid{display:none;color:var(--fg)}
+.lens.shut svg.lid{display:block}
+@keyframes blink{0%,96%,100%{transform:scaleY(1)}98%{transform:scaleY(.08)}}
+.lens .b{display:flex;flex-direction:column;align-items:center;animation:blink 5.6s infinite}
+.lens.shut .b{animation:none}
+.side{position:absolute;top:15px;width:48px;height:48px;border-radius:50%;background:var(--face);border:4px solid var(--fg);display:grid;place-items:center;z-index:2;transition:background-color .28s}
+.side:active{background:var(--fg);color:var(--face)}
+.side.back{left:12px}.side.say{right:12px}
+
+.face{flex:1;min-height:0;padding:8px 20px 50px;display:flex;flex-direction:column;justify-content:center;position:relative}
+h1{font:400 44px/1.1 "Rozha One",serif;font-variant-numeric:lining-nums;letter-spacing:-.005em;text-wrap:pretty;overflow-wrap:break-word}
+.hi h1{line-height:1.24}
+h1 .w{display:inline-block;animation:say .26s cubic-bezier(.2,1.2,.4,1) both}
+@keyframes say{from{opacity:0;transform:translateY(.28em)}}
+.slot{display:inline-block;max-width:100%;background:var(--slotBg);color:var(--slotFg);border-radius:.2em;padding:0 .2em .02em;margin:.03em 0;text-align:left;font:inherit;line-height:1.06;letter-spacing:inherit;box-shadow:0 .075em 0 var(--fg)}
+.dark .slot{box-shadow:none}
+.hi .slot{line-height:1.2}
+.slot{position:relative}.slot::after{content:"";position:absolute;inset:-9px -2px}
+.stick{white-space:nowrap}
+.slot:active{transform:translateY(.07em);box-shadow:none}
+.facts{font-size:calc(16px*var(--k));line-height:1.3;font-weight:600;margin-top:12px}
+.nb{white-space:nowrap}
+.link{font-weight:800;text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:2.5px;padding:14px 10px 14px 0;margin:-14px 0}
+.facts b{font-weight:800}
+
+.tache{position:absolute;left:50%;width:440px;margin-left:-220px;height:180px;bottom:-90px;z-index:5;pointer-events:none;overflow:visible}
+.tache path.h{fill:var(--fg)}
+.tache path.g{fill:none;stroke:var(--face);stroke-width:2.2;stroke-linecap:round}
+.dark .tache path.h{stroke:#14110b;stroke-width:5;paint-order:stroke}
+.chai{position:absolute;left:50%;margin-left:-47px;bottom:-144px;z-index:6;width:94px;pointer-events:none}
+.phone[data-v=clear] .ans{padding-top:152px}
+.steam path{animation:steam 2.6s ease-in-out infinite}
+.steam path:nth-child(2){animation-delay:.7s}
+@keyframes steam{0%,100%{transform:translateY(4px);opacity:.25}50%{transform:translateY(-4px);opacity:1}}
+
+.ans{flex:none;background:var(--sheet);color:var(--sheetFg);padding:52px 0 14px;position:relative;max-height:66%;display:flex;flex-direction:column;transition:background-color .28s}
+.ans.list{flex:none;height:66%;padding-bottom:0}
+.narrow .ans.list{height:59%}
+.ans .in{overflow-y:auto;min-height:0;scrollbar-width:none}
+.ans .in::-webkit-scrollbar{display:none}
+.pop{animation:pop .22s ease-out both;animation-delay:.1s}
+@keyframes pop{from{opacity:0;transform:translateY(10px)}}
+.main{display:flex;align-items:center;justify-content:space-between;gap:10px;width:calc(100% - 28px);margin:0 14px 8px;min-height:66px;padding:8px 20px;border-radius:16px;background:var(--mainBg);color:var(--mainFg);font:400 calc(26px*min(var(--k),1.12))/1.12 "Rozha One",serif;text-align:left}
+.main:active{transform:scale(.98)}
+.main:disabled{opacity:.35}
+.row{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;min-height:62px;padding:6px 22px;text-align:left;border-top:2px solid var(--rule)}
+.row:first-child{border-top:0}
+.main + .row{border-top:0}
+.row .t{font:400 calc(28px*min(var(--k),1.12))/1.15 "Rozha One",serif}
+.row .m{font-size:calc(14px*var(--k));line-height:1.25;font-weight:600;text-align:right;color:var(--sheet2);flex:none;max-width:56%}
+.row .m b{color:var(--sheetFg);font-weight:800;display:block}
+.row .m.warn{color:var(--warn);font-weight:700}
+.row:active{background:var(--mainBg);color:var(--mainFg)}
+.row:active .m,.row:active .m b{color:inherit}
+.row:disabled{opacity:1}.row:disabled .t{color:var(--sheet2)}
+.row.fact{min-height:54px}.row.fact .t{font-size:22px}.row.fact .m{font-size:15px}.row.fact i{font-style:normal}
+.row.quiet{min-height:52px}
+.row.quiet .t{font:700 calc(18px*var(--k))/1.2 "Anek Latin","Anek Devanagari",sans-serif}
+.two{display:grid;grid-template-columns:1fr 1fr;border-top:2px solid var(--rule)}
+.main + .two{border-top:0}
+.two .row{border-top:0;min-height:58px}
+.two .row .t{font-size:calc(22px*min(var(--k),1.1))}
+.two .row + .row{border-left:2px solid var(--rule)}
+.grid{display:grid;grid-template-columns:1fr 1fr}
+.grid .row{min-height:72px}
+.grid .row:nth-child(2){border-top:0}
+.grid .row:nth-child(even){border-left:2px solid var(--rule)}
+
+.book h2{font:400 24px/1.15 "Rozha One",serif;padding:16px 20px 6px}
+.book h2:first-child{padding-top:4px}
+.ln{display:grid;grid-template-columns:calc(76px*var(--k)) 1fr auto;gap:10px;align-items:center;width:100%;text-align:left;padding:7px 20px;min-height:54px;border-top:1.5px solid color-mix(in srgb,var(--rule) 28%,transparent)}
+.ln:active{background:var(--mainBg);color:var(--mainFg)}
+.ln .c{font:400 calc(21px*min(var(--k),1.15))/1 "Rozha One",serif;white-space:nowrap}
+.ln .c i{font:700 13px "Anek Latin","Anek Devanagari",sans-serif;margin-left:2px}
+.ln .x{font-size:calc(16px*var(--k));line-height:1.2;font-weight:600}
+.ln .x u{text-decoration:none;color:var(--warn);font-weight:800}
+.ln .x s{text-decoration:none;color:var(--sheet2)}
+.ln:active u,.ln:active s{color:inherit}
+.ln .p{font:400 21px/1 "Rozha One",serif}
+
+.price{display:grid;grid-template-columns:64px 1fr 64px;align-items:center;gap:6px;padding:0 14px}
+.price button{width:64px;height:64px;border-radius:50%;border:4px solid var(--sheetFg);display:grid;place-items:center}
+.price button:active{background:var(--sheetFg);color:var(--sheet)}
+.price button:disabled{opacity:.28}
+.price label{display:flex;justify-content:center;align-items:baseline;font:400 62px/76px "Rozha One",serif;min-width:0;cursor:text}
+.price input{width:4ch;min-width:0;text-align:left;outline:0;font-variant-numeric:lining-nums;border-bottom:4px dotted var(--sheetFg)}
+.price input:focus{border-bottom-style:solid}
+.narrow .price label{font-size:50px}
+.quick{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;padding:12px 14px}
+.quick button{min-height:48px;border-radius:12px;border:2.5px solid var(--sheetFg);font-size:15px;line-height:1.1;font-weight:800}
+.quick button.on{background:var(--sheetFg);color:var(--sheet)}
+
+.slide{position:relative;margin:0 14px 6px;height:72px;border-radius:36px;background:var(--mainBg);color:var(--mainFg);touch-action:none;cursor:grab;overflow:hidden}
+.slide .lab{position:absolute;inset:0 16px 0 76px;display:grid;place-items:center;font:400 21px/1.1 "Rozha One",serif;text-align:center}
+.slide .fill{position:absolute;inset:0 auto 0 0;width:72px;border-radius:36px;background:var(--flood);opacity:0}
+.slide .th{position:absolute;left:5px;top:5px;width:62px;height:62px;border-radius:50%;background:var(--flood);color:#17120a;display:grid;place-items:center}
+.dark .slide .th{background:#14110b;color:var(--flood)}
+.dark .slide .fill{background:#fff}
+.toast{position:absolute;left:14px;right:14px;bottom:18px;z-index:9;background:#17120a;color:#fff;border:2px solid #fff;padding:14px 18px;border-radius:14px;font-size:16px;line-height:1.3;font-weight:600;opacity:0;transform:translateY(20px);transition:.2s;pointer-events:none}
+.toast.on{opacity:1;transform:none}
+.slot:focus-visible,button:focus-visible{outline:4px solid #1857ff;outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+.desk{width:330px;font-size:17px;line-height:1.4}
+.desk h2{font:400 38px/1.05 "Rozha One",serif;margin-bottom:10px}
+.desk p{margin-bottom:18px}
+.desk .set{display:grid;grid-template-columns:86px 1fr;gap:8px;align-items:center;margin-bottom:8px}
+.desk .set div{display:flex;flex-wrap:wrap;gap:6px}
+.desk .set button{min-height:40px;padding:0 13px;border-radius:10px;border:2px solid var(--deskInk);font-weight:700;font-size:15px}
+.desk .set button.on{background:var(--deskInk);color:var(--desk)}
+</style>
+</head>
+<body>
+<main class="phone" id="phone" data-c="home">
+  <div class="status"><span>5:24</span><svg width="58" height="14" viewBox="0 0 58 14" fill="currentColor" aria-hidden="true"><path d="M0 9h3v5H0zM5 6h3v8H5zM10 3h3v11h-3zM15 0h3v14h-3z"/><rect x="31" y="1" width="24" height="12" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><rect x="34" y="4" width="14" height="6"/></svg></div>
+  <div class="specs" id="specs"></div>
+  <section class="face" id="face"><h1 id="say" aria-live="polite"></h1><p class="facts" id="facts"></p>
+    <div id="prop"></div>
+    <svg class="tache" id="tache" viewBox="-220 -90 440 180" aria-hidden="true"></svg>
+  </section>
+  <section class="ans" id="ans"></section>
+  <div class="toast" id="toast" role="status"></div>
+</main>
+<aside class="desk">
+  <h2>Munshi ji</h2>
+  <p>He says one thing. You tap an answer. White words in his sentence can be tapped and changed. His glasses show what is waiting.</p>
+  <div class="set"><span>Moment</span><div id="d-moment"></div></div>
+  <div class="set"><span>Light</span><div id="d-theme"></div></div>
+  <div class="set"><span>Language</span><div id="d-lang"></div></div>
+  <div class="set"><span>Next accept</span><div id="d-result"></div></div>
+  <div class="set"><span>Phone</span><div id="d-size"></div></div>
+</aside>
+<script>
+const q = new URLSearchParams(location.search)
+const $ = (id) => document.getElementById(id)
+const phone = $('phone')
+const set = { theme: q.get('theme') === 'dark' ? 'dark' : 'light', lang: q.get('lang') === 'hi' ? 'hi' : 'en', result: q.get('result') === 'lost' ? 'lost' : 'won', size: q.get('size') || 'normal' }
+const NOW = 17 * 60 + 24
+const calm = matchMedia('(prefers-reduced-motion:reduce)').matches
+
+const P = (id, t, from, to, car, kind, who) => ({ id, t: t[0] * 60 + t[1], from, to, car, kind, who })
+const problems = () => [
+  P('T-2041', [18, 0], 'Airport', 'Whitefield', 'Sedan', 'none'),
+  P('T-2044', [18, 30], 'Koramangala', 'Electronic City', 'Sedan', 'none'),
+  P('T-2052', [20, 15], 'Indiranagar', 'Mysuru', 'SUV', 'none'),
+  P('T-2036', [17, 50], 'Hebbal', 'Airport', 'Sedan', 'start', 'Arjun'),
+  P('T-2037', [17, 55], 'Jayanagar', 'Yelahanka', 'Hatchback', 'start', 'Faisal'),
+  P('T-2030', [17, 15], 'MG Road', 'Hosur', 'Sedan', 'reach', 'Suresh'),
+  P('T-2028', [17, 10], 'Malleshwaram', 'Airport', 'SUV', 'board', 'Joseph'),
+]
+const PLACES = ['Bellandur', 'Airport', 'Marathahalli', 'Majestic', 'Hebbal', 'Sarjapur', 'Banashankari', 'Yeshwanthpur', 'HSR Layout', 'Whitefield', 'Domlur']
+const CREW = ['Nadeem', 'Prakash', 'Deepa', 'Harish', 'Sunil', 'Anthony', 'Mahesh', 'Rafiq']
+const others = () => Array.from({ length: 33 }, (_, i) => P('T-' + (2060 + i), [0, 1150 + i * 8 - (i % 3) * 3], PLACES[i % 11], PLACES[(i * 3 + 4) % 11 === i % 11 ? (i + 5) % 11 : (i * 3 + 4) % 11], i % 3 ? 'Sedan' : 'SUV', 'ok', CREW[i % 8]))
+const DRIVERS = [
+  { n: 'Ramesh', v: [['Dzire', 'KA 00 AA 1201'], ['Etios', 'KA 00 AA 4410']] },
+  { n: 'Imran', v: [['Etios', 'KA 00 AB 2277']] },
+  { n: 'Lakshmi', v: [['Aura', 'KA 00 AC 3090']] },
+  { n: 'Suresh', v: [['Dzire', 'KA 00 AA 7715']] },
+  { n: 'Gopal', v: [['Ertiga', 'KA 00 AD 0456']] },
+  { n: 'Vijay', v: [] },
+  { n: 'Arjun', v: [['Etios', 'KA 00 AB 6102']] },
+  { n: 'Faisal', v: [['WagonR', 'KA 00 AC 1188']] },
+  { n: 'Joseph', v: [['Innova', 'KA 00 AD 9004']] },
+  { n: 'Nadeem', v: [['Dzire', 'KA 00 AE 5521']] },
+]
+const B = (id, day, h, m, from, to, car, type, km, days, fare) => ({ id, day, t: h * 60 + m, from, to, car, type, km, days, fare })
+const bookings = () => [
+  B('B-3101', 0, 21, 40, 'Chennai', 'Bengaluru', 'Etios', 'one', 345, 1, 4200),
+  B('B-3102', 0, 22, 30, 'Bengaluru', 'Mysuru', 'Ertiga', 'one', 150, 1, 2650),
+  B('B-3104', 0, 23, 15, 'Pune', 'Mumbai', 'WagonR', 'one', 150, 1, 2450),
+  B('B-3107', 1, 5, 30, 'Kochi', 'Munnar', 'Ertiga', 'round', 260, 2, 7000),
+  B('B-3108', 1, 6, 0, 'Hosur', 'Bengaluru', 'Dzire', 'one', 42, 1, 1150),
+  B('B-3110', 1, 7, 15, 'Bengaluru', 'Coorg', 'Innova', 'round', 520, 3, 14500),
+  B('B-3111', 1, 8, 0, 'Vellore', 'Chennai', 'Etios', 'one', 138, 1, 2300),
+  B('B-3114', 1, 9, 45, 'Salem', 'Coimbatore', 'Dzire', 'one', 165, 1, 2700),
+  B('B-3115', 1, 12, 0, 'Mysuru', 'Ooty', 'Ertiga', 'round', 250, 2, 6400),
+  B('B-3119', 1, 14, 30, 'Madurai', 'Rameswaram', 'Aura', 'one', 172, 1, 2850),
+  B('B-3120', 1, 17, 0, 'Bengaluru', 'Tirupati', 'Innova', 'round', 500, 2, 11800),
+  B('B-3123', 1, 20, 0, 'Hubballi', 'Goa', 'Etios', 'one', 170, 1, 3100),
+]
+let trips, open, stack, cur, seen
+const reset = () => { trips = [...problems(), ...others()]; open = bookings(); stack = []; seen = new Set() }
+const waiting = () => trips.filter((t) => t.kind !== 'ok')
+const rs = (n) => '₹' + n.toLocaleString('en-IN')
+
+const partHi = (h) => (h < 4 ? 'रात' : h < 12 ? 'सुबह' : h < 16 ? 'दोपहर' : h < 20 ? 'शाम' : 'रात')
+const clock = (t) => { const h = Math.floor(t / 60) % 24, m = t % 60; return [`${h % 12 || 12}${m ? ':' + String(m).padStart(2, '0') : ''}`, h] }
+const at = (t) => { const [c, h] = clock(t); return set.lang === 'hi' ? (t % 60 ? `${partHi(h)}\u00a0${c}` : `${partHi(h)}\u00a0${c}\u00a0बजे`) : `${c}\u00a0${h < 12 ? 'am' : 'pm'}` }
+const cell = (t) => { const [c, h] = clock(t); return `${c}<i>${set.lang === 'hi' ? partHi(h) : h < 12 ? 'am' : 'pm'}</i>` }
+const S = (text, act) => ({ text, act })
+
+const COPY = {
+  en: {
+    lens: ['to fix', 'new'], lensDone: 'all ok', back: 'Go back', say: 'Read it out loud', else: 'Something else',
+    gist: { none: (t) => ' trip has no driver.', start: (t) => `: ${t.who} has not started.`, reach: (t) => `: ${t.who} has not reached.`, board: (t) => ': the customer is not in the car.' },
+    home: (n, t, a, b) => [S(n === 1 ? '1 trip' : `${n} trips`, a), n === 1 ? ' needs you. The ' : ' need you. The ', S(`${at(t.t)} ${t.from}`, b), COPY.en.gist[t.kind](t)],
+    counts: { none: (n) => `${n} no driver`, start: (n) => `${n} not started`, reach: (n) => `${n} not reached`, board: (n) => `${n} customer not in car` },
+    heads: { none: (n) => `${n} with no driver`, start: (n) => `${n} not started`, reach: (n) => `${n} not reached`, board: (n) => `${n} customer not in the car`, ok: (n) => `${n} going fine` },
+    line: { none: () => 'No driver', start: (t) => `${t.who} not started`, reach: (t) => `${t.who} not reached`, board: () => 'Customer not in car', ok: (t) => t.who },
+    find: 'Find a driver', see: (t) => `See the ${at(t.t)} trip`, takeNew: 'New bookings', nOpen: (n) => `${n} open`,
+    who: (t, a) => ['The ', S(`${at(t.t)} ${t.from}`, a), ' trip has no driver. Who should go?'],
+    whoAll: (t, a) => ['Who should go at ', S(at(t.t), a), '?'],
+    whoElse: (t, a) => ['Who should take the ', S(`${at(t.t)} ${t.from}`, a), ` trip from ${t.who}?`],
+    to: (a, b) => `${a} to ${b}`, mins: (d) => (d >= 0 ? (d < 60 ? `in ${d} min` : `in ${Math.floor(d / 60)} h ${d % 60} min`) : `${-d} min ago`),
+    more: (n) => `${n} more drivers`, other: 'Someone not on this list', noCar: 'No vehicle yet', busy: (t) => `Has the ${at(t.t)} ${t.from} trip`,
+    confirm: (d, v, t, a, b) => ['Send ', S(d, a), ` at ${at(t.t)}, in the `, S(v[0], b), '?'],
+    careful: (d, t) => `Careful: ${d} already has the ${at(t.t)} ${t.from} trip.`,
+    yesSend: (d) => `Yes, send ${d}`, no: 'No, someone else',
+    cars: (d, n) => [`${d} has ${n} vehicles. Which one?`], oneCar: (d) => [`${d} has only this vehicle. Take another?`], otherCar: 'Another number plate',
+    done: (d, t) => [`Done. ${d} has the ${at(t.t)} trip.`], left: (n) => (n === 1 ? '1 trip still needs you.' : `${n} trips still need you.`), next: (t) => `Next: ${at(t.t)} ${t.from}`,
+    start: (t, a) => [`${t.who} has not started for the `, S(`${at(t.t)} ${t.from}`, a), ' pickup.'],
+    reach: (t, a) => [`${t.who} has not reached `, S(t.from, a), `. Pickup was at ${at(t.t)}.`],
+    board: (t, a) => [`${t.who} is there. The customer is not in the car at `, S(t.from, a), '.'],
+    ok: (t, a) => [`${t.who} has the `, S(`${at(t.t)} ${t.from}`, a), ' trip. All good.'],
+    call: (d) => `Call ${d}`, callCust: 'Call the customer', swap: 'Send someone else', skip: 'Next trip',
+    calling: (d) => `The phone app opens here and calls ${d}.`, customer: 'the customer',
+    book: (b, c) => [`${b.from} to ${b.to}, ${b.day ? 'tomorrow' : 'tonight'} ${at(b.t)}. It pays `, S(rs(b.fare), c), '. Take it?'],
+    type: { one: 'One way', round: 'Round trip' }, km: 'km', rate: (b) => (b.type === 'round' ? `${rs(Math.round(b.fare / b.days))} per day` : `₹${(b.fare / b.km).toFixed(1)} per km`), days: (n) => `${n} days`,
+    details: 'All details', info: (b, a) => ['Everything about ', S(rs(b.fare), a), '.'], not: ['Toll', 'State tax', 'Parking'], extraOne: 'Not in the price', yesTake: 'Yes, take it', nextB: 'Next one', allB: (n) => `See all ${n}`,
+    price: () => ['What is your price?'], priceF: (f) => `They pay ${f}. You can go lower, not higher.`, full: 'Full', less: (n) => `₹${n} less`, go: 'Continue',
+    zero: ['Tell me a price above ₹0.'], above: (f) => [`Too high. ${f} is the most they pay.`], minus: 'Lower by ₹10', plus: 'Raise by ₹10', input: 'Your price in rupees',
+    final: (b, p, a) => [`${b.from} to ${b.to} for `, S(rs(p), a), '. Final?'], note: 'This goes at once. You cannot change it or take it back. The first operator to accept gets it.', drop: (d) => `Check: ${rs(d)} below the fare.`,
+    slide: (p) => `Slide to accept ${p}`, tap: 'Or tap here to accept', tap2: 'Tap again to send it',
+    sending: ['Sending it now. One moment.'], won: ['It is yours!'], wonF: (b, p) => `${b.from} to ${b.to} for ${rs(p)}. Booking ${b.id}.`, lost: ['Too late. Someone else took it.'], lostF: (b) => `${b.from} to ${b.to} went to another operator.`,
+    nowFix: (t) => `Now the ${at(t.t)} trip`,
+    clear: () => ['All is well. Go and have your chai.'], clearF: (t) => `Next pickup: ${at(t.t)}, ${t.from}. ${t.who} has it.`, allTrips: 'See all trips',
+    reg: (n, all, a) => [S(all ? `All ${n} trips` : n === 1 ? '1 trip' : `${n} trips`, a), all ? ' for today.' : n === 1 ? ' needs you.' : ' need you.'],
+    regB: (n) => [`${n} new. First to accept gets it.`],
+    ask: ['I am Munshi ji. What do you want to see?'], menu: ['Trips', 'New bookings', 'Drivers', 'Alerts', 'Money', 'Settings'], lang: 'हिंदी में बोलो', soon: (x) => `${x} opens here. It is not part of this prototype.`, form: 'The driver and vehicle form opens here, as in the app today.',
+    tonight: 'Tonight', tomorrow: 'Tomorrow',
+  },
+  hi: {
+    lens: ['बाकी', 'नई'], lensDone: 'ठीक', back: 'पीछे जाएँ', say: 'बोलकर सुनाएँ', else: 'कुछ और',
+    gist: { none: (t) => ` वाली ${t.from} ट्रिप में ड्राइवर नहीं है।`, start: (t) => ` वाली ${t.from} ट्रिप पर ${t.who} अभी रवाना नहीं।`, reach: (t) => ` वाली ${t.from} ट्रिप पर ${t.who} अभी पहुँचे नहीं।`, board: (t) => ` वाली ${t.from} ट्रिप में कस्टमर बैठे नहीं।` },
+    home: (n, t, a, b) => [S(`${n} ट्रिप`, a), ' पर ध्यान दें। ', S(at(t.t), b), COPY.hi.gist[t.kind](t)],
+    counts: { none: (n) => `${n} बिना ड्राइवर`, start: (n) => `${n} रवाना नहीं`, reach: (n) => `${n} पहुँचे नहीं`, board: (n) => `${n} कस्टमर बैठे नहीं` },
+    heads: { none: (n) => `${n} बिना ड्राइवर`, start: (n) => `${n} रवाना नहीं हुए`, reach: (n) => `${n} पहुँचे नहीं`, board: (n) => `${n} कस्टमर बैठे नहीं`, ok: (n) => `${n} ठीक चल रही हैं` },
+    line: { none: () => 'ड्राइवर नहीं', start: (t) => `${t.who} रवाना नहीं`, reach: (t) => `${t.who} पहुँचे नहीं`, board: () => 'कस्टमर बैठे नहीं', ok: (t) => t.who },
+    find: 'ड्राइवर चुनें', see: (t) => `${at(t.t)} वाली देखें`, takeNew: 'नई बुकिंग', nOpen: (n) => `${n} खुली`,
+    who: (t, a) => [S(at(t.t), a), ` वाली ${t.from} ट्रिप में ड्राइवर नहीं है। किसे भेजें?`],
+    whoAll: (t, a) => [S(at(t.t), a), ' वाली ट्रिप पर किसे भेजें?'],
+    whoElse: (t, a) => [S(at(t.t), a), ` वाली ${t.from} ट्रिप पर ${t.who} की जगह किसे भेजें?`],
+    to: (a, b) => `${a} से ${b}`, mins: (d) => (d >= 0 ? (d < 60 ? `${d} मिनट में` : `${Math.floor(d / 60)} घंटे ${d % 60} मिनट में`) : `${-d} मिनट पहले`),
+    more: (n) => `${n} और ड्राइवर`, other: 'कोई और, जो लिस्ट में नहीं', noCar: 'गाड़ी दर्ज नहीं', busy: (t) => `${at(t.t)}, ${t.from} की ट्रिप है`,
+    confirm: (d, v, t, a, b) => [S(d, a), ` को ${at(t.t)}, `, S(v[0], b), ' में भेजें?'],
+    careful: (d, t) => `ध्यान दें: ${d} के पास ${at(t.t)}, ${t.from} की ट्रिप पहले से है।`,
+    yesSend: (d) => `हाँ, ${d} को भेजें`, no: 'नहीं, कोई और',
+    cars: (d, n) => [`${d} के पास ${n} गाड़ियाँ हैं। कौन सी?`], oneCar: (d) => [`${d} के पास यही गाड़ी है। दूसरी लें?`], otherCar: 'दूसरी नंबर प्लेट',
+    done: (d, t) => [`हो गया। ${at(t.t)} वाली ट्रिप ${d} के पास है।`], left: (n) => `${n} ट्रिप और बाकी हैं।`, next: (t) => `अगली: ${at(t.t)}, ${t.from}`,
+    start: (t, a) => [S(`${at(t.t)}, ${t.from}`, a), ` की पिकअप के लिए ${t.who} अभी रवाना नहीं।`],
+    reach: (t, a) => [`${t.who} अभी `, S(t.from, a), ` नहीं पहुँचे। पिकअप ${at(t.t)} की थी।`],
+    board: (t, a) => [`${t.who} पहुँच गए। `, S(t.from, a), ' पर कस्टमर अभी गाड़ी में नहीं बैठे।'],
+    ok: (t, a) => [S(`${at(t.t)}, ${t.from}`, a), ` वाली ट्रिप ${t.who} के पास है। सब ठीक।`],
+    call: (d) => `${d} को कॉल करें`, callCust: 'कस्टमर को कॉल करें', swap: 'किसी और को भेजें', skip: 'अगली ट्रिप',
+    calling: (d) => `यहाँ फ़ोन ऐप खुलेगा और ${d} को कॉल लगेगी।`, customer: 'कस्टमर',
+    book: (b, c) => [`${b.from} से ${b.to}, ${b.day ? 'कल' : 'आज'} ${at(b.t)}। `, S(rs(b.fare), c), ' मिलेंगे। लें?'],
+    type: { one: 'एक तरफ़', round: 'आना-जाना' }, km: 'किमी', rate: (b) => (b.type === 'round' ? `${rs(Math.round(b.fare / b.days))} प्रति दिन` : `₹${(b.fare / b.km).toFixed(1)} प्रति किमी`), days: (n) => `${n} दिन`,
+    details: 'पूरी जानकारी', info: (b, a) => [S(rs(b.fare), a), ' की पूरी जानकारी।'], not: ['टोल', 'स्टेट टैक्स', 'पार्किंग'], extraOne: 'किराए में नहीं', yesTake: 'हाँ, ले लें', nextB: 'अगली', allB: (n) => `सभी ${n} देखें`,
+    price: () => ['आपका रेट क्या है?'], priceF: (f) => `किराया ${f} है। कम कर सकते हैं, ज़्यादा नहीं।`, full: 'पूरा', less: (n) => `₹${n} कम`, go: 'आगे बढ़ें',
+    zero: ['₹0 से ज़्यादा रेट बताएँ।'], above: (f) => [`यह ज़्यादा है। ${f} से ऊपर नहीं हो सकता।`], minus: '₹10 कम करें', plus: '₹10 बढ़ाएँ', input: 'आपका रेट रुपये में',
+    final: (b, p, a) => [`${b.from} से ${b.to}, `, S(rs(p), a), ' में। पक्का?'], note: 'यह तुरंत भेजा जाएगा। बदला या वापस नहीं लिया जा सकता। जो पहले एक्सेप्ट करेगा, बुकिंग उसे मिलेगी।', drop: (d) => `जाँच लें: किराए से ${rs(d)} कम है।`,
+    slide: (p) => `${p} पर लेने के लिए स्लाइड करें`, tap: 'या यहाँ टैप करें', tap2: 'भेजने के लिए फिर टैप करें',
+    sending: ['भेज रहे हैं। एक मिनट।'], won: ['बुकिंग आपकी हुई!'], wonF: (b, p) => `${b.from} से ${b.to}, ${rs(p)}। बुकिंग ${b.id}।`, lost: ['देर हो गई। किसी और ने ले ली।'], lostF: (b) => `${b.from} से ${b.to} दूसरे ऑपरेटर को मिली।`,
+    nowFix: (t) => `अब ${at(t.t)} वाली ट्रिप`,
+    clear: () => ['सब ठीक है। जाइए, चाय पीजिए।'], clearF: (t) => `अगली पिकअप: ${at(t.t)}, ${t.from}। ${t.who} के पास है।`, allTrips: 'सारी ट्रिप देखें',
+    reg: (n, all, a) => (all ? ['आज की ', S(`सभी ${n} ट्रिप`, a), '।'] : [S(`${n} ट्रिप`, a), ' पर ध्यान दें।']),
+    regB: (n) => [`${n} नई। जो पहले ले, उसकी।`],
+    ask: ['मुंशी जी हाज़िर। क्या देखना है?'], menu: ['ट्रिप', 'नई बुकिंग', 'ड्राइवर', 'अलर्ट', 'पैसे', 'सेटिंग'], lang: 'Speak in English', soon: (x) => `${x} यहाँ खुलेगा। यह इस प्रोटोटाइप में नहीं है।`, form: 'यहाँ ड्राइवर और गाड़ी का फ़ॉर्म खुलेगा, जैसा आज के ऐप में है।',
+    tonight: 'आज रात', tomorrow: 'कल',
+  },
+}
+const T = () => COPY[set.lang]
+
+const ICON = {
+  back: '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="square"><path d="M14 4 6 12l8 8"/></svg>',
+  say: '<svg width="26" height="24" viewBox="0 0 26 24" fill="currentColor"><path d="M1 8h5l7-6v20l-7-6H1z"/><path d="M17 7c3 2 3 8 0 10M20.500 3c5.500 4 5.500 14 0 18" fill="none" stroke="currentColor" stroke-width="3"/></svg>',
+  go: '<svg width="30" height="24" viewBox="0 0 30 24" fill="none" stroke="currentColor" stroke-width="4.500"><path d="M1 12h25M17 3l9 9-9 9"/></svg>',
+  minus: '<svg width="26" height="26" viewBox="0 0 26 26" stroke="currentColor" stroke-width="5"><path d="M2 13h22"/></svg>',
+  plus: '<svg width="26" height="26" viewBox="0 0 26 26" stroke="currentColor" stroke-width="5"><path d="M2 13h22M13 2v22"/></svg>',
+  chai: '<svg viewBox="0 0 74 118" width="94"><g class="steam" fill="none" stroke="var(--face)" stroke-width="4" stroke-linecap="round"><path d="M27 36c-7-7 7-12 0-20"/><path d="M47 36c-7-7 7-12 0-20"/></g><path d="M8 44h58l-8 68H16z" fill="#fff" stroke="#17120a" stroke-width="5" stroke-linejoin="round"/><path d="M12.500 60h49l-5.500 47H18z" fill="#c4682a"/><path d="M27 60l3 47M47 60l-3 47" stroke="#17120a" stroke-width="3"/></svg>',
+}
+
+const acts = []
+const on = (fn) => { acts.push(fn); return `data-a="${acts.length - 1}"` }
+const btn = (cls, title, fn, meta = '', extra = '') => `<button class="${cls}" ${on(fn)} ${extra}><span class="t">${title}</span>${meta}</button>`
+const main = (title, fn, meta = ICON.go) => btn('main', title, fn, meta)
+const quiet = (title, fn) => btn('row quiet', title, fn)
+const elseRow = () => quiet(T().else, () => go('ask'))
+const newRow = () => btn('row', T().takeNew, () => go('book', { i: 0 }), `<span class="m"><b>${T().nOpen(open.length)}</b></span>`)
+
+const nextTrip = (skip) => waiting().find((t) => t !== skip && !seen.has(t)) || waiting().find((t) => t !== skip)
+const clashOf = (name, trip) => trips.find((t) => t !== trip && t.who === name && Math.abs(t.t - trip.t) < 120)
+const tripFacts = (t) => [T().to(t.from, t.to), t.car, T().mins(t.t - NOW), '#' + t.id].map((x) => `<span class="nb">${x}</span>`).join(' · ')
+
+const VIEW = {
+  home() {
+    const c = T(), all = waiting()
+    if (!all.length) return VIEW.clear()
+    const t = nextTrip()
+    const facts = ['none', 'start', 'reach', 'board'].map((k) => [k, all.filter((x) => x.kind === k).length]).filter((x) => x[1]).map(([k, n]) => `<span class="nb">${c.counts[k](n)}</span>`).join(' · ')
+    return { c: 'home', m: -.15, look: .5, say: c.home(all.length, t, () => go('reg', { all: false }), () => go('fix', { t })), facts,
+      ans: main(t.kind === 'none' ? c.find : c.see(t), () => go('fix', { t })) + newRow() + elseRow() }
+  },
+  clear() {
+    const c = T(), t = trips.filter((x) => x.kind === 'ok' && x.t > NOW).sort((a, b) => a.t - b.t)[0]
+    return { c: 'rest', m: 1, look: 1, chai: true, say: c.clear(), facts: c.clearF(t), ans: (open.length ? main(c.takeNew, () => go('book', { i: 0 }), `<span>${c.nOpen(open.length)}</span>`) : '') + btn('row', c.allTrips, () => go('reg', { all: true })) + elseRow() }
+  },
+  fix({ t, swap }) {
+    const c = T()
+    const reg = () => go('reg', { all: t.kind === 'ok' })
+    if (t.kind !== 'none' && !swap) {
+      const isOk = t.kind === 'ok'
+      const nxt = () => { seen.add(t); const n = nextTrip(t); n ? go('fix', { t: n }, true) : go('home') }
+      const call = (who) => () => toast(c.calling(who))
+      return { c: isOk ? 'good' : 'fix', m: isOk ? .6 : -.6, look: 0, say: c[t.kind](t, reg), facts: tripFacts(t),
+        ans: main(c.call(t.who), call(t.who)) + (t.kind === 'board' ? btn('row', c.callCust, call(c.customer)) : btn('row', c.swap, () => go('fix', { t, swap: true }))) + (isOk ? elseRow() : quiet(c.skip, nxt)) }
+    }
+    const list = DRIVERS.filter((d) => d.n !== t.who).map((d) => ({ ...d, clash: clashOf(d.n, t) })).sort((a, b) => (a.v.length ? 0 : 2) + (a.clash ? 1 : 0) - (b.v.length ? 0 : 2) - (b.clash ? 1 : 0))
+    const row = (d) => btn('row', d.n, () => go('yes', { t, d, v: d.v[0], swap }), d.v.length ? (d.clash ? `<span class="m warn">${c.busy(d.clash)}</span>` : `<span class="m"><b>${d.v[0][0]}</b>${d.v[0][1]}</span>`) : `<span class="m">${c.noCar}</span>`, d.v.length ? '' : 'disabled')
+    const all = cur.p.more
+    return { c: 'fix', m: -.5, look: 0, tall: all, say: all ? c.whoAll(t, reg) : swap ? c.whoElse(t, reg) : c.who(t, reg), facts: tripFacts(t),
+      ans: list.slice(0, all ? 99 : 3).map(row).join('') + (all ? '' : quiet(c.more(list.length - 3), () => { cur.p.more = true; render() })) + quiet(c.other, () => toast(c.form)) }
+  },
+  yes({ t, d, v, swap }) {
+    const c = T(), clash = clashOf(d.n, t)
+    return { c: 'fix', m: .1, look: 0, say: c.confirm(d.n, v, t, () => back(), () => go('car', { t, d, v, swap })), facts: (clash ? `<b>${c.careful(d.n, clash)}</b><br>` : '') + `<span class="nb">${v[1]}</span> · ` + tripFacts(t),
+      ans: main(c.yesSend(d.n), () => { t.kind = 'ok'; t.who = d.n; seen.delete(t); stack = [{ v: 'home', p: {} }]; go('done', { t, d }, true); buzz([18, 40, 30]) }) + btn('row', c.no, () => back()) }
+  },
+  car({ t, d, v, swap }) {
+    const c = T()
+    return { c: 'fix', m: 0, look: 0, say: d.v.length > 1 ? c.cars(d.n, d.v.length) : c.oneCar(d.n), facts: tripFacts(t),
+      ans: d.v.map((x) => btn('row', x[0], () => { stack.pop(); go('yes', { t, d, v: x, swap }, true) }, `<span class="m"><b>${x[1]}</b></span>`)).join('') + quiet(c.otherCar, () => toast(c.form)) }
+  },
+  done({ t, d }) {
+    const c = T(), n = nextTrip()
+    if (!n) return VIEW.clear()
+    return { c: 'good', m: 1, look: 0, say: c.done(d.n, t), facts: c.left(waiting().length), ans: main(c.next(n), () => go('fix', { t: n })) + newRow() + elseRow() }
+  },
+  book({ i }) {
+    const c = T(), b = open[i % open.length]
+    if (!b) return VIEW.home()
+    const facts = [b.car, c.type[b.type], `${b.km} ${c.km}`, ...(b.days > 1 ? [c.days(b.days)] : []), c.rate(b)].join(' · ')
+    return { c: 'book', m: .25, look: 1, say: c.book(b, () => go('price', { b, price: b.fare })), facts: `${facts}<br><button class="link" ${on(() => go('info', { b }))}>${c.details}</button>`,
+      ans: main(c.yesTake, () => go('price', { b, price: b.fare })) + `<div class="two">${btn('row', c.nextB, () => go('book', { i: (i + 1) % open.length }, true), `<span class="m">${(i % open.length) + 1}/${open.length}</span>`)}${btn('row', c.allB(open.length), () => go('regB'))}</div>` + elseRow() }
+  },
+  info({ b }) {
+    const c = T(), rows = [[b.from, b.to, cell(b.t)], [b.car, c.type[b.type]], [`${b.km} ${c.km}`, b.days > 1 ? c.days(b.days) : c.rate(b)], ...c.not.map((x) => [x, c.extraOne])]
+    return { c: 'book', m: .1, look: 1, list: true, say: c.info(b, () => go('price', { b, price: b.fare })), facts: '',
+      ans: rows.map((x) => `<div class="row fact"><span class="t">${x[2] ? c.to(x[0], x[1]) : x[0]}</span><span class="m"><b>${x[2] || x[1]}</b></span></div>`).join('') + `<div style="height:10px"></div>` + main(c.yesTake, () => go('price', { b, price: b.fare })) }
+  },
+  price(p) {
+    const c = T(), { b } = p, err = priceError(p)
+    return { c: 'book', m: droop(p), look: 1, say: err === 'zero' ? c.zero : err === 'above' ? c.above(rs(b.fare)) : c.price(), facts: c.priceF(rs(b.fare)),
+      ans: `<div class="price"><button ${on(() => bump(-10))} id="minus" aria-label="${c.minus}">${ICON.minus}</button><label>₹<input id="amount" inputmode="numeric" maxlength="6" value="${p.price ?? ''}" aria-label="${c.input}"></label><button ${on(() => bump(10))} id="plus" aria-label="${c.plus}">${ICON.plus}</button></div>
+      <div class="quick">${[0, 50, 100, 200].filter((x) => b.fare - x > 0).map((x) => `<button data-q="${b.fare - x}" ${on(() => setPrice(b.fare - x))}>${x ? c.less(x) : c.full}</button>`).join('')}</div>` + btn('main', c.go, () => go('final', { b, price: p.price }), ICON.go, 'id="cont"') }
+  },
+  final({ b, price }) {
+    const c = T(), drop = b.fare - price
+    return { c: 'book', m: 0, look: 1, say: c.final(b, price, () => back()), facts: (drop > 0 ? `<b>${c.drop(drop)}</b><br>` : '') + c.note,
+      ans: `<div class="slide" id="slide" role="button" aria-label="${c.slide(rs(price))}"><div class="fill"></div><div class="lab">${c.slide(rs(price))}</div><div class="th">${ICON.go}</div></div><button class="row quiet" id="tap2"><span class="t">${c.tap}</span></button>` }
+  },
+  sending() { return { c: 'book', m: 0, look: 1, busy: true, say: T().sending, facts: '', ans: '<div style="height:120px"></div>' } },
+  won({ b, price }) {
+    const c = T(), t = waiting()[0]
+    return { c: 'good', m: 1.25, look: 1, say: c.won, facts: c.wonF(b, price), ans: (t ? main(c.nowFix(t), () => go('fix', { t })) : '') + newRow() + elseRow() }
+  },
+  lost({ b }) {
+    const c = T(), t = waiting()[0]
+    return { c: 'lost', m: -1, look: 1, say: c.lost, facts: c.lostF(b), ans: main(c.nextB, () => go('book', { i: 0 }), `<span>${c.nOpen(open.length)}</span>`) + (t ? btn('row', c.nowFix(t), () => go('fix', { t })) : '') + elseRow() }
+  },
+  reg({ all }) {
+    const c = T(), rows = all ? trips : waiting()
+    const line = (t) => `<button class="ln" ${on(() => go('fix', { t }))}><span class="c">${cell(t.t)}</span><span class="x">${c.to(t.from, t.to)}. ${t.kind === 'ok' ? `<s>${t.who}</s>` : `<u>${c.line[t.kind](t)}</u>`}</span></button>`
+    const body = ['none', 'start', 'reach', 'board', 'ok'].map((k) => { const g = rows.filter((t) => t.kind === k); return g.length ? `<h2>${c.heads[k](g.length)}</h2>${g.map(line).join('')}` : '' }).join('')
+    return { c: 'home', m: .1, look: 0, list: true, say: c.reg(rows.length, all, () => { cur.p.all = !all; render() }), facts: '', ans: `<div class="book">${body}</div>` }
+  },
+  regB() {
+    const c = T()
+    const line = (b, i) => `<button class="ln" ${on(() => go('book', { i }))}><span class="c">${cell(b.t)}</span><span class="x">${c.to(b.from, b.to)}. <s>${b.car}, ${b.km} ${c.km}</s></span><span class="p">${rs(b.fare)}</span></button>`
+    const body = [0, 1].map((day) => `<h2>${day ? c.tomorrow : c.tonight}</h2>` + open.map((b, i) => (b.day === day ? line(b, i) : '')).join('')).join('')
+    return { c: 'book', m: .1, look: 1, list: true, say: c.regB(open.length), facts: '', ans: `<div class="book">${body}</div>` }
+  },
+  ask() {
+    const c = T()
+    const to = [() => go('reg', { all: true }), () => go('book', { i: 0 })]
+    return { c: 'home', m: .4, look: .5, say: c.ask, facts: '', ans: `<div class="grid">${c.menu.map((x, i) => btn('row', x, to[i] || (() => toast(c.soon(x))))).join('')}</div>` + quiet(c.lang, () => { set.lang = set.lang === 'hi' ? 'en' : 'hi'; apply() }) }
+  },
+}
+
+const priceError = (p) => (!Number.isInteger(p.price) || p.price <= 0 ? 'zero' : p.price > p.b.fare ? 'above' : null)
+const droop = (p) => (priceError(p) ? -1.1 : .7 - Math.min(1.7, ((p.b.fare - p.price) / 300) * 1.7))
+let lastErr = null
+function setPrice(n) { const el = $('amount'); cur.p.price = n; if (el.value !== String(n ?? '')) el.value = n ?? ''; syncPrice(); buzz(6) }
+function bump(d) { setPrice(Math.min(cur.p.b.fare, Math.max(1, (cur.p.price ?? cur.p.b.fare) + d))) }
+function syncPrice() {
+  const p = cur.p, err = priceError(p), c = T()
+  $('minus').disabled = p.price !== null && p.price <= 1
+  $('plus').disabled = p.price !== null && p.price >= p.b.fare
+  $('cont').disabled = err !== null
+  $('amount').style.width = `${Math.max(2, String(p.price ?? '').length) * .56 + .1}em`
+  document.querySelectorAll('.quick button').forEach((el) => el.classList.toggle('on', Number(el.dataset.q) === p.price))
+  mood(droop(p))
+  if (err !== lastErr) { lastErr = err; speak(err === 'zero' ? c.zero : err === 'above' ? c.above(rs(p.b.fare)) : c.price()) }
+}
+
+function go(v, p = {}, replace) { if (cur && !replace) stack.push(cur); if (v === 'home') stack = []; cur = { v, p }; render() }
+function back() { cur = stack.pop() || { v: 'home', p: {} }; if (cur.v === 'sending') return back(); render() }
+
+function words(parts) {
+  let i = 0
+  const d = () => `style="animation-delay:${Math.min(i++ * 24, 330)}ms"`
+  const plain = (text) => text.split(/( )/).map((w) => (w === ' ' || w === '' ? w : `<span class="w" ${d()}>${w}</span>`)).join('')
+  let html = ''
+  for (let k = 0; k < parts.length; k++) {
+    const p = parts[k]
+    if (typeof p === 'string') { html += plain(p); continue }
+    const slot = `<button class="slot w" ${on(p.act)} ${d()}>${p.text}</button>`
+    const tail = typeof parts[k + 1] === 'string' ? parts[k + 1].match(/^[.,:!?।]+/) : null
+    if (!tail) { html += slot; continue }
+    html += `<span class="stick">${slot}${plain(tail[0])}</span>${plain(parts[k + 1].slice(tail[0].length))}`
+    k++
+  }
+  return html
+}
+
+function speak(parts) { $('say').innerHTML = words(parts); fit(); talk() }
+function fit() {
+  const h = $('say'), face = $('face'), facts = $('facts')
+  const room = face.clientHeight - 58 - (facts.innerHTML ? facts.offsetHeight + 12 : 0)
+  let size = 104
+  do { size -= 1; h.style.fontSize = size + 'px' } while (size > 22 && (h.offsetHeight > room || h.scrollWidth > h.clientWidth))
+}
+
+function specs(view) {
+  const c = T(), left = waiting().length, right = open.length, dx = (view.look - .5) * 8
+  const lens = (n, label, active, fn) => `<button class="lens ${n ? '' : 'shut'} ${active ? '' : 'off'}" ${on(fn)} aria-label="${n} ${label}"><span class="look" style="transform:translate(${view.list ? 0 : dx}px,${view.list ? 3 : 1}px)"><span class="b"><svg class="lid" width="44" height="18" viewBox="0 0 44 18" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round"><path d="M4 5c8 10 28 10 36 0"/></svg><span class="n">${n}</span><span class="l">${n ? label : c.lensDone}</span></span></span></button>`
+  $('specs').innerHTML = '<div class="arm"></div><div class="gap"></div><div class="bridge"></div>' + (stack.length ? `<button class="side back" ${on(back)} aria-label="${c.back}">${ICON.back}</button>` : '') + lens(left, c.lens[0], view.look !== 1, () => (left ? go('reg', { all: false }) : go('home'))) + lens(right, c.lens[1], view.look !== 0, () => go('regB')) + `<button class="side say" ${on(readOut)} aria-label="${c.say}">${ICON.say}</button>`
+}
+
+function render() {
+  acts.length = 0
+  const view = VIEW[cur.v](cur.p)
+  phone.dataset.c = view.c
+  phone.dataset.v = view.chai ? 'clear' : cur.v
+  phone.classList.toggle('hi', set.lang === 'hi')
+  phone.lang = set.lang
+  specs(view)
+  const ans = $('ans')
+  ans.className = 'ans' + (view.list || view.tall ? ' list' : '')
+  ans.innerHTML = `<div class="in pop">${view.ans}</div>`
+  $('facts').innerHTML = view.facts
+  $('facts').style.display = view.facts ? '' : 'none'
+  $('prop').innerHTML = view.chai ? `<div class="chai">${ICON.chai}</div>` : ''
+  $('toast').classList.remove('on')
+  lastErr = null
+  speak(view.say)
+  mood(view.m)
+  if (cur.v === 'price') { $('amount').oninput = (e) => { const x = e.target.value.replace(/\D/g, ''); e.target.value = x; cur.p.price = x ? Number(x) : null; syncPrice() }; syncPrice() }
+  if (cur.v === 'final') armSlide()
+  chewing = !!view.busy
+}
+
+function accept() {
+  const { b, price } = cur.p
+  buzz(40)
+  go('sending', {}, true)
+  setTimeout(() => { if (cur.v !== 'sending') return; open = open.filter((x) => x !== b); stack = [{ v: 'home', p: {} }]; go(set.result, { b, price }, true); buzz(set.result === 'won' ? [18, 40, 30] : [60, 40, 60]) }, 1100)
+}
+function armSlide() {
+  const el = $('slide'), th = el.querySelector('.th'), fill = el.querySelector('.fill'), lab = el.querySelector('.lab'), tap = $('tap2')
+  let x0 = null, x = 0, notch = 0
+  const max = () => el.clientWidth - 72
+  const paint = () => { const k = x / max(); th.style.transform = `translateX(${x}px)`; fill.style.width = x + 72 + 'px'; fill.style.opacity = k > 0 ? .35 : 0; lab.style.opacity = 1 - k * 1.6; mood(k * 1.2, true); const n = Math.floor(k * 3); if (n > notch) buzz(8); notch = n }
+  el.onpointerdown = (e) => { x0 = e.clientX - x; el.setPointerCapture(e.pointerId) }
+  el.onpointermove = (e) => { if (x0 === null) return; x = Math.min(max(), Math.max(0, e.clientX - x0)); paint() }
+  el.onpointerup = el.onpointercancel = () => { if (x0 === null) return; x0 = null; if (x / max() >= .9) accept(); else { x = 0; paint() } }
+  let armed = false
+  tap.onclick = () => { if (armed) return accept(); armed = true; tap.className = 'main'; tap.innerHTML = `<span class="t">${T().tap2}</span>`; buzz(12); setTimeout(() => { if (cur.v === 'final' && tap.isConnected) { armed = false; tap.className = 'row quiet'; tap.innerHTML = `<span class="t">${T().tap}</span>` } }, 5000) }
+}
+
+const DOWN = [0,-8, 14,-34, 50,-38, 82,-14, 112,-2, 134,18, 146,64, 120,44, 108,34, 82,30, 52,30, 16,28, 0,12]
+const MID = [0,-8, 14,-34, 56,-38, 92,-12, 116,4, 146,2, 170,-26, 172,12, 140,38, 98,34, 60,32, 16,28, 0,12]
+const UP = [0,-6, 14,-32, 56,-34, 90,-8, 112,10, 168,8, 142,-56, 212,-2, 160,46, 102,38, 60,34, 16,30, 0,14]
+let pose = 0, vel = 0, aim = 0, jaw = 0, chewing = false
+const mood = (m, now) => { aim = m; if (now) { pose = m; vel = 0 } if (calm) { pose = m; draw() } }
+const talk = () => { jaw = 1 }
+function draw(time = 0) {
+  const k = Math.min(1, Math.abs(pose)), far = pose > 0 ? UP : DOWN, extra = 1 + Math.max(0, Math.abs(pose) - 1) * .5
+  const a = MID.map((v, i) => (v + (far[i] - v) * k) * extra)
+  const wag = Math.sin(time / 42) * jaw * 5
+  const half = (s) => { const p = (i) => `${(a[i] * s).toFixed(1)},${(a[i + 1] + (Math.abs(a[i]) / 170) * -wag + (i > 14 ? wag * .7 : 0)).toFixed(1)}`
+    const g = (o) => { const q = (i, j, f) => `${((a[i] * (1 - f) + a[j] * f) * s).toFixed(1)},${(a[i + 1] * (1 - f) + a[j + 1] * f - (Math.abs(a[i]) / 170) * wag).toFixed(1)}`; return `<path class="g" d="M${q(2, 22, o)} C${q(4, 20, o)} ${q(6, 18, o)} ${q(8, 16, o)}"/>` }
+    return `<path class="h" d="M${p(0)} C${p(2)} ${p(4)} ${p(6)} C${p(8)} ${p(10)} ${p(12)} C${p(14)} ${p(16)} ${p(18)} C${p(20)} ${p(22)} ${p(24)} Z"/>${g(.36)}${g(.64)}` }
+  $('tache').innerHTML = half(1) + half(-1)
+}
+function tick(time) { vel = (vel + (aim - pose) * .09) * .8; pose += vel; jaw = chewing ? .8 : Math.max(0, jaw - .035); draw(time); requestAnimationFrame(tick) }
+
+function readOut() {
+  const text = [...$('say').childNodes].map((n) => n.textContent).join('')
+  if (!('speechSynthesis' in window)) return
+  speechSynthesis.cancel()
+  const u = new SpeechSynthesisUtterance(text); u.lang = set.lang === 'hi' ? 'hi-IN' : 'en-IN'; u.rate = .95
+  u.onstart = () => { chewing = true }; u.onend = u.onerror = () => { chewing = false }
+  speechSynthesis.speak(u)
+}
+function buzz(p) { try { navigator.vibrate?.(p) } catch {} }
+let toastTimer
+function toast(x) { $('toast').textContent = x; $('toast').classList.add('on'); clearTimeout(toastTimer); toastTimer = setTimeout(() => $('toast').classList.remove('on'), 2600) }
+
+phone.addEventListener('click', (e) => { const el = e.target.closest('[data-a]'); if (el && !el.disabled) acts[el.dataset.a]?.() })
+$('say').addEventListener('animationend', (e) => { e.target.style.animation = 'none' })
+let hold
+phone.addEventListener('pointerdown', (e) => { const b = e.target.closest('#minus,#plus'); if (!b) return; const d = b.id === 'minus' ? -10 : 10; hold = setTimeout(() => { hold = setInterval(() => bump(d), 120) }, 400) })
+addEventListener('pointerup', () => { clearTimeout(hold); clearInterval(hold) })
+
+function moment(m) {
+  reset(); cur = null
+  if (m === 'clear') { trips.forEach((t) => { if (t.kind !== 'ok') { t.who ||= 'Imran'; t.kind = 'ok' } }) }
+  cur = { v: 'home', p: {} }
+  if (m === '2') { stack = [cur]; cur = { v: 'book', p: { i: 0 } } }
+  if (m === '3') { stack = [cur]; cur = { v: 'fix', p: { t: trips[0] } } }
+  render(); desk(m)
+}
+let shown = '1'
+function desk(m = shown) {
+  shown = m
+  const opt = (id, list, val, fn) => { $(id).innerHTML = ''; list.forEach(([k, l]) => { const b = document.createElement('button'); b.textContent = l; b.className = k === val ? 'on' : ''; b.onclick = () => fn(k); $(id).append(b) }) }
+  opt('d-moment', [['1', '1 Open'], ['2', '2 Take'], ['3', '3 Fix'], ['clear', 'All clear']], m, moment)
+  for (const [id, list] of [['theme', [['light', 'Day'], ['dark', 'Night']]], ['lang', [['en', 'English'], ['hi', 'हिंदी']]], ['result', [['won', 'You win'], ['lost', 'Too late']]], ['size', [['normal', '390'], ['narrow', '360'], ['big', 'Text 1.3']]]]) opt('d-' + id, list, set[id], (k) => { set[id] = k; apply() })
+}
+function apply() {
+  phone.classList.toggle('dark', set.theme === 'dark')
+  phone.classList.toggle('narrow', set.size === 'narrow')
+  phone.classList.toggle('big', set.size === 'big')
+  if (cur) render()
+  desk()
+}
+if (q.has('bare')) document.body.classList.add('bare')
+apply(); moment(q.get('moment') || '1')
+if (calm) draw(); else requestAnimationFrame(tick)
+document.fonts.addEventListener('loadingdone', fit)
+document.fonts.ready.then(fit)
+</script>
+</body>
+</html>

@@ -1,0 +1,180 @@
+import { useRef, useState } from 'react'
+
+import { cue } from '../sound/cues'
+
+import { STAGE } from './demo-stage'
+
+const CONCEPTS = [
+  {
+    id: 'gate',
+    name: 'The gate',
+    idea: 'Trips wait as taxis at a gate. Give the first one a driver, and it drives away.',
+  },
+  {
+    id: 'road',
+    name: 'The day is a road',
+    idea: 'The whole day is one winding road. A car with no driver has no colour.',
+  },
+  {
+    id: 'talk',
+    name: 'The app that talks',
+    idea: 'An assistant says one thing in very large words. You tap an answer.',
+  },
+  {
+    id: 'keys',
+    name: 'The key board',
+    idea: 'The key wall from a taxi office. A key-shaped hole is a trip with no driver.',
+  },
+  {
+    id: 'poster',
+    name: 'Every trip is a poster',
+    idea: 'Each trip paints its own street poster. A problem tears it.',
+  },
+] as const
+
+const HAND = [
+  { x: 14, y: 56, turn: -11 },
+  { x: 108, y: 26, turn: -5 },
+  { x: 205, y: 14, turn: 0 },
+  { x: 302, y: 26, turn: 5 },
+  { x: 396, y: 56, turn: 11 },
+] as const
+
+export function OperatorDemo() {
+  const dialog = useRef<HTMLDialogElement>(null)
+  const [open, setOpen] = useState<number>()
+  const concept = open === undefined ? undefined : CONCEPTS[open]
+
+  function show(index: number) {
+    cue('bell')
+    setOpen(index)
+    dialog.current?.showModal()
+  }
+
+  function step(direction: number) {
+    cue('page')
+    setOpen(((open ?? 0) + direction + CONCEPTS.length) % CONCEPTS.length)
+  }
+
+  function closeOnEscape(event: React.SyntheticEvent<HTMLIFrameElement>) {
+    event.currentTarget.contentDocument?.addEventListener(
+      'keydown',
+      (press) => {
+        if (press.key === 'Escape') dialog.current?.close()
+      },
+    )
+  }
+
+  return (
+    <div className="demo my-2.5 flex min-h-0 flex-1 flex-col md:my-5">
+      <div className="demo-frame @container-size min-h-0 flex-1">
+        <ul className="demo-stage relative overflow-clip">
+          {CONCEPTS.map((item, index) => (
+            <li
+              key={item.id}
+              style={{
+                left: `${(HAND[index].x / STAGE.width) * 100}%`,
+                top: `${(HAND[index].y / STAGE.height) * 100}%`,
+                rotate: `${HAND[index].turn}deg`,
+                zIndex: 3 - Math.abs(index - 2),
+              }}
+              className="absolute w-[27%] focus-within:z-10! hover:z-10!"
+            >
+              <button
+                type="button"
+                onClick={() => show(index)}
+                aria-label={`Try the prototype: ${item.name}`}
+                className="demo-phone block w-full overflow-hidden bg-ink"
+              >
+                <img
+                  src={`/lab/${item.id}/screen.webp`}
+                  alt=""
+                  width={360}
+                  height={779}
+                  loading="lazy"
+                  className="w-full"
+                />
+              </button>
+            </li>
+          ))}
+        </ul>
+      </div>
+      <p className="mt-1.5 text-[13px]/tight md:mt-2 md:text-sm">
+        Five ideas I drew for an operator app. Press one to use it.
+      </p>
+      <dialog
+        ref={dialog}
+        aria-labelledby="concept-name"
+        onClose={() => setOpen(undefined)}
+        onClick={(event) =>
+          event.target === event.currentTarget && event.currentTarget.close()
+        }
+        className="m-auto max-h-none max-w-none overflow-visible border-[3px] border-ink bg-paper-mint text-ink backdrop:bg-ink/85"
+      >
+        {concept && (
+          <div className="lab-panel flex flex-col items-center gap-3 p-3 md:flex-row md:gap-10 md:p-7">
+            <div
+              data-hush
+              className="lab-phone overflow-hidden border-[3px] border-ink bg-ink"
+            >
+              <iframe
+                key={concept.id}
+                src={`/lab/${concept.id}/index.html?bare`}
+                title={`${concept.name}, working prototype`}
+                ref={silenceOnRemoval}
+                onLoad={closeOnEscape}
+                className="h-211 w-97.5 origin-top-left"
+              />
+            </div>
+            <div className="w-full max-w-88 md:w-88">
+              <h3
+                id="concept-name"
+                className="font-display text-2xl/tight md:text-5xl/tight"
+              >
+                {concept.name}
+              </h3>
+              <p className="mt-1 leading-snug md:mt-4 md:text-xl/normal">
+                {concept.idea}
+              </p>
+              <p className="mt-4 hidden md:block">
+                This is a design study, not the app Taxida ships. The names,
+                trips and prices are made up.
+              </p>
+              <p className="mt-2 flex gap-5 font-semibold md:mt-8 md:text-lg">
+                <button
+                  type="button"
+                  className="ink-link"
+                  onClick={() => step(-1)}
+                >
+                  Previous
+                </button>
+                <button
+                  type="button"
+                  className="ink-link"
+                  onClick={() => step(1)}
+                >
+                  Next
+                </button>
+                <button
+                  type="button"
+                  className="ink-link"
+                  onClick={() => dialog.current?.close()}
+                >
+                  Close
+                </button>
+              </p>
+            </div>
+          </div>
+        )}
+      </dialog>
+    </div>
+  )
+}
+
+function silenceOnRemoval(frame: HTMLIFrameElement) {
+  return () => {
+    // A frame that failed to load has no readable document.
+    const view = frame.contentDocument?.defaultView
+    if (view && 'speechSynthesis' in view) view.speechSynthesis.cancel()
+  }
+}

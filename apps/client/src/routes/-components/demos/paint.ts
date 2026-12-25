@@ -1,0 +1,18 @@
+export const PAINT = {
+  ink: '#231545',
+  cream: '#fff3d6',
+  paper: '#fffaf0',
+  yellow: '#ffc21f',
+  lamp: '#ffe07a',
+  teal: '#35b3a4',
+  deep: '#1f7c86',
+  purple: '#7d62c9',
+  lavender: '#b9a8ee',
+  sky: '#9fd0f5',
+  pink: '#ffa3bd',
+  coral: '#ff8a65',
+  red: '#e8372c',
+  berry: '#b2476b',
+  green: '#6cc070',
+  fur: '#e8a23a',
+} as const

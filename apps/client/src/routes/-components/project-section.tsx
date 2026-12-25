@@ -2,10 +2,10 @@ import { useRef } from 'react'
 
 import { Caption } from './caption'
 import { ChapterStill } from './chapter-still'
-import { FilmStrip } from './film-strip'
 import type { CaseStudy } from './portfolio-data'
+import { ProjectDemo } from './project-demo'
+import { RealScreens } from './real-screens'
 import { CHAPTERS, projectAnchor } from './story-data'
-import { WorkPoints } from './work-points'
 
 type ProjectSectionProps = {
   study: CaseStudy
@@ -54,27 +54,21 @@ export function ProjectSection({ study, still }: ProjectSectionProps) {
           />
           <h2
             id={`${study.id}-title`}
-            className="font-display text-[1.9rem] leading-[1.02] text-balance md:text-[clamp(2.4rem,4.2vw,4rem)]"
+            className="slab-title font-display text-[1.9rem] leading-[1.02] text-balance md:text-[clamp(2.4rem,4.2vw,4rem)]"
           >
             {study.title}
           </h2>
           <p className="mt-1.5 text-sm font-medium md:mt-2.5 md:text-base">
             {study.role}
           </p>
-          {study.points ? (
-            <WorkPoints points={study.points} />
-          ) : (
-            <>
-              <FilmStrip study={study} />
-              <p className="max-w-[56ch] text-[15px] leading-snug md:text-lg/normal ">
-                {study.scope}
-              </p>
-            </>
-          )}
-          <p className="mt-2 hidden text-sm md:block">
+          <ProjectDemo id={study.id} />
+          <p className="slab-scope max-w-[56ch] text-[15px] leading-snug md:text-lg/normal">
+            {study.scope}
+          </p>
+          <p className="slab-tags mt-2 hidden text-sm md:block">
             {study.tags.join(' · ')}
           </p>
-          <p className="mt-2.5 flex flex-wrap gap-x-6 gap-y-1 md:mt-4 md:text-lg">
+          <div className="mt-2.5 flex flex-wrap content-start gap-x-6 gap-y-1 md:mt-4 md:text-lg">
             {study.links.map((link) => (
               <a
                 key={link.href}
@@ -86,7 +80,8 @@ export function ProjectSection({ study, still }: ProjectSectionProps) {
                 {link.label} ↗
               </a>
             ))}
-          </p>
+            {study.images.length > 0 && <RealScreens study={study} />}
+          </div>
         </article>
       </div>
     </section>
