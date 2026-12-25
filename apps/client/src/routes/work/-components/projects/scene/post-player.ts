@@ -1,4 +1,3 @@
-import { cuesFrom } from '../../../../-components/sound/cues'
 import { loadDrawings } from '../../../../-components/story/figures'
 import { shared } from '../../../../-components/story/ink-material'
 import { clamp } from '../../../../-components/story/math'
@@ -112,7 +111,6 @@ export class PostPlayer {
     shared.uTime.value = time
     shared.uBoil.value = Math.floor(time * 6) % 5
     shot.camera.aspect = this.width / this.height
-    cuesFrom('cover')
     shot.update({
       progress: clamp(this.age / ARRIVAL_SECONDS),
       time,
@@ -122,7 +120,6 @@ export class PostPlayer {
       pointer: { ...this.aim, active: false },
       aspect: shot.camera.aspect,
     })
-    cuesFrom('page')
     shot.camera.updateProjectionMatrix()
     this.stage.draw(shot)
     this.balance(delta)

@@ -1,11 +1,10 @@
 import { useRef, useState } from 'react'
 
-import { cue } from '../../../-components/sound/cues'
-
 import { LiveView } from './live-view'
 import type { Mail } from './mail-parts'
 import { ReplayButton } from './replay-button'
 import { Screen } from './screen'
+import { post } from './sound/world'
 
 type LetterSheetProps = {
   mail: Mail
@@ -22,7 +21,7 @@ export function LetterSheet({ mail, onClose }: LetterSheetProps) {
     setIndex(
       (now) => (now + direction + mail.frames.length) % mail.frames.length,
     )
-    cue('page')
+    post.cue('photo')
   }
 
   function leaveLive() {
