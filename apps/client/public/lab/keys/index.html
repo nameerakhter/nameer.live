@@ -283,10 +283,10 @@ reset();
 const probs=()=>trips.filter(x=>x.st), byT=(a,b)=>a.m-b.m;
 
 /* feel: sound + haptic readout */
-let AC,snd=Q.get('shot')?false:true;
+let AC,snd=!Q.has('shot')&&!Q.has('bare');
 function beep(f,d,type,g,when=0){if(!snd||!AC)return;const o=AC.createOscillator(),v=AC.createGain(),s=AC.currentTime+when;o.type=type;o.frequency.setValueAtTime(f,s);o.frequency.exponentialRampToValueAtTime(f*.6,s+d);v.gain.setValueAtTime(g,s);v.gain.exponentialRampToValueAtTime(.0001,s+d);o.connect(v).connect(AC.destination);o.start(s);o.stop(s+d)}
 const FEEL={tap:['Light tap','Keyboard_Tap',()=>beep(900,.03,'triangle',.05),8],tick:['Tick','Clock_Tick',()=>beep(2400,.018,'square',.018),4],stop:['Hard stop','Long_Press',()=>beep(140,.09,'square',.06),25],firm:['Clack','Virtual_Key',()=>{beep(320,.05,'square',.05);beep(1900,.05,'triangle',.04)},16],good:['Key drops on the hook','Confirm',()=>{beep(300,.05,'square',.05);[2100,2760,3300].forEach((f,i)=>beep(f,.35,'sine',.045,.03+i*.06))},[14,40,22]],fail:['Rejected','Reject',()=>{beep(200,.12,'square',.05);beep(150,.16,'square',.05,.13)},[30,50,30]],jingle:['Brush','Clock_Tick',()=>beep(2200+Math.random()*1500,.16,'sine',.03),4]};
-function feel(k){const f=FEEL[k];AC??=new (window.AudioContext||window.webkitAudioContext)();f[2]();try{navigator.vibrate?.(f[3])}catch{}const el=$('#feel');if(el)el.innerHTML=`<b>${f[0]}</b>Android haptic: ${f[1]}`}
+function feel(k){const f=FEEL[k];if(snd)AC??=new (window.AudioContext||window.webkitAudioContext)();f[2]();try{navigator.vibrate?.(f[3])}catch{}const el=$('#feel');if(el)el.innerHTML=`<b>${f[0]}</b>Android haptic: ${f[1]}`}
 
 /* objects */
 const keyH=(d,w,cls='')=>{const x=typeof d==='number'?D[d]:d;return `<div class="key ${['cobalt','green','violet'].includes(x.c)?'lt':''} ${x.car===null?'out':''} ${cls}" ${w?`style="--w:${w}px"`:''}><i class="sp sh s-sh_${x.car===null?'bow_':''}${x.s}"></i>${x.car===null?'':`<i class="sp s-blade_${x.b}"></i>`}<i class="sp s-bow_${x.s}_${x.c}"></i>${w===0||x.blank?'':`<b>${x.n[0]}</b>`}</div>`};

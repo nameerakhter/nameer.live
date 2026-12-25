@@ -93,7 +93,7 @@ Each panel holds one small drawing that works like the product. Code: `apps/clie
 - `demo-stage.tsx` draws on a 560 by 390 board that scales to the panel. Keep text at 18 units or more.
 - Art goes in `art` and gets the moving ink line. Text goes in `words` and stays still.
 - Every control is a real `button` placed by `Hotspot`. The hint under the drawing is read out to screen readers.
-- The prototypes are in `public/lab/`, copied from the design-lab repository. Three have one extra style tag that hides their side notes. Their fonts are in `public/lab/fonts/`, all under the SIL Open Font License, with each licence in `licences/`. They load only when a prototype opens.
+- The prototypes are in `public/lab/`, copied from the design-lab repository. Three have one extra style tag that hides their side notes. Their fonts are in `public/lab/fonts/`, all under the SIL Open Font License, with each licence in `licences/`. They load only when a prototype opens. The key board's own sounds are off on the site.
 
 ## Sound
 
