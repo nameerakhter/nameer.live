@@ -1,4 +1,4 @@
-import { CONTACT } from '../../../-components/portfolio-data'
+import { CONTACT, type WorkLink } from '../../../-components/portfolio-data'
 
 export type Rect = readonly [x: number, y: number, w: number, h: number]
 
@@ -17,6 +17,7 @@ export type Live = {
   host: string
   note?: string
   picturesFirst?: boolean
+  saves?: boolean
 }
 
 export type Reel = {
@@ -24,6 +25,7 @@ export type Reel = {
   what: string
   part: string
   result?: string
+  links?: readonly WorkLink[]
   paper: string
   frames: readonly [Frame, ...Frame[]]
   live?: Live
@@ -207,14 +209,6 @@ export const REELS: readonly Reel[] = [
     },
     frames: [
       {
-        src: '/work/kumbh-2027/04-explore-haridwar.webp',
-        width: 1916,
-        height: 852,
-        at: [0.07, 0.06, 0.702, 0.94],
-        close: [0.09, 0.16, 0.4, 0.72],
-        caption: 'Places to visit around Haridwar.',
-      },
-      {
         src: '/work/kumbh-2027/06-kumbh-map.webp',
         width: 1912,
         height: 876,
@@ -222,6 +216,14 @@ export const REELS: readonly Reel[] = [
         close: [0.3, 0.15, 0.45, 0.8],
         ring: [0.822, 0.19, 0.165, 0.74],
         caption: 'The map holds 1,758 places, in layers you can switch.',
+      },
+      {
+        src: '/work/kumbh-2027/04-explore-haridwar.webp',
+        width: 1916,
+        height: 852,
+        at: [0.07, 0.07, 0.702, 0.93],
+        close: [0.28, 0.06, 0.44, 0.9],
+        caption: 'Places to visit around Haridwar.',
       },
       {
         src: '/work/kumbh-2027/05-dos-and-donts.webp',
@@ -341,47 +343,65 @@ export const REELS: readonly Reel[] = [
   {
     id: 'research',
     paper: '#ffbfa3',
-    what: 'A way to find a damaged bearing in a machine from its vibration alone.',
-    part: 'I compared more than 10 models as a research intern. I also built a simulator for a virtual laboratory.',
-    result: 'Performance went up by 25%. IEEE published the paper in 2025.',
+    what: 'A way to find a damaged bearing from its vibration alone. The site lets you try it on 16 real recordings, or on your own file.',
+    part: 'I compared more than 10 models as a research intern. IEEE published our paper in 2025. Accuracy reached 99.27% in the published tests. In 2026 I built the site. It reads the recordings, finds the frequencies and runs a new version of the network in your browser, in TypeScript.',
+    result:
+      'Adding PCA cut the model’s errors by at least half at every motor load.',
+    links: [
+      {
+        label: 'Paper',
+        href: 'https://doi.org/10.1109/iatmsi64286.2025.10985009',
+      },
+      {
+        label: 'Code',
+        href: 'https://github.com/nameerakhter/Vibration_signal_analysis',
+      },
+    ],
+    live: {
+      url: 'https://vsa.nameer.live/',
+      host: 'vsa.nameer.live',
+      note: 'Try the signal explorer and the model from its menu. A file you open there stays on your computer.',
+      saves: true,
+    },
     frames: [
       {
-        src: '/work/shows/paper-pipeline.webp',
-        width: 796,
-        height: 336,
-        close: [0, 0, 0.42, 1],
-        caption: 'The method, from the paper: signal in, type of fault out.',
+        src: '/work/shows/vsa-study.webp',
+        width: 2400,
+        height: 1429,
+        close: [0.45, 0.07, 0.53, 0.63],
+        caption: 'A pit in the outer ring makes a knock that repeats.',
       },
       {
-        src: '/work/research/08-segment-fft.webp',
-        width: 2560,
-        height: 1386,
-        at: [0.2, 0.05, 0.8, 0.95],
-        close: [0.24, 0.15, 0.5, 0.85],
-        caption: 'The vibration of one bearing, split into frequencies.',
+        src: '/work/shows/vsa-explorer.webp',
+        width: 2400,
+        height: 1429,
+        close: [0.01, 0.26, 0.5, 0.56],
+        ring: [0.735, 0.26, 0.255, 0.2],
+        caption:
+          'The explorer shows its frequencies. You can open your own file.',
       },
       {
-        src: '/work/research/04-results-metrics.webp',
-        width: 943,
-        height: 794,
-        at: [0.07, 0, 0.9, 0.52],
-        close: [0.07, 0, 0.42, 0.42],
-        caption: 'Results for four motor loads, with and without PCA.',
+        src: '/work/shows/vsa-model.webp',
+        width: 2400,
+        height: 1429,
+        close: [0.3, 0.39, 0.5, 0.6],
+        caption:
+          'The model names the fault. This is a 2026 rebuild, not the 2024 network.',
       },
       {
-        src: '/work/research/04-results-metrics.webp',
-        width: 943,
-        height: 794,
-        at: [0.08, 0.53, 0.86, 0.45],
-        close: [0.08, 0.53, 0.42, 0.42],
-        caption: 'How often each fault was named correctly.',
+        src: '/work/shows/vsa-results.webp',
+        width: 2400,
+        height: 1429,
+        close: [0.01, 0.1, 0.32, 0.46],
+        caption:
+          'The published results at each motor load, with and without PCA.',
       },
       {
-        src: '/work/shows/paper-abstract.webp',
-        width: 880,
-        height: 470,
-        close: [0, 0, 0.5, 0.62],
-        caption: 'The summary of the published paper.',
+        src: '/work/shows/vsa-phone.webp',
+        width: 1680,
+        height: 1006,
+        close: [0.345, 0.02, 0.31, 0.96],
+        caption: 'All three pages work on a phone.',
       },
     ],
   },

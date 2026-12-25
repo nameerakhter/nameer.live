@@ -34,16 +34,16 @@ export const SHOWS: readonly Show[] = REELS.map((reel) => {
     print: {
       src: `/work/shows/print-${reel.id}.webp`,
       width: 1008,
-      height: reel.id === 'research' ? 425 : 600,
+      height: 600,
     },
   }
 })
 
-function linksOf({ id, live }: Reel, links: readonly WorkLink[]) {
+function linksOf({ id, live, links: own }: Reel, links: readonly WorkLink[]) {
   if (id === 'stray-reporter') return []
   if (!live) return links
   const site = { label: 'Open the site', href: live.url }
-  return [site, ...links.filter(({ label }) => label === 'Code')]
+  return [site, ...(own ?? links.filter(({ label }) => label === 'Code'))]
 }
 
 export const findShow = (id: string | undefined) =>

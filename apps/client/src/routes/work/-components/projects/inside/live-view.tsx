@@ -19,6 +19,8 @@ type LiveViewProps = {
 type State = 'loading' | 'slow' | 'open' | 'failed'
 
 const PATIENCE = 12_000
+const SANDBOX =
+  'allow-scripts allow-same-origin allow-forms allow-popups allow-popups-to-escape-sandbox'
 const WORDS: Record<State, string> = {
   loading: 'Loading the live site',
   slow: 'Still loading. This site is slow',
@@ -83,7 +85,7 @@ export function LiveView(props: LiveViewProps) {
             ref={frame}
             src={live.url}
             title={`${title}, live site`}
-            sandbox="allow-scripts allow-same-origin allow-forms allow-popups allow-popups-to-escape-sandbox"
+            sandbox={live.saves ? `${SANDBOX} allow-downloads` : SANDBOX}
             referrerPolicy="strict-origin-when-cross-origin"
             onLoad={() => setState((now) => (now === 'failed' ? now : 'open'))}
             className="live-frame"
