@@ -34,12 +34,14 @@ export function FindDialog({ find, onClose, onStep }: FindDialogProps) {
         onClose()
       }}
       onKeyDown={onKeyDown}
-      onClick={(event) => event.target === event.currentTarget && onClose()}
+      onClick={(event) => {
+        if (event.target === event.currentTarget && event.detail < 2) onClose()
+      }}
       className="climb-sheet text-ink"
       style={{ '--rock': post?.rock ?? 'var(--color-paper-lamp)' }}
     >
       <div className="climb-sheet-paper">
-        <div className="climb-sheet-body">
+        <div key={find.id} className="climb-sheet-body">
           <div className="climb-boil">
             <Hollow wall={find.wall} seed={find.id.length + find.title.length}>
               {BOILS.map((boil) => (
@@ -126,7 +128,7 @@ export function FindDialog({ find, onClose, onStep }: FindDialogProps) {
 
 function show(dialog: HTMLDialogElement | null) {
   dialog?.showModal()
-  dialog?.querySelector<HTMLElement>('h2')?.focus()
+  dialog?.querySelector<HTMLElement>('h2')?.focus({ preventScroll: true })
   return () => {
     dialog?.close()
     document.getElementById(`climb-${dialog?.dataset.find}`)?.focus()
