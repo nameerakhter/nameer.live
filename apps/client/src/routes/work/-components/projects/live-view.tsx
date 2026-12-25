@@ -12,24 +12,44 @@ type LiveViewProps = {
 
 const SLOW_AFTER = 12_000
 
+const WORDS = {
+  waiting: 'Fetching the live site…',
+  slow: 'The site has not answered yet',
+  failed: 'The live site did not load',
+} as const
+
 export function LiveView({ title, site, onClose }: LiveViewProps) {
-  const [state, setState] = useState<'loading' | 'slow' | 'ready'>('loading')
+  const [answer, setAnswer] = useState<'waiting' | 'slow' | 'here' | 'failed'>(
+    'waiting',
+  )
+  const [loaded, setLoaded] = useState(false)
   const address = new URL(site).host
 
-  useMountEffect(function watchForSlowSite() {
+  useMountEffect(function askTheSite() {
+    const abort = new AbortController()
     const timer = window.setTimeout(
-      () => setState((now) => (now === 'loading' ? 'slow' : now)),
+      () => setAnswer((now) => (now === 'waiting' ? 'slow' : now)),
       SLOW_AFTER,
     )
-    return () => window.clearTimeout(timer)
+    fetch(site, { mode: 'no-cors', signal: abort.signal })
+      .then(() => setAnswer('here'))
+      .catch(() => {
+        if (!abort.signal.aborted) setAnswer('failed')
+      })
+    return () => {
+      window.clearTimeout(timer)
+      abort.abort()
+    }
   })
+
+  const drawn = answer === 'here'
 
   return (
     <div className="live absolute inset-0 z-10 flex flex-col bg-paper-cream">
       <div className="flex flex-wrap items-center gap-x-6 border-b-[2.5px] border-ink py-1.5 pr-18 pl-4 md:px-6">
         <p className="mr-auto w-full py-1.5 text-[15px] md:w-auto">
           <strong className="font-semibold">Live site: {address}</strong>
-          <span className="hidden md:inline">
+          <span className="hidden lg:inline">
             . This is the real thing, so what you press here is real too.
           </span>
         </p>
@@ -51,40 +71,50 @@ export function LiveView({ title, site, onClose }: LiveViewProps) {
         </button>
       </div>
       <div
-        className={`relative min-h-0 flex-1 ${state === 'ready' ? 'bg-white' : ''}`}
+        className={`relative min-h-0 flex-1 ${drawn && loaded ? 'bg-white' : ''}`}
       >
-        <iframe
-          src={site}
-          title={`${title}, live site`}
-          sandbox="allow-scripts allow-same-origin allow-forms allow-popups"
-          referrerPolicy="strict-origin-when-cross-origin"
-          onLoad={() => setState('ready')}
-          className="absolute inset-0 size-full border-0"
-        />
-        {state !== 'ready' && (
-          <div
-            role="status"
-            className={`absolute flex flex-wrap items-baseline gap-x-5 border-[2.5px] border-ink bg-paper-lamp px-4 py-2.5 ${state === 'slow' ? 'inset-x-3 bottom-3' : 'bottom-3 left-3'}`}
-          >
-            {state === 'loading' ? (
-              <p>Fetching {address}…</p>
-            ) : (
-              <>
-                <p>
-                  {address} is slow to answer. It can still arrive, or you can
-                  go back to the pictures.
-                </p>
-                <button
-                  type="button"
-                  className="ink-link font-semibold"
-                  onClick={onClose}
-                >
-                  Show the pictures
-                </button>
-              </>
-            )}
-          </div>
+        {answer !== 'failed' && (
+          <iframe
+            src={site}
+            title={`${title}, live site`}
+            sandbox="allow-scripts allow-same-origin allow-forms allow-popups"
+            referrerPolicy="strict-origin-when-cross-origin"
+            onLoad={() => setLoaded(true)}
+            className={`absolute inset-0 size-full border-0 ${drawn ? '' : 'invisible'}`}
+          />
         )}
+        <div role="status">
+          {drawn && !loaded && (
+            <p className="absolute bottom-3 left-3 border-2 border-ink bg-paper-lamp px-3 py-1 text-[15px]">
+              Still loading…
+            </p>
+          )}
+          {!drawn && (
+            <div className="live-word">
+              <p className="font-display text-2xl">{WORDS[answer]}</p>
+              <p className="mt-1">{address}</p>
+              {answer !== 'waiting' && (
+                <p className="mt-4 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 font-semibold">
+                  <button
+                    type="button"
+                    className="letter-run"
+                    onClick={onClose}
+                  >
+                    Show the pictures
+                  </button>
+                  <a
+                    href={site}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="ink-link py-2"
+                  >
+                    Open the site ↗
+                  </a>
+                </p>
+              )}
+            </div>
+          )}
+        </div>
       </div>
       <button type="button" onClick={onClose} className="live-end">
         Leave the live site

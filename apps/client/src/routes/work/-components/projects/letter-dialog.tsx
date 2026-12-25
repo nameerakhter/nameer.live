@@ -25,6 +25,14 @@ export function LetterDialog({
 }: LetterDialogProps) {
   const dialog = useRef<HTMLDialogElement>(null)
   const flight = useRef<Flight>(null)
+  const leaving = useRef(false)
+  const pressedAround = useRef(false)
+
+  function leave() {
+    if (leaving.current) return
+    leaving.current = true
+    onClose()
+  }
 
   useMountEffect(function unfold() {
     const element = dialog.current
@@ -48,6 +56,7 @@ export function LetterDialog({
 
   useEffect(
     function foldWhenClosed() {
+      leaving.current = !open
       if (!open) void flight.current?.close().then(onGone)
     },
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -61,15 +70,19 @@ export function LetterDialog({
       data-stage="wait"
       onCancel={(event) => {
         event.preventDefault()
-        onClose()
+        leave()
       }}
-      onPointerDown={() => flight.current?.skip()}
+      onPointerDown={() => {
+        pressedAround.current = dialog.current?.dataset.stage === 'open'
+        flight.current?.skip()
+      }}
       onClick={(event) => {
         if (
+          pressedAround.current &&
           event.target instanceof Element &&
           event.target.matches('[data-around]')
         )
-          onClose()
+          leave()
       }}
       className="letter-dialog"
     >
@@ -77,14 +90,14 @@ export function LetterDialog({
       <div data-paper aria-hidden className="letter-paper" />
       <div data-around data-scroll className="letter-scroll">
         <div data-page className="letter-holder">
-          <LetterSheet mail={mail} onClose={onClose} />
+          <LetterSheet mail={mail} onClose={leave} />
         </div>
       </div>
       <button
         type="button"
         aria-label="Close"
         className="letter-close"
-        onClick={onClose}
+        onClick={leave}
       >
         <svg viewBox="0 0 32 32" aria-hidden className="size-7">
           <path
