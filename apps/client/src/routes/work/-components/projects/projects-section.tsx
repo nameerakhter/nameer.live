@@ -23,7 +23,16 @@ export function ProjectsSection() {
   const [mode, setMode] = useState<BoothMode>('loading')
   const [frame, setFrame] = useState(0)
   const [live, setLive] = useState(false)
+  const [wasOpen, setWasOpen] = useState(open)
   const reel = open ?? chosen
+
+  if (wasOpen !== open) {
+    setWasOpen(open)
+    if (!open) {
+      setFrame(0)
+      setLive(false)
+    }
+  }
 
   const visit = (show: string | undefined, replace: boolean) =>
     navigate({
@@ -45,8 +54,6 @@ export function ProjectsSection() {
   function leave() {
     if (mode !== 'live') bioscope.cue('lens', { rate: 1.3 })
     setChosen(reel)
-    setFrame(0)
-    setLive(false)
     if (pushed.current) history.back()
     else void visit(undefined, true)
     pushed.current = false

@@ -1,12 +1,6 @@
-import { closeRect, wideRect } from '../fit'
-import type { Frame, Rect } from '../reels'
-import type { Show } from '../shows'
+import { type Show, leadsLive } from '../shows'
 
-declare module 'react' {
-  interface CSSProperties {
-    [name: `--${string}`]: string | number | undefined
-  }
-}
+import { Picture } from './picture'
 
 type PictureViewProps = {
   show: Show
@@ -28,22 +22,7 @@ export function PictureView(props: PictureViewProps) {
           : 'Pictures of the real product'}
       </p>
       <div data-pane className="inside-pane">
-        <div key={picture.src} className="picture" style={measure(picture)}>
-          <img
-            src={picture.src}
-            width={picture.width}
-            height={picture.height}
-            alt={picture.caption}
-          />
-          {picture.ring && (
-            <span
-              key={frame}
-              aria-hidden
-              className="picture-ring"
-              style={place(picture.ring)}
-            />
-          )}
-        </div>
+        <Picture key={picture.src} frame={picture} ringKey={frame} />
       </div>
       <div className="inside-bar">
         <CrankButton label="Previous picture" way={-1} onStep={onStep} />
@@ -56,7 +35,7 @@ export function PictureView(props: PictureViewProps) {
           </span>{' '}
           {picture.caption}
         </p>
-        {show.live && (
+        {leadsLive(show) && (
           <button
             type="button"
             onClick={onLive}
@@ -102,28 +81,4 @@ function CrankButton({ label, way, onStep }: CrankButtonProps) {
       </svg>
     </button>
   )
-}
-
-const place = ([x, y, w, h]: Rect) => ({
-  left: `${x * 100}%`,
-  top: `${y * 100}%`,
-  width: `${w * 100}%`,
-  height: `${h * 100}%`,
-})
-
-function measure(frame: Frame) {
-  const [x, y, w, h] = wideRect(frame)
-  const [cx, cy, cw, ch] = closeRect(frame)
-  return {
-    '--w': frame.width,
-    '--h': frame.height,
-    '--x': x + w / 2,
-    '--y': y + h / 2,
-    '--rw': w,
-    '--rh': h,
-    '--cx': cx + cw / 2,
-    '--cy': cy + ch / 2,
-    '--cw': cw,
-    '--ch': ch,
-  }
 }

@@ -54,7 +54,10 @@ export function nextShow(show: Show, direction = 1) {
   return SHOWS[(index + SHOWS.length) % SHOWS.length]
 }
 
+export const leadsLive = ({ live }: Show) =>
+  Boolean(live && !live.picturesFirst)
+
 export function kindOf(show: Show) {
-  if (show.live) return 'Live site'
+  if (leadsLive(show)) return 'Live site'
   return show.replay ? 'Replay' : 'Pictures'
 }

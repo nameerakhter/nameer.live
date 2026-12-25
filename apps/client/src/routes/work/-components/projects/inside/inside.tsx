@@ -49,6 +49,7 @@ export function Inside(props: InsideProps) {
         <LiveView
           key={show.id}
           live={show.live}
+          poster={show.frames[0]}
           title={show.title}
           wide={wide}
           onWide={() => setWide(!wide)}
