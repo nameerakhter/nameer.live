@@ -4,6 +4,7 @@ import { useRef } from 'react'
 import { useSound } from '../-components/use-sound'
 
 import { ClimbSection } from './-components/career/climb-section'
+import { usePageMeta } from './-components/use-page-meta'
 import { WorkHeader } from './-components/work-header'
 
 type WorkSearch = {
@@ -25,6 +26,7 @@ function WorkPage() {
   const { history } = useRouter()
   const opened = useRef(false)
   const sound = useSound()
+  usePageMeta()
 
   function open(id: string, replace = false) {
     if (!replace) opened.current = true

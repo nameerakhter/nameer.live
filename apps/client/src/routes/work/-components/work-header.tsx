@@ -25,7 +25,7 @@ export function WorkHeader({ sound }: WorkHeaderProps) {
       <Caption className="relative py-0! pr-0.5! pl-3! md:pr-2! md:pl-4!">
         <nav
           aria-label="Main"
-          className="flex items-center gap-3 text-[15px] font-semibold whitespace-nowrap md:gap-6 md:text-base"
+          className="flex items-center gap-3 *:inline-flex *:min-h-11 *:items-center text-[15px] font-semibold whitespace-nowrap md:gap-6 md:text-base"
         >
           <Link to="/" className="underline-offset-4 hover:underline">
             Back to the story
@@ -33,7 +33,7 @@ export function WorkHeader({ sound }: WorkHeaderProps) {
           <Link
             to="/"
             hash="contact"
-            className="underline-offset-4 hover:underline"
+            className="max-[22rem]:hidden! underline-offset-4 hover:underline"
           >
             Contact
           </Link>
