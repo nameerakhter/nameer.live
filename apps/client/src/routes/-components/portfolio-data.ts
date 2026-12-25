@@ -8,11 +8,6 @@ export type CaseImageSlot = {
   label: string
 }
 
-export type WorkPoint = {
-  title: string
-  text: string
-}
-
 export type CaseStudy = {
   id: string
   title: string
@@ -20,8 +15,6 @@ export type CaseStudy = {
   scope: string
   tags: readonly string[]
   links: readonly WorkLink[]
-  thumbnail: string
-  points?: readonly WorkPoint[]
   images: readonly CaseImageSlot[]
 }
 
@@ -38,7 +31,7 @@ export const CASE_STUDIES: readonly CaseStudy[] = [
     title: 'Taxida',
     role: 'Lead Product Engineer, December 2026 to now',
     scope:
-      'Booking alerts, partner billing and the mobile app for taxi operators.',
+      'Taxi operators used to wait 5 minutes to hear about a booking. Now it takes about 3 seconds. I also built the fare rules for MakeMyTrip, Savaari and Mojobox trips, and I lead the operator app’s move from Kotlin to React Native.',
     tags: [
       'React Native',
       'Expo',
@@ -47,21 +40,6 @@ export const CASE_STUDIES: readonly CaseStudy[] = [
       'Firebase Cloud Messaging',
     ],
     links: [{ label: 'Taxida', href: 'https://taxida.in/' }],
-    thumbnail: '/story/taxi-thumb.webp',
-    points: [
-      {
-        title: 'Booking alerts',
-        text: 'Taxi operators used to wait 5 minutes to hear about a booking. Now it takes about 3 seconds, on the web and on Android.',
-      },
-      {
-        title: 'Partner billing',
-        text: 'Fare and extra-charge rules for trips from MakeMyTrip, Savaari and Mojobox, plus automatic vehicle registration checks before a driver is sent.',
-      },
-      {
-        title: 'Operator app',
-        text: 'I lead its move from Kotlin to React Native.',
-      },
-    ],
     images: [],
   },
   {
@@ -82,7 +60,6 @@ export const CASE_STUDIES: readonly CaseStudy[] = [
       'Nginx',
     ],
     links: [{ label: 'e-Services', href: 'https://eservices.uk.gov.in/' }],
-    thumbnail: '/work/apuni-sarkar/01-public-portal.webp',
     images: [
       {
         path: '/work/apuni-sarkar/01-public-portal.webp',
@@ -118,7 +95,6 @@ export const CASE_STUDIES: readonly CaseStudy[] = [
       'A tool that turns a website into a support chat. You give it the address, it reads the pages, and it answers visitors from them. I worked on it at Prodios Labs.',
     tags: ['RAG', 'Agents', 'LLM'],
     links: [{ label: 'Chat Forge', href: 'https://chatforge.prodioslabs.in/' }],
-    thumbnail: '/work/chat-forge/01-landing-hero.webp',
     images: [
       {
         path: '/work/chat-forge/01-landing-hero.webp',
@@ -153,7 +129,6 @@ export const CASE_STUDIES: readonly CaseStudy[] = [
       { label: 'PGETA', href: 'https://www.pgeta.in/' },
       { label: 'Apuni Sarkar', href: 'https://eservices.uk.gov.in/' },
     ],
-    thumbnail: '/work/ai-assistant/01-pgeta-assistant.webp',
     images: [
       {
         path: '/work/ai-assistant/01-pgeta-assistant.webp',
@@ -177,7 +152,6 @@ export const CASE_STUDIES: readonly CaseStudy[] = [
       'The website and staff tools for the 2027 Kumbh in Haridwar. Pilgrims can read what to expect, what to do and avoid, and where things are on a map. I worked on it at Prodios Labs.',
     tags: ['NestJS'],
     links: [{ label: 'Kumbh 2027', href: 'https://kumbh.prodioslabs.in/' }],
-    thumbnail: '/work/kumbh-2027/01-home-hero.webp',
     images: [
       {
         path: '/work/kumbh-2027/01-home-hero.webp',
@@ -213,7 +187,6 @@ export const CASE_STUDIES: readonly CaseStudy[] = [
       "A training portal for NHM in Uttarakhand. It has recorded more than 50,000 training hours. I built automatic checks for the records, and access rules based on each person's role.",
     tags: ['NestJS', 'Role-based access'],
     links: [{ label: 'Portal', href: 'https://tms.uk.gov.in/login' }],
-    thumbnail: '/work/nhm/01-login.webp',
     images: [
       {
         path: '/work/nhm/01-login.webp',
@@ -232,13 +205,7 @@ export const CASE_STUDIES: readonly CaseStudy[] = [
     scope:
       'A phone app for reporting a stray cow or dog that needs help. You take a photo, a rescue team accepts the report, and you can follow the rescue until it is closed.',
     tags: ['React Native', 'Expo', 'Next.js', 'MongoDB', 'Prisma', 'Redis'],
-    links: [
-      {
-        label: 'Stray Reporter',
-        href: 'https://stray-reporter.prodioslabs.in/',
-      },
-    ],
-    thumbnail: '/work/stray-reporter/01-marketing-landing.webp',
+    links: [],
     images: [
       {
         path: '/work/stray-reporter/01-marketing-landing.webp',
@@ -283,9 +250,10 @@ export const CASE_STUDIES: readonly CaseStudy[] = [
     title: 'Bearing Fault Detection',
     role: 'Research Intern at IIT Roorkee, 2024',
     scope:
-      'A way to find a damaged bearing in a machine from its vibration. I compared more than 10 models and improved performance by 25%. IEEE published the paper in 2025.',
-    tags: ['1D CNN', 'PCA', 'SVM'],
+      'A way to find a damaged bearing from its vibration, from a paper I co-wrote (IEEE, 2025). In the paper, adding PCA cut the model’s errors by at least half at every motor load, and accuracy reached 99.27%. The new site lets you explore 16 real recordings and try a rebuilt model.',
+    tags: ['1D CNN', 'PCA', 'SVM', 'Python', 'React', 'TypeScript'],
     links: [
+      { label: 'Live site', href: 'https://vsa.nameer.live/' },
       {
         label: 'Paper',
         href: 'https://doi.org/10.1109/iatmsi64286.2025.10985009',
@@ -295,31 +263,22 @@ export const CASE_STUDIES: readonly CaseStudy[] = [
         href: 'https://github.com/nameerakhter/Vibration_signal_analysis',
       },
     ],
-    thumbnail: '/work/research/01-paper-title.webp',
     images: [
       {
-        path: '/work/research/01-paper-title.webp',
-        label: 'IEEE paper, title and abstract',
+        path: '/work/research/01-study.webp',
+        label: 'How a small pit becomes a repeating knock',
       },
       {
-        path: '/work/research/02-cnn-block-diagram.webp',
-        label: 'CNN–PCA–SVM pipeline block diagram',
+        path: '/work/research/02-explorer.webp',
+        label: 'Signal explorer with a real recording',
       },
       {
-        path: '/work/research/03-tsne-features.webp',
-        label: 'CWRU setup and t-SNE feature clusters',
+        path: '/work/research/03-model.webp',
+        label: 'The rebuilt model, one window at a time',
       },
       {
-        path: '/work/research/04-results-metrics.webp',
-        label: 'Accuracy metrics and confusion matrices',
-      },
-      {
-        path: '/work/research/07-segment-plot.webp',
-        label: 'Segment FFT of bearing signal',
-      },
-      {
-        path: '/work/research/08-segment-fft.webp',
-        label: 'Per-segment frequency spectrum',
+        path: '/work/research/04-phone.webp',
+        label: 'The study on a phone',
       },
     ],
   },

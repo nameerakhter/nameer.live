@@ -4,7 +4,7 @@ import { Caption } from './caption'
 import { CASE_STUDIES } from './portfolio-data'
 import { cue } from './sound/cues'
 import { SoundButton } from './sound-button'
-import { projectAnchor } from './story-data'
+import { CHAPTERS, projectAnchor } from './story-data'
 import type { SoundControl } from './use-sound'
 
 type StoryHeaderProps = {
@@ -83,10 +83,10 @@ export function StoryHeader({ sound }: StoryHeaderProps) {
                   className="group grid grid-cols-[5.5rem_1fr] items-center gap-4 py-3 md:grid-cols-[6rem_22rem_1fr] md:gap-6 md:py-2"
                 >
                   <img
-                    src={study.thumbnail}
+                    src={`/story/${CHAPTERS[study.id].shot}-thumb.webp`}
                     alt=""
                     loading="lazy"
-                    className="aspect-16/10 w-full border-2 border-ink object-cover object-top"
+                    className="aspect-16/10 w-full border-2 border-ink object-cover"
                   />
                   <span>
                     <span className="font-display block text-xl/tight  decoration-[3px] underline-offset-4 group-hover:underline md:text-2xl">

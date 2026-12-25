@@ -28,7 +28,7 @@ The dog joins in `rain` and stays until the end.
 4. Lines have changing width and redraw six times a second. Figures move twelve times a second.
 5. Each scene has its own sky and palette. Neighbouring scenes must not share a main colour.
 6. The runner is always the red scarf, yellow turban and white coat. Keep red scarce around them.
-7. Project images stay unfiltered and in their own colours.
+7. A project panel never shows a raw screenshot. It shows a drawn demo. Real screenshots open from the "Real screens" link, unfiltered.
 8. No small uppercase labels, monospace text, rounded cards or soft shadows.
 
 ## Words
@@ -36,7 +36,7 @@ The dog joins in `rain` and stays until the end.
 1. A caption says what the drawing has to do with the real project.
 2. A description says what the thing does, who uses it and what Nameer did, in one to three short sentences.
 3. No em dashes, no buzzwords, and no lines that only set a mood.
-4. Taxida has no pictures. Its panel shows three short points instead.
+4. A demo says when something is made up. Numbers in a demo come from the real product or paper.
 
 ## Colour
 
@@ -74,6 +74,26 @@ Both fonts use the SIL Open Font License and ship with the site through Fontsour
 - Scenes change through a slanted comic-panel cut with a cream gutter.
 - The header shows the logo on the left. It links to the cover.
 - The header always offers All work, Experience, Contact and the sound button. All work lists the eight projects at once.
+
+## Demos
+
+Each panel holds one small drawing that works like the product. Code: `apps/client/src/routes/-components/demos/`.
+
+| Project                 | Demo                                                 | Source of its facts                                                                                                                          |
+| ----------------------- | ---------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------- |
+| Taxida                  | Five operator app prototypes, playable in a dialog   | Design studies, all data is made up                                                                                                          |
+| Apuni Sarkar            | Open a department's door to count its services       | Department page                                                                                                                              |
+| Chat Forge              | A bird reads a website and answers                   | Made-up shop                                                                                                                                 |
+| AI Assistant            | The giant finds the line, then answers               | Real PGETA answers, shortened                                                                                                                |
+| Haridwar Kumbh 2027     | Turn map layers on and off                           | Counts from the live map, pins are by eye                                                                                                    |
+| NHM Training Management | Book a day as an admin, get refused as a participant | Real roles, made-up dates                                                                                                                    |
+| Stray Reporter          | Photo, report, van, rescue closed                    | The app's real steps                                                                                                                         |
+| Bearing Fault Detection | Damage a part and see how often it knocks            | Strike rates from vsa.nameer.live at 1,796 rpm, recall from the paper at 0 hp. Ring, ball and shaft sizes are to scale. The wave is a sketch |
+
+- `demo-stage.tsx` draws on a 560 by 390 board that scales to the panel. Keep text at 18 units or more.
+- Art goes in `art` and gets the moving ink line. Text goes in `words` and stays still.
+- Every control is a real `button` placed by `Hotspot`. The hint under the drawing is read out to screen readers.
+- The prototypes are in `public/lab/`, copied from the design-lab repository. Three have one extra style tag that hides their side notes. Their fonts are in `public/lab/fonts/`, all under the SIL Open Font License, with each licence in `licences/`. They load only when a prototype opens.
 
 ## Sound
 
