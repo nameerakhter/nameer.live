@@ -47,7 +47,7 @@ export const CASE_STUDIES: readonly CaseStudy[] = [
     title: 'Apuni Sarkar',
     role: 'Software Engineer at Prodios Labs, 2025 to 2026',
     scope:
-      'The Uttarakhand government portal where people apply for public services. I built backend services for it, and payment APIs for a digital rupee (CBDC) subsidy programme that supports payments worth over ₹800 crore.',
+      'The Uttarakhand government portal where people apply for public services. I built the whole portal, and payment APIs for a digital rupee (CBDC) subsidy programme that supports payments worth over ₹800 crore.',
     tags: [
       'TypeScript',
       'NestJS',
@@ -184,7 +184,7 @@ export const CASE_STUDIES: readonly CaseStudy[] = [
     title: 'NHM Training Management',
     role: 'Software Engineer at Prodios Labs, 2025 to 2026',
     scope:
-      "A training portal for NHM in Uttarakhand. It has recorded more than 50,000 training hours. I built automatic checks for the records, and access rules based on each person's role.",
+      "A training portal for NHM in Uttarakhand. It has recorded more than 50,000 training hours. I built the whole system, with automatic checks for the records and access rules based on each person's role.",
     tags: ['NestJS', 'Role-based access'],
     links: [{ label: 'Portal', href: 'https://tms.uk.gov.in/login' }],
     images: [

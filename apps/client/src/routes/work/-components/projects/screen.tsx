@@ -32,24 +32,6 @@ export function Screen({ mail, frame }: ScreenProps) {
           )}
         </div>
       ))}
-      {frame.ring && (
-        <svg
-          key={frame.label}
-          data-unprinted
-          aria-hidden
-          viewBox="0 0 100 100"
-          preserveAspectRatio="none"
-          className="screen-ring absolute"
-          style={{
-            left: `${frame.ring[0]}%`,
-            top: `${frame.ring[1]}%`,
-            width: `${frame.ring[2]}%`,
-            height: `${frame.ring[3]}%`,
-          }}
-        >
-          <path d="M12 6C40-3 78-1 94 8 103 30 101 72 95 93 70 103 28 102 6 95-3 70-2 28 7 8 20 2 34 1 48 2" />
-        </svg>
-      )}
     </div>
   )
 }
