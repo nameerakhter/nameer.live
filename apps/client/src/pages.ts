@@ -27,9 +27,9 @@ const WORK: Page = {
   url: `${SITE}/work`,
   title: 'The work of Nameer Akhter: projects and career',
   description:
-    'Nine products Nameer Akhter built or worked on, opened as letters you can run or read, and a career from 2020 to now drawn as a mountain cut open.',
+    'Ten products Nameer Akhter built or worked on, opened as letters you can run or read, and a career from 2020 to now drawn as a mountain cut open.',
   social: {
-    text: 'Nine products you can open, and my career drawn as a mountain.',
+    text: 'Ten products you can open, and my career drawn as a mountain.',
     image: `${SITE}/work/social.jpg`,
   },
   pictures: [

@@ -71,7 +71,7 @@ export function PostScene({ paused }: PostSceneProps) {
         </h1>
         <Caption className="relative w-fit">
           <p>
-            Nine products I built or worked on. Pick up a piece of post and it
+            Ten products I built or worked on. Pick up a piece of post and it
             opens into the product.
           </p>
         </Caption>

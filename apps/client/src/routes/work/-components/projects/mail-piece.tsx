@@ -6,6 +6,7 @@ import type { Mail } from './mail-parts'
 import {
   airStripes,
   cardLines,
+  cloth,
   crossLines,
   formLines,
   outline,
@@ -39,6 +40,7 @@ const SHAPE: Record<string, readonly [number, number]> = {
   'stray-reporter': [504, 240],
   research: [220, 440],
   'ml-explainer': [378, 280],
+  'nineteen-models': [300, 350],
 }
 
 const EXTRA: Record<string, (width: number, height: number) => string> = {
@@ -50,6 +52,7 @@ const EXTRA: Record<string, (width: number, height: number) => string> = {
   'stray-reporter': airStripes,
   research: wrapper,
   'ml-explainer': perforation,
+  'nineteen-models': cloth,
 }
 
 export function MailPiece({ mail, away, onTouch }: MailPieceProps) {

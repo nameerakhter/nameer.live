@@ -6,6 +6,7 @@ const PAPERS: Record<string, PaperSound> = {
   Parcel: 'kraft',
   'Book post': 'kraft',
   'Folded map': 'map',
+  'Sample packet': 'map',
   'Inland letter': 'thin',
   'Stamp booklet': 'thin',
 }

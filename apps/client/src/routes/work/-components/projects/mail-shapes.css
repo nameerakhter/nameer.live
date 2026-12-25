@@ -144,7 +144,8 @@
 }
 
 [data-mail='kumbh-2027'] .mail-words,
-[data-mail='nhm'] .mail-words {
+[data-mail='nhm'] .mail-words,
+[data-mail='nineteen-models'] .mail-words {
   bottom: 0;
   left: 0;
   right: 0;
@@ -158,12 +159,14 @@
 }
 
 [data-mail='kumbh-2027'] .mail-inside,
-[data-mail='nhm'] .mail-inside {
+[data-mail='nhm'] .mail-inside,
+[data-mail='nineteen-models'] .mail-inside {
   bottom: 6.5cqw;
 }
 
 [data-mail='kumbh-2027'],
-[data-mail='nhm'] {
+[data-mail='nhm'],
+[data-mail='nineteen-models'] {
   --label: 5.4cqw;
 }
 
@@ -227,4 +230,21 @@
   top: 27cqw;
   right: 24cqw;
   width: 70cqw;
+}
+
+[data-mail='nineteen-models'] {
+  --w: 18;
+  --r: 2.2deg;
+  --title: 9.6cqw;
+  --text: 5.9cqw;
+  --stamp: 25cqw;
+}
+
+[data-mail='nineteen-models'] .mail-form {
+  background: #cdb9f5;
+}
+
+[data-mail='nineteen-models'] .mail-postmark {
+  top: 19cqw;
+  right: 24cqw;
 }

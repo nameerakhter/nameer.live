@@ -155,7 +155,7 @@ The world is in `work/-components/projects/sound/`. Files are in `public/work/so
 
 - **Office**: morning birds in a Himalayan village, a slow wooden clock, and a pen now and then.
 - **Letter**: the birds stay, quieter. The clock and the pen stop, so reading is calm.
-- **Paper**: each crease has its own fold sound as it starts to swing, placed left or right where the crease is. Telegram and cards are crisp, inland letter and stamps are thin, parcel and book post are kraft, the map is wide and soft. Folding back plays the creases again, lower.
+- **Paper**: each crease has its own fold sound as it starts to swing, placed left or right where the crease is. Telegram and cards are crisp, inland letter and stamps are thin, parcel and book post are kraft, the map and the cloth sample are wide and soft. Folding back plays the creases again, lower.
 - **Parcel**: the string comes off first. **Back on the table**: a soft stamp.
 - **Live site**: everything falls to near silence, and returns on close.
 
@@ -208,7 +208,7 @@ Files are mono MP3 in `apps/client/public/story/sound/`. All recordings are CC0,
 
 | Part         | Link        | What it is                                                       |
 | ------------ | ----------- | ---------------------------------------------------------------- |
-| Post office  | `#projects` | Nine pieces of post on a table. Each unfolds into the product    |
+| Post office  | `#projects` | Ten pieces of post on a table. Each unfolds into the product     |
 | The crossing | none        | The runner leaves the post office and takes the road to the peak |
 | The climb    | `#career`   | The career as a mountain, cut open                               |
 
