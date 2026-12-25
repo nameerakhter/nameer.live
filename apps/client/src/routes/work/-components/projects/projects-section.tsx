@@ -3,7 +3,7 @@ import { useRef, useState } from 'react'
 
 import { BenchCanvas, type BenchControls, type BenchMode } from './bench-canvas'
 import { PartsIndex } from './parts-index'
-import { PRODUCTS } from './product-data'
+import { PRODUCTS, productAnchor } from './product-data'
 import { ProductPlate } from './product-plate'
 import { ProductViewer } from './product-viewer'
 import './projects.css'
@@ -21,14 +21,25 @@ export function ProjectsSection() {
   const navigate = useNavigate({ from: '/work/' })
   const opened = PRODUCTS.find(({ id }) => id === open)
 
-  const show = (id: string | undefined) =>
-    void navigate({
-      search: { open: id },
-      hash: true,
-      replace: !id,
-      resetScroll: false,
-      hashScrollIntoView: false,
-    })
+  const openedHere = useRef(false)
+
+  const stay = { resetScroll: false, hashScrollIntoView: false }
+
+  async function show(id: string) {
+    const hash = productAnchor(id)
+    openedHere.current = true
+    await navigate({ search: {}, hash, replace: true, ...stay })
+    await navigate({ search: { open: id }, hash, ...stay })
+  }
+
+  function close() {
+    if (openedHere.current) {
+      openedHere.current = false
+      window.history.back()
+      return
+    }
+    void navigate({ search: {}, hash: true, replace: true, ...stay })
+  }
 
   return (
     <section
@@ -45,7 +56,7 @@ export function ProjectsSection() {
           paused={opened !== undefined}
           mode={mode}
           onModeChange={setMode}
-          onOpen={show}
+          onOpen={(id) => void show(id)}
         />
       )}
       <PartsIndex products={PRODUCTS} />
@@ -53,7 +64,7 @@ export function ProjectsSection() {
         <ProductPlate
           key={product.id}
           product={product}
-          onOpen={() => show(product.id)}
+          onOpen={() => void show(product.id)}
           onLayer={
             mode === 'live'
               ? (layer) => controls.current?.goTo(product.id, layer)
@@ -62,11 +73,7 @@ export function ProjectsSection() {
         />
       ))}
       {opened && (
-        <ProductViewer
-          key={opened.id}
-          product={opened}
-          onClose={() => show(undefined)}
-        />
+        <ProductViewer key={opened.id} product={opened} onClose={close} />
       )}
     </section>
   )

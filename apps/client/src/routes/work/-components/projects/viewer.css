@@ -73,7 +73,7 @@
 
 .replay-picture {
   max-width: 100%;
-  max-height: calc(100dvh - 13.5rem);
+  max-height: calc(100dvh - var(--chrome, 13.5rem));
   border: 3px solid var(--color-ink);
 }
 
@@ -109,13 +109,8 @@
     order: -2;
   }
 
-  .viewer-replay {
-    overflow: auto;
-  }
-
-  .replay-picture {
-    max-width: none;
-    height: 50svh;
+  .viewer-bar > p {
+    order: -1;
   }
 }
 
@@ -147,5 +142,26 @@
 @media (prefers-reduced-motion: reduce) {
   .replay-press {
     animation: none;
+  }
+}
+
+@media (max-height: 540px) {
+  .viewer {
+    height: 100dvh;
+  }
+
+  .viewer-bar {
+    flex-wrap: nowrap;
+    padding-block: 0.25rem;
+  }
+
+  .viewer-replay {
+    --chrome: 9.5rem;
+
+    padding: 0.35rem;
+  }
+
+  .viewer-foot {
+    padding-block: 0.1rem;
   }
 }

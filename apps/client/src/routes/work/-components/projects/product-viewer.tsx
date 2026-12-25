@@ -3,6 +3,7 @@ import { useRef, useState } from 'react'
 import { cue } from '../../../-components/sound/cues'
 
 import { LiveSite } from './live-site'
+import { LiveWarning } from './live-warning'
 import { type Product, productAnchor } from './product-data'
 import { Replay } from './replay'
 import './viewer.css'
@@ -17,11 +18,21 @@ type ProductViewerProps = {
 export function ProductViewer({ product, onClose }: ProductViewerProps) {
   const dialog = useRef<HTMLDialogElement>(null)
   const { live, replay, title } = product
-  const steps = replay.steps.length > 0
-  const [view, setView] = useState<'live' | 'pictures'>(
-    live ? 'live' : 'pictures',
-  )
-  const kind = view === 'live' ? 'Live site' : NAMES[replay.kind]
+  const [view, setView] = useState<'live' | 'pictures'>('pictures')
+  const [at, setAt] = useState(0)
+  const [warned, setWarned] = useState(!live?.warning)
+  const poster = `/taken-apart/${product.id}.webp`
+
+  function step(index: number) {
+    setAt(index)
+    cue('page')
+  }
+
+  function onKeyDown({ key }: React.KeyboardEvent) {
+    if (view === 'live') return
+    if (key === 'ArrowRight' && at < replay.steps.length - 1) step(at + 1)
+    if (key === 'ArrowLeft' && at) step(at - 1)
+  }
 
   useMountEffect(function openDialog() {
     const element = dialog.current
@@ -36,7 +47,7 @@ export function ProductViewer({ product, onClose }: ProductViewerProps) {
           : document.querySelector<HTMLElement>(
               `#${productAnchor(product.id)} .plate-button`,
             )
-      button?.focus({ preventScroll: true })
+      window.setTimeout(() => button?.focus({ preventScroll: true }), 60)
     }
   })
 
@@ -48,6 +59,7 @@ export function ProductViewer({ product, onClose }: ProductViewerProps) {
         event.preventDefault()
         onClose()
       }}
+      onKeyDown={onKeyDown}
       onClick={(event) => event.target === event.currentTarget && onClose()}
       className="viewer font-body text-ink"
       style={{ '--paper': product.paper }}
@@ -60,16 +72,8 @@ export function ProductViewer({ product, onClose }: ProductViewerProps) {
           >
             {title}
           </h2>
-          {live && steps ? (
+          {live ? (
             <div className="flex gap-1" role="group" aria-label="What to show">
-              <button
-                type="button"
-                aria-pressed={view === 'live'}
-                className="viewer-tab"
-                onClick={() => setView('live')}
-              >
-                Live site
-              </button>
               <button
                 type="button"
                 aria-pressed={view === 'pictures'}
@@ -78,9 +82,17 @@ export function ProductViewer({ product, onClose }: ProductViewerProps) {
               >
                 {NAMES[replay.kind]}
               </button>
+              <button
+                type="button"
+                aria-pressed={view === 'live'}
+                className="viewer-tab"
+                onClick={() => setView('live')}
+              >
+                Live site
+              </button>
             </div>
           ) : (
-            <p className="font-medium">{kind}</p>
+            <p className="font-medium">{NAMES[replay.kind]}</p>
           )}
           {live && (
             <a
@@ -101,13 +113,21 @@ export function ProductViewer({ product, onClose }: ProductViewerProps) {
           </button>
         </div>
         {view === 'live' && live ? (
-          <LiveSite
-            site={live}
-            poster={`/taken-apart/${product.id}.webp`}
-            onPictures={steps ? () => setView('pictures') : undefined}
-          />
+          warned ? (
+            <LiveSite
+              site={live}
+              poster={poster}
+              onPictures={() => setView('pictures')}
+            />
+          ) : (
+            <LiveWarning
+              text={live.warning ?? ''}
+              poster={poster}
+              onContinue={() => setWarned(true)}
+            />
+          )
         ) : (
-          <Replay product={product} />
+          <Replay replay={replay} at={at} onStep={step} />
         )}
       </div>
     </dialog>

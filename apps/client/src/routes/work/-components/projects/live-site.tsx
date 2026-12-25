@@ -5,12 +5,19 @@ import { useMountEffect } from '@/hooks/use-mount-effect'
 type LiveSiteProps = {
   site: { label: string; href: string }
   poster: string
-  onPictures?: () => void
+  onPictures: () => void
 }
 
-type LoadState = 'loading' | 'late' | 'shown'
+type LoadState = 'loading' | 'late' | 'shown' | 'failed'
 
 const PATIENCE = 12_000
+
+const MESSAGES: Record<LoadState, string> = {
+  loading: 'Loading the live site.',
+  late: 'Still loading.',
+  shown: 'This is the real site, running now.',
+  failed: 'The live site is not here right now.',
+}
 
 export function LiveSite({ site, poster, onPictures }: LiveSiteProps) {
   const [state, setState] = useState<LoadState>('loading')
@@ -23,61 +30,67 @@ export function LiveSite({ site, poster, onPictures }: LiveSiteProps) {
     return () => window.clearTimeout(timer)
   })
 
+  useMountEffect(function noticeDeadSite() {
+    const abort = new AbortController()
+    fetch(site.href, {
+      mode: 'no-cors',
+      credentials: 'omit',
+      signal: abort.signal,
+    }).catch(() => {
+      if (!abort.signal.aborted) setState('failed')
+    })
+    return () => abort.abort()
+  })
+
   return (
     <>
       <div className="viewer-body">
-        <iframe
-          src={site.href}
-          title={`${site.label}, live site`}
-          sandbox="allow-scripts allow-same-origin allow-forms allow-popups allow-popups-to-escape-sandbox"
-          referrerPolicy="strict-origin-when-cross-origin"
-          onLoad={() => setState('shown')}
-          className="absolute inset-0 size-full bg-white"
-        />
-        {state === 'loading' && (
-          <div className="absolute inset-0 grid place-items-center overflow-hidden bg-(--paper)">
+        {state !== 'failed' && (
+          <iframe
+            src={site.href}
+            title={`${site.label}, live site`}
+            sandbox="allow-scripts allow-same-origin allow-forms allow-popups allow-popups-to-escape-sandbox"
+            referrerPolicy="strict-origin-when-cross-origin"
+            onLoad={() => setState((now) => (now === 'failed' ? now : 'shown'))}
+            className="absolute inset-0 size-full bg-white"
+          />
+        )}
+        {(state === 'loading' || state === 'failed') && (
+          <div className="absolute inset-0 grid place-items-center overflow-hidden bg-(--paper) p-4">
             <img
               src={poster}
               alt=""
               className="absolute inset-0 size-full object-cover object-top opacity-25"
             />
-            <p role="status" className="viewer-status relative">
-              Loading the live site
-            </p>
-          </div>
-        )}
-        {state === 'late' && (
-          <p
-            role="status"
-            className="viewer-status absolute inset-x-4 bottom-4 mx-auto w-fit"
-          >
-            This site is slow today.{' '}
-            <a
-              href={site.href}
-              target="_blank"
-              rel="noreferrer"
-              className="ink-link font-semibold"
-            >
-              Open it in a new tab ↗
-            </a>
-            {onPictures && (
-              <>
-                {' '}
-                or{' '}
+            <div className="viewer-status relative">
+              <p>{MESSAGES[state]}</p>
+              {state === 'failed' && (
                 <button
                   type="button"
-                  className="ink-link font-semibold"
+                  className="plate-button mt-3"
                   onClick={onPictures}
                 >
-                  look at pictures
+                  Look at the pictures
                 </button>
-              </>
-            )}
-          </p>
+              )}
+            </div>
+          </div>
         )}
       </div>
-      <p className="viewer-foot">
-        This is the real site, running now. Is it empty? Use “Open the site”.
+      <p
+        role="status"
+        className="viewer-foot flex flex-wrap items-center gap-x-5"
+      >
+        {MESSAGES[state]}
+        {state === 'late' && (
+          <button
+            type="button"
+            className="ink-link py-2 font-semibold"
+            onClick={onPictures}
+          >
+            Look at the pictures
+          </button>
+        )}
       </p>
     </>
   )

@@ -1,40 +1,33 @@
-import { useState } from 'react'
-
-import { cue } from '../../../-components/sound/cues'
+import { useRef } from 'react'
 
 import type { Product } from './product-data'
 
 type ReplayProps = {
-  product: Product
+  replay: Product['replay']
+  at: number
+  onStep: (index: number) => void
 }
 
-export function Replay({ product }: ReplayProps) {
-  const [at, setAt] = useState(0)
-  const { kind, steps } = product.replay
+export function Replay({ replay, at, onStep }: ReplayProps) {
+  const nextButton = useRef<HTMLButtonElement>(null)
+  const { kind, steps } = replay
   const step = steps[at]
   const next = steps[at + 1]
   const press = kind === 'replay' ? step.press : undefined
 
-  function go(index: number) {
-    setAt((index + steps.length) % steps.length)
-    cue('page')
-  }
-
-  function onKeyDown(event: React.KeyboardEvent) {
-    if (event.key === 'ArrowRight' && next) go(at + 1)
-    if (event.key === 'ArrowLeft' && at) go(at - 1)
-  }
-
   return (
-    <div className="contents" onKeyDown={onKeyDown}>
-      <div key={at} className="viewer-body viewer-replay">
-        <div className="relative m-auto">
+    <>
+      <div className="viewer-body viewer-replay">
+        <div key={at} className="relative m-auto">
           <img src={step.image} alt={step.text} className="replay-picture" />
           {press && (
             <button
               type="button"
               aria-label={step.text}
-              onClick={() => go(at + 1)}
+              onClick={() => {
+                nextButton.current?.focus()
+                onStep(at + 1)
+              }}
               className="replay-press"
               style={{
                 left: `${press[0] * 100}%`,
@@ -58,21 +51,22 @@ export function Replay({ product }: ReplayProps) {
           </span>
           <button
             type="button"
-            className="ink-link py-2 font-semibold disabled:opacity-40"
-            disabled={at === 0}
-            onClick={() => go(at - 1)}
+            className="ink-link py-2 font-semibold aria-disabled:opacity-40"
+            aria-disabled={at === 0}
+            onClick={() => at && onStep(at - 1)}
           >
             Back
           </button>
           <button
+            ref={nextButton}
             type="button"
             className="ink-link py-2 font-semibold"
-            onClick={() => go(at + 1)}
+            onClick={() => onStep(next ? at + 1 : 0)}
           >
             {next ? 'Next' : 'Start again'}
           </button>
         </p>
       </div>
-    </div>
+    </>
   )
 }
