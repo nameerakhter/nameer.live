@@ -10,7 +10,7 @@ export function DemoStage({ art, words, hint, children }: DemoStageProps) {
   const viewBox = `0 0 ${STAGE.width} ${STAGE.height}`
 
   return (
-    <div className="my-2.5 flex min-h-0 flex-1 flex-col md:my-5 md:max-h-[min(29vw,43svh)]">
+    <div className="demo my-2.5 flex min-h-0 flex-1 flex-col md:my-5">
       <div className="@container-size min-h-0 flex-1">
         <div className="demo-stage relative">
           <svg

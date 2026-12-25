@@ -57,7 +57,7 @@ export function OperatorDemo() {
   }
 
   return (
-    <div className="my-2.5 flex min-h-0 flex-1 flex-col md:my-5 md:max-h-[min(29vw,43svh)]">
+    <div className="demo my-2.5 flex min-h-0 flex-1 flex-col md:my-5">
       <div className="@container-size min-h-0 flex-1">
         <ul className="demo-stage relative overflow-clip">
           {CONCEPTS.map((item, index) => (
@@ -103,7 +103,7 @@ export function OperatorDemo() {
         className="m-auto max-h-none max-w-none overflow-visible border-[3px] border-ink bg-paper-mint text-ink backdrop:bg-ink/85"
       >
         {concept && (
-          <div className="flex flex-col items-center gap-3 p-3 md:flex-row md:gap-10 md:p-7">
+          <div className="lab-panel flex flex-col items-center gap-3 p-3 md:flex-row md:gap-10 md:p-7">
             <div className="lab-phone overflow-hidden border-[3px] border-ink bg-ink">
               <iframe
                 key={concept.id}

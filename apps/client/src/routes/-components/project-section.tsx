@@ -68,7 +68,7 @@ export function ProjectSection({ study, still }: ProjectSectionProps) {
           <p className="slab-tags mt-2 hidden text-sm md:block">
             {study.tags.join(' · ')}
           </p>
-          <div className="mt-2.5 flex flex-wrap gap-x-6 gap-y-1 md:mt-4 md:text-lg">
+          <div className="mt-2.5 flex flex-wrap content-start gap-x-6 gap-y-1 md:mt-4 md:text-lg">
             {study.links.map((link) => (
               <a
                 key={link.href}
