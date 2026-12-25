@@ -1,5 +1,7 @@
 import { useState } from 'react'
 
+import { bench } from './sound/world'
+
 import { useMountEffect } from '@/hooks/use-mount-effect'
 
 type LiveSiteProps = {
@@ -14,6 +16,11 @@ const PATIENCE = 12_000
 
 export function LiveSite({ site, poster, onPictures }: LiveSiteProps) {
   const [state, setState] = useState<LoadState>('loading')
+
+  useMountEffect(function giveTheSiteTheStage() {
+    bench.hush(1)
+    return () => bench.hush(0)
+  })
 
   useMountEffect(function noticeSlowSite() {
     const timer = window.setTimeout(

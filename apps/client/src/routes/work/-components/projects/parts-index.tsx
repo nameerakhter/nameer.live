@@ -1,4 +1,5 @@
 import { BENCH_PAPER, type Product, productAnchor } from './product-data'
+import { bench } from './sound/world'
 
 type PartsIndexProps = {
   products: readonly Product[]
@@ -8,7 +9,7 @@ export function PartsIndex({ products }: PartsIndexProps) {
   return (
     <div
       data-page="index"
-      data-shot="cover"
+      ref={bench.attach}
       className="page index-page relative"
       style={{ '--paper': BENCH_PAPER }}
     >

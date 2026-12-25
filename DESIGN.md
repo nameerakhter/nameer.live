@@ -126,6 +126,29 @@ A place can have a `scatter` and a second, `rare` one. A sample with the name of
 
 `bed` sets how loud each of the seven reed voices, the strings and the air are, where 1 is the home level. `paper` sets the scroll rustle, where 0 is off.
 
+### Sound of the bench
+
+The world is in `work/-components/projects/sound/`. Files are in `public/work/sound/bench/`.
+
+- **Room**: an evening room with far crickets outside. The wood settles now and then.
+- **Stack**: a latch lets go, wood slides up, and the stack closes with a soft weight. Each plays at most once in 1.2 seconds, so a fast scroll is not busy.
+- **Layers**: the runner lands on soft wood, with one string note for each layer. The notes go down as the runner goes down.
+- **Floors**: the small machines use the home sounds, at less than half the level.
+- **Live site**: everything falls to near silence, and returns on close.
+
+All recordings were checked on their source pages on 25 December 2026.
+
+| File                             | Source                                                | Author                                     | Licence |
+| -------------------------------- | ----------------------------------------------------- | ------------------------------------------ | ------- |
+| night                            | https://archive.org/details/Red_Library_Animals_Misc  | USC Cinema and Sunset Editorial Collection | CC0 1.0 |
+| latch-1, latch-2                 | https://archive.org/details/Red_Library_Machines_2    | USC Cinema and Sunset Editorial Collection | CC0 1.0 |
+| lift-1, lift-2, close-1, close-2 | https://archive.org/details/Red_Library_Foley_Props_2 | USC Cinema and Sunset Editorial Collection | CC0 1.0 |
+| land-1 to land-3                 | https://archive.org/details/Red_Library_Foley_Props_4 | USC Cinema and Sunset Editorial Collection | CC0 1.0 |
+| settle-1                         | https://archive.org/details/Red_Library_Foley_Props_2 | USC Cinema and Sunset Editorial Collection | CC0 1.0 |
+| settle-2                         | https://archive.org/details/Red_Library_Creaks        | USC Cinema and Sunset Editorial Collection | CC0 1.0 |
+
+### Home sound files
+
 Files are mono MP3 in `apps/client/public/story/sound/`. All recordings are CC0, checked on each source page on 24 December 2026. They were cut, filtered, tuned and levelled.
 
 | File                      | Source                                                             | Author                 | Licence |

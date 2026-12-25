@@ -15,7 +15,6 @@ export function ProductPlate({ product, onOpen, onLayer }: ProductPlateProps) {
     <article
       id={productAnchor(id)}
       data-page={id}
-      data-shot={product.place}
       aria-labelledby={`${id}-title`}
       className="page plate relative"
       style={{ '--paper': product.paper }}

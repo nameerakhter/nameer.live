@@ -1,12 +1,12 @@
 import * as THREE from 'three'
 
-import { cue } from '../../../../-components/sound/cues'
 import { loadDrawings } from '../../../../-components/story/figures'
 import { shared } from '../../../../-components/story/ink-material'
 import { clamp, smooth } from '../../../../-components/story/math'
 import { Stage } from '../../../../-components/story/stage'
 import type { Moment } from '../../../../-components/story/types'
 import type { Product } from '../product-data'
+import { bench } from '../sound/world'
 
 import { FLOORS } from './floors'
 import { type Frame, type Machine, buildMachine } from './machine'
@@ -32,6 +32,7 @@ type PlayerOptions = {
 
 const MAX_PIXELS = 3_200_000
 const FRAMES_PER_CHECK = 45
+const LOOSE = 0.06
 const TILT = [-1.61, -1.53]
 const DRAWN: Record<string, readonly string[]> = {
   'chat-forge': ['tree', 'birdsit'],
@@ -66,7 +67,7 @@ export class BenchPlayer {
   private drag?: { id: number; x: number; moved: number }
   private turn = 0
   private index = 0
-  private wasOpen = false
+  private lifted = 0
 
   constructor(private readonly options: PlayerOptions) {
     const { canvas, root } = options
@@ -275,7 +276,7 @@ export class BenchPlayer {
     if (index !== this.index) {
       this.index = index
       this.turn = 0
-      this.wasOpen = false
+      this.lifted = 0
     }
     const shot = this.prepare(index, moment)
     if (index !== upcoming && amount > 0.001) {
@@ -337,15 +338,20 @@ export class BenchPlayer {
     const { element } = page
     const open = frame.open > 0.45
     element.toggleAttribute('data-open', open)
-    if (index === this.index && open !== this.wasOpen) {
-      this.wasOpen = open
-      cue(open ? 'heavy' : 'page')
-    }
+    if (index === this.index) this.listen(frame.open)
     element.style.setProperty('--open', frame.open.toFixed(3))
     placeNotes(page, layerAt(product, frame.step), machine, {
       width: this.width,
       height: this.height,
     })
+  }
+
+  private listen(open: number) {
+    const before = this.lifted
+    this.lifted = open
+    if (before < LOOSE && open >= LOOSE) bench.cue('latch')
+    if (before < 0.4 && open >= 0.4) bench.cue('lift')
+    if (before >= LOOSE && open < LOOSE) bench.cue('close')
   }
 
   private bench() {
