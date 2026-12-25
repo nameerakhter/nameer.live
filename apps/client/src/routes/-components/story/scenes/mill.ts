@@ -1,7 +1,7 @@
 import * as THREE from 'three'
 
 import { cue } from '../../sound/cues'
-import { Dog, type Drawings, Runner } from '../figures'
+import { type Drawings, Runner } from '../figures'
 import { inkInstances, inkMesh } from '../ink-material'
 import { assemble, block, matrix } from '../kit'
 import { lerp, smooth } from '../math'
@@ -195,8 +195,6 @@ export function millShot(drawings: Drawings): Shot {
   const runner = new Runner(drawings)
   runner.wind.set(-1, 0.05, 0.1)
   runner.attach(scene)
-  const dog = new Dog(drawings)
-  scene.add(dog.mesh)
   let travelled = 0
   let knocked = 0
 
@@ -241,9 +239,7 @@ export function millShot(drawings: Drawings): Shot {
       gears.forEach(({ mesh, way }) => (mesh.rotation.z = turn * 0.22 * way))
       const rate = turn * 3.6
       runner.object.scale.setScalar(1.75)
-      dog.mesh.scale.setScalar(1.6)
       runner.treadmill(0.6, -3.62, 0, 0, m, rate)
-      dog.treadmill(-1.9, -3.2, 0.4, -0.42, m, rate * 0.97)
       const tall = m.aspect < 1
       camera.fov = tall ? 48 : 32
       const out = smooth(0, 0.55, p)

@@ -1,111 +1,76 @@
 @media (max-width: 1180px) {
   [data-mail='taxida'] {
-    --x: 2;
-    --y: 3;
     --w: 38;
   }
 
   [data-mail='apuni-sarkar'] {
-    --x: 43;
-    --y: 4;
     --w: 54;
   }
 
   [data-mail='ml-explainer'] {
-    --x: 68;
-    --y: 26;
     --w: 29;
   }
 
   [data-mail='chat-forge'] {
-    --x: 2;
-    --y: 32;
     --w: 39;
   }
 
   [data-mail='kumbh-2027'] {
-    --x: 43;
-    --y: 25;
     --w: 23;
   }
 
   [data-mail='ai-assistant'] {
-    --x: 3;
-    --y: 63;
     --w: 36;
   }
 
   [data-mail='nhm'] {
-    --x: 72;
-    --y: 51;
     --w: 24.5;
   }
 
   [data-mail='stray-reporter'] {
-    --x: 3;
-    --y: 90;
     --w: 44;
   }
 
   [data-mail='research'] {
-    --x: 47;
-    --y: 58;
     --w: 18.5;
   }
 }
 
 @media (max-width: 900px) {
   [data-mail='taxida'] {
-    --x: 2;
-    --y: 3;
-    --w: 45;
+    --w: 40;
   }
 
   [data-mail='chat-forge'] {
-    --x: 51;
-    --y: 4;
     --w: 46;
   }
 
   [data-mail='apuni-sarkar'] {
-    --x: 2;
-    --y: 38;
-    --w: 60;
+    --w: 56;
+    --tall-shape: 580 / 240;
   }
 
   [data-mail='ml-explainer'] {
-    --x: 65;
-    --y: 40;
     --w: 33;
   }
 
   [data-mail='kumbh-2027'] {
-    --x: 2;
-    --y: 63;
-    --w: 30;
+    --w: 28;
   }
 
   [data-mail='ai-assistant'] {
-    --x: 34;
-    --y: 67;
     --w: 36;
   }
 
   [data-mail='nhm'] {
-    --x: 72;
-    --y: 69;
     --w: 26.5;
   }
 
   [data-mail='research'] {
-    --x: 47;
-    --y: 95;
     --w: 21;
   }
 
   [data-mail='stray-reporter'] {
-    --x: 2;
-    --y: 107;
     --w: 43;
   }
 
@@ -116,14 +81,10 @@
 
 @media (max-width: 640px) {
   [data-mail='taxida'] {
-    --x: 2;
-    --y: 4;
     --w: 90;
   }
 
   [data-mail='apuni-sarkar'] {
-    --x: 1.5;
-    --y: 69;
     --w: 97;
     --title: 7.8cqw;
     --text: 3.6cqw;
@@ -137,15 +98,11 @@
   }
 
   [data-mail='kumbh-2027'] {
-    --x: 1;
-    --y: 121;
-    --w: 47.5;
+    --w: 62;
     --tall-shape: 300 / 430;
   }
 
   [data-mail='nhm'] {
-    --x: 51.5;
-    --y: 126;
     --w: 47;
     --tall-shape: 312 / 430;
   }
@@ -162,34 +119,24 @@
   }
 
   [data-mail='chat-forge'] {
-    --x: 3;
-    --y: 195;
     --w: 92;
   }
 
   [data-mail='ai-assistant'] {
-    --x: 9;
-    --y: 265;
     --w: 89;
   }
 
   [data-mail='research'] {
-    --x: 2;
-    --y: 331;
     --w: 42;
     --stamp: 40cqw;
     --tall-shape: 220 / 500;
   }
 
   [data-mail='ml-explainer'] {
-    --x: 9;
-    --y: 432;
     --w: 82;
   }
 
   [data-mail='stray-reporter'] {
-    --x: 2;
-    --y: 503;
     --w: 95;
     --text: 4.4cqw;
   }

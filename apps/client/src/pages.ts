@@ -12,7 +12,7 @@ const STORY: Page = {
   url: `${SITE}/`,
   title: 'Nameer Akhter, Lead Product Engineer at Taxida',
   description:
-    'Nameer Akhter is Lead Product Engineer at Taxida. An illustrated walk through eight projects: taxi booking alerts, government services, chat assistants, the 2027 Kumbh, a stray animal app and published research.',
+    'Nameer Akhter is Lead Product Engineer at Taxida. An illustrated walk through eight projects: taxi booking alerts, government services, chat assistants, published research, a health training portal, the 2027 Kumbh and a stray animal app.',
   social: {
     text: 'Follow one letter down from the hills, through eight things I have built.',
     image: `${SITE}/story/social.jpg`,
