@@ -1,11 +1,11 @@
 import * as THREE from 'three'
 
-import { cue } from '../../../../-components/sound/cues'
 import { shared } from '../../../../-components/story/ink-material'
 import { clamp, smooth } from '../../../../-components/story/math'
 import { Stage } from '../../../../-components/story/stage'
 import type { Look, Moment, Shot } from '../../../../-components/story/types'
 import { type Show, findShow } from '../shows'
+import { bioscope } from '../sound/world'
 
 import { Bioscope } from './box'
 import { fair } from './fair'
@@ -58,6 +58,8 @@ export class BioscopePlayer {
   private angle = 0
   private spin = 0
   private pulled = 0
+  private heard = 0
+  private hand = 0
   private byHand = -Infinity
   private pane = { width: 0, height: 0 }
   private last = 0
@@ -141,6 +143,7 @@ export class BioscopePlayer {
       this.wind(delta),
       this.follow(delta),
     ].some(Boolean)
+    this.listen(delta)
     const settled = inside && this.amount === 1 && this.colour === 1 && !busy
     this.tell(settled && this.slide?.frame === slide.frame)
     const twos = Math.floor((now / 1000) * 12)
@@ -186,7 +189,7 @@ export class BioscopePlayer {
       const still = now?.frame.src === slide.frame.src
       this.from = still ? undefined : now
       this.moved = still ? 1 : 0
-      if (!still) cue('page')
+      if (!still) bioscope.cue('pull')
       return true
     }
     if (now?.show === slide.show) {
@@ -198,10 +201,11 @@ export class BioscopePlayer {
       this.spin = TURN
     if (this.open > 0) {
       this.open = Math.max(0, this.open - delta / BLINK)
-      if (this.open === 0) cue('door')
+      if (this.open === 0) bioscope.cue('shut')
       return true
     }
     if (!loaded) return false
+    if (now) bioscope.cue('open')
     this.change(slide)
     return true
   }
@@ -220,7 +224,8 @@ export class BioscopePlayer {
   private travel(inside: boolean, delta: number) {
     const before = this.amount
     const way = inside ? 1 : -1.5
-    if (inside && before === 0) cue('creak')
+    if (inside && before === 0) bioscope.cue('lens')
+    if (!inside && before === 1) bioscope.cue('lens', { rate: 1.3 })
     this.amount = clamp(before + (way * delta) / TRAVEL)
     this.colour = clamp(
       this.colour + (inside ? this.develop(delta) : -delta * 3),
@@ -242,12 +247,28 @@ export class BioscopePlayer {
 
   private wind(delta: number) {
     if (this.spin <= 0) return false
-    const before = Math.ceil(this.spin / (TURN / 4))
     const step = Math.min(this.spin, delta * TURN * 1.35)
     this.spin -= step
     this.angle -= step
-    if (Math.ceil(this.spin / (TURN / 4)) !== before) cue('tick')
     return true
+  }
+
+  private listen(delta: number) {
+    const turned = Math.abs(this.angle - this.heard)
+    if (Math.round(this.angle / STEP) !== Math.round(this.heard / STEP))
+      bioscope.cue('tooth', { level: 1 - clamp(this.hand / 12) * 0.5 })
+    this.heard = this.angle
+    const ease = 1 - Math.exp(-delta * 14)
+    this.hand += (turned / delta - this.hand) * ease
+    if (this.hand > 0.15)
+      bioscope.run(
+        'crank',
+        clamp(this.hand / 7) ** 0.7,
+        0.8 + clamp(this.hand / 14) * 0.4,
+      )
+    const rolling = this.moved < 1 ? 1 : clamp(this.hand / 9) * 0.6
+    if (rolling > 0.02) bioscope.run('reel', rolling, 0.85 + rolling * 0.35)
+    bioscope.blend({ fair: 1 - this.amount, box: this.amount })
   }
 
   private follow(delta: number) {

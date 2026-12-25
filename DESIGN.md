@@ -126,6 +126,32 @@ A place can have a `scatter` and a second, `rare` one. A sample with the name of
 
 `bed` sets how loud each of the seven reed voices, the strings and the air are, where 1 is the home level. `paper` sets the scroll rustle, where 0 is off.
 
+### Sound of the bioscope
+
+The world is in `work/-components/projects/sound/`. Files are in `public/work/sound/bioscope/`.
+
+- **Fair**: a real Bengal mela, far away and dull, over the home crickets.
+- **Box**: a low warm hush when the eye is at the lens. The two blend with the camera's travel.
+- **Crank**: one ratchet tooth for each drawn step of the crank, and soft wood that follows the real hand speed.
+- **Reel**: the film advance on each new picture. **Shutter**: wood closing and opening. **Lens**: brass sliding in, and faster out.
+- **Live site**: everything falls to near silence, and returns on close.
+
+All recordings were checked on their source pages on 25 December 2026.
+
+| File               | Source                                                 | Author                                     | Licence                |
+| ------------------ | ------------------------------------------------------ | ------------------------------------------ | ---------------------- |
+| mela               | https://archive.org/details/aporee_64024_73827         | prabuddhamukhopadhyay                      | Public domain mark 1.0 |
+| hush               | https://archive.org/details/aporee_51373_58626         | David Petráš                               | Public domain mark 1.0 |
+| crank              | https://archive.org/details/Red_Library_Wagons         | USC Cinema and Sunset Editorial Collection | CC0 1.0                |
+| reel               | https://archive.org/details/Red_Library_Machines_2     | USC Cinema and Sunset Editorial Collection | CC0 1.0                |
+| tooth-1 to tooth-4 | https://archive.org/details/Red_Library_Tools          | USC Cinema and Sunset Editorial Collection | CC0 1.0                |
+| shut-1, shut-2     | https://archive.org/details/Red_Library_Doors          | USC Cinema and Sunset Editorial Collection | CC0 1.0                |
+| open-1, open-2     | https://archive.org/details/Red_Library_Foley_Props_1  | USC Cinema and Sunset Editorial Collection | CC0 1.0                |
+| lens-1, lens-2     | https://archive.org/details/SSE_Library_METAL          | USC Cinema and Sunset Editorial Collection | CC0 1.0                |
+| pull-1, pull-2     | https://archive.org/details/Red_Library_Communications | USC Cinema and Sunset Editorial Collection | CC0 1.0                |
+
+### Home sound files
+
 Files are mono MP3 in `apps/client/public/story/sound/`. All recordings are CC0, checked on each source page on 24 December 2026. They were cut, filtered, tuned and levelled.
 
 | File                      | Source                                                             | Author                 | Licence |

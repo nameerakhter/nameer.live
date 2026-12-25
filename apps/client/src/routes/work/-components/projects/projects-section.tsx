@@ -1,8 +1,6 @@
 import { useNavigate, useRouter, useSearch } from '@tanstack/react-router'
 import { useRef, useState } from 'react'
 
-import { cue } from '../../../-components/sound/cues'
-
 import './bioscope.css'
 import { BoothCanvas, type BoothMode } from './booth-canvas'
 import { BoothGlass } from './booth-glass'
@@ -10,6 +8,7 @@ import { Inside } from './inside/inside'
 import { Programme } from './programme'
 import { ReelPicker } from './reel-picker'
 import { SHOWS, type Show, findShow } from './shows'
+import { bioscope } from './sound/world'
 
 export type LookInside = (show: Show, live?: boolean) => void
 
@@ -38,11 +37,13 @@ export function ProjectsSection() {
     setChosen(show)
     setFrame(0)
     setLive(startLive && Boolean(show.live))
+    if (mode !== 'live' && !open) bioscope.cue('lens')
     pushed.current ||= !open
     void visit(show.id, Boolean(open))
   }
 
   function leave() {
+    if (mode !== 'live') bioscope.cue('lens', { rate: 1.3 })
     setChosen(reel)
     setFrame(0)
     setLive(false)
@@ -54,14 +55,18 @@ export function ProjectsSection() {
   function choose(show: Show) {
     setChosen(show)
     setFrame(0)
-    cue('page')
+    if (mode !== 'live') bioscope.cue('pull')
+  }
+
+  function turnTo(next: number) {
+    setFrame(next)
+    if (mode !== 'live') bioscope.cue('pull')
   }
 
   return (
     <section
       ref={root}
       id="projects"
-      data-shot="doors"
       data-mode={mode}
       data-reel={reel.id}
       data-show={Boolean(open)}
@@ -70,7 +75,7 @@ export function ProjectsSection() {
       aria-labelledby="projects-title"
       className="booth"
     >
-      <div className="booth-stage">
+      <div ref={bioscope.attach} className="booth-stage">
         <img
           src="/work/shows/bioscope.webp"
           srcSet="/work/shows/bioscope-small.webp 1100w, /work/shows/bioscope.webp 2400w"
@@ -89,7 +94,7 @@ export function ProjectsSection() {
           show={open}
           frame={frame}
           live={live}
-          onFrame={setFrame}
+          onFrame={turnTo}
           onLive={setLive}
           onLook={lookInside}
           onLeave={leave}

@@ -1,6 +1,7 @@
 import { useRef, useState } from 'react'
 
 import type { Live } from '../reels'
+import { bioscope } from '../sound/world'
 
 import { useMountEffect } from '@/hooks/use-mount-effect'
 
@@ -28,6 +29,15 @@ export function LiveView(props: LiveViewProps) {
 
   const frame = useRef<HTMLIFrameElement>(null)
   useMountEffect(() => keepFocus(frame))
+
+  useMountEffect(function giveTheSiteTheStage() {
+    bioscope.cue('open')
+    bioscope.hush(1)
+    return () => {
+      bioscope.hush(0)
+      bioscope.cue('shut')
+    }
+  })
 
   useMountEffect(function watchSite() {
     const timer = window.setTimeout(

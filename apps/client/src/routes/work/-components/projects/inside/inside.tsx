@@ -2,6 +2,7 @@ import { useState } from 'react'
 
 import type { LookInside } from '../projects-section'
 import { type Show, nextShow } from '../shows'
+import { bioscope } from '../sound/world'
 
 import { LiveView } from './live-view'
 import { PictureView } from './picture-view'
@@ -85,5 +86,9 @@ function openDialog(dialog: HTMLDialogElement | null) {
   if (!dialog) return
   if (!dialog.open) dialog.showModal()
   dialog.focus()
-  return () => dialog.close()
+  bioscope.blend({ box: 1 })
+  return () => {
+    dialog.close()
+    bioscope.blend({ fair: 1 })
+  }
 }
