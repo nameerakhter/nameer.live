@@ -1,3 +1,4 @@
+import { Link } from '@tanstack/react-router'
 import { useRef } from 'react'
 
 import { Caption } from './caption'
@@ -36,14 +37,20 @@ export function StoryHeader({ sound }: StoryHeaderProps) {
       <Caption className="relative py-0! pr-0.5! pl-3! md:pr-2! md:pl-4!">
         <nav
           aria-label="Main"
-          className="flex items-center gap-3 text-[15px] font-semibold whitespace-nowrap max-[23.5rem]:text-sm max-[21rem]:gap-2 max-[21rem]:text-[13px] md:gap-6 md:text-base"
+          className="flex items-center gap-3 text-[15px] font-semibold whitespace-nowrap max-[26rem]:gap-2 max-[26rem]:text-[13px] max-[23.99rem]:gap-3 max-[23.99rem]:text-sm max-[21rem]:gap-2 max-[21rem]:text-[13px] md:gap-6 md:text-base"
         >
+          <Link
+            to="/work"
+            className="underline-offset-4 hover:underline max-[23.99rem]:hidden"
+          >
+            Work
+          </Link>
           <button
             type="button"
             className="underline-offset-4 hover:underline"
             onClick={openIndex}
           >
-            All work
+            Chapters
           </button>
           <a href="#experience" className="underline-offset-4 hover:underline">
             Experience
@@ -74,6 +81,12 @@ export function StoryHeader({ sound }: StoryHeaderProps) {
               Close
             </button>
           </div>
+          <p className="mt-3 md:mt-4 md:text-lg">
+            <Link to="/work" className="ink-link font-semibold">
+              Open the work page
+            </Link>{' '}
+            to try the real products and see my career.
+          </p>
           <ul className="mt-4 md:mt-6">
             {CASE_STUDIES.map((study) => (
               <li key={study.id} className="border-t-[2.5px] border-ink">

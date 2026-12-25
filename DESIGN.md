@@ -1,5 +1,7 @@
 # The runner: design reference
 
+The site has two pages: the story at `/` and the work at `/work`.
+
 The home page is one animated picture story. A Himalayan foot-post runner carries a letter down from the mountains, through eight projects, and hands it to the visitor. Each scene is a picture of what the project does, and its caption says so in plain words.
 
 ## Story
@@ -73,7 +75,8 @@ Both fonts use the SIL Open Font License and ship with the site through Fontsour
 - Wide screens: the panel takes 47% of the width and swaps sides. Phones: it rises to 62% of the height.
 - Scenes change through a slanted comic-panel cut with a cream gutter.
 - The header shows the logo on the left. It links to the cover.
-- The header always offers All work, Experience, Contact and the sound button. All work lists the eight projects at once.
+- The header offers Work, Chapters, Experience, Contact and the sound button. Work opens `/work`. Chapters lists the eight projects of the story at once.
+- Ways to `/work`: "Work" in the header, a line at the top of Chapters, "More on this project" at the end of each panel, and "See every job up close" beside "How I got here". Below 384px the header has no room for Work, so Chapters is the way in there.
 
 ## Demos
 
@@ -126,6 +129,47 @@ Rules:
 - Loop files hold a little more than one round, so the loop points sit inside the file and MP3 padding is never heard.
 - Without a moving canvas, a timer plays each scene's own moments instead.
 
+### Sound for another section
+
+A section outside the home page brings its own world. It never edits the home files.
+
+1. Put the data in the section's `sound/` folder: `places`, `samples`, `motions`, `bed` and `paper`, as a `WorldSound`. A file path that starts with `/` is read as it is, without `.mp3`. Other names are home files.
+2. Create it once with `new World(() => import('./world-sound').then(({ SOUND }) => SOUND))`, and put `ref={world.attach}` on the section element. The data and files load only when sound is on and the section is near.
+3. Two sections on one page crossfade while the edge between them crosses the screen.
+
+| Call                                     | Use                                                                       |
+| ---------------------------------------- | ------------------------------------------------------------------------- |
+| `cue(name, { rate, level, pan, delay })` | One short sound, in the same frame as the drawing                         |
+| `run(name, amount, rate)`                | A held loop that follows a movement. Call each frame. It stops by itself  |
+| `blend({ place: weight })`               | Set the places by hand. Without it, `data-place` marks or the first place |
+| `note(degree, force)`                    | One soft string note from the bed's scale                                 |
+| `hush(amount)`                           | 1 is near silence for a live window. 0 returns                            |
+
+A place can have a `scatter` and a second, `rare` one. A sample with the name of a home cue, such as `step`, replaces that cue while the section is on screen. This keeps the shared runner at the section's own level.
+
+`bed` sets how loud each of the seven reed voices, the strings and the air are, where 1 is the home level. `paper` sets the scroll rustle, where 0 is off.
+
+### Sound of the post office
+
+The world is in `work/-components/projects/sound/`. Files are in `public/work/sound/post/`.
+
+- **Office**: morning birds in a Himalayan village, a slow wooden clock, and a pen now and then.
+- **Letter**: the birds stay, quieter. The clock and the pen stop, so reading is calm.
+- **Paper**: each crease has its own fold sound as it starts to swing, placed left or right where the crease is. Telegram and cards are crisp, inland letter and stamps are thin, parcel and book post are kraft, the map is wide and soft. Folding back plays the creases again, lower.
+- **Parcel**: the string comes off first. **Back on the table**: a soft stamp.
+- **Live site**: everything falls to near silence, and returns on close.
+
+All recordings were checked on their source pages on 25 December 2026.
+
+| File                             | Source                                                | Author                                     | Licence                |
+| -------------------------------- | ----------------------------------------------------- | ------------------------------------------ | ---------------------- |
+| hill                             | https://archive.org/details/aporee_43628_49678        | matherinep                                 | Public domain mark 1.0 |
+| tick, tock                       | https://archive.org/details/Red_Library_Machines_2    | USC Cinema and Sunset Editorial Collection | CC0 1.0                |
+| crisp, thin, kraft, photo, stamp | https://archive.org/details/Red_Library_Foley_Props_2 | USC Cinema and Sunset Editorial Collection | CC0 1.0                |
+| map, pen, string                 | https://archive.org/details/Red_Library_Foley_Props_1 | USC Cinema and Sunset Editorial Collection | CC0 1.0                |
+
+### Home sound files
+
 Files are mono MP3 in `apps/client/public/story/sound/`. All recordings are CC0, checked on each source page on 24 December 2026. They were cut, filtered, tuned and levelled.
 
 | File                      | Source                                                             | Author                 | Licence |
@@ -157,6 +201,80 @@ Files are mono MP3 in `apps/client/public/story/sound/`. All recordings are CC0,
 | whine                     | https://freesound.org/people/haulaway/sounds/735365/               | haulaway               | CC0 1.0 |
 
 `tick`, `breath` and the cricket chirps were made for this site. Nobody else's music is used.
+
+## The work page
+
+`/work` is the deep version of the story, with the real products and the whole career. It is one page with three parts:
+
+| Part         | Link        | What it is                                                       |
+| ------------ | ----------- | ---------------------------------------------------------------- |
+| Post office  | `#projects` | Nine pieces of post on a table. Each unfolds into the product    |
+| The crossing | none        | The runner leaves the post office and takes the road to the peak |
+| The climb    | `#career`   | The career as a mountain, cut open                               |
+
+- One header: the logo and "Back to the story", Projects, Career, Contact and sound. Below 352px the logo alone leads back.
+- Links: `?project=` opens one letter, `?find=` opens one piece of work, `#climb-prodios` goes to one job. Only one dialog is open at a time.
+- An entry made on this page carries `fromPage`, so closing goes back one step. A direct link has no step to go back to, so closing changes the address instead. `stepBack` uses the browser's Navigation API to jump past any links followed inside a live site.
+- `work.css` holds what the parts share: the raised title `work-name`, the yellow `work-button` and the paper grain.
+- `src/pages.ts` holds the title, description, address and share picture of both pages. The build writes them into `index.html` and `work/index.html`, so they are right without JavaScript.
+
+### The post office
+
+Code lives in `work/-components/projects/`. The scene is drawn with the story's own stage. The letters fold with three.js and fall back to a plain sheet without WebGL. Each letter says if it holds the live site, a replay or pictures. A live site loads only after a click, in a sandbox, one at a time.
+
+### The crossing
+
+Code lives in `work/-components/crossing/`.
+
+1. It is one comic panel with the slanted cut and cream gutter of the story. One cloud breaks the lower edge.
+2. `way.ts` is the road. Each stop has a place and a size, so the runner gets smaller with distance. The road has the same scale.
+3. Scroll moves the runner. With reduced motion the runner stands halfway.
+4. The mountain is the climb seen from far: blank snow, a tent at today, and the same trail.
+5. It is flat SVG made with the climb's `ink.ts`. It loads no picture except the runner.
+6. Sound: the office fades out as the panel rises. Wind and far goat bells come in, and turn into the wind and flags of the ridge as the runner nears the mountain. `approach()` in `career/sound/height.ts` does this.
+
+## The climb
+
+The second half of `/work` shows the career as one mountain, cut open. Code lives in `apps/client/src/routes/work/-components/career/`.
+
+1. Height is time. `time.ts` turns a month into a number and `mountain.ts` turns that number into a height. Never place a dated thing by hand.
+2. The top is today, read from the clock. The page grows a little every day.
+3. Everything above today is blank paper. Current work stands on the ridge. Older work sits in hollows in the rock.
+4. The internships are pockets inside the degree layer, because they happened during it.
+5. A project without an exact date must not sit next to a date. Prodios Labs says this in words. Personal projects lie below the foot.
+6. `ink.ts` draws every line in code. `drawn.tsx` gives `Shape`, `Line` and `Shade`. Machines are drawn on a 400 by 240 sheet with the floor at 214.
+7. `public/work/climb/runner.webp` holds 17 frames of the real story figures: 12 running, 4 standing, then the dog. They were rendered from `story/figures.ts` with a clear background.
+
+To add a job, add it to `career-data.ts`. To add a machine, add a find there and a drawing in `machines/`.
+
+### Sound of the climb
+
+Code: `career/sound/` in the work section. Files: `public/work/climb/sound/`.
+
+- **Height** comes from the runner. Ridge: thin wind and flags. Prodios Labs: lower wind and a far herd. Internships: forest and a stream. First years: garden birds, then a far town. `sound/height.ts` blends them.
+- **Opening a find** slides the stone and moves the listener into a dry cave room. Taxida tents open with cloth, and the ridge stays outside, softer.
+- **Machines** each have one working sound. `sound/works.ts` lists it, and `sound/machine-sound.ts` reads the CSS animation clock of the drawing, so a hammer sounds when the hammer lands. After 10 seconds a machine slowly gets quieter.
+- **Pages**: Previous and Next turn a page. Closing slides the stone back.
+- With reduced motion the machines are still, so they are silent. The room and the stone remain.
+
+| File         | Source on archive.org                                 | Recording                                   | Author                                     | Licence            |
+| ------------ | ----------------------------------------------------- | ------------------------------------------- | ------------------------------------------ | ------------------ |
+| flags        | https://archive.org/details/Red_Library_Foley_Props_5 | R27-32 Heavy Cloth Fluttering or Torch      | USC Cinema and Sunset Editorial Collection | CC0 1.0            |
+| stream       | https://archive.org/details/SSE_Library_WATER         | Gentle river or stream flowing              | USC Cinema and Sunset Editorial Collection | CC0 1.0            |
+| garden       | https://archive.org/details/aporee_58685_67336        | Punakha, Bhutan, ambient                    | mrpantherchanglu1995                       | Public domain mark |
+| herd         | https://archive.org/details/aporee_73060_85291        | Chaudes-Aigues, cowbells and grasshoppers   | Toto Godefroy                              | Public domain mark |
+| stone, shut  | https://archive.org/details/Red_Library_Foley_Props_5 | R30-08 Big Wooden Scrape and Quick Movement | USC Cinema and Sunset Editorial Collection | CC0 1.0            |
+| stone, shut  | https://archive.org/details/SSE_Library_ROCKS         | Heavy stone falling onto stone              | USC Cinema and Sunset Editorial Collection | CC0 1.0            |
+| fire         | https://archive.org/details/Red_Library_Fire          | R09-68 Slightly Muffled Fire                | USC Cinema and Sunset Editorial Collection | CC0 1.0            |
+| hammer       | https://archive.org/details/SSE_Library_METAL         | Blacksmith hitting anvil with hammer        | USC Cinema and Sunset Editorial Collection | CC0 1.0            |
+| press        | https://archive.org/details/SSE_Library_TOOLS         | Striking chisel with wooden hammer          | USC Cinema and Sunset Editorial Collection | CC0 1.0            |
+| press, latch | https://archive.org/details/SSE_Library_DOORS         | Short door latch                            | USC Cinema and Sunset Editorial Collection | CC0 1.0            |
+| rope         | https://archive.org/details/Red_Library_Foley_Props_1 | R12-62 Bridle and Leather Foley             | USC Cinema and Sunset Editorial Collection | CC0 1.0            |
+| drawer       | https://archive.org/details/Red_Library_Foley_Props_2 | R21-44 Bureau Drawer                        | USC Cinema and Sunset Editorial Collection | CC0 1.0            |
+| coin         | https://archive.org/details/Red_Library_Foley_Props_1 | R15-81 Metal Clanking Coins                 | USC Cinema and Sunset Editorial Collection | CC0 1.0            |
+| cloth        | https://archive.org/details/Red_Library_Foley_Props_3 | R24-18 Tent or Tarp Whoosh                  | USC Cinema and Sunset Editorial Collection | CC0 1.0            |
+
+Checked on 25 December 2026. `bell`, `bubbles` and `cave` were made for this site.
 
 ## How the drawing works
 

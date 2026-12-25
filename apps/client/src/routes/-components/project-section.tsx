@@ -1,3 +1,4 @@
+import { Link } from '@tanstack/react-router'
 import { useRef } from 'react'
 
 import { Caption } from './caption'
@@ -81,6 +82,13 @@ export function ProjectSection({ study, still }: ProjectSectionProps) {
               </a>
             ))}
             {study.images.length > 0 && <RealScreens study={study} />}
+            <Link
+              to="/work"
+              search={{ project: study.id }}
+              className="ink-link font-semibold"
+            >
+              More on this project
+            </Link>
           </div>
         </article>
       </div>

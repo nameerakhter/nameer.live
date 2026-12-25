@@ -1,0 +1,50 @@
+.live {
+  animation: spread 420ms cubic-bezier(0.3, 0.9, 0.3, 1) both;
+}
+
+@keyframes spread {
+  from {
+    clip-path: inset(0 0 34% 0);
+  }
+
+  to {
+    clip-path: inset(0);
+  }
+}
+
+.live-word {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+  text-align: center;
+}
+
+.live-end {
+  position: absolute;
+  right: 0.75rem;
+  bottom: 0.75rem;
+  border: 2.5px solid var(--color-ink);
+  background: var(--color-paper-lamp);
+  padding: 0.4rem 1rem;
+}
+
+.live-end:not(:focus-visible) {
+  opacity: 0;
+  pointer-events: none;
+}
+
+@media (max-width: 767px) {
+  .live {
+    position: fixed;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .live {
+    animation: none;
+  }
+}

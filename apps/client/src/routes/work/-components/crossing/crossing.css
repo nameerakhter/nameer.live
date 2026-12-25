@@ -1,0 +1,93 @@
+.crossing {
+  --cut: 3.4vw;
+  height: clamp(26rem, 68svh, 42rem);
+  margin-block: calc(var(--cut) * -1);
+  background: var(--color-ink);
+}
+
+.crossing,
+.crossing-gutter,
+.crossing-picture {
+  clip-path: polygon(
+    0 0,
+    100% var(--cut),
+    100% calc(100% - var(--cut)),
+    0 100%
+  );
+}
+
+.crossing-gutter {
+  inset: 4px 0;
+  background: #fffaf0;
+}
+
+.crossing-picture {
+  inset: 17px 0;
+  overflow: hidden;
+}
+
+.crossing-runner {
+  transform-origin: calc(var(--tall) * 250 / 264) calc(var(--tall) * 244 / 264);
+}
+
+.crossing-dog {
+  top: 95%;
+  left: 47%;
+  width: calc(var(--tall) * 100 / 264);
+  height: calc(var(--tall) * 90 / 264);
+  margin-top: calc(var(--tall) * -90 / 264);
+  background: url('/work/climb/runner.webp') no-repeat;
+  background-position: calc(var(--tall) * -5930 / 264)
+    calc(var(--tall) * -158 / 264);
+  background-size: auto var(--tall);
+}
+
+.crossing-cloud {
+  right: 9%;
+  bottom: 1rem;
+  width: clamp(6rem, 13vw, 13rem);
+}
+
+.crossing-words {
+  top: 3.4rem;
+  left: 1.5rem;
+  max-width: 24rem;
+  font-size: 1.15rem;
+  line-height: 1.35;
+}
+
+@media (max-width: 767px) and (min-aspect-ratio: 1/1),
+  (min-width: 768px) and (max-height: 500px) {
+  .crossing {
+    height: 24rem;
+  }
+
+  .crossing-words {
+    inset: auto 1.5rem calc(var(--cut) + 0.75rem) auto;
+    max-width: 19rem;
+    font-size: 1rem;
+  }
+
+  .crossing-cloud {
+    right: 46%;
+  }
+}
+
+@media (max-width: 767px) and (max-aspect-ratio: 1/1) {
+  .crossing {
+    height: clamp(31rem, 76svh, 40rem);
+  }
+
+  .crossing-dog {
+    top: 95%;
+    left: 30%;
+  }
+
+  .crossing-words {
+    top: 3rem;
+    right: 0.75rem;
+    left: 0.75rem;
+    max-width: 26rem;
+    font-size: 1rem;
+  }
+}

@@ -3,7 +3,9 @@ import path from 'path'
 import tailwindcss from '@tailwindcss/vite'
 import { tanstackRouter } from '@tanstack/router-plugin/vite'
 import react from '@vitejs/plugin-react'
-import { defineConfig } from 'vite'
+import { type Plugin, defineConfig } from 'vite'
+
+import { PAGES, headOf, pageAt } from './src/pages'
 
 export default defineConfig({
   plugins: [
@@ -13,6 +15,7 @@ export default defineConfig({
     }),
     react(),
     tailwindcss(),
+    pageHeads(),
   ],
   resolve: {
     alias: {
@@ -40,3 +43,24 @@ export default defineConfig({
     },
   },
 })
+
+function pageHeads(): Plugin {
+  return {
+    name: 'page-heads',
+    enforce: 'post',
+    transformIndexHtml: (html, { originalUrl = '/' }) =>
+      html.replace('<!-- page-head -->', headOf(pageAt(originalUrl))),
+    generateBundle(_, bundle) {
+      const file = bundle['index.html']
+      if (file?.type !== 'asset') throw new Error('index.html is missing')
+      this.emitFile({
+        type: 'asset',
+        fileName: 'work/index.html',
+        source: String(file.source).replace(
+          headOf(PAGES.story),
+          headOf(PAGES.work),
+        ),
+      })
+    },
+  }
+}
