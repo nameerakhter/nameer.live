@@ -16,6 +16,7 @@ export function playMachine(id: FindId, element: HTMLElement) {
   let start = 0
 
   const begin = (now: number) => {
+    if (!element.getAnimations({ subtree: true }).length) return
     start = now
     clocks = beats.flatMap((beat) =>
       clocksOf(element, beat.part).map((clock) => ({ beat, clock })),
