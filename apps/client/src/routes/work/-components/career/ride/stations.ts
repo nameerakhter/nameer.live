@@ -5,7 +5,7 @@ import {
   inkMesh,
 } from '../../../../-components/story/ink-material'
 import { assemble, block, matrix } from '../../../../-components/story/kit'
-import { type Section, dateName, yearAndMonth } from '../timeline'
+import { type Section, SECTIONS, dateName, yearAndMonth } from '../timeline'
 
 import { board } from './board'
 import { groundAt } from './land'
@@ -75,7 +75,10 @@ export function yearSign(month: number) {
     color: POST,
   }))
   group.add(inkMesh(assemble(legs), { id: 1520 }))
-  const spot = spotAt(month * MONTH + 6.6, -25)
+  const joins = SECTIONS.some(({ side, from }) => side && from === month)
+  const spot = joins
+    ? spotAt(month * MONTH - 6, -14)
+    : spotAt(month * MONTH + 6.6, -25)
   const { x, z } = spot.position
   group.position.set(x, groundAt(x, z), z)
   group.rotation.y = spot.yaw * 0.5
@@ -127,6 +130,7 @@ function nameBoard({ job, from }: Section, start: number, side: number) {
   const group = new THREE.Group()
   const width = Math.max(5.2, job.place.length * 0.56 + 1.4)
   const height = 2.5
+  const raised = side < 0 ? 0.9 : 0
   const face = board({
     width,
     height,
@@ -155,8 +159,8 @@ function nameBoard({ job, from }: Section, start: number, side: number) {
         },
         ...[-1, 1].map((end) => ({
           geometry: block(
-            [0.26, 4.2, 0.26],
-            [end * (width / 2 - 0.5), 1.8, -0.05],
+            [0.26, 4.2 + raised, 0.26],
+            [end * (width / 2 - 0.5), 1.8 - raised / 2, -0.05],
           ),
           color: POST,
         })),
@@ -164,7 +168,7 @@ function nameBoard({ job, from }: Section, start: number, side: number) {
       { id: 744 },
     ),
   )
-  placed(group, start, side)
+  placed(group, start, side, raised)
   return group
 }
 

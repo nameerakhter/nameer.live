@@ -68,3 +68,11 @@ test('never moves the train back or lets two wagons touch', () => {
   expect(LEGS[LEGS.length - 1].to).toBe(NOW)
   expect(before).toBeCloseTo(NOW, 6)
 })
+
+test('shows each ticket only inside the months of its job', () => {
+  for (const { section, start, end } of LEGS) {
+    if (!section) continue
+    expect(monthAt(start)).toBeGreaterThanOrEqual(section.from)
+    expect(monthAt(end)).toBeLessThan(section.to)
+  }
+})

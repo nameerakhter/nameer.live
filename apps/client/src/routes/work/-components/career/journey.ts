@@ -1,5 +1,5 @@
 import type { Wagon } from './career-data'
-import { type Section, NOW, OPEN_TRACK, sectionOf } from './timeline'
+import { type Section, NOW, sectionOf } from './timeline'
 
 export type View = {
   along: number
@@ -42,8 +42,8 @@ const plutosone = sectionOf('plutosone')
 const roorkee = sectionOf('iit-roorkee')
 const prodios = sectionOf('prodios-labs')
 const taxida = sectionOf('taxida')
-const [gap] = OPEN_TRACK
 
+const INSIDE = 0.03
 const TOUR_FROM = prodios.from + 6.2
 const TOUR_TO = prodios.to - 1.6
 
@@ -58,15 +58,15 @@ const STOPS: readonly Stop[] = [
   { ...stopFor(degree), screens: 1.3, to: 3, view: { ...TRAIN, along: -3 } },
   {
     id: 'years',
-    screens: 2.7,
-    to: plutosone.from - 0.4,
+    screens: 1.9,
+    to: plutosone.from + INSIDE,
     view: WIDE,
     ticket: false,
   },
   {
     ...stopFor(plutosone),
     screens: 1.7,
-    to: plutosone.to + 0.4,
+    to: plutosone.to - INSIDE,
     view: {
       ...TRAIN,
       along: -4,
@@ -79,7 +79,7 @@ const STOPS: readonly Stop[] = [
   {
     id: 'between',
     screens: 0.6,
-    to: roorkee.from - 0.2,
+    to: roorkee.from + INSIDE,
     view: { ...WIDE, distance: 60 },
     ticket: false,
   },
@@ -98,8 +98,8 @@ const STOPS: readonly Stop[] = [
   },
   {
     id: 'bridge',
-    screens: 1.2,
-    to: gap ? gap.to - 0.1 : prodios.from,
+    screens: 1,
+    to: prodios.from + INSIDE,
     view: { along: -8, lift: -4, yaw: 0.34, pitch: 0.07, distance: 82 },
     ticket: false,
   },
@@ -123,7 +123,7 @@ const STOPS: readonly Stop[] = [
   {
     id: 'whole',
     screens: 1.1,
-    to: taxida.from - 0.05,
+    to: taxida.from + INSIDE,
     view: { along: -33, lift: 7, yaw: 0.36, pitch: 0.09, distance: 84 },
     ticket: false,
   },
