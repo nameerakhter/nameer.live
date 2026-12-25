@@ -9,15 +9,15 @@ type Loop = {
   rates: readonly [number, number]
 }
 
-export type Scatter = {
-  cues: readonly Cue[]
+export type Scatter<Name extends string = Cue> = {
+  cues: readonly Name[]
   every: readonly [number, number]
 }
 
-export type Place = {
+export type Place<Name extends string = Cue> = {
   loops: readonly Loop[]
-  scatter?: Scatter
-  still?: Scatter
+  scatter?: Scatter<Name>
+  still?: Scatter<Name>
 }
 
 const EVEN = [1, 0.96] as const
