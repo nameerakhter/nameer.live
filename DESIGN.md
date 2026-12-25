@@ -106,6 +106,26 @@ Rules:
 - Loop files hold a little more than one round, so the loop points sit inside the file and MP3 padding is never heard.
 - Without a moving canvas, a timer plays each scene's own moments instead.
 
+### Sound for another section
+
+A section outside the home page brings its own world. It never edits the home files.
+
+1. Put the data in the section's `sound/` folder: `places`, `samples`, `motions`, `bed` and `paper`, as a `WorldSound`. A file path that starts with `/` is read as it is, without `.mp3`. Other names are home files.
+2. Create it once with `new World(() => import('./world-sound').then(({ SOUND }) => SOUND))`, and put `ref={world.attach}` on the section element. The data and files load only when sound is on and the section is near.
+3. Two sections on one page crossfade while the edge between them crosses the screen.
+
+| Call                                     | Use                                                                       |
+| ---------------------------------------- | ------------------------------------------------------------------------- |
+| `cue(name, { rate, level, pan, delay })` | One short sound, in the same frame as the drawing                         |
+| `run(name, amount, rate)`                | A held loop that follows a movement. Call each frame. It stops by itself  |
+| `blend({ place: weight })`               | Set the places by hand. Without it, `data-place` marks or the first place |
+| `note(degree, force)`                    | One soft string note from the bed's scale                                 |
+| `hush(amount)`                           | 1 is near silence for a live window. 0 returns                            |
+
+A place can have a `scatter` and a second, `rare` one. A sample with the name of a home cue, such as `step`, replaces that cue while the section is on screen. This keeps the shared runner at the section's own level.
+
+`bed` sets how loud each of the seven reed voices, the strings and the air are, where 1 is the home level. `paper` sets the scroll rustle, where 0 is off.
+
 Files are mono MP3 in `apps/client/public/story/sound/`. All recordings are CC0, checked on each source page on 24 December 2026. They were cut, filtered, tuned and levelled.
 
 | File                      | Source                                                             | Author                 | Licence |
