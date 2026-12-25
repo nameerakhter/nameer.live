@@ -1,12 +1,12 @@
 import { CASE_STUDIES } from '../../../-components/portfolio-data'
 import type { ShotName } from '../../../-components/story/player'
 
-export type Share = 'built' | 'worked' | 'other'
+export type Share = 'built' | 'prepared' | 'other'
 
 export type Layer = {
   name: string
   text: string
-  share: Share
+  share?: Share
   aside?: true
 }
 
@@ -26,8 +26,9 @@ export type Product = {
   paper: string
   place: ShotName
   reply?: string
+  whole?: string
   layers: readonly Layer[]
-  live?: { label: string; href: string }
+  live?: { label: string; href: string; warning?: string }
   replay: { kind: 'replay' | 'pictures'; steps: readonly ReplayStep[] }
   links: readonly { label: string; href: string }[]
   tags: readonly string[]
@@ -35,7 +36,7 @@ export type Product = {
 
 export const SHARES: Record<Share, string> = {
   built: 'I built this',
-  worked: 'I worked on this',
+  prepared: 'I prepared this',
   other: 'Around my work',
 }
 
@@ -76,7 +77,23 @@ const EXTRAS: readonly Extra[] = [
         share: 'built',
       },
     ],
-    replay: { kind: 'pictures', steps: [] },
+    replay: {
+      kind: 'pictures',
+      steps: [
+        {
+          image: '/taken-apart/taxida-home.webp',
+          text: 'The booking form on the front page. A trip starts here.',
+        },
+        {
+          image: '/taken-apart/taxida-outstation.webp',
+          text: 'Trips from one city to another have their own page.',
+        },
+        {
+          image: '/taken-apart/taxida-operator.webp',
+          text: 'Taxi operators ask to join on this page.',
+        },
+      ],
+    },
   },
   {
     id: 'apuni-sarkar',
@@ -131,15 +148,12 @@ const EXTRAS: readonly Extra[] = [
           image: '/taken-apart/apuni-stats.webp',
           text: 'Officers see how many applications came from each district.',
         },
-        {
-          image: '/work/apuni-sarkar/05-feedback-insights.webp',
-          text: 'Feedback from citizens shows what to fix first.',
-        },
       ],
     },
   },
   {
     id: 'chat-forge',
+    whole: 'I worked on this product',
     line: 'Turns any website into a support chat.',
     paper: '#ffc4c6',
     place: 'tree',
@@ -149,22 +163,18 @@ const EXTRAS: readonly Extra[] = [
       {
         name: 'The address goes in',
         text: 'You give it a website. A visitor later asks that website a question.',
-        share: 'worked',
       },
       {
         name: 'Reading the pages',
         text: 'It finds the pages of the site. You choose the ones it should learn from.',
-        share: 'worked',
       },
       {
         name: 'Finding the right page',
         text: 'For each question it looks up the pages that fit. This is the retrieval part of RAG.',
-        share: 'worked',
       },
       {
         name: 'The agent answers',
         text: 'A language model, drawn in pencil, writes the reply from those pages. The birds are the replies. The agent can also take a visitor’s contact details.',
-        share: 'worked',
       },
     ],
     replay: {
@@ -182,7 +192,7 @@ const EXTRAS: readonly Extra[] = [
         },
         {
           image: '/work/chat-forge/05-actions.webp',
-          text: 'What an agent may do in a chat. Lead capture works now. The others say coming soon.',
+          text: 'What an agent may do in a chat. Lead capture asks a visitor for contact details.',
         },
       ],
     },
@@ -236,26 +246,29 @@ const EXTRAS: readonly Extra[] = [
   },
   {
     id: 'kumbh-2027',
+    whole: 'I worked on this product',
     line: 'Website and staff tools for the 2027 Kumbh in Haridwar.',
     paper: '#ffd2b8',
     place: 'river',
     reply: 'The place goes back up to the map.',
-    live: { label: 'Kumbh 2027', href: 'https://kumbh.prodioslabs.in/' },
+    live: {
+      label: 'Kumbh 2027',
+      href: 'https://kumbh.prodioslabs.in/',
+      warning:
+        'The live site opens with a pop-up called “Emergency Notice”. It is only a test. Close it to see the site.',
+    },
     layers: [
       {
         name: 'The map',
         text: 'Pilgrims look for ashrams, medical stores, bus stands and more.',
-        share: 'worked',
       },
       {
         name: 'The service in the middle',
         text: 'One NestJS backend. Pilgrims come to it from one bank and staff from the other.',
-        share: 'worked',
       },
       {
         name: 'The places',
         text: 'What the map is made of: places along the river, each with a type and a position.',
-        share: 'other',
       },
     ],
     replay: {
@@ -379,7 +392,7 @@ const EXTRAS: readonly Extra[] = [
         },
         {
           image: '/taken-apart/stray-tracking.webp',
-          text: 'Now the sender can watch the team on the map.',
+          text: 'Now the sender can watch the team on the map. A name was taken out of this picture.',
         },
         {
           image: '/work/stray-reporter/09-update-status.webp',
@@ -407,7 +420,7 @@ const EXTRAS: readonly Extra[] = [
       {
         name: 'The vibration',
         text: 'The recordings come from a public data set by Case Western Reserve University. I cut each one into short pieces.',
-        share: 'built',
+        share: 'prepared',
       },
       {
         name: '1D CNN',
@@ -449,12 +462,12 @@ const EXPLAINER: Product = {
   title: 'ML Explainer',
   role: 'Personal project',
   summary:
-    'A site that teaches machine learning by letting you play with it. It covers linear regression, logistic regression and support vector machines.',
+    'A site that teaches machine learning by letting you play with it. It goes from first ideas to neural networks.',
   result: {
-    figure: '11 explorers, 17 diagrams',
-    text: 'to drag, bend and break until the idea is clear.',
+    figure: 'Read, play, check',
+    text: 'Every lesson has a model to drag, bend and break.',
   },
-  line: 'Teaches machine learning with 11 explorers you can drag.',
+  line: 'Teaches machine learning with models you can drag.',
   paper: '#b9ead2',
   place: 'road',
   reply: 'The new line goes back up to the page.',
@@ -462,7 +475,7 @@ const EXPLAINER: Product = {
   layers: [
     {
       name: 'The lesson',
-      text: 'Play first, then read. React 19, Tailwind and TanStack Router.',
+      text: 'One idea at a time. Made with React 19, Tailwind and TanStack Router.',
       share: 'built',
     },
     {
@@ -476,7 +489,23 @@ const EXPLAINER: Product = {
       share: 'built',
     },
   ],
-  replay: { kind: 'pictures', steps: [] },
+  replay: {
+    kind: 'pictures',
+    steps: [
+      {
+        image: '/taken-apart/ml-home.webp',
+        text: 'The front page. You can drag the ball straight away.',
+      },
+      {
+        image: '/taken-apart/ml-descent.webp',
+        text: 'A lesson on gradient descent, the way a model learns.',
+      },
+      {
+        image: '/taken-apart/ml-attention.webp',
+        text: 'A later lesson, on how a language model decides what to look at.',
+      },
+    ],
+  },
   links: [
     { label: 'ML Explainer', href: 'https://ml-explainer.nameer.live/' },
     { label: 'GitHub', href: 'https://github.com/nameerakhter/ml-explainer' },

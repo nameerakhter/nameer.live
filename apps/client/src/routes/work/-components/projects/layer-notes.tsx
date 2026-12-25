@@ -22,11 +22,13 @@ export function LayerNotes({ product, onLayer }: LayerNotesProps) {
           >
             {layer.name}
           </button>
-          <span
-            className={`note-share ${layer.share === 'other' ? 'pencilled' : ''}`}
-          >
-            {SHARES[layer.share]}
-          </span>
+          {layer.share && (
+            <span
+              className={`note-share ${layer.share === 'other' ? 'pencilled' : ''}`}
+            >
+              {SHARES[layer.share]}
+            </span>
+          )}
           <span className="note-text">
             {layer.text}
             {i === end && reply && ` ${reply}`}
