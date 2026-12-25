@@ -6,6 +6,7 @@ import { Caption } from '../../../-components/caption'
 import { LEGS, SCREENS } from './journey'
 import { LineMap, markerAt, markerDate } from './line-map'
 import type { RidePlace } from './ride/player'
+import { railway } from './sound/railway'
 import { JobTicket, WagonTicket } from './ticket'
 import { SECTIONS } from './timeline'
 
@@ -120,6 +121,7 @@ export function RideSection({ still, onFail }: RideSectionProps) {
                 <Link
                   to="/work"
                   search={{ view: 'timetable' }}
+                  onClick={() => railway.cue('pages')}
                   className="ink-button"
                 >
                   Read the timetable
@@ -164,6 +166,7 @@ export function RideSection({ still, onFail }: RideSectionProps) {
                   <Link
                     to="/work"
                     search={{ view: 'timetable' }}
+                    onClick={() => railway.cue('pages')}
                     className="ink-link inline-block py-1"
                   >
                     Read it as a timetable
@@ -192,6 +195,7 @@ export function RideSection({ still, onFail }: RideSectionProps) {
               <Link
                 to="/work"
                 search={{ view: 'timetable' }}
+                onClick={() => railway.cue('pages')}
                 hash={leg.section?.job.id}
                 className="ink-link shrink-0 py-2 font-semibold"
               >

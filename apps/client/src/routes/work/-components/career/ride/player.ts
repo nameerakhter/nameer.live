@@ -1,6 +1,5 @@
 import * as THREE from 'three'
 
-import { cue } from '../../../../-components/sound/cues'
 import {
   Dog,
   Runner,
@@ -11,6 +10,7 @@ import { clamp, lerp } from '../../../../-components/story/math'
 import { Stage } from '../../../../-components/story/stage'
 import type { Moment, Shot } from '../../../../-components/story/types'
 import { LEGS, SCREENS, legAt, monthAt } from '../journey'
+import { RideSound } from '../sound/ride-sound'
 import { OPEN_TRACK, SECTIONS, yearAndMonth } from '../timeline'
 
 import { film } from './camera'
@@ -53,6 +53,7 @@ export class RidePlayer {
   private readonly pointer = { x: 0, y: 0 }
   private readonly aim = { x: 0, y: 0 }
   private readonly shot: Shot
+  private readonly sound = new RideSound()
   private train?: Train
   private runner?: Runner
   private dog?: Dog
@@ -66,8 +67,6 @@ export class RidePlayer {
   private slow = 0
   private counted = 0
   private ready = false
-  private passed = -1
-  private rung = -1
   private before = 0
   private pace = 0
 
@@ -116,6 +115,7 @@ export class RidePlayer {
     this.loader.stop()
     this.stage.renderer.setAnimationLoop(null)
     this.stage.dispose()
+    this.sound.dispose()
   }
 
   private run(visible: boolean) {
@@ -242,7 +242,7 @@ export class RidePlayer {
     this.shot.look = lookAt(month)
     for (const { group, from, to } of this.chunks)
       group.visible = to > month - SIGHT && from < month + SIGHT
-    this.sound(month)
+    this.sound.tick({ train, month, leg: index, delta, jump, still })
     this.stage.draw(this.shot)
     if (!this.ready) {
       this.ready = true
@@ -260,15 +260,6 @@ export class RidePlayer {
     runner.place(...deck.position.toArray(), deck.yaw, moment)
     const seat = spotAt(frontOf(books, train) - 0.55, 0.55, 1.36)
     dog.place(...seat.position.toArray(), seat.yaw, { ...moment, delta: 100 })
-  }
-
-  private sound(month: number) {
-    const whole = Math.floor(month)
-    if (whole !== this.passed && this.passed >= 0) cue('tick')
-    this.passed = whole
-    const reached = SECTIONS.filter(({ from }) => month >= from).length
-    if (reached !== this.rung && this.rung >= 0) cue('bell')
-    this.rung = reached
   }
 
   private balance(delta: number) {

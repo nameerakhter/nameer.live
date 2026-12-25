@@ -4,7 +4,7 @@ import './career.css'
 
 import type { CareerSearch } from './career-search'
 import { RideSection } from './ride-section'
-import { SoundMarkers } from './sound-markers'
+import { railway } from './sound/railway'
 import { Timetable } from './timetable'
 
 type CareerSectionProps = {
@@ -21,8 +21,7 @@ export function CareerSection({ view }: CareerSectionProps) {
   const riding = shown === 'ride' && rides
 
   return (
-    <div className="relative">
-      <SoundMarkers riding={riding} />
+    <div ref={railway.attach} className="relative">
       {riding ? (
         <RideSection still={calm} onFail={() => setRides(false)} />
       ) : (
