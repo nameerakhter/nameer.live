@@ -14,10 +14,10 @@ export type Scatter<Name extends string = Cue> = {
   every: readonly [number, number]
 }
 
-export type Place<Name extends string = Cue> = {
+export type Place = {
   loops: readonly Loop[]
-  scatter?: Scatter<Name>
-  still?: Scatter<Name>
+  scatter?: Scatter
+  still?: Scatter
 }
 
 const EVEN = [1, 0.96] as const

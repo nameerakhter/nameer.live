@@ -1,5 +1,10 @@
-import type { Place } from './places'
+import type { Place, Scatter } from './places'
 import type { Sample } from './samples'
+
+export type WorldPlace = Pick<Place, 'loops'> & {
+  scatter?: Scatter<string>
+  rare?: Scatter<string>
+}
 
 export type Motion = {
   file: string
@@ -14,7 +19,7 @@ export type BedColour = {
 }
 
 export type WorldSound = {
-  places: Readonly<Record<string, Place<string>>>
+  places: Readonly<Record<string, WorldPlace>>
   samples: Readonly<Record<string, Sample>>
   motions?: Readonly<Record<string, Motion>>
   bed?: BedColour

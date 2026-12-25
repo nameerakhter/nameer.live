@@ -122,6 +122,8 @@ A section outside the home page brings its own world. It never edits the home fi
 | `note(degree, force)`                    | One soft string note from the bed's scale                                 |
 | `hush(amount)`                           | 1 is near silence for a live window. 0 returns                            |
 
+A place can have a `scatter` and a second, `rare` one. A sample with the name of a home cue, such as `step`, replaces that cue while the section is on screen. This keeps the shared runner at the section's own level.
+
 `bed` sets how loud each of the seven reed voices, the strings and the air are, where 1 is the home level. `paper` sets the scroll rustle, where 0 is off.
 
 Files are mono MP3 in `apps/client/public/story/sound/`. All recordings are CC0, checked on each source page on 24 December 2026. They were cut, filtered, tuned and levelled.

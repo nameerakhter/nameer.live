@@ -250,6 +250,7 @@ export class SoundEngine {
     at = this.context.currentTime,
   ) => {
     if (place === 'nowhere') return
+    if (this.worlds.some((player) => player.answers(cue))) return
     const weight = place === 'page' ? 1 : (this.weights[place] ?? 0)
     if (weight < 0.12) return
     if (cue === 'stone') return this.bed.strum(note, 0.11)
