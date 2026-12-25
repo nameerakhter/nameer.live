@@ -1,5 +1,5 @@
 import type { LookInside } from './projects-section'
-import { SHOWS, type Show, kindOf, nextShow } from './shows'
+import { SHOWS, type Show, kindOf, leadsLive, nextShow } from './shows'
 
 type ReelPickerProps = {
   show: Show
@@ -17,7 +17,7 @@ export function ReelPicker({ show, onChoose, onLook }: ReelPickerProps) {
       >
         Projects
       </h2>
-      <p className="mt-2 hidden max-w-[42ch] text-lg/snug min-[1200px]:block">
+      <p className="booth-intro mt-2 hidden max-w-[42ch] text-lg/snug min-[1200px]:block">
         Nine reels, one for each thing I have worked on. Turn the crank or pick
         a name, then look inside to see the real product.
       </p>
@@ -36,20 +36,20 @@ export function ReelPicker({ show, onChoose, onLook }: ReelPickerProps) {
         ))}
       </ul>
       <div aria-live="polite" className="booth-chosen">
-        <h3 className="font-display text-2xl/tight md:text-[clamp(1.6rem,2.3vw,2.3rem)]/tight">
+        <h3 className="booth-title font-display text-2xl/tight md:text-[clamp(1.6rem,2.3vw,2.3rem)]/tight">
           {show.title}
         </h3>
         <p className="mt-1 text-sm font-medium">{show.role}</p>
-        <p className="mt-2 text-[15px]/snug  md:mt-3 md:text-lg/normal">
+        <p className="booth-words mt-2 text-[15px]/snug md:mt-3 md:text-lg/normal">
           {show.what}
         </p>
         {show.result && (
-          <p className="mt-2 text-base/snug font-semibold md:text-lg/snug">
+          <p className="booth-words mt-2 text-base/snug font-semibold md:text-lg/snug">
             {show.result}
           </p>
         )}
       </div>
-      <div className="mt-4 flex flex-wrap items-center gap-x-5 gap-y-2.5 font-semibold md:mt-5">
+      <div className="booth-actions mt-4 flex flex-wrap items-center gap-x-5 gap-y-2.5 font-semibold md:mt-5">
         <button
           type="button"
           className="ink-button bg-paper-lamp"
@@ -57,7 +57,7 @@ export function ReelPicker({ show, onChoose, onLook }: ReelPickerProps) {
         >
           Look inside
         </button>
-        {show.live ? (
+        {leadsLive(show) ? (
           <button
             type="button"
             className="ink-link py-2"

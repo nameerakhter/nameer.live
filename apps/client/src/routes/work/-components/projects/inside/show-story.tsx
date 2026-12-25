@@ -1,4 +1,4 @@
-import { type Show, nextShow } from '../shows'
+import { type Show, leadsLive, nextShow } from '../shows'
 
 type ShowStoryProps = {
   show: Show
@@ -22,7 +22,7 @@ export function ShowStory({ show, live, onLive, onNext }: ShowStoryProps) {
           {show.result}
         </p>
       )}
-      {show.live && !live && (
+      {leadsLive(show) && !live && (
         <button
           type="button"
           className="ink-button mt-4 self-start bg-paper-lamp lg:hidden"
@@ -49,7 +49,20 @@ export function ShowStory({ show, live, onLive, onNext }: ShowStoryProps) {
           </a>
         ))}
       </p>
-      <p className="mt-5 border-t-[2.5px] border-ink pt-3 md:mt-auto md:pt-4">
+      {show.live?.picturesFirst && !live && (
+        <p className="mt-4 text-[15px]/snug">
+          <button
+            type="button"
+            className="ink-link mr-2 font-semibold"
+            onClick={onLive}
+          >
+            Run the live site
+          </button>
+          {show.live.note}
+        </p>
+      )}
+      <span aria-hidden className="grow" />
+      <p className="mt-6 border-t-[2.5px] border-ink pt-3 md:pt-4">
         Next reel:{' '}
         <button
           type="button"

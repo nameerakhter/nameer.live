@@ -1,11 +1,14 @@
 import { useRef, useState } from 'react'
 
-import type { Live } from '../reels'
+import type { Frame, Live } from '../reels'
+
+import { Picture } from './picture'
 
 import { useMountEffect } from '@/hooks/use-mount-effect'
 
 type LiveViewProps = {
   live: Live
+  poster: Frame
   title: string
   wide: boolean
   onWide: () => void
@@ -23,7 +26,7 @@ const WORDS: Record<State, string> = {
 }
 
 export function LiveView(props: LiveViewProps) {
-  const { live, title, wide, onWide, onStop } = props
+  const { live, poster, title, wide, onWide, onStop } = props
   const [state, setState] = useState<State>('loading')
 
   const frame = useRef<HTMLIFrameElement>(null)
@@ -50,15 +53,20 @@ export function LiveView(props: LiveViewProps) {
         {WORDS[state]}: {live.host}
       </p>
       <div data-pane className="inside-pane">
+        <div aria-hidden className="live-poster">
+          <Picture frame={{ ...poster, ring: undefined }} />
+        </div>
         <div className="live-wait">
-          <p className="font-display text-2xl md:text-3xl">
-            {state === 'failed' ? 'No answer' : 'Loading'}
-          </p>
-          <p className="mt-2 max-w-[34ch]">
-            {state === 'failed'
-              ? `${live.host} cannot be reached right now. The pictures still show what it looks like.`
-              : (live.note ?? `This opens ${live.host} right here.`)}
-          </p>
+          <div className="live-words">
+            <p className="font-display text-2xl md:text-3xl">
+              {state === 'failed' ? 'No answer' : 'Loading'}
+            </p>
+            <p className="mt-2 max-w-[34ch]">
+              {state === 'failed'
+                ? `${live.host} cannot be reached right now. The pictures still show what it looks like.`
+                : (live.note ?? `This opens ${live.host} right here.`)}
+            </p>
+          </div>
         </div>
         {state !== 'failed' && (
           <iframe
@@ -72,7 +80,7 @@ export function LiveView(props: LiveViewProps) {
           />
         )}
       </div>
-      <div className="inside-bar font-semibold">
+      <div className="inside-bar flex-wrap gap-y-1! font-semibold">
         <button
           type="button"
           onClick={onStop}
@@ -97,7 +105,7 @@ export function LiveView(props: LiveViewProps) {
           {wide ? 'Smaller' : 'Larger'}
         </button>
         {live.note && (
-          <p className="hidden min-w-0 flex-1 text-[15px]/snug font-normal xl:block">
+          <p className="basis-full text-sm/snug font-normal xl:flex-1 xl:basis-0 xl:text-[15px]/snug">
             {live.note}
           </p>
         )}

@@ -1,5 +1,5 @@
 import type { LookInside } from './projects-section'
-import { SHOWS, type Show, kindOf } from './shows'
+import { SHOWS, type Show, kindOf, leadsLive } from './shows'
 
 type ProgrammeProps = {
   onLook: LookInside
@@ -28,7 +28,8 @@ type ProgrammeRowProps = {
 }
 
 function ProgrammeRow({ show, onLook }: ProgrammeRowProps) {
-  const { print, live } = show
+  const { print } = show
+  const live = leadsLive(show)
   return (
     <li className="programme-row">
       <button
@@ -55,7 +56,7 @@ function ProgrammeRow({ show, onLook }: ProgrammeRowProps) {
           <button
             type="button"
             className="ink-link"
-            onClick={() => onLook(show, Boolean(live))}
+            onClick={() => onLook(show, live)}
           >
             {live
               ? 'Run the live site'

@@ -12,7 +12,12 @@ export type Frame = {
   ring?: Rect
 }
 
-export type Live = { url: string; host: string; note?: string }
+export type Live = {
+  url: string
+  host: string
+  note?: string
+  picturesFirst?: boolean
+}
 
 export type Reel = {
   id: string
@@ -104,20 +109,6 @@ export const REELS: readonly Reel[] = [
         close: [0.18, 0.2, 0.4, 0.68],
         caption: 'Officers see how many applications came from each district.',
       },
-      {
-        src: '/work/apuni-sarkar/05-feedback-insights.webp',
-        width: 876,
-        height: 410,
-        close: [0, 0, 0.5, 1],
-        caption: 'Citizens rate the service, and the reasons are counted.',
-      },
-      {
-        src: '/work/apuni-sarkar/06-best-worst-services.webp',
-        width: 696,
-        height: 291,
-        close: [0, 0.05, 0.62, 0.95],
-        caption: 'The best and worst rated services.',
-      },
     ],
   },
   {
@@ -142,6 +133,7 @@ export const REELS: readonly Reel[] = [
         src: '/work/chat-forge/04-website-sources.webp',
         width: 3814,
         height: 1780,
+        at: [0, 0, 0.78, 1],
         close: [0.15, 0, 0.5, 0.6],
         caption: 'You choose which pages of the website the agent reads.',
       },
@@ -149,6 +141,7 @@ export const REELS: readonly Reel[] = [
         src: '/work/chat-forge/03-agents-dashboard.webp',
         width: 3834,
         height: 1582,
+        at: [0, 0, 0.7, 1],
         close: [0.15, 0.05, 0.5, 0.6],
         caption: 'Each website gets its own agent.',
       },
@@ -156,6 +149,7 @@ export const REELS: readonly Reel[] = [
         src: '/work/chat-forge/05-actions.webp',
         width: 3840,
         height: 1752,
+        at: [0, 0, 0.77, 1],
         close: [0.15, 0.05, 0.5, 0.6],
         caption: 'Actions let an agent do more than answer.',
       },
@@ -208,7 +202,8 @@ export const REELS: readonly Reel[] = [
     live: {
       url: 'https://kumbh.prodioslabs.in/',
       host: 'kumbh.prodioslabs.in',
-      note: 'This is a staging copy. If a notice opens first, close it to see the site.',
+      note: 'This is a staging copy. It opens with a test notice: close that to see the site.',
+      picturesFirst: true,
     },
     frames: [
       {
@@ -223,6 +218,7 @@ export const REELS: readonly Reel[] = [
         src: '/work/kumbh-2027/06-kumbh-map.webp',
         width: 1912,
         height: 876,
+        at: [0.23, 0, 0.77, 1],
         close: [0.3, 0.15, 0.45, 0.8],
         ring: [0.822, 0.19, 0.165, 0.74],
         caption: 'The map holds 1,758 places, in layers you can switch.',
@@ -231,9 +227,15 @@ export const REELS: readonly Reel[] = [
         src: '/work/kumbh-2027/05-dos-and-donts.webp',
         width: 1905,
         height: 855,
-        at: [0.04, 0, 0.92, 1],
-        close: [0.04, 0.1, 0.44, 0.8],
-        caption: 'What pilgrims should do and avoid.',
+        at: [0.045, 0.19, 0.447, 0.62],
+        caption: 'What pilgrims should do.',
+      },
+      {
+        src: '/work/kumbh-2027/05-dos-and-donts.webp',
+        width: 1905,
+        height: 855,
+        at: [0.51, 0.19, 0.447, 0.62],
+        caption: 'And what they should avoid.',
       },
       {
         src: '/work/kumbh-2027/02-story-of-kumbh.webp',
@@ -247,6 +249,7 @@ export const REELS: readonly Reel[] = [
         src: '/work/kumbh-2027/03-tradition-timeline.webp',
         width: 1920,
         height: 828,
+        at: [0.02, 0, 0.72, 1],
         close: [0.03, 0.15, 0.45, 0.75],
         caption: 'The tradition, told as a timeline.',
       },
@@ -385,9 +388,8 @@ export const REELS: readonly Reel[] = [
   {
     id: 'ml-explainer',
     paper: '#d9e8c0',
-    what: 'A website that teaches machine learning by letting you play with it. It covers linear regression, logistic regression and support vector machines.',
+    what: 'A website that teaches machine learning from first ideas to neural networks, by letting you play with it.',
     part: 'A personal project. I built it with React and TypeScript.',
-    result: '11 interactive explorers and 17 diagrams.',
     live: { url: CONTACT.explainer, host: 'ml-explainer.nameer.live' },
     frames: [
       {
