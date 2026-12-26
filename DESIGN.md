@@ -76,6 +76,7 @@ Both fonts use the SIL Open Font License and ship with the site through Fontsour
 - Each project holds the screen for three heights: scene first, then a slanted paper panel with the work.
 - Wide screens: the panel takes 47% of the width and swaps sides, by its place in the order. Upright screens: it is as tall as its content, at most 65% of the height, and never starts above y 104.
 - When a phone has no room (a frame up to 780px high), the panel shows `short`, one sentence, in place of `scope`. The full text is on taller screens and on `/work`. The links stay in one row, 44px high. Upright tablets put the text beside the demo.
+- `.slab-page` holds the content of a panel. With large text it scrolls, and the demo keeps a minimum height, so every link can be reached. At normal text size it must not scroll on the sizes we check.
 - Upright screens: `story/framing.ts` measures the free area between the header and the caption or panel. Each scene names its `subject`, the box that must stay whole there: the runner, and what the caption is about. Do not add fixed shifts to a camera to make room for a panel.
 - A caption drops out when its panel comes. It returns only when the reader scrolls back to the start of the scene.
 - Cover on upright and short screens: the name starts under the header, the runner stands on the card, and the peak shrinks to fit between them.
@@ -335,11 +336,11 @@ Code lives in `apps/client/src/routes/-components/story/`.
 3. `stage.ts` finds edges in those values and inks them. It also draws the sky, rain, paper grain and panel cuts.
 4. `player.ts` maps scroll to a scene and lowers the drawing size when frames run slow.
 
-To add a chapter: add a file in `scenes/`, register it in `player.ts`, and map the project in `story-data.ts`. Then add its two stills.
+To add a chapter: add a file in `scenes/`, register it in `player.ts`, and map the project in `story-data.ts`. Then add its three stills.
 
 ## Fallbacks
 
-- `public/story/<scene>.webp` and `<scene>-tall.webp` are stills of the real scenes. The still of a scene lies over the canvas until the player has built that scene, so the page is never dark and never shows the wrong scene. All of them replace the canvas when WebGL is missing or motion is reduced. A wide still leaves room for the panel, so make it again when its project changes side.
+- `public/story/<scene>.webp`, `<scene>-tall.webp` and `<scene>-short.webp` are stills of the real scenes. `-short` is for upright screens wider than 1:2, such as an iPhone with the bars of Safari on screen. The still of a scene lies over the canvas until the player has built that scene, so the page is never dark and never shows the wrong scene. All of them replace the canvas when WebGL is missing or motion is reduced. A wide still leaves room for the panel, so make it again when its project changes side.
 - Reduced motion: the stills, no panel cuts, and each section is one screen high. The caption has a strip of its own above the picture.
-- To make a still: open the built site with normal motion, at 390x844 and pixel ratio 2 for `-tall`, or at 1680x1050 and ratio 1 for the wide one. Scroll to the project's Chapters link, wait 3 seconds, hide `main > *`, the header and the Chapters button with `visibility: hidden`, and take a screenshot as WebP. In screen heights after the top of the section, the places are: cover 0, projects 0.88, mill and rain 1.15, road 1.29, home 1.3.
+- To make a still: open the built site with normal motion, at 390x844 and pixel ratio 2 for `-tall`, or at 1680x1050 and ratio 1 for the wide one. Scroll to the project's Chapters link, wait 3 seconds, hide everything in `main`, the header and the Chapters button with `visibility: hidden`, and take a screenshot as WebP. For `-short`, use 390x745 and ratio 2, with 664px for `100svh` and 745px for `100lvh` in the built CSS. In screen heights after the top of the section, the places are: cover 0, projects 0.88, mill and rain 1.15, road 1.29, home 1.3.
 - Keyboard focus inside a hidden panel scrolls that panel into view. Picture dialogs take the arrow keys.

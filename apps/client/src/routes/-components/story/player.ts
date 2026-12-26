@@ -35,7 +35,6 @@ type StoryOptions = {
   canvas: HTMLCanvasElement
   sections: readonly HTMLElement[]
   years: readonly string[]
-  still: boolean
   onDrawn: (name: ShotName) => void
   onLost: () => void
 }
@@ -53,12 +52,6 @@ const WIPES = [
   -1.05, -1.7, -2.1, -1.35, -0.62, -1.8, -1.2, -2.35, -1.05, -1.75, -1.4,
 ]
 const MAX_PIXELS = 3_400_000
-const STILL_PROGRESS: Partial<Record<ShotName, number>> = {
-  cover: 0,
-  home: 0.86,
-  mill: 0.55,
-  rain: 0.55,
-}
 const FRAMES_PER_CHECK = 45
 /** When the caption of a section leaves, as a share of its scroll. */
 const CAPTION_LEAVES: Partial<Record<ShotName, readonly [number, number]>> = {
@@ -104,8 +97,8 @@ export class StoryPlayer {
 
   constructor(private readonly options: StoryOptions) {
     this.stage = new Stage(options.canvas)
-    this.loader = loadDrawings(() => this.refresh())
-    this.loader.ready.then(() => this.refresh(), options.onLost)
+    this.loader = loadDrawings()
+    this.loader.ready.catch(options.onLost)
     const { signal } = this.abort
     window.addEventListener('pointermove', this.point, {
       signal,
@@ -134,12 +127,7 @@ export class StoryPlayer {
     )
     window.addEventListener('resize', this.measure, { signal })
     this.measure()
-    if (options.still)
-      window.addEventListener('scroll', () => this.refresh(), {
-        signal,
-        passive: true,
-      })
-    else this.stage.renderer.setAnimationLoop(this.frame)
+    this.stage.renderer.setAnimationLoop(this.frame)
   }
 
   dispose() {
@@ -177,36 +165,27 @@ export class StoryPlayer {
       side: Number(element.dataset.side ?? 0),
       room: roomIn(element),
     }))
-    this.refresh()
-  }
-
-  private refresh() {
-    if (this.options.still) requestAnimationFrame(this.frame)
   }
 
   private readonly frame = (now: number) => {
     const delta = clamp((now - this.last) / 1000, 0.001, 0.1)
     this.last = now
-    const { still } = this.options
     const previous = this.scroll
     const jump = Math.abs(window.scrollY - this.scroll) > this.height * 3
-    this.scroll =
-      still || jump
-        ? window.scrollY
-        : this.scroll +
-          (window.scrollY - this.scroll) * (1 - Math.exp(-delta * 8))
+    this.scroll = jump
+      ? window.scrollY
+      : this.scroll +
+        (window.scrollY - this.scroll) * (1 - Math.exp(-delta * 8))
     this.aim.x += (this.pointer.x - this.aim.x) * (1 - Math.exp(-delta * 4))
     this.aim.y += (this.pointer.y - this.aim.y) * (1 - Math.exp(-delta * 4))
-    const time = still ? 4 : now / 1000
+    const time = now / 1000
     shared.uTime.value = time
     shared.uBoil.value = Math.floor(time * 6) % 5
     this.chapters.forEach((chapter) => this.pose(chapter))
 
     const index = Math.max(
       0,
-      this.chapters.filter(
-        (c) => this.scroll >= c.top - (still ? this.height / 2 : 0),
-      ).length - 1,
+      this.chapters.filter((c) => this.scroll >= c.top).length - 1,
     )
     const current = this.chapters[index]
     const next = this.chapters[index + 1]
@@ -220,14 +199,13 @@ export class StoryPlayer {
       twos: Math.floor(time * 12),
       delta,
       speed,
-      pointer: { ...this.aim, active: this.pointer.active && !still },
+      pointer: { ...this.aim, active: this.pointer.active },
       aspect: this.width / this.height,
     }
     const shot = this.prepare(current, moment)
-    const amount =
-      next && !still
-        ? (this.scroll - (next.top - this.height)) / this.height
-        : 0
+    const amount = next
+      ? (this.scroll - (next.top - this.height)) / this.height
+      : 0
     if (next && amount > 0.001 && this.drawn(next.name)) {
       this.stage.draw(shot, {
         shot: this.prepare(next, moment),
@@ -237,7 +215,6 @@ export class StoryPlayer {
     } else this.stage.draw(shot)
     if (!this.reported.size) this.warmAt = now + 500
     this.report()
-    if (still) return
     if (now > this.warmAt && Math.abs(speed) < 0.005) this.warm(now, index)
     this.balance(delta)
   }
@@ -270,14 +247,12 @@ export class StoryPlayer {
     const { element, name } = chapter
     const held =
       (this.scroll - chapter.top) / Math.max(1, chapter.height - this.height)
-    const { still } = this.options
-    const shown = still
-      ? 1
-      : name === 'home'
+    const shown =
+      name === 'home'
         ? smooth(0.4, 0.62, held)
         : smooth(0.12, 0.26, held) * (1 - smooth(0.9, 0.99, held))
     const [leaves, left] = CAPTION_LEAVES[name] ?? [0.09, 0.19]
-    const gone = still || name === 'home' ? 0 : smooth(leaves, left, held)
+    const gone = name === 'home' ? 0 : smooth(leaves, left, held)
     element.style.setProperty('--shown', shown.toFixed(4))
     element.style.setProperty('--gone', gone.toFixed(4))
     element.toggleAttribute('data-caption-gone', gone === 1)
@@ -292,7 +267,6 @@ export class StoryPlayer {
   }
 
   private progress(chapter: Chapter) {
-    if (this.options.still) return STILL_PROGRESS[chapter.name] ?? 0.46
     const lead = chapter.top > 0 ? this.height * 0.5 : 0
     return clamp((this.scroll - chapter.top + lead) / chapter.height)
   }
@@ -304,7 +278,7 @@ export class StoryPlayer {
     const { shown, gone } = this.pose(chapter)
     const free = freeAt(chapter.room, shown, gone)
     camera.aspect = moment.aspect
-    cuesFrom(this.options.still ? 'nowhere' : chapter.name)
+    cuesFrom(chapter.name)
     shot.update({
       ...moment,
       progress: this.progress(chapter),

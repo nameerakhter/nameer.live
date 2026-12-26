@@ -19,7 +19,7 @@ export type Cue =
   | 'whine'
   | 'wings'
 
-export type CuePlace = ShotName | 'page' | 'nowhere'
+export type CuePlace = ShotName | 'page'
 
 type CueListener = (cue: Cue, place: CuePlace, note: number) => void
 
