@@ -43,7 +43,7 @@ export function ProjectSection({ study, side, still }: ProjectSectionProps) {
         <Caption
           className={`chapter-line absolute inset-x-4 bottom-6 md:inset-x-auto md:bottom-10 md:max-w-76 ${right ? 'md:left-10' : 'md:right-10'}`}
         >
-          <p className="text-base/snug text-pretty md:text-lg">
+          <p className="text-base/snug text-balance md:text-lg">
             {chapter.line}
           </p>
         </Caption>

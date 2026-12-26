@@ -563,6 +563,10 @@
   }
 
   @container story-frame (max-width: 639px) {
+    .slab-title {
+      font-size: min(1.9rem, 6.9vw);
+    }
+
     .slab-links {
       column-gap: 0.75rem;
       margin-top: 0;

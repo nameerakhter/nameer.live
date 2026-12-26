@@ -74,9 +74,17 @@ Both fonts use the SIL Open Font License and ship with the site through Fontsour
 ## Layout
 
 - Each project holds the screen for three heights: scene first, then a slanted paper panel with the work.
-- Wide screens: the panel takes 47% of the width and swaps sides, by its place in the order. Phones: it rises to 62% of the height.
+- Wide screens: the panel takes 47% of the width and swaps sides, by its place in the order. Upright screens: it is as tall as its content, at most 65% of the height, and never starts above y 104.
+- When a phone has no room (a frame up to 780px high), the panel shows `short`, one sentence, in place of `scope`. The full text is on taller screens and on `/work`. The links stay in one row, 44px high. Upright tablets put the text beside the demo.
+- Upright screens: `story/framing.ts` measures the free area between the header and the caption or panel. Each scene names its `subject`, the box that must stay whole there: the runner, and what the caption is about. Do not add fixed shifts to a camera to make room for a panel.
+- A caption drops out when its panel comes. It returns only when the reader scrolls back to the start of the scene.
+- Cover on upright and short screens: the name starts under the header, the runner stands on the card, and the peak shrinks to fit between them.
+- Story layout uses `svh` and the canvas `lvh`. Every section uses `.story-frame`, and the paper of a panel runs on below its box by `100lvh - 100svh`, so that no strip of scene shows when Safari hides its bars. Do not use `dvh`.
 - Scenes change through a slanted comic-panel cut with a cream gutter.
-- **Chapters** is a tag of its own in wheat paper, not part of the header. Only the story has it. It lists the eight projects of the story at once. Wide screens: beside the logo. Phones: under the logo. On upright and short screens it appears at the first project, so it does not cover the name on the cover.
+- **Chapters** is a tag of its own in wheat paper, not part of the header. Only the story has it. It lists the eight projects of the story at once: on phones without their text, with Close always on screen. Wide screens: beside the logo. Below 34rem: under the logo, as a list icon with its name for screen readers. On upright and short screens it appears at the first project, so it does not cover the name on the cover.
+- The road card shows all five jobs on wide screens, on upright tablets and with the stills. On phones (the `compact:` variant) it shows only the job of the current stone. The other jobs stay there for screen readers. On upright screens the stones stand on a base, so the year is above the runner's head and scarf.
+- The letter lies at the bottom on upright screens and at the left on wide ones. Its links cannot be tapped before it can be seen.
+- `/work` ends with one line that links to the letter.
 - Ways to `/work`: Projects and Career in the header, a line at the top of Chapters, "More on this project" at the end of each panel, and "See every job up close" beside "How I got here".
 
 ## Header
@@ -94,7 +102,8 @@ One header for the whole site: `-components/site-header.tsx`, drawn in `__root.t
 1. The items, their order and their place are the same on every page and every width. Do not hide one on small screens.
 2. The mark is lamp yellow and an ink line, so it does not depend on colour. It comes with `aria-current`.
 3. A move that only one page needs does not go in the header. The page draws it as its own tag, as Chapters does.
-4. A click on the item you are at brings you back to its start. After a click, keyboard focus moves to the place that opened.
+4. With large text the items wrap to a second line. Nothing leaves the screen.
+5. A click on the item you are at brings you back to its start. After a click, keyboard focus moves to the place that opened.
 
 ## Demos
 
@@ -297,7 +306,7 @@ Checked on 25 December 2026. `bell`, `bubbles` and `cave` were made for this sit
 
 Code lives in `apps/client/src/routes/-components/story/`.
 
-1. `figure-worker.ts` models the characters from soft shapes and bakes one mesh per pose, away from the main thread.
+1. `figure-worker.ts` models the characters from soft shapes and bakes one mesh per pose, away from the main thread. It starts with the figures of the scene on screen. `figures.ts` keeps finished figures for the whole visit, on both pages.
 2. `ink-material.ts` paints flat tones, hatching and surface strokes. It also writes normal, depth and object id.
 3. `stage.ts` finds edges in those values and inks them. It also draws the sky, rain, paper grain and panel cuts.
 4. `player.ts` maps scroll to a scene and lowers the drawing size when frames run slow.
@@ -306,6 +315,7 @@ To add a chapter: add a file in `scenes/`, register it in `player.ts`, and map t
 
 ## Fallbacks
 
-- `public/story/<scene>.webp` and `<scene>-tall.webp` are stills of the real scenes. The cover still shows while the drawing loads. All of them replace the canvas when WebGL is missing. A wide still leaves room for the panel, so make it again when its project changes side.
-- Reduced motion: one still pose per scene, no panel cuts, and each section is one screen high.
+- `public/story/<scene>.webp` and `<scene>-tall.webp` are stills of the real scenes. The still of a scene lies over the canvas until the player has built that scene, so the page is never dark and never shows the wrong scene. All of them replace the canvas when WebGL is missing or motion is reduced. A wide still leaves room for the panel, so make it again when its project changes side.
+- Reduced motion: the stills, no panel cuts, and each section is one screen high. The caption has a strip of its own above the picture.
+- To make a still: open the built site with normal motion, at 390x844 and pixel ratio 2 for `-tall`, or at 1440x900 for the wide one. Scroll to the project's Chapters link, wait 3 seconds, hide `main > *`, the header and the Chapters button with `visibility: hidden`, and take a screenshot as WebP. In screen heights after the top of the section, the places are: cover 0, projects 0.88, mill and rain 1.15, road 1.29, home 1.3.
 - Keyboard focus inside a hidden panel scrolls that panel into view. Picture dialogs take the arrow keys.

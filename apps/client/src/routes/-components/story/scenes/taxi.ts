@@ -60,8 +60,8 @@ export function taxiShot(drawings: Drawings): Shot {
   scene.add(
     land(
       ground,
-      [-80, 90, -120, 14],
-      [170, 120],
+      [-80, 90, -120, 24.05],
+      [170, 129],
       { color: 0x9a7fd6, second: 0x2c7488, detail: 'ground', detailScale: 0.5 },
       (_, z) => 0.05 + smooth(-9.5, -11.5, z) * 0.95,
     ),
@@ -229,7 +229,7 @@ export function taxiShot(drawings: Drawings): Shot {
       camera.position.set(
         lerp(-0.6, 1.6, smooth(0, 0.4, p)) + pan + m.pointer.x * 0.6,
         lerp(3.1, 4.1, smooth(0, 0.5, p)) + m.pointer.y * 0.4,
-        tall ? 21 : 18,
+        tall ? lerp(25, 21, smooth(0.24, 0.4, p)) : 18,
       )
       camera.lookAt(1.7 + pan, tall ? 2.4 : 2.3, -2.4)
       shadow.center.set(3 + pan, 1, -2)
