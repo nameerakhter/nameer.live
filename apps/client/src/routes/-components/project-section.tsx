@@ -55,47 +55,49 @@ export function ProjectSection({ study, side, still }: ProjectSectionProps) {
             aria-hidden
             className={`slab-paper absolute inset-x-0 top-0 -z-10 ${chapter.paper}`}
           />
-          <h2
-            id={`${study.id}-title`}
-            className="slab-title font-display text-[1.9rem] leading-[1.02] text-balance md:text-[clamp(2.4rem,4.2vw,4rem)]"
-          >
-            {study.title}
-          </h2>
-          <p className="slab-role mt-1.5 text-sm font-medium text-balance md:mt-2.5 md:text-base">
-            {study.role}
-          </p>
-          <ProjectDemo id={study.id} />
-          <p className="slab-scope max-w-[56ch] text-[15px] leading-snug text-pretty md:text-lg/normal">
-            {study.scope}
-          </p>
-          <p className="slab-short mt-1 text-sm/snug text-pretty">
-            {study.short}
-          </p>
-          <p className="slab-tags mt-2 hidden text-sm md:block">
-            {study.tags.join(' · ')}
-          </p>
-          <div className="slab-links mt-2.5 flex flex-wrap content-start gap-x-6 gap-y-1 md:mt-4 md:text-lg">
-            {study.links.map((link) => (
-              <a
-                key={link.href}
-                href={link.href}
-                target="_blank"
-                rel="noreferrer"
+          <div className="slab-page relative flex min-h-0 flex-auto flex-col overflow-x-hidden overflow-y-auto">
+            <h2
+              id={`${study.id}-title`}
+              className="slab-title font-display text-[1.9rem] leading-[1.02] text-balance wrap-break-word md:text-[clamp(2.4rem,4.2vw,4rem)]"
+            >
+              {study.title}
+            </h2>
+            <p className="slab-role mt-1.5 text-sm font-medium text-balance md:mt-2.5 md:text-base">
+              {study.role}
+            </p>
+            <ProjectDemo id={study.id} />
+            <p className="slab-scope max-w-[56ch] text-[15px] leading-snug text-pretty md:text-lg/normal">
+              {study.scope}
+            </p>
+            <p className="slab-short mt-1 text-sm/snug text-pretty">
+              {study.short}
+            </p>
+            <p className="slab-tags mt-2 hidden text-sm md:block">
+              {study.tags.join(' · ')}
+            </p>
+            <div className="slab-links mt-2.5 flex flex-wrap content-start gap-x-6 gap-y-1 md:mt-4 md:text-lg">
+              {study.links.map((link) => (
+                <a
+                  key={link.href}
+                  href={link.href}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="ink-link font-semibold"
+                >
+                  {link.label}
+                  <span className="slab-arrow"> ↗</span>
+                </a>
+              ))}
+              {study.images.length > 0 && <RealScreens study={study} />}
+              <Link
+                to="/work"
+                search={{ project: study.id }}
+                aria-label="More on this project"
                 className="ink-link font-semibold"
               >
-                {link.label}
-                <span className="slab-arrow"> ↗</span>
-              </a>
-            ))}
-            {study.images.length > 0 && <RealScreens study={study} />}
-            <Link
-              to="/work"
-              search={{ project: study.id }}
-              aria-label="More on this project"
-              className="ink-link font-semibold"
-            >
-              More<span className="slab-more"> on this project</span>
-            </Link>
+                More<span className="slab-more"> on this project</span>
+              </Link>
+            </div>
           </div>
         </article>
       </div>

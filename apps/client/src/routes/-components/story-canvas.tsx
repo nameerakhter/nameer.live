@@ -28,7 +28,6 @@ export function StoryCanvas({ onDrawn, onLost }: StoryCanvasProps) {
         canvas,
         sections: [...document.querySelectorAll<HTMLElement>('[data-shot]')],
         years: EXPERIENCE.map((item) => item.year),
-        still: false,
         onDrawn,
         onLost,
       })

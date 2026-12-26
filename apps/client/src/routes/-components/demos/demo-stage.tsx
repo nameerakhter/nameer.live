@@ -108,7 +108,7 @@ export function DemoStage({
         </div>
       </div>
       {phone && choices.length > 0 && (
-        <div className="mt-1.5 flex gap-1">
+        <div className="mt-1.5 flex flex-wrap gap-1">
           {choices.map(
             ({ label, detail, icon, pressed, className, onClick }) => (
               <button

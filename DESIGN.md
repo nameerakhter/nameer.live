@@ -76,6 +76,7 @@ Both fonts use the SIL Open Font License and ship with the site through Fontsour
 - Each project holds the screen for three heights: scene first, then a slanted paper panel with the work.
 - Wide screens: the panel takes 47% of the width and swaps sides, by its place in the order. Upright screens: it is as tall as its content, at most 65% of the height, and never starts above y 104.
 - When a phone has no room (a frame up to 780px high), the panel shows `short`, one sentence, in place of `scope`. The full text is on taller screens and on `/work`. The links stay in one row, 44px high. Upright tablets put the text beside the demo.
+- `.slab-page` holds the content of a panel. With large text it scrolls, and the demo keeps a minimum height, so every link can be reached. At normal text size it must not scroll on the sizes we check.
 - Upright screens: `story/framing.ts` measures the free area between the header and the caption or panel. Each scene names its `subject`, the box that must stay whole there: the runner, and what the caption is about. Do not add fixed shifts to a camera to make room for a panel.
 - A caption drops out when its panel comes. It returns only when the reader scrolls back to the start of the scene.
 - Cover on upright and short screens: the name starts under the header, the runner stands on the card, and the peak shrinks to fit between them.

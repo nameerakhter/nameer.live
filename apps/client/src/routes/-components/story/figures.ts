@@ -18,7 +18,7 @@ const listeners = new Set<() => void>()
 let worker: Worker | undefined
 let ready: Promise<void> | undefined
 
-export function loadDrawings(onDrawing: () => void) {
+export function loadDrawings(onDrawing = () => {}) {
   listeners.add(onDrawing)
   if (drawings.size)
     queueMicrotask(() => listeners.has(onDrawing) && onDrawing())
