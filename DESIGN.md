@@ -319,11 +319,11 @@ Code lives in `apps/client/src/routes/-components/story/`.
 3. `stage.ts` finds edges in those values and inks them. It also draws the sky, rain, paper grain and panel cuts.
 4. `player.ts` maps scroll to a scene and lowers the drawing size when frames run slow.
 
-To add a chapter: add a file in `scenes/`, register it in `player.ts`, and map the project in `story-data.ts`. Then add its two stills.
+To add a chapter: add a file in `scenes/`, register it in `player.ts`, and map the project in `story-data.ts`. Then add its three stills.
 
 ## Fallbacks
 
-- `public/story/<scene>.webp` and `<scene>-tall.webp` are stills of the real scenes. The still of a scene lies over the canvas until the player has built that scene, so the page is never dark and never shows the wrong scene. All of them replace the canvas when WebGL is missing or motion is reduced. A wide still leaves room for the panel, so make it again when its project changes side.
+- `public/story/<scene>.webp`, `<scene>-tall.webp` and `<scene>-short.webp` are stills of the real scenes. `-short` is for upright screens wider than 1:2, such as an iPhone with the bars of Safari on screen. The still of a scene lies over the canvas until the player has built that scene, so the page is never dark and never shows the wrong scene. All of them replace the canvas when WebGL is missing or motion is reduced. A wide still leaves room for the panel, so make it again when its project changes side.
 - Reduced motion: the stills, no panel cuts, and each section is one screen high. The caption has a strip of its own above the picture.
-- To make a still: open the built site with normal motion, at 390x844 and pixel ratio 2 for `-tall`, or at 1680x1050 and ratio 1 for the wide one. Scroll to the project's Chapters link, wait 3 seconds, hide `main > *`, the header and the Chapters button with `visibility: hidden`, and take a screenshot as WebP. In screen heights after the top of the section, the places are: cover 0, projects 0.88, mill and rain 1.15, road 1.29, home 1.3.
+- To make a still: open the built site with normal motion, at 390x844 and pixel ratio 2 for `-tall`, or at 1680x1050 and ratio 1 for the wide one. Scroll to the project's Chapters link, wait 3 seconds, hide everything in `main`, the header and the Chapters button with `visibility: hidden`, and take a screenshot as WebP. For `-short`, use 390x745 and ratio 2, with 664px for `100svh` and 745px for `100lvh` in the built CSS. In screen heights after the top of the section, the places are: cover 0, projects 0.88, mill and rain 1.15, road 1.29, home 1.3.
 - Keyboard focus inside a hidden panel scrolls that panel into view. Picture dialogs take the arrow keys.
