@@ -65,8 +65,8 @@ const CAPTION_LEAVES: Partial<Record<ShotName, readonly [number, number]>> = {
   cover: [0.8, 0.97],
   road: [0.93, 0.99],
 }
-const frames = (name: string, count: number) =>
-  Array.from({ length: count }, (_, i) => `${name}${i}`)
+/** A third of the steps is enough to start. `Runner` and `Dog` fill the gaps. */
+const STEPS = ['run0', 'run3', 'run6', 'run9']
 const DRAWINGS_FOR: Record<ShotName, readonly string[]> = {
   cover: ['stand0'],
   taxi: ['stand0', 'ring0', 'ring1'],
@@ -76,8 +76,8 @@ const DRAWINGS_FOR: Record<ShotName, readonly string[]> = {
   river: ['stand0'],
   sundial: ['stand0'],
   rain: ['stand0', 'kneel', 'dogsit0', 'dogcurl', 'cow'],
-  mill: ['stand0', ...frames('run', 12)],
-  road: ['stand0', 'dogsit0', ...frames('run', 12), ...frames('dogrun', 8)],
+  mill: ['stand0', ...STEPS],
+  road: ['stand0', 'dogsit0', ...STEPS, 'dogrun0', 'dogrun4'],
   home: ['stand0', 'give', 'dogsit0'],
 }
 

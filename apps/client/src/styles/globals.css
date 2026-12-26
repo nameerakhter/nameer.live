@@ -485,6 +485,11 @@
   top: var(--caption-room, 0);
 }
 
+/* Stops below the header, with the first caption on screen. */
+[data-mode='still'] .walk-anchor {
+  top: calc(100% - 4rem);
+}
+
 /* The caption sits on a strip of its own above the still. */
 [data-mode='still'] .chapter:has(.chapter-line) {
   --caption-room: 8.5rem;
