@@ -709,6 +709,16 @@
   .lab-phone {
     --fit: tan(atan2(100svh - 5rem, 844px));
   }
+
+  .lab-words h3 {
+    font-size: 1.75rem;
+  }
+
+  .lab-words p {
+    margin-top: 0.5rem;
+    font-size: 1rem;
+    line-height: 1.4;
+  }
 }
 
 @media (max-width: 359px) {

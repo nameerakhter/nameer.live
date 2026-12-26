@@ -108,7 +108,7 @@ export function DemoStage({
         </div>
       </div>
       {phone && choices.length > 0 && (
-        <div className="mt-1.5 flex gap-1.5">
+        <div className="mt-1.5 flex gap-1">
           {choices.map(
             ({ label, detail, icon, pressed, className, onClick }) => (
               <button
@@ -116,7 +116,7 @@ export function DemoStage({
                 type="button"
                 aria-pressed={pressed}
                 onClick={onClick}
-                className={`ink-choice flex min-h-11 flex-auto items-center justify-center gap-2 ${detail === undefined ? 'basis-0' : 'flex-col gap-0!'} ${className ?? ''}`}
+                className={`ink-choice flex min-h-11 flex-auto items-center justify-center gap-2 ${detail === undefined ? 'basis-0' : 'min-w-11 flex-col gap-0! px-0! whitespace-nowrap!'} ${className ?? ''}`}
               >
                 {icon}
                 <span>{label}</span>
