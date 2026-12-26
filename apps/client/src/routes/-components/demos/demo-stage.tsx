@@ -1,7 +1,7 @@
 import { usePhone } from './use-phone'
 
 export const STAGE = { width: 560, height: 390 } as const
-export const PHONE_HEIGHT = 285
+export const PHONE_HEIGHT = 275
 
 const INK_LINES = ['ink-line-1', 'ink-line-2', 'ink-line-3'] as const
 
@@ -109,21 +109,23 @@ export function DemoStage({
       </div>
       {phone && choices.length > 0 && (
         <div className="mt-1.5 flex gap-1.5">
-          {choices.map(({ label, detail, icon, pressed, className, onClick }) => (
-            <button
-              key={label}
-              type="button"
-              aria-pressed={pressed}
-              onClick={onClick}
-              className={`ink-choice flex min-h-11 flex-auto items-center justify-center gap-2 ${detail === undefined ? 'basis-0' : 'flex-col gap-0!'} ${className ?? ''}`}
-            >
-              {icon}
-              <span>{label}</span>
-              {detail !== undefined && (
-                <span className="font-display">{detail}</span>
-              )}
-            </button>
-          ))}
+          {choices.map(
+            ({ label, detail, icon, pressed, className, onClick }) => (
+              <button
+                key={label}
+                type="button"
+                aria-pressed={pressed}
+                onClick={onClick}
+                className={`ink-choice flex min-h-11 flex-auto items-center justify-center gap-2 ${detail === undefined ? 'basis-0' : 'flex-col gap-0!'} ${className ?? ''}`}
+              >
+                {icon}
+                <span>{label}</span>
+                {detail !== undefined && (
+                  <span className="font-display">{detail}</span>
+                )}
+              </button>
+            ),
+          )}
         </div>
       )}
       <p

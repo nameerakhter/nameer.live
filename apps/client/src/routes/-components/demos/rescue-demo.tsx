@@ -45,14 +45,14 @@ const STEPS: readonly Step[] = [
   },
 ]
 
-const PHONE_TOP = 52
+const PHONE_TOP = 46
 
 export function RescueDemo() {
   const phone = usePhone()
   const [step, setStep] = useState(0)
   const { title, action, hint, phoneHint, sound } = STEPS[step]
 
-  const barTop = phone ? PHONE_TOP - 4 : 0
+  const barTop = phone ? PHONE_TOP - 9 : 0
 
   function next() {
     cue(sound)
@@ -69,7 +69,7 @@ export function RescueDemo() {
           <Dog happy={step >= 2} />
           {step === 1 && <SentPhoto pinDrop={phone ? 34 : 0} />}
           <g className="demo-van" data-step={step}>
-            <Van />
+            <Van top={phone ? 168 : 176} />
           </g>
           <g transform={`translate(0 ${barTop})`}>
             <path
@@ -234,9 +234,9 @@ function Corners() {
   )
 }
 
-function Van() {
+function Van({ top }: { top: number }) {
   return (
-    <g transform="translate(0 176)">
+    <g transform={`translate(0 ${top})`}>
       <path d="M4 14h152v112H4z" fill={PAINT.cream} strokeWidth={5} />
       <path d="M156 40h42l28 42v44h-70z" fill={PAINT.coral} strokeWidth={5} />
       <path d="M168 52h24l18 28h-42z" fill={PAINT.sky} />

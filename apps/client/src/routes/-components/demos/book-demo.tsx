@@ -15,6 +15,12 @@ const QUESTIONS = [
       'Your best score is',
       'the one that counts.',
     ],
+    phoneFound: [
+      'You get 3',
+      'attempts. Your',
+      'best score is the',
+      'one that counts.',
+    ],
     top: 124,
   },
   {
@@ -37,7 +43,11 @@ export function BookDemo() {
   const phone = usePhone()
   const [asked, setAsked] = useState<number>()
   const answer = asked === undefined ? undefined : QUESTIONS[asked]
-  const boxHeight = answer ? answer.found.length * ROW + 10 : 0
+  const found =
+    phone && answer && 'phoneFound' in answer
+      ? answer.phoneFound
+      : (answer?.found ?? [])
+  const boxHeight = found.length * ROW + 10
   const isCovered = (line: number) =>
     answer && line > answer.top - 24 && line < answer.top - 12 + boxHeight
 
@@ -96,7 +106,7 @@ export function BookDemo() {
               d={`M294 ${answer.top - 21}l226-4 2 ${boxHeight + 1}-228 3z`}
               fill={PAINT.yellow}
               strokeWidth={0}
-              className="demo-pop"
+              className="demo-late"
             />
           )}
           {asked !== undefined && (
@@ -129,17 +139,19 @@ export function BookDemo() {
                 {line}
               </text>
             ))}
-          {answer?.found.map((line, index) => (
-            <text
-              key={line}
-              x={304}
-              y={answer.top + 6 + index * ROW}
-              fontSize={phone ? 23 : 18.5}
-              fontWeight={600}
-            >
-              {line}
-            </text>
-          ))}
+          {answer &&
+            found.map((line, index) => (
+              <text
+                key={`${asked}-${line}`}
+                x={304}
+                y={answer.top + 6 + index * ROW}
+                fontSize={phone ? 23 : 18.5}
+                fontWeight={600}
+                className="demo-late"
+              >
+                {line}
+              </text>
+            ))}
         </>
       }
       choices={QUESTIONS.map((item, index) => ({

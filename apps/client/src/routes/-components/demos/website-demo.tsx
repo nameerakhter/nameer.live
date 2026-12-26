@@ -27,13 +27,12 @@ const PAGES = [
   },
 ] as const
 
-
 export function WebsiteDemo() {
   const phone = usePhone()
   const [asked, setAsked] = useState<number>()
   const page = asked === undefined ? undefined : PAGES[asked]
 
-  const rowTop = (index: number) => (phone ? 62 + index * 77 : 96 + index * 92)
+  const rowTop = (index: number) => rowAt(index, phone)
 
   function ask(index: number) {
     cue('wings')
@@ -83,16 +82,7 @@ export function WebsiteDemo() {
               className="demo-pop"
             />
           )}
-          <Bird
-            asked={asked}
-            at={
-              asked === undefined
-                ? phone
-                  ? 'translate(418px, 130px) scale(1.3)'
-                  : 'translate(352px, 132px) scale(1)'
-                : `translate(${phone ? 276 : 238}px, ${rowTop(asked) - (phone ? 11 : 8)}px) scale(0.72)`
-            }
-          />
+          <Bird asked={asked} at={birdPlace(asked, phone)} />
         </>
       }
       words={
@@ -149,15 +139,26 @@ export function WebsiteDemo() {
   )
 }
 
+function rowAt(index: number, phone: boolean) {
+  return phone ? 62 + index * 77 : 96 + index * 92
+}
+
+function birdPlace(asked: number | undefined, phone: boolean) {
+  if (asked === undefined)
+    return phone
+      ? 'translate(418px, 130px) scale(1.3)'
+      : 'translate(352px, 132px) scale(1)'
+  const row = rowAt(asked, phone)
+  return phone
+    ? `translate(276px, ${row - 12}px) scale(0.6)`
+    : `translate(238px, ${row - 8}px) scale(0.72)`
+}
+
 function Browser({ phone }: { phone: boolean }) {
   if (phone)
     return (
       <>
-        <path
-          d="M4 6L326 2l3 278-325 2z"
-          fill={PAINT.paper}
-          strokeWidth={5}
-        />
+        <path d="M4 6L326 2l3 278-325 2z" fill={PAINT.paper} strokeWidth={5} />
         <path d="M4 6L326 2v38L4 43z" fill={PAINT.deep} strokeWidth={5} />
         <circle cx={26} cy={25} r={7} fill={PAINT.red} strokeWidth={2.5} />
         <circle cx={48} cy={25} r={7} fill={PAINT.yellow} strokeWidth={2.5} />
@@ -165,11 +166,7 @@ function Browser({ phone }: { phone: boolean }) {
     )
   return (
     <>
-      <path
-        d="M22 26L290 20l4 344-272 4z"
-        fill={PAINT.paper}
-        strokeWidth={5}
-      />
+      <path d="M22 26L290 20l4 344-272 4z" fill={PAINT.paper} strokeWidth={5} />
       <path d="M22 26L290 20l.8 44L22 68z" fill={PAINT.deep} strokeWidth={5} />
       <circle cx={42} cy={47} r={6} fill={PAINT.red} strokeWidth={2.5} />
       <circle cx={62} cy={46} r={6} fill={PAINT.yellow} strokeWidth={2.5} />

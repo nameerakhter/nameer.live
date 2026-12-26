@@ -11,7 +11,7 @@ type Fault = 'Normal' | 'Ball' | 'Inner race' | 'Outer race'
 type Condition = {
   name: Fault
   verdict: string
-  strikes: string
+  knocks?: number
   recall: number
 }
 
@@ -19,25 +19,24 @@ const CONDITIONS: readonly Condition[] = [
   {
     name: 'Normal',
     verdict: 'Normal bearing',
-    strikes: 'No repeating knock',
     recall: 100,
   },
   {
     name: 'Ball',
     verdict: 'Ball fault',
-    strikes: '141.1 knocks a second',
+    knocks: 141.1,
     recall: 97,
   },
   {
     name: 'Inner race',
     verdict: 'Inner race fault',
-    strikes: '162.1 knocks a second',
+    knocks: 162.1,
     recall: 100,
   },
   {
     name: 'Outer race',
     verdict: 'Outer race fault',
-    strikes: '107.3 knocks a second',
+    knocks: 107.3,
     recall: 100,
   },
 ]
@@ -63,7 +62,7 @@ declare module 'react' {
 export function BearingDemo() {
   const phone = usePhone()
   const [chosen, setChosen] = useState(1)
-  const { name, verdict, strikes, recall } = CONDITIONS[chosen]
+  const { name, verdict, knocks, recall } = CONDITIONS[chosen]
 
   function choose(index: number) {
     cue(index === 0 ? 'tick' : 'fault')
@@ -111,13 +110,21 @@ export function BearingDemo() {
       words={
         <>
           {phone && (
-            <text x={312} y={182} fontSize={23.5} fontWeight={500}>
+            <text
+              x={312}
+              y={182}
+              fontSize={23.5}
+              fontWeight={500}
+              stroke={PAINT.paper}
+              strokeWidth={8}
+              paintOrder="stroke"
+            >
               1,796 rpm, a sketch
             </text>
           )}
           <text
             x={phone ? 311 : 316}
-            y={246}
+            y={phone ? 243 : 246}
             fontSize={phone ? 27 : 24}
             className="font-display"
           >
@@ -125,11 +132,13 @@ export function BearingDemo() {
           </text>
           <text
             x={phone ? 311 : 316}
-            y={282}
+            y={phone ? 274 : 282}
             fontSize={phone ? 23 : 20}
             fontWeight={500}
           >
-            {strikes}
+            {knocks
+              ? `${knocks} knocks${phone ? '/' : ' a '}second`
+              : 'No repeating knock'}
           </text>
         </>
       }

@@ -112,8 +112,15 @@ Each panel holds one small drawing that works like the product. Code: `apps/clie
 | Stray Reporter          | Photo, report, van, rescue closed                    | The app's real steps                                                                                                                         |
 
 - `demo-stage.tsx` draws on a 560 by 390 board that scales to the panel. Keep text at 18 units or more.
+- Upright and short screens show a lower board, 560 by 275, cut from the same drawing at `phoneTop`. It always has the full width of its space. Keep text at 23 units or more there.
+- `choices` are the buttons with words. Wide screens place them on the board. Phones put them in a row under it, 44px high.
+- A phone hint is one line at 320px, up to about 45 characters, so the board does not change size after a tap.
+- The calendar shows two working weeks on a phone, so that a finger can hit a day.
+- `use-phone.ts` and the phone rules in `globals.css` use the same media query. Change both together.
 - Art goes in `art` and gets the moving ink line. A part that never stops moving goes in `moving` as an `InkLayer`: the ink filter is slow, so it must not be redrawn in every frame. Text goes in `words` and stays still.
 - Every control is a real `button` placed by `Hotspot`. The hint under the drawing is read out to screen readers.
+- On an upright phone a prototype fills the screen at the full width, with its name, "All data is made up" and one row for Previous, Next and Close. The prototypes fit any height from 600px up, and scroll below that. Their rules for short screens are at 760px and 800px.
+- On a phone "Real screens" has a fixed picture area and fixed buttons. A tap shows the picture at a size that can be read and dragged.
 - The prototypes are in `public/lab/`, copied from the design-lab repository. Three have one extra style tag that hides their side notes. Their fonts are in `public/lab/fonts/`, all under the SIL Open Font License, with each licence in `licences/`. They load only when a prototype opens. The key board's own sounds are off on the site.
 
 ## Sound
