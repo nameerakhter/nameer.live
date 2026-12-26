@@ -2,8 +2,9 @@ import { useState } from 'react'
 
 import { cue } from '../sound/cues'
 
-import { DemoStage, Hotspot, InkLayer, STAGE } from './demo-stage'
+import { DemoStage, InkLayer, STAGE } from './demo-stage'
 import { PAINT } from './paint'
+import { usePhone } from './use-phone'
 
 type Fault = 'Normal' | 'Ball' | 'Inner race' | 'Outer race'
 
@@ -60,6 +61,7 @@ declare module 'react' {
 }
 
 export function BearingDemo() {
+  const phone = usePhone()
   const [chosen, setChosen] = useState(1)
   const { name, verdict, strikes, recall } = CONDITIONS[chosen]
 
@@ -70,7 +72,12 @@ export function BearingDemo() {
 
   return (
     <DemoStage
-      hint={`The paper’s model caught ${recall}% of these at no motor load. 1,796 rpm, sketched wave.`}
+      phoneTop={18}
+      hint={
+        phone
+          ? `The paper’s model caught ${recall}% at no motor load.`
+          : `The paper’s model caught ${recall}% of these at no motor load. 1,796 rpm, sketched wave.`
+      }
       art={
         <>
           <rect width={560} height={390} fill={PAINT.deep} />
@@ -103,27 +110,36 @@ export function BearingDemo() {
       }
       words={
         <>
-          <text x={316} y={246} fontSize={24} className="font-display">
+          {phone && (
+            <text x={312} y={182} fontSize={23.5} fontWeight={500}>
+              1,796 rpm, a sketch
+            </text>
+          )}
+          <text
+            x={phone ? 311 : 316}
+            y={246}
+            fontSize={phone ? 27 : 24}
+            className="font-display"
+          >
             {verdict}
           </text>
-          <text x={316} y={282} fontSize={20} fontWeight={500}>
+          <text
+            x={phone ? 311 : 316}
+            y={282}
+            fontSize={phone ? 23 : 20}
+            fontWeight={500}
+          >
             {strikes}
           </text>
         </>
       }
-    >
-      {CONDITIONS.map((fault, index) => (
-        <Hotspot
-          key={fault.name}
-          box={[10 + index * 137, 324, 129, 60]}
-          pressed={index === chosen}
-          className="ink-choice text-center"
-          onClick={() => choose(index)}
-        >
-          {fault.name}
-        </Hotspot>
-      ))}
-    </DemoStage>
+      choices={CONDITIONS.map((fault, index) => ({
+        label: fault.name,
+        box: [10 + index * 137, 324, 129, 60],
+        pressed: index === chosen,
+        onClick: () => choose(index),
+      }))}
+    />
   )
 }
 
