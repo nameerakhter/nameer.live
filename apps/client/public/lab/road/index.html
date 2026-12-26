@@ -135,7 +135,7 @@ body.shot #side{display:none}
 .wheel{width:58px;height:58px;animation:spin .8s linear infinite}@keyframes spin{to{rotate:360deg}}
 #day{position:absolute;inset:0;z-index:3;opacity:0;pointer-events:none;transition:opacity .3s}
 #day.on{opacity:1;pointer-events:auto}
-#day button.row{position:absolute;left:0;right:10px;padding-left:134px;min-height:48px;display:flex;align-items:center;gap:7px;text-align:left}
+#day button.row{position:absolute;left:0;right:10px;padding-left:134px;min-height:var(--row,48px);display:flex;align-items:center;gap:7px;text-align:left}
 #day .row b{font-size:calc(20px*var(--fs));width:calc(62px*var(--fs));flex:none;line-height:1}
 #day .row span{display:flex;flex-wrap:wrap;gap:4px}
 #day .row i{font-style:normal;font-weight:700;font-size:calc(13.5px*var(--fs));line-height:1.15;border-radius:6px;padding:3px 7px;border:2px solid var(--line)}
@@ -174,7 +174,7 @@ body.shot #side{display:none}
 @media(max-width:760px){body{padding:0;flex-direction:column;align-items:center;gap:0}#phone{border-radius:0;box-shadow:none}#side{padding:20px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition-duration:.01s!important}}
 </style>
-<style>body{display:block!important;padding:0!important;overflow:hidden}#side{display:none}#phone{border-radius:0!important;box-shadow:none!important}</style>
+<style>body{display:block!important;padding:0!important;overflow:hidden}#side{display:none}#phone{border-radius:0!important;box-shadow:none!important;height:100vh;min-height:600px}@media (max-height:760px){.crew{height:150px}.board{padding-bottom:10px}.facts{margin-bottom:8px}}</style>
 </head>
 <body>
 <div id="phone">
@@ -463,11 +463,11 @@ const where=id=>G.pos[id]||Object.values(G.pos).find(p=>p.it.list?.some(b=>b.id=
 /* ---------- camera ---------- */
 const cam=$('#cam'),world=$('#world');let C0={x:0,y:0,s:1};
 function pose(tx,ty,s,ms){world.style.transition=ms&&!REDUCE?`transform ${ms}ms cubic-bezier(.45,.05,.2,1)`:'none';world.style.transform=`translate(${tx}px,${ty}px) scale(${s})`;C0={x:tx,y:ty,s}}
-const roadY=y=>Math.max(0,Math.min(G.H-844,y));
+const roadY=y=>Math.max(0,Math.min(G.H-phone.clientHeight,y));
 let raf;
 function drive(y,ms=800,then){cancelAnimationFrame(raf);y=roadY(y);const a=cam.scrollTop;if(REDUCE||!ms||Math.abs(a-y)<4){cam.scrollTop=y;then?.();return}
   const t0=performance.now();(function f(t){const k=Math.min(1,Math.max(0,(t-t0)/ms)),e=k<.5?4*k*k*k:1-Math.pow(-2*k+2,3)/2;cam.scrollTop=a+(y-a)*e;k<1?raf=requestAnimationFrame(f):then?.()})(t0)}
-function zoomTo(id,ms=750){const p=where(id);if(!p)return;const it=p.it,s=it.type==='car'?2.65:2.5,fy=it.type==='car'?p.y+13:p.y-22;
+function zoomTo(id,ms=750){const p=where(id);if(!p)return;const it=p.it,s=it.type==='car'?2.65:phone.clientHeight<760?Math.min(1.9,((S.at?.foot??330)-88)/112):2.5,fy=it.type==='car'?p.y+13:p.y-22;
   const x=p.x,stage=S.at?.foot??330;
   phone.classList.add('zoom');pose(195-x*s,stage-fy*s+cam.scrollTop,s,ms)}
 function unzoom(id,ms=650){const p=id&&where(id);if(p){const old=cam.scrollTop;cam.scrollTop=roadY(p.y-400);pose(C0.x,C0.y+cam.scrollTop-old,C0.s,0);world.getBoundingClientRect()}
@@ -493,14 +493,14 @@ function leave(){const id=S.at?.id;S.view='road';S.at=null;build();$('#place').c
 function step(s,more={}){Object.assign(S.at,{step:s},more);build();paint();zoomTo(S.at.id,500)}
 function wholeDay(on){
   cancelAnimationFrame(raf);
-  if(on){S.view='day';phone.classList.add('away','dayv','zoom');cam.classList.add('lock');const s=(844-196)/G.H;pose(16,104+cam.scrollTop,Math.min(s,.255),700);G.ds=Math.min(s,.255);dayMap();$('#day').classList.add('on')}
+  if(on){S.view='day';phone.classList.add('away','dayv','zoom');cam.classList.add('lock');const s=(phone.clientHeight-196)/G.H;pose(16,104+cam.scrollTop,Math.min(s,.255),700);G.ds=Math.min(s,.255);dayMap();$('#day').classList.add('on')}
   else{S.view='road';phone.classList.remove('away','dayv');cam.classList.remove('lock');$('#day').classList.remove('on');unzoom(null)}
   buzz(12);top_()}
 function dayMap(){
   const s=G.ds,by={};G.rows.forEach(r=>{const k=r.gate?'t':r.tunnel?'q'+r.h:r===G.rows[0]?'d':r.h;(by[k]??={rs:[],k}).rs.push(r)});
   const L2=Object.values(by).map(o=>{const its=o.rs.flatMap(r=>r.its),cars=its.filter(i=>i.type==='car'),n=cars.filter(c=>BAD.includes(c.st)).length,nb=its.reduce((a,i)=>a+(i.type==='man'?1:i.type==='shelter'?i.list.length:0),0),ok=cars.filter(c=>!BAD.includes(c.st)).length+its.filter(i=>i.type==='convoy'&&!i.done).reduce((a,i)=>a+i.n,0),dn=its.find(i=>i.done)?.n;
     return{y:o.rs.reduce((a,r)=>a+r.y-60,0)/o.rs.length*s+104,ty:o.rs[0].y,nm:o.rs[0].gate?L('Tomorrow'):o.rs[0].tunnel||dn!=null||o.k==='d'?'':hm(o.rs[0].h*60),q:o.rs[0].tunnel,n,nb,ok,dn}}).filter(o=>o.nm||o.q||o.dn).sort((a,b)=>a.y-b.y);
-  const gap=48;let y=66;L2.forEach(o=>{o.y=Math.max(y,o.y-24);y=o.y+gap});let e=796;[...L2].reverse().forEach(o=>{if(o.y+gap>e+0)o.y=e-gap;e=o.y});
+  const gap=Math.min(48,(phone.clientHeight-144)/L2.length);$('#day').style.setProperty('--row',gap+'px');let y=phone.clientHeight<760?96:66;L2.forEach(o=>{o.y=Math.max(y,o.y-24);y=o.y+gap});let e=phone.clientHeight-48;[...L2].reverse().forEach(o=>{if(o.y+gap>e+0)o.y=e-gap;e=o.y});
   $('#day').innerHTML=`<div class="roller" style="top:92px"></div><div class="roller" style="top:${104+G.H*s-4}px"></div>`+L2.map(o=>`<button class="row" data-jump="${o.ty}" style="top:${o.y}px"><b class="yatra" ${o.nm&&o.nm.length>5?'style="width:auto"':''}>${o.nm}</b><span>${o.q?`${L('Quiet from {a} to {b}',{a:hm(o.q[0]*60),b:hm(o.q[1]*60)})}`:''}${o.n?`<i class="r">${L('{n} need you',{n:o.n})}</i>`:''}${o.nb?`<i class="y">${L('{n} new',{n:o.nb})}</i>`:''}${o.ok?`<i>${L('{n} fine',{n:o.ok})}</i>`:''}${o.dn?`<i>${L('{n} done today',{n:o.dn})}</i>`:''}</span></button>`).join('')}
 
 /* ---------- words over the world ---------- */
@@ -568,7 +568,7 @@ function paint(){
   pl.innerHTML=`<div class="board">${h}</div>`;pl.classList.add('on');
   fitStage();if($('#crew'))crew('');if($('#slide'))slider()}
 /* the drawing always stands just above the board, whatever the text size */
-function fitStage(){const b=$('#place').offsetHeight,top=844-10-b,isMan=S.at.kind==='book';S.at.foot=Math.min(isMan?top-14:top-34,isMan?430:455);S.at.foot=Math.max(S.at.foot,isMan?200:210)}
+function fitStage(){const b=$('#place').offsetHeight,top=phone.clientHeight-10-b,isMan=S.at.kind==='book';S.at.foot=Math.min(isMan?top-14:top-34,isMan?430:455);S.at.foot=Math.max(S.at.foot,isMan?200:210)}
 function crew(q){const m=DRV.map((d,i)=>({d,i})).filter(({d})=>(d.n+d.ph+d.p+d.ph.replace(' ','')).toLowerCase().includes(q.trim().toLowerCase()));
   $('#crew').innerHTML=(m.length?m.map(({d,i})=>`<button data-drv="${i}" ${d.p?'':'disabled'}><span class="f"><svg viewBox="-22 -24 44 48">${face(d.f,16)}</svg></span><span><b>${d.n}</b><span>${d.p?`${d.v} · ${d.ph}`:`${d.ph} · ${L('No vehicle on file')}`}</span></span>${d.p?`<span class="pl">${d.p}</span>`:''}</button>`).join(''):`<p class="facts">${L('No driver matches "{q}".',{q})}</p>`)+`<button data-act="temp" style="font-weight:700;font-size:calc(16px*var(--fs));border:0">+ ${L('Add a temporary driver')}</button>`}
 function slider(){

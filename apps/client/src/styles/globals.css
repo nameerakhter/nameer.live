@@ -74,8 +74,9 @@
 
 .demo-stage {
   container-type: inline-size;
-  width: min(100cqw, 100cqh * 560 / 390);
-  aspect-ratio: 560 / 390;
+  --board: 560 / 390;
+  width: min(100cqw, 100cqh * var(--board));
+  aspect-ratio: var(--board);
 }
 
 .ink-line-1 > g {
@@ -148,8 +149,14 @@
   transition: translate 120ms steps(3);
 }
 
-.ink-choice:hover {
-  translate: 0 -3px;
+@media (hover: hover) {
+  .ink-choice:hover {
+    translate: 0 -3px;
+  }
+
+  .demo-phone:hover {
+    translate: 0 -4%;
+  }
 }
 
 .ink-choice[aria-pressed='true'] {
@@ -185,7 +192,7 @@
 
 .demo-leaf {
   transform-origin: 280px 0;
-  animation: turn 480ms steps(7) forwards;
+  animation: turn 240ms steps(4) forwards;
 }
 
 .demo-late {
@@ -236,7 +243,6 @@
   transition: translate 160ms steps(4);
 }
 
-.demo-phone:hover,
 .demo-phone:focus-visible {
   translate: 0 -4%;
 }
@@ -287,7 +293,7 @@
 
 @keyframes turn {
   to {
-    transform: scaleX(-1);
+    transform: scaleX(0);
     visibility: hidden;
   }
 }
@@ -554,12 +560,12 @@
 
   .demo,
   .demo-frame {
-    flex: 0 1 auto;
+    flex: none;
   }
 
   .demo-frame {
     width: 100%;
-    aspect-ratio: 560 / 390;
+    aspect-ratio: 560 / 275;
   }
 
   @container story-frame (max-width: 639px) {
@@ -662,7 +668,32 @@
   }
 }
 
+/* Phones and upright tablets: demos use a lower board with their buttons in a
+   row under it. Keep in step with use-phone.ts. */
 @media (max-aspect-ratio: 1/1), (max-height: 500px) {
+  .demo-stage {
+    --board: 560 / 275;
+  }
+
+  .ink-choice {
+    border-width: 2.5px;
+    padding: 0.125rem;
+    font-size: 0.8125rem;
+    white-space: normal;
+  }
+
+  .demo-hint {
+    text-wrap: pretty;
+  }
+
+  .tap {
+    display: inline-flex;
+    min-width: 2.75rem;
+    min-height: 2.75rem;
+    align-items: center;
+    justify-content: center;
+  }
+
   .slab-links > :is(a, button) {
     display: inline-block;
     line-height: 2.75rem;
@@ -728,5 +759,145 @@
 
   .lab-phone {
     --fit: tan(atan2(100svh - 5rem, 844px));
+  }
+
+  .lab-words h3 {
+    font-size: 1.75rem;
+  }
+
+  .lab-words p {
+    margin-top: 0.5rem;
+    font-size: 1rem;
+    line-height: 1.4;
+  }
+}
+
+@media (max-width: 359px) {
+  .ink-choice,
+  .demo-hint {
+    font-size: 0.75rem;
+  }
+}
+
+/* An upright phone gives the whole screen to an open prototype. */
+@media (max-width: 767px) and (max-aspect-ratio: 1/1) {
+  .lab-dialog {
+    width: 100vw;
+    height: 100dvh;
+    margin: 0;
+    border: 0;
+  }
+
+  .lab-panel {
+    gap: 0;
+    padding: 0;
+  }
+
+  .lab-phone {
+    --fit: tan(atan2(100vw, 390px));
+    --bar: 4.25rem;
+    width: 100vw;
+    height: calc(100svh - var(--bar));
+    overflow-y: auto;
+    border-width: 0 0 3px;
+    border-radius: 0;
+  }
+
+  /* The prototypes are drawn for 600px or more. A lower screen scrolls. */
+  .lab-phone iframe {
+    height: max(600px, (100svh - var(--bar) - 3px) / var(--fit));
+    margin-bottom: calc(
+      max(600px, (100svh - var(--bar) - 3px) / var(--fit)) * (var(--fit) - 1)
+    );
+  }
+
+  .lab-words {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    max-width: none;
+    padding-inline: 1rem;
+  }
+
+  .lab-words h3 {
+    font-size: 0.9375rem;
+    line-height: 1.375rem;
+  }
+
+  .lab-idea {
+    display: none;
+  }
+
+  .lab-note-long {
+    display: none;
+  }
+
+  .lab-note-short {
+    display: block;
+  }
+
+  .lab-buttons {
+    width: 100%;
+    justify-content: space-between;
+    margin-top: 0;
+  }
+}
+
+/* Real screens on a phone: the picture area and the buttons keep their place,
+   whatever the size of the picture. */
+@media (max-aspect-ratio: 1/1), (max-height: 500px) {
+  .screens {
+    width: calc(100vw - 1.5rem);
+  }
+
+  .screens-area {
+    display: flex;
+    width: 100%;
+    height: min(60svh, 100svh - 13rem);
+    overflow: auto;
+    overscroll-behavior: contain;
+    touch-action: pan-x pan-y;
+  }
+
+  .screens-picture {
+    max-width: 100%;
+    max-height: 100%;
+    margin: auto;
+  }
+
+  .screens-area[data-large='true'] .screens-picture {
+    flex: none;
+    max-width: none;
+    max-height: none;
+  }
+
+  .screens-foot {
+    flex-direction: column;
+    align-items: stretch;
+    margin-top: 0.5rem;
+  }
+
+  .screens-foot > :first-child {
+    min-height: 4.25rem;
+  }
+
+  .screens-foot > :last-child {
+    justify-content: space-between;
+  }
+}
+
+@media (max-height: 500px) and (min-aspect-ratio: 1/1) {
+  .screens-area {
+    height: calc(100svh - 7rem);
+  }
+
+  .screens-foot {
+    flex-flow: row nowrap;
+    align-items: center;
+  }
+
+  .screens-foot > :first-child {
+    min-height: 0;
   }
 }

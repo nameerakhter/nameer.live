@@ -2,13 +2,15 @@ import { useState } from 'react'
 
 import { type Cue, cue } from '../sound/cues'
 
-import { DemoStage, Hotspot, InkLayer } from './demo-stage'
+import { DemoStage, InkLayer } from './demo-stage'
 import { PAINT } from './paint'
+import { usePhone } from './use-phone'
 
 type Step = {
   title: string
   action: string
   hint: string
+  phoneHint: string
   sound: Cue
 }
 
@@ -17,31 +19,40 @@ const STEPS: readonly Step[] = [
     title: 'A dog needs help',
     action: 'Take the photo',
     hint: 'You see a stray dog in the rain. Report it.',
+    phoneHint: 'You see a stray dog in the rain. Report it.',
     sound: 'tick',
   },
   {
     title: 'Report sent',
     action: 'Accept as the team',
     hint: 'The photo and the place go to the rescue teams nearby.',
+    phoneHint: 'The photo and place go to teams nearby.',
     sound: 'horn',
   },
   {
     title: 'Team on the way',
     action: 'Close the rescue',
     hint: 'You can follow the van until it reaches the dog.',
+    phoneHint: 'Follow the van until it reaches the dog.',
     sound: 'whine',
   },
   {
     title: 'Rescue closed',
     action: 'Start again',
     hint: 'The team closes the report, and you get to know.',
+    phoneHint: 'The team closes it, and you get to know.',
     sound: 'page',
   },
 ]
 
+const PHONE_TOP = 46
+
 export function RescueDemo() {
+  const phone = usePhone()
   const [step, setStep] = useState(0)
-  const { title, action, hint, sound } = STEPS[step]
+  const { title, action, hint, phoneHint, sound } = STEPS[step]
+
+  const barTop = phone ? PHONE_TOP - 9 : 0
 
   function next() {
     cue(sound)
@@ -50,30 +61,33 @@ export function RescueDemo() {
 
   return (
     <DemoStage
-      hint={hint}
+      hint={phone ? phoneHint : hint}
+      phoneTop={PHONE_TOP}
       art={
         <>
           <Street dry={step === 3} />
           <Dog happy={step >= 2} />
-          {step === 1 && <SentPhoto />}
+          {step === 1 && <SentPhoto pinDrop={phone ? 34 : 0} />}
           <g className="demo-van" data-step={step}>
-            <Van />
+            <Van top={phone ? 168 : 176} />
           </g>
-          <path
-            d="M14 14l532-4v52l-532 4z"
-            fill={PAINT.cream}
-            strokeWidth={4.5}
-          />
-          {STEPS.map((item, index) => (
-            <circle
-              key={item.title}
-              cx={430 + index * 30}
-              cy={37}
-              r={9}
-              fill={index <= step ? PAINT.red : PAINT.paper}
-              strokeWidth={3}
+          <g transform={`translate(0 ${barTop})`}>
+            <path
+              d="M14 14l532-4v52l-532 4z"
+              fill={PAINT.cream}
+              strokeWidth={4.5}
             />
-          ))}
+            {STEPS.map((item, index) => (
+              <circle
+                key={item.title}
+                cx={430 + index * 30}
+                cy={37}
+                r={9}
+                fill={index <= step ? PAINT.red : PAINT.paper}
+                strokeWidth={3}
+              />
+            ))}
+          </g>
         </>
       }
       moving={
@@ -84,19 +98,19 @@ export function RescueDemo() {
         </>
       }
       words={
-        <text x={34} y={47} fontSize={28} className="font-display">
+        <text x={34} y={47 + barTop} fontSize={28} className="font-display">
           {title}
         </text>
       }
-    >
-      <Hotspot
-        box={[150, 322, 260, 56]}
-        className="ink-choice bg-paper-lamp!"
-        onClick={next}
-      >
-        {action}
-      </Hotspot>
-    </DemoStage>
+      choices={[
+        {
+          label: action,
+          box: [150, 322, 260, 56],
+          className: 'bg-paper-lamp!',
+          onClick: next,
+        },
+      ]}
+    />
   )
 }
 
@@ -188,21 +202,23 @@ function Viewfinder() {
   )
 }
 
-function SentPhoto() {
+function SentPhoto({ pinDrop }: { pinDrop: number }) {
   return (
     <g className="demo-pop">
       <Corners />
-      <path
-        d="M320 180q-34-40-34-66a34 34 0 0 1 68 0q0 26-34 66z"
-        fill={PAINT.red}
-        strokeWidth={5}
-      />
-      <path
-        d="M306 114l10 11 20-22"
-        fill="none"
-        stroke={PAINT.cream}
-        strokeWidth={7}
-      />
+      <g transform={`translate(0 ${pinDrop})`}>
+        <path
+          d="M320 180q-34-40-34-66a34 34 0 0 1 68 0q0 26-34 66z"
+          fill={PAINT.red}
+          strokeWidth={5}
+        />
+        <path
+          d="M306 114l10 11 20-22"
+          fill="none"
+          stroke={PAINT.cream}
+          strokeWidth={7}
+        />
+      </g>
     </g>
   )
 }
@@ -218,9 +234,9 @@ function Corners() {
   )
 }
 
-function Van() {
+function Van({ top }: { top: number }) {
   return (
-    <g transform="translate(0 176)">
+    <g transform={`translate(0 ${top})`}>
       <path d="M4 14h152v112H4z" fill={PAINT.cream} strokeWidth={5} />
       <path d="M156 40h42l28 42v44h-70z" fill={PAINT.coral} strokeWidth={5} />
       <path d="M168 52h24l18 28h-42z" fill={PAINT.sky} />

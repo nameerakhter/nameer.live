@@ -2,8 +2,9 @@ import { useState } from 'react'
 
 import { cue } from '../sound/cues'
 
-import { DemoStage, Hotspot } from './demo-stage'
+import { DemoStage, PHONE_HEIGHT } from './demo-stage'
 import { PAINT } from './paint'
+import { usePhone } from './use-phone'
 
 type Layer = {
   name: string
@@ -67,7 +68,11 @@ const LAYERS: readonly Layer[] = [
   },
 ]
 
+const PHONE_TOP = 50
+const PIN_HEIGHT = 48
+
 export function MapDemo() {
+  const phone = usePhone()
   const [shown, setShown] = useState<readonly string[]>(['Ashrams'])
   const total = LAYERS.filter((layer) => shown.includes(layer.name)).reduce(
     (sum, layer) => sum + layer.places,
@@ -85,48 +90,79 @@ export function MapDemo() {
 
   return (
     <DemoStage
-      hint={`${total} places shown. The counts are from the live map, the pins are drawn by eye.`}
+      hint={
+        phone
+          ? `${total} places. Real counts, pins drawn by eye.`
+          : `${total} places shown. The counts are from the live map, the pins are drawn by eye.`
+      }
+      phoneTop={PHONE_TOP}
       art={
         <>
           <Land />
-          {LAYERS.filter((layer) => shown.includes(layer.name)).map((layer) =>
-            layer.pins.map(([x, y], index) => (
-              <g key={`${x}-${y}`} transform={`translate(${x} ${y})`}>
-                <g
-                  className="demo-drop"
-                  style={{ animationDelay: `${index * 40}ms` }}
-                >
-                  <path
-                    d="M0 0q-17-18-17-31a17 17 0 0 1 34 0q0 13-17 31z"
-                    fill={layer.color}
-                    strokeWidth={3.5}
-                  />
-                  <circle
-                    cy={-31}
-                    r={5.5}
-                    fill={PAINT.cream}
-                    strokeWidth={2.5}
-                  />
-                </g>
-              </g>
-            )),
-          )}
+          {phone && <West />}
+          {LAYERS.filter((layer) => shown.includes(layer.name)).map((layer) => (
+            <g key={layer.name}>
+              {layer.pins
+                .filter(([, y]) => !phone || fitsPhone(y))
+                .map(([x, y], index) => (
+                  <g key={`${x}-${y}`} transform={`translate(${x} ${y})`}>
+                    <g
+                      className="demo-drop"
+                      style={{ animationDelay: `${index * 40}ms` }}
+                    >
+                      <path
+                        d="M0 0q-17-18-17-31a17 17 0 0 1 34 0q0 13-17 31z"
+                        fill={layer.color}
+                        strokeWidth={3.5}
+                      />
+                      <circle
+                        cy={-31}
+                        r={5.5}
+                        fill={PAINT.cream}
+                        strokeWidth={2.5}
+                      />
+                    </g>
+                  </g>
+                ))}
+            </g>
+          ))}
         </>
       }
-    >
-      {LAYERS.map((layer, index) => (
-        <Hotspot
-          key={layer.name}
-          box={[14, 34 + index * 82, 196, 62]}
-          pressed={shown.includes(layer.name)}
-          className="ink-choice flex items-center justify-between"
-          onClick={() => toggle(layer.name)}
-        >
-          <span>{layer.name}</span>
-          <span className="font-display">{layer.places}</span>
-        </Hotspot>
-      ))}
-    </DemoStage>
+      choices={LAYERS.map((layer, index) => ({
+        label: layer.name,
+        detail: layer.places,
+        box: [14, 34 + index * 82, 196, 62],
+        pressed: shown.includes(layer.name),
+        onClick: () => toggle(layer.name),
+      }))}
+    />
+  )
+}
+
+function fitsPhone(y: number) {
+  return y - PIN_HEIGHT > PHONE_TOP && y < PHONE_TOP + PHONE_HEIGHT - 4
+}
+
+function West() {
+  return (
+    <>
+      <path
+        d="M-4 150q50-54 96-20 40-36 92 6v28q-90 30-188 14z"
+        fill="#58b27c"
+        strokeWidth={3}
+      />
+      <path
+        d="M30 134l14-26 14 26M74 122l12-22 12 22M126 132l13-24 13 24M30 262l12-22 12 22M196 306l11-20 11 20"
+        fill="none"
+        strokeWidth={3}
+      />
+      <Temple x={112} y={270} />
+      <path
+        d="M144 304l18-28 18 28zM46 316l17-27 17 27zM162 276v-9l9 4-9 4M63 289v-9l9 4-9 4"
+        fill={PAINT.cream}
+        strokeWidth={3}
+      />
+    </>
   )
 }
 
