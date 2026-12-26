@@ -246,6 +246,10 @@ html:has(.climb-sheet[open]) {
 }
 
 @media (max-width: 767px) {
+  .climb-cloud {
+    --drift: 0.75rem;
+  }
+
   .climb-reading {
     width: 40px;
     min-width: 0;

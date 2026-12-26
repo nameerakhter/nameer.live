@@ -20,7 +20,7 @@ const CAMPS: readonly {
 export function Camps({ mountain }: CampsProps) {
   const { ruler, face, phone, compact, y, height, tall, gate, cutBase } =
     mountain
-  const scale = phone ? 0.25 : Math.min(1, face / 270)
+  const scale = phone ? Math.min(0.25, face / 285) : Math.min(1, face / 270)
   const beside = compact ? gate + tall * 0.45 : ruler + 60
   const town = Math.min(1.6, (cutBase(height) - beside - 6) / 236)
   const x = ruler + (phone ? 1 : face * 0.06)

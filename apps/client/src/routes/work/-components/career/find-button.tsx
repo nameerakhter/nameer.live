@@ -25,7 +25,7 @@ export function FindButton({ find, onOpen, row = false }: FindButtonProps) {
         <span className="font-display climb-find-title block text-[1.35rem]/tight md:text-2xl/tight">
           {find.title}
         </span>
-        <span className="mt-0.5 block text-pretty text-[15px]/snug md:text-base/snug">
+        <span className="mt-0.5 block max-md:text-pretty text-[15px]/snug md:text-base/snug">
           {find.result}
         </span>
       </span>
@@ -45,7 +45,7 @@ export function SurfaceFind({ find, onOpen }: FindButtonProps) {
         <span className="font-display climb-find-title block text-[1.35rem]/tight md:text-2xl/tight">
           {find.title}
         </span>
-        <span className="mt-0.5 block text-pretty text-[15px]/snug md:text-base/snug">
+        <span className="mt-0.5 block max-md:text-pretty text-[15px]/snug md:text-base/snug">
           {find.result}
         </span>
       </span>

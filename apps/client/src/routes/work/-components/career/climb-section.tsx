@@ -164,7 +164,7 @@ export function ClimbSection({
         </svg>
         <Clouds mountain={mountain} />
         <p
-          className="absolute pr-4 text-pretty text-[15px]/snug font-medium md:text-lg/snug"
+          className="absolute pr-4 max-md:text-pretty text-[15px]/snug font-medium md:text-lg/snug"
           style={{ left: cut + inset, top: phone ? 14 : 16 }}
         >
           Today, {today(date)}. {phone ? <br /> : null}
@@ -201,7 +201,7 @@ export function ClimbSection({
           )
         })}
         <p
-          className="absolute max-w-[34ch] pr-5 text-pretty text-[15px]/snug font-medium md:text-lg/snug"
+          className="absolute max-w-[34ch] pr-5 max-md:text-pretty text-[15px]/snug font-medium md:text-lg/snug"
           style={{
             left: cut + inset,
             top: y(startOf('2023-06')) + 24,
@@ -214,7 +214,7 @@ export function ClimbSection({
       </div>
       <footer ref={foot} className="climb-foot relative">
         <div>
-          <h3 className="font-display text-balance text-[1.6rem]/tight md:text-[2.6rem]/tight">
+          <h3 className="font-display max-md:text-balance text-[1.6rem]/tight md:text-[2.6rem]/tight">
             Two projects of my own
           </h3>
           <p className="mt-1.5 max-w-[38ch] text-[15px]/snug md:text-lg/snug">

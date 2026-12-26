@@ -84,18 +84,18 @@ export function FindDialog({ find, onClose, onStep }: FindDialogProps) {
             >
               {find.title}
             </h2>
-            <p className="mt-1.5 text-pretty text-[15px]/snug font-medium md:text-base">
+            <p className="mt-1.5 max-md:text-pretty text-[15px]/snug font-medium md:text-base">
               {post
                 ? `${post.title} at ${post.place}, ${period(post.start, post.end)}`
                 : 'Personal project'}
             </p>
-            <p className="mt-4 text-pretty text-lg/snug font-semibold md:text-2xl/snug">
+            <p className="mt-4 max-md:text-pretty text-lg/snug font-semibold md:text-2xl/snug">
               {find.result}
             </p>
-            <p className="mt-2.5 text-pretty text-base/normal md:text-lg/normal">
+            <p className="mt-2.5 max-md:text-pretty text-base/normal md:text-lg/normal">
               {find.text}
             </p>
-            <p className="mt-2.5 text-pretty text-[15px]/normal md:text-base/normal">
+            <p className="mt-2.5 max-md:text-pretty text-[15px]/normal md:text-base/normal">
               In the drawing: {lower(find.drawing)}
             </p>
             {find.tags && (

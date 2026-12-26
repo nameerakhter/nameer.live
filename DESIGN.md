@@ -245,8 +245,8 @@ Code lives in `work/-components/crossing/`.
 
 1. It is one comic panel with the slanted cut and cream gutter of the story. One cloud breaks the lower edge.
 2. `way.ts` is the road. Each stop has a place and a size, so the runner gets smaller with distance. The road has the same scale.
-3. Scroll moves the runner. With reduced motion the runner stands halfway.
-4. The mountain is the climb seen from far: blank snow, a tent at today, and the same trail.
+3. Scroll moves the runner. Below 1024px the walk starts when the feet enter the screen and ends below the header. With reduced motion the runner stands halfway.
+4. The mountain is the climb seen from far: blank snow, a tent at today, and the same trail. The road ends where that trail begins, and no tree stands near the road. On phones the runner never gets smaller than half size.
 5. It is flat SVG made with the climb's `ink.ts`. It loads no picture except the runner.
 6. Sound: the office fades out as the panel rises. Wind and far goat bells come in, and turn into the wind and flags of the ridge as the runner nears the mountain. `approach()` in `career/sound/height.ts` does this.
 
@@ -261,6 +261,16 @@ The second half of `/work` shows the career as one mountain, cut open. Code live
 5. A project without an exact date must not sit next to a date. Prodios Labs says this in words. Personal projects lie below the foot.
 6. `ink.ts` draws every line in code. `drawn.tsx` gives `Shape`, `Line` and `Shade`. Machines are drawn on a 400 by 240 sheet with the floor at 214.
 7. `public/work/climb/runner.webp` holds 17 frames of the real story figures: 12 running, 4 standing, then the dog. They were rendered from `story/figures.ts` with a clear background.
+
+### Room for the runner on phones
+
+The runner sets the layout. `mountain.ts` holds every number.
+
+1. The runner is 17% of the screen width tall, from 62 to 82px. The ruler and the date tag are both 40px wide. The feet stay between the tag and the text, so the tag never covers them.
+2. The spear reaches 27px to the right of the feet. The trail stays that far from the text, which starts 16px after the cut.
+3. At each camp and at the tent the trail swings right, and the building stands small against the ruler. A new job needs its start month in `CAMP_STARTS`.
+4. No clouds on phones: the mountain is too narrow. Trees keep a body's width from the trail.
+5. Below 1024px the runner turns around only where the scarf does not reach the text. At the foot the trail ends left of the town.
 
 To add a job, add it to `career-data.ts`. To add a machine, add a find there and a drawing in `machines/`.
 

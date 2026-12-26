@@ -38,7 +38,10 @@ export function createMountain(width: number, rem: number, now: number) {
   const cutBase = (depth: number) => cut + (wide - cut) * closing(depth)
 
   const gate = ruler + tall * 0.45
-  const camps = [0, ...Object.values(CAMP_STARTS).map((start) => y(startOf(start)))]
+  const camps = [
+    0,
+    ...Object.values(CAMP_STARTS).map((start) => y(startOf(start))),
+  ]
   const lean = (depth: number) =>
     phone
       ? Math.max(
