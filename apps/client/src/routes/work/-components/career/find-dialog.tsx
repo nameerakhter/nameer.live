@@ -84,24 +84,24 @@ export function FindDialog({ find, onClose, onStep }: FindDialogProps) {
             >
               {find.title}
             </h2>
-            <p className="mt-1.5 text-[15px]/snug font-medium md:text-base">
+            <p className="mt-1.5 max-md:text-pretty text-[15px]/snug font-medium md:text-base">
               {post
                 ? `${post.title} at ${post.place}, ${period(post.start, post.end)}`
                 : 'Personal project'}
             </p>
-            <p className="mt-4 text-lg/snug font-semibold md:text-2xl/snug">
+            <p className="mt-4 max-md:text-pretty text-lg/snug font-semibold md:text-2xl/snug">
               {find.result}
             </p>
-            <p className="mt-2.5 text-base/normal md:text-lg/normal">
+            <p className="mt-2.5 max-md:text-pretty text-base/normal md:text-lg/normal">
               {find.text}
             </p>
-            <p className="mt-2.5 text-[15px]/normal md:text-base/normal">
+            <p className="mt-2.5 max-md:text-pretty text-[15px]/normal md:text-base/normal">
               In the drawing: {lower(find.drawing)}
             </p>
             {find.tags && (
               <p className="mt-3 text-sm">{find.tags.join(' · ')}</p>
             )}
-            <p className="mt-4 flex flex-wrap gap-x-6 gap-y-2 font-semibold md:text-lg">
+            <p className="climb-sheet-links mt-4 flex flex-wrap gap-x-6 font-semibold max-md:mt-2 md:gap-y-2 md:text-lg">
               {links.map((link) => (
                 <a
                   key={link.href}
@@ -126,7 +126,7 @@ export function FindDialog({ find, onClose, onStep }: FindDialogProps) {
               )}
             </p>
             {find.project && find.project in CHAPTERS && (
-              <p className="mt-2 text-[15px]">
+              <p className="climb-sheet-links text-[15px] md:mt-2">
                 <Link
                   to="/"
                   hash={projectAnchor(find.project)}

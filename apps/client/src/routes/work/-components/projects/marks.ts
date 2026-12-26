@@ -77,7 +77,7 @@ export const string = (width: number, height: number) => {
 export const riverLines = (width: number, height: number) => {
   const bank = (shift: number): Point[] =>
     Array.from({ length: 12 }, (_, i) => [
-      width * (0.2 + 0.055 * i) + shift + Math.sin(i * 0.9) * 26,
+      width * (0.47 + 0.02 * i) + shift + Math.sin(i * 0.9) * 26,
       (height * i) / 11,
     ])
   const left = bank(0)
@@ -85,11 +85,11 @@ export const riverLines = (width: number, height: number) => {
   const water = [...left, ...[...right].reverse()]
     .map((p) => p.join())
     .join(' ')
-  const hills = [110, 150, 190, 236].map((shift) =>
+  const hills = [90, 124].map((shift) =>
     stroke(bank(shift), 1.6, shift, '#231545', 0.45),
   )
-  const far = [-60, -100].map((shift) =>
-    stroke(bank(shift), 1.6, shift + 300, '#231545', 0.45),
+  const far = [-44, -84, -124].map((shift) =>
+    stroke(bank(shift).slice(2), 1.6, shift + 300, '#231545', 0.45),
   )
   return picture(
     width,
@@ -180,6 +180,88 @@ export const perforation = (width: number, height: number) => {
     height,
     dots(30, (t) => [width * 0.65, t * height]) +
       dots(26, (t) => [t * width * 0.65, height * 0.24]),
+  )
+}
+
+const DYES = [
+  '#efe7d6',
+  '#a5c6ff',
+  '#6b9bf2',
+  '#3f6fdc',
+  '#ffe48f',
+  '#f8c033',
+  '#dd8d10',
+  '#ffb0c4',
+  '#f0588a',
+]
+const MODELS = 19
+const THREADS = 36
+
+export const cloth = (width: number, height: number) => {
+  const left = width * 0.07
+  const top = height * 0.13
+  const thread = (width - left * 2) / THREADS
+  const row = (height * 0.29) / MODELS
+  const right = width - left
+  const bottom = top + row * MODELS
+  const dyeAt = (n: number) => DYES[Math.floor((n * DYES.length) / THREADS)]
+  const threads = Array.from({ length: THREADS }, (_, n) => {
+    const x = left + n * thread
+    const tail = (y: number, end: number) =>
+      stroke(
+        [
+          [x + thread / 2, y],
+          [x + thread / 2 + (noise(n, end) - 0.5) * 6, end],
+        ],
+        2.2,
+        n,
+      )
+    return `<rect x="${x}" y="${top}" width="${thread + 0.4}" height="${bottom - top}" fill="${dyeAt(n)}"/>${tail(top, top - 8)}${tail(bottom, bottom + 9)}`
+  })
+  const wrongAnswers = Array.from({ length: MODELS * THREADS }, (_, i) => {
+    const n = i % THREADS
+    const model = Math.floor(i / THREADS)
+    if (noise(n * 0.8, model * 1.7) < 0.76) return ''
+    return `<rect x="${left + n * thread}" y="${top + model * row}" width="${thread}" height="${row}" fill="${DYES[(i * 7) % DYES.length]}"/>`
+  })
+  const rows = Array.from({ length: MODELS - 1 }, (_, i) => {
+    const y = top + (i + 1) * row
+    return stroke(
+      [
+        [left, y],
+        [right, y],
+      ],
+      1.1,
+      i + 61,
+      INK,
+      0.35,
+    )
+  })
+  const edge: Side[] = [
+    [
+      [left, top],
+      [right, top],
+    ],
+    [
+      [right, top],
+      [right, bottom],
+    ],
+    [
+      [right, bottom],
+      [left, bottom],
+    ],
+    [
+      [left, bottom],
+      [left, top],
+    ],
+  ]
+  return picture(
+    width,
+    height,
+    threads.join('') +
+      wrongAnswers.join('') +
+      rows.join('') +
+      edge.map((side, i) => stroke(side, 2.8, i + 81)).join(''),
   )
 }
 

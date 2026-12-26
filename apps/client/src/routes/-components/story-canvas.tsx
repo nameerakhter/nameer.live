@@ -1,17 +1,16 @@
 import { useRef } from 'react'
 
 import { EXPERIENCE } from './portfolio-data'
+import type { ShotName } from './story/player'
 
 import { useMountEffect } from '@/hooks/use-mount-effect'
 
-export type StoryMode = 'loading' | 'live' | 'still'
-
 type StoryCanvasProps = {
-  mode: StoryMode
-  onModeChange: (mode: StoryMode) => void
+  onDrawn: (shot: ShotName) => void
+  onLost: () => void
 }
 
-export function StoryCanvas({ mode, onModeChange }: StoryCanvasProps) {
+export function StoryCanvas({ onDrawn, onLost }: StoryCanvasProps) {
   const ref = useRef<HTMLCanvasElement>(null)
 
   useMountEffect(function playStory() {
@@ -29,17 +28,13 @@ export function StoryCanvas({ mode, onModeChange }: StoryCanvasProps) {
         canvas,
         sections: [...document.querySelectorAll<HTMLElement>('[data-shot]')],
         years: EXPERIENCE.map((item) => item.year),
-        still: window.matchMedia('(prefers-reduced-motion: reduce)').matches,
-        onReady: () => onModeChange('live'),
-        onLost: () => {
-          player.dispose()
-          onModeChange('still')
-        },
+        onDrawn,
+        onLost,
       })
       stop = () => player.dispose()
     }
     start().catch(() => {
-      if (!stopped) onModeChange('still')
+      if (!stopped) onLost()
     })
     return () => {
       stopped = true
@@ -47,11 +42,5 @@ export function StoryCanvas({ mode, onModeChange }: StoryCanvasProps) {
     }
   })
 
-  return (
-    <canvas
-      ref={ref}
-      aria-hidden
-      className={`fixed inset-0 h-lvh w-full transition-opacity duration-500 ${mode === 'live' ? 'opacity-100' : 'opacity-0'}`}
-    />
-  )
+  return <canvas ref={ref} aria-hidden className="fixed inset-0 h-lvh w-full" />
 }

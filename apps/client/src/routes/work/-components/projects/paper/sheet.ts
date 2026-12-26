@@ -92,6 +92,32 @@ export class Sheet {
     return new THREE.Vector3((low[0] + high[0]) / 2, (low[1] + high[1]) / 2, 0)
   }
 
+  nearest(matrix: THREE.Matrix4) {
+    let z = -Infinity
+    this.eachPoint(matrix, (point) => (z = Math.max(z, point.z)))
+    return z
+  }
+
+  seen(matrix: THREE.Matrix4, camera: number) {
+    const box = { left: Infinity, right: -Infinity, top: -Infinity }
+    this.eachPoint(matrix, ({ x, y, z }) => {
+      const scale = camera / (camera - z)
+      box.left = Math.min(box.left, x * scale)
+      box.right = Math.max(box.right, x * scale)
+      box.top = Math.max(box.top, y * scale)
+    })
+    return box
+  }
+
+  private eachPoint(
+    matrix: THREE.Matrix4,
+    visit: (point: THREE.Vector3) => void,
+  ) {
+    const point = new THREE.Vector3()
+    for (let i = 0; i < this.position.length; i += 3)
+      visit(point.fromArray(this.position, i).applyMatrix4(matrix))
+  }
+
   dispose() {
     this.geometry.dispose()
     this.lines.dispose()

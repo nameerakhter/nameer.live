@@ -257,7 +257,7 @@ type TreesProps = {
 }
 
 function Trees({ mountain, crestAt, from, gap, index, count }: TreesProps) {
-  const { cutBase, cut: narrow, phone, path, detour, ruler } = mountain
+  const { cutBase, cut: narrow, phone, tall, path, detour, ruler } = mountain
   const cut = cutBase(crestAt(from + 40))
   const many = Math.round((count * (cut - ruler)) / (narrow - ruler))
   const trees = Array.from({ length: many }, (_, i) => {
@@ -272,7 +272,8 @@ function Trees({ mountain, crestAt, from, gap, index, count }: TreesProps) {
     .filter(
       ({ x, y, size }) =>
         Math.min(Math.abs(path(y) - x), Math.abs(detour(y) - x)) >
-          size * 0.34 && Math.abs(path(y - size * 0.6) - x) > size * 0.3,
+          (phone ? size * 0.22 + tall * 0.18 : size * 0.34) &&
+        Math.abs(path(y - size * 0.6) - x) > size * 0.3,
     )
     .sort((a, b) => a.y - b.y)
   return trees.map((tree, i) => (

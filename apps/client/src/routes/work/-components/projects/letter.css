@@ -75,6 +75,15 @@ html:has(.letter-dialog[open]) {
   background: var(--color-paper-lamp);
 }
 
+.letter-show {
+  display: contents;
+}
+
+.letter-room,
+.letter-fold-last {
+  display: none;
+}
+
 .letter-page,
 .letter-page:focus-visible {
   outline: 2.5px solid var(--color-ink);

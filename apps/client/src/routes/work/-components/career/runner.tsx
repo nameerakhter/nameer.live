@@ -4,7 +4,7 @@ import { START, postsAt } from './career-data'
 import type { Mountain } from './mountain'
 import { climb } from './sound/climb'
 import { standAt } from './sound/height'
-import { label } from './time'
+import { monthName, yearOf } from './time'
 
 type RunnerProps = {
   mountain: Mountain
@@ -12,10 +12,10 @@ type RunnerProps = {
 
 const FRAMES = 12
 const REST = 160
+const SCARF = 0.87
 
 export function Runner({ mountain }: RunnerProps) {
-  const { phone, compact, height, detour, at, now } = mountain
-  const tall = phone ? 82 : 148
+  const { compact, height, tall, inset, cutBase, detour, at, now } = mountain
   const pace = tall * 0.13
 
   const follow = useCallback(
@@ -50,7 +50,10 @@ export function Runner({ mountain }: RunnerProps) {
         const x = detour(depth)
         const down = last >= 0 && depth < last ? -1 : 1
         const heading = (detour(depth + 4) - detour(depth - 4)) * down
-        if (!compact && last >= 0 && Math.abs(heading) > 0.8)
+        const room = cutBase(depth) + inset - x > tall * SCARF
+        const arriving = depth > height - tall * 2
+        if (compact && (!room || arriving)) facing = 1
+        else if (last >= 0 && Math.abs(heading) > 0.8)
           facing = Math.sign(heading)
         const walked = reach[Math.min(reach.length - 1, Math.round(depth / 6))]
         const frame = Math.floor(walked / pace)
@@ -66,7 +69,7 @@ export function Runner({ mountain }: RunnerProps) {
         last = depth
         const moment = Math.max(START, at(depth) - 0.0001)
         standAt(moment)
-        date.textContent = label(moment)
+        date.textContent = `${monthName(moment)} ${yearOf(moment)}`
         place.textContent = postsAt(moment, now)
           .map((post) => post.place)
           .join(' and ')
@@ -80,9 +83,10 @@ export function Runner({ mountain }: RunnerProps) {
         window.removeEventListener('scroll', queue)
         window.cancelAnimationFrame(request)
         window.clearTimeout(rest)
+        delete figure.dataset.walking
       }
     },
-    [at, compact, detour, height, now, pace],
+    [at, compact, cutBase, detour, height, inset, now, pace, tall],
   )
 
   return (
@@ -98,7 +102,7 @@ export function Runner({ mountain }: RunnerProps) {
           style={{ '--tall': `${tall}px` }}
         />
         <div className="climb-reading absolute left-0">
-          <span data-date className="font-display block whitespace-nowrap" />
+          <span data-date className="font-display block md:whitespace-nowrap" />
           <span data-job className="block leading-tight max-md:hidden" />
         </div>
       </div>

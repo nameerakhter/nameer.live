@@ -48,8 +48,12 @@
 }
 
 .mail-area {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-evenly;
+  gap: 2.2cqw 1.5%;
   width: min(94vw, 88rem);
-  aspect-ratio: 100 / 67;
   container-type: inline-size;
 }
 
@@ -57,46 +61,31 @@
   border: 2.5px solid var(--color-ink);
   padding: 0.9rem 1.1rem 1rem;
   box-shadow: 5px 6px 0 rgb(35 21 69 / 0.45);
+  rotate: -1.6deg;
+}
+
+.mail-corner {
+  width: 22%;
 }
 
 .mail-twine {
-  top: 53cqw;
-  left: 82%;
-  width: 14%;
-}
-
-.mail-slip {
-  --x: 4;
-  --y: 48.5;
-  --w: 22;
-  --r: -1.6deg;
+  width: 60%;
+  margin: 1.4cqw 0 0 auto;
 }
 
 @media (max-width: 1180px) {
-  .mail-area {
-    aspect-ratio: 100 / 112;
+  .mail-corner {
+    width: 29%;
   }
 
   .mail-twine {
     display: none;
   }
-
-  .mail-slip {
-    --x: 67;
-    --y: 87;
-    --w: 31;
-  }
 }
 
 @media (max-width: 900px) {
-  .mail-area {
-    aspect-ratio: 100 / 144;
-  }
-
-  .mail-slip {
-    --x: 70.5;
-    --y: 109;
-    --w: 28;
+  .mail-corner {
+    width: 37%;
   }
 }
 
@@ -124,18 +113,11 @@
 
 @media (max-width: 640px) {
   .mail-area {
-    aspect-ratio: 100 / 562;
+    row-gap: 6cqw;
   }
 
-  .mail-slip {
-    --x: 48;
-    --y: 335;
-    --w: 50;
-    padding: 0.6rem 0.7rem;
-  }
-
-  .mail-slip p + p {
-    font-size: 0.85rem;
+  .mail-corner {
+    width: 78%;
   }
 }
 

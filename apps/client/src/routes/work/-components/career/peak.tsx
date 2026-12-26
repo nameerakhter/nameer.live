@@ -19,7 +19,7 @@ export const Peak = memo(function Peak({ mountain, tall, block }: PeakProps) {
     const x = start + ((width + 30 - start) * i) / 59
     return [x, -7 + rough(x / 60, 4) * 6] as const
   })
-  const scale = phone ? 0.42 : Math.min(0.92, face / 290)
+  const scale = phone ? 0.26 : Math.min(0.92, face / 290)
   return (
     <svg
       aria-hidden
@@ -41,7 +41,7 @@ export const Peak = memo(function Peak({ mountain, tall, block }: PeakProps) {
         </>
       )}
       <g
-        transform={`translate(${phone ? ruler + 4 : ruler + face * 0.4} ${-10 - 124 * scale}) scale(${scale})`}
+        transform={`translate(${phone ? ruler + 4 : ruler + face * 0.4} ${(phone ? -4 : -10) - 124 * scale}) scale(${scale})`}
       >
         <Tent />
       </g>

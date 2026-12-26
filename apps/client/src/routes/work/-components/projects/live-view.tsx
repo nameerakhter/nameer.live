@@ -59,8 +59,8 @@ export function LiveView({ title, site, savesFiles, onClose }: LiveViewProps) {
 
   return (
     <div className="live absolute inset-0 z-10 flex flex-col bg-paper-cream">
-      <div className="flex flex-wrap items-center gap-x-6 border-b-[2.5px] border-ink py-1.5 pr-18 pl-4 md:px-6">
-        <p className="mr-auto w-full py-1.5 text-[15px] md:w-auto">
+      <div className="flex flex-wrap items-center gap-x-5 md:gap-x-6 border-b-[2.5px] border-ink pl-4 md:px-6 md:py-1.5">
+        <p className="live-address mr-auto text-[15px] md:py-1.5">
           <strong className="font-semibold">Live site: {address}</strong>
           <span className="hidden lg:inline">
             . This is the real thing, so what you press here is real too.
@@ -70,15 +70,15 @@ export function LiveView({ title, site, savesFiles, onClose }: LiveViewProps) {
           href={site}
           target="_blank"
           rel="noreferrer"
-          className="ink-link py-2 font-semibold"
+          className="live-link ink-link font-semibold"
         >
-          Open the site ↗
+          Open<span className="hidden md:inline"> the site</span> ↗
         </a>
         <button
           type="button"
           autoFocus
           onClick={onClose}
-          className="ink-link py-2 font-semibold"
+          className="live-link ink-link font-semibold"
         >
           Back to the letter
         </button>

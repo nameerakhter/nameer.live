@@ -1,22 +1,48 @@
+import { usePhone } from './use-phone'
+
 export const STAGE = { width: 560, height: 390 } as const
+export const PHONE_HEIGHT = 275
 
 const INK_LINES = ['ink-line-1', 'ink-line-2', 'ink-line-3'] as const
+
+type Box = readonly [x: number, y: number, width: number, height: number]
+
+export type Choice = {
+  label: string
+  detail?: string | number
+  icon?: React.ReactNode
+  box: Box
+  pressed?: boolean
+  className?: string
+  onClick: () => void
+}
 
 type DemoStageProps = React.PropsWithChildren<{
   art: React.ReactNode
   moving?: React.ReactNode
   words?: React.ReactNode
+  choices?: readonly Choice[]
   hint: string
+  phoneTop?: number
 }>
 
 export function DemoStage({
   art,
   moving,
   words,
+  choices = [],
   hint,
+  phoneTop = 0,
   children,
 }: DemoStageProps) {
-  const viewBox = `0 0 ${STAGE.width} ${STAGE.height}`
+  const phone = usePhone()
+  const top = phone ? phoneTop : 0
+  const height = phone ? PHONE_HEIGHT : STAGE.height
+  const viewBox = `0 ${top} ${STAGE.width} ${height}`
+  const board = {
+    top: `${(-top / height) * 100}%`,
+    height: `${(STAGE.height / height) * 100}%`,
+  }
 
   return (
     <div className="demo my-2.5 flex min-h-0 flex-1 flex-col md:my-5">
@@ -30,14 +56,19 @@ export function DemoStage({
               className={`ink-art ${line} absolute inset-0 size-full overflow-visible`}
             >
               <g>
-                <svg width={STAGE.width} height={STAGE.height}>
+                <svg
+                  y={top}
+                  width={STAGE.width}
+                  height={height}
+                  viewBox={viewBox}
+                >
                   {art}
                 </svg>
                 <rect
                   x={2}
-                  y={2}
+                  y={top + 2}
                   width={STAGE.width - 4}
-                  height={STAGE.height - 4}
+                  height={height - 4}
                   fill="none"
                 />
               </g>
@@ -45,7 +76,9 @@ export function DemoStage({
           ))}
           {moving && (
             <div aria-hidden className="absolute inset-0 overflow-clip">
-              {moving}
+              <div className="absolute inset-x-0" style={board}>
+                {moving}
+              </div>
             </div>
           )}
           <svg
@@ -55,12 +88,49 @@ export function DemoStage({
           >
             {words}
           </svg>
-          {children}
+          <div className="absolute inset-x-0" style={board}>
+            {children}
+            {!phone &&
+              choices.map(({ label, detail, box, className, ...choice }) => (
+                <Hotspot
+                  key={label}
+                  box={box}
+                  className={`ink-choice ${detail === undefined ? '' : 'flex items-center justify-between'} ${className ?? ''}`}
+                  {...choice}
+                >
+                  <span>{label}</span>
+                  {detail !== undefined && (
+                    <span className="font-display">{detail}</span>
+                  )}
+                </Hotspot>
+              ))}
+          </div>
         </div>
       </div>
+      {phone && choices.length > 0 && (
+        <div className="mt-1.5 flex flex-wrap gap-1">
+          {choices.map(
+            ({ label, detail, icon, pressed, className, onClick }) => (
+              <button
+                key={label}
+                type="button"
+                aria-pressed={pressed}
+                onClick={onClick}
+                className={`ink-choice flex min-h-11 flex-auto items-center justify-center gap-2 ${detail === undefined ? 'basis-0' : 'min-w-11 flex-col gap-0! px-0! whitespace-nowrap!'} ${className ?? ''}`}
+              >
+                {icon}
+                <span>{label}</span>
+                {detail !== undefined && (
+                  <span className="font-display">{detail}</span>
+                )}
+              </button>
+            ),
+          )}
+        </div>
+      )}
       <p
         aria-live="polite"
-        className="mt-1.5 text-[13px]/tight md:mt-2 md:text-sm"
+        className="demo-hint mt-1.5 text-[13px]/tight md:mt-2 md:text-sm"
       >
         {hint}
       </p>
@@ -81,7 +151,7 @@ export function InkLayer({ className, children }: InkLayerProps) {
 }
 
 type HotspotProps = React.PropsWithChildren<{
-  box: readonly [x: number, y: number, width: number, height: number]
+  box: Box
   label?: string
   pressed?: boolean
   className?: string

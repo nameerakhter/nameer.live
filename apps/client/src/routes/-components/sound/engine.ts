@@ -43,10 +43,7 @@ export class SoundEngine {
   private sleep = 0
   private on = false
 
-  constructor(
-    private readonly context: AudioContext,
-    private readonly elements: readonly HTMLElement[],
-  ) {
+  constructor(private readonly context: AudioContext) {
     this.mixer = createMixer(context)
     this.shelf = new SampleShelf(context)
     this.bed = new Bed(context, this.mixer, this.shelf)
@@ -107,7 +104,8 @@ export class SoundEngine {
     this.height = window.innerHeight
     const top = (element: HTMLElement) =>
       element.getBoundingClientRect().top + window.scrollY
-    this.sections = this.elements.map((element) => ({
+    const shots = document.querySelectorAll<HTMLElement>('[data-shot]')
+    this.sections = [...shots].map((element) => ({
       name: element.dataset.shot as ShotName,
       top: top(element),
     }))
@@ -252,7 +250,6 @@ export class SoundEngine {
     note: number,
     at = this.context.currentTime,
   ) => {
-    if (place === 'nowhere') return
     if (this.worlds.some((player) => player.answers(cue))) return
     const weight = place === 'page' ? 1 : (this.weights[place] ?? 0)
     if (weight < 0.12) return

@@ -22,16 +22,16 @@ export function MailTable({ away, onTouch }: MailTableProps) {
             onTouch={onTouch}
           />
         ))}
-        <li aria-hidden className="mail-twine absolute">
-          <img src={TWINE} alt="" />
-        </li>
-        <li className="mail-slip absolute bg-paper-cream text-ink">
-          <p className="font-display text-xl">E-Office</p>
-          <p className="mt-1 text-[15px]/snug">
-            At Prodios Labs I also built dashboards and APIs for more than 4
-            government departments. Their reporting got 20 to 30% more
-            efficient.
-          </p>
+        <li className="mail-corner">
+          <div className="mail-slip bg-paper-cream text-ink">
+            <p className="font-display text-xl">E-Office</p>
+            <p className="mt-1 text-[15px]/snug">
+              At Prodios Labs I also built dashboards and APIs for more than 4
+              government departments. Their reporting got 20 to 30% more
+              efficient.
+            </p>
+          </div>
+          <img src={TWINE} alt="" className="mail-twine" />
         </li>
       </ul>
     </div>

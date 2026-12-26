@@ -1,6 +1,7 @@
 import * as THREE from 'three'
 
 import { type Drawings, Runner } from '../figures'
+import { around } from '../framing'
 import { inkInstances, inkMesh } from '../ink-material'
 import { block, clouds, land, matrix } from '../kit'
 import { clamp, fbm, lerp, random, smooth } from '../math'
@@ -268,26 +269,32 @@ export function sundialShot(drawings: Drawings): Shot {
   const runner = new Runner(drawings)
   runner.attach(scene)
 
+  const subject = new THREE.Box3()
+
   return {
     scene,
     camera,
     look,
+    subject,
     shadow: { center: new THREE.Vector3(0, 5, 0), size: 32 },
     update(m) {
       const p = m.progress
-      const hour = lerp(-1.05, 1.0, smooth(0, 1, p)) + m.pointer.x * 0.12
+      const tall = m.aspect < 1
+      const hour =
+        lerp(-1.05, tall ? 0.3 : 1.0, smooth(0, 1, p)) + m.pointer.x * 0.12
       look.light[0] = Math.sin(hour) * 1.0
       look.light[1] = 0.42 + Math.cos(hour) * 0.4
       look.light[2] = 0.52
       const t = clamp(smooth(0.02, 0.8, p) * 0.94 + 0.03)
       const x = -RUN / 2 + t * RUN
       runner.place(x, 0.6 + t * RISE, -2, 0, m)
-      const tall = m.aspect < 1
+      around(subject, runner.object).max.y += 1.2
+      const back = smooth(0, 0.8, p) * (tall ? 0.55 : 1)
       camera.fov = tall ? 44 : 32
       camera.position.set(
         lerp(-21, -27, p) + m.pointer.x,
-        lerp(5, 25, smooth(0, 0.8, p)) + m.pointer.y * 0.6,
-        lerp(21, 40, smooth(0, 0.8, p)),
+        lerp(5, 25, back) + m.pointer.y * 0.6,
+        lerp(21, 40, back),
       )
       camera.lookAt(lerp(-4, 1.5, p), lerp(5, 6.6, p), -1)
     },

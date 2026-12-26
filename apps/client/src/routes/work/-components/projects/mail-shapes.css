@@ -1,6 +1,4 @@
 [data-mail='taxida'] {
-  --x: 3.5;
-  --y: 3.5;
   --w: 26;
   --r: -2.6deg;
 }
@@ -12,8 +10,6 @@
 }
 
 [data-mail='apuni-sarkar'] {
-  --x: 32.5;
-  --y: 4;
   --w: 38;
   --r: 1.4deg;
   --title: 7.6cqw;
@@ -102,8 +98,6 @@
 }
 
 [data-mail='ml-explainer'] {
-  --x: 74.5;
-  --y: 3.4;
   --w: 21.5;
   --r: 3.4deg;
   --title: 11.5cqw;
@@ -112,9 +106,7 @@
 }
 
 [data-mail='chat-forge'] {
-  --x: 2.5;
-  --y: 25.5;
-  --w: 28;
+  --w: 26;
   --r: 1.8deg;
 }
 
@@ -134,8 +126,6 @@
 }
 
 [data-mail='kumbh-2027'] {
-  --x: 33.5;
-  --y: 20;
   --w: 18;
   --r: -3.2deg;
   --title: 12.5cqw;
@@ -144,7 +134,8 @@
 }
 
 [data-mail='kumbh-2027'] .mail-words,
-[data-mail='nhm'] .mail-words {
+[data-mail='nhm'] .mail-words,
+[data-mail='nineteen-models'] .mail-words {
   bottom: 0;
   left: 0;
   right: 0;
@@ -153,31 +144,25 @@
   padding: 4.5cqw 6cqw max(15.5cqw, 30px);
 }
 
-[data-mail='kumbh-2027'] .mail-form {
-  background: #b9ead2;
-}
-
 [data-mail='kumbh-2027'] .mail-inside,
-[data-mail='nhm'] .mail-inside {
+[data-mail='nhm'] .mail-inside,
+[data-mail='nineteen-models'] .mail-inside {
   bottom: 6.5cqw;
 }
 
 [data-mail='kumbh-2027'],
-[data-mail='nhm'] {
+[data-mail='nhm'],
+[data-mail='nineteen-models'] {
   --label: 5.4cqw;
 }
 
 [data-mail='ai-assistant'] {
-  --x: 54;
-  --y: 21;
   --w: 24;
   --r: 2.2deg;
   --text: 5cqw;
 }
 
 [data-mail='nhm'] {
-  --x: 79.5;
-  --y: 24;
   --w: 18;
   --r: -2.4deg;
   --title: 12.5cqw;
@@ -192,9 +177,7 @@
 }
 
 [data-mail='stray-reporter'] {
-  --x: 46.5;
-  --y: 43.5;
-  --w: 32;
+  --w: 29;
   --r: -1.8deg;
   --title: 9cqw;
   --text: 3.9cqw;
@@ -202,8 +185,6 @@
 }
 
 [data-mail='research'] {
-  --x: 31;
-  --y: 44;
   --w: 12.6;
   --r: 3deg;
   --title: 14.5cqw;
@@ -227,4 +208,21 @@
   top: 27cqw;
   right: 24cqw;
   width: 70cqw;
+}
+
+[data-mail='nineteen-models'] {
+  --w: 18;
+  --r: 2.2deg;
+  --title: 9.6cqw;
+  --text: 5.9cqw;
+  --stamp: 25cqw;
+}
+
+[data-mail='nineteen-models'] .mail-form {
+  background: #cdb9f5;
+}
+
+[data-mail='nineteen-models'] .mail-postmark {
+  top: 19cqw;
+  right: 24cqw;
 }

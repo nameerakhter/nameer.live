@@ -1,41 +1,41 @@
-import type { PostId } from './career-data'
 import { Line, Shade, Shape } from './drawn'
 import { arc, box, oval } from './ink'
 import { PAINT } from './machines/palette'
-import type { Mountain } from './mountain'
-import { type Month, startOf } from './time'
+import { CAMP_STARTS, type Mountain } from './mountain'
+import { startOf } from './time'
 
 type CampsProps = {
   mountain: Mountain
 }
 
 const CAMPS: readonly {
-  id: PostId
-  start: Month
+  id: keyof typeof CAMP_STARTS
   House: () => React.ReactNode
 }[] = [
-  { id: 'prodios', start: '2025-01', House: Lodge },
-  { id: 'roorkee', start: '2024-01', House: Dome },
-  { id: 'plutos', start: '2023-06', House: Office },
+  { id: 'prodios', House: Lodge },
+  { id: 'roorkee', House: Dome },
+  { id: 'plutos', House: Office },
 ]
 
 export function Camps({ mountain }: CampsProps) {
-  const { ruler, face, phone, y, height } = mountain
-  const scale = phone ? 0.36 : Math.min(1, face / 270)
-  const town = phone ? 0.62 : 1.6
+  const { ruler, face, phone, compact, y, height, tall, gate, cutBase } =
+    mountain
+  const scale = phone ? Math.min(0.25, face / 285) : Math.min(1, face / 270)
+  const beside = compact ? gate + tall * 0.45 : ruler + 60
+  const town = Math.min(1.6, (cutBase(height) - beside - 6) / 236)
   const x = ruler + (phone ? 1 : face * 0.06)
   return (
     <>
-      {CAMPS.map(({ id, start, House }) => (
+      {CAMPS.map(({ id, House }) => (
         <g
           key={id}
-          transform={`translate(${x} ${y(startOf(start)) - 128 * scale}) scale(${scale})`}
+          transform={`translate(${x} ${y(startOf(CAMP_STARTS[id])) - 128 * scale}) scale(${scale})`}
         >
           <House />
         </g>
       ))}
       <g
-        transform={`translate(${ruler + (phone ? 6 : 60)} ${height - 168 * town}) scale(${town})`}
+        transform={`translate(${beside} ${height - 168 * town}) scale(${town})`}
       >
         <Town />
       </g>

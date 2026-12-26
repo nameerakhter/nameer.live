@@ -38,6 +38,8 @@ function draw(context: CanvasRenderingContext2D, node: Element) {
     if (child instanceof Element) draw(context, child)
     else if (child instanceof Text) words(context, child, style)
   }
+  if (style.textDecorationLine.includes('underline'))
+    underline(context, node, style)
 }
 
 function borders(
@@ -74,7 +76,8 @@ function picture(
   const [x, y] = style.objectPosition.split(' ').map((v) => parseFloat(v) / 100)
   context.save()
   context.beginPath()
-  context.rect(box.left, box.top, box.width, box.height)
+  const corner = parseFloat(style.borderTopLeftRadius) || 0
+  context.roundRect(box.left, box.top, box.width, box.height, corner)
   context.clip()
   const left = box.left + (box.width - width) * x
   const top = box.top + (box.height - height) * y
@@ -121,7 +124,6 @@ function words(
   context.font = `${style.fontStyle} ${style.fontWeight} ${style.fontSize} ${style.fontFamily}`
   context.fillStyle = style.color
   context.textBaseline = 'alphabetic'
-  const lined = style.textDecorationLine.includes('underline')
   for (const match of node.data.matchAll(/\S+/g)) {
     range.setStart(node, match.index)
     range.setEnd(node, match.index + match[0].length)
@@ -130,8 +132,29 @@ function words(
     const { fontBoundingBoxAscent } = context.measureText(match[0])
     const baseline = box.top + fontBoundingBoxAscent
     context.fillText(match[0], box.left, baseline)
-    if (!lined) continue
-    const size = parseFloat(style.fontSize)
-    context.fillRect(box.left, baseline + size * 0.2, box.width, 2.5)
   }
+}
+
+function underline(
+  context: CanvasRenderingContext2D,
+  node: Element,
+  style: CSSStyleDeclaration,
+) {
+  const range = document.createRange()
+  range.selectNodeContents(node)
+  const lines = new Map<number, { left: number; right: number }>()
+  for (const { left, right, top, width } of range.getClientRects()) {
+    if (!width) continue
+    const line = lines.get(Math.round(top))
+    lines.set(Math.round(top), {
+      left: Math.min(left, line?.left ?? left),
+      right: Math.max(right, line?.right ?? right),
+    })
+  }
+  context.font = `${style.fontStyle} ${style.fontWeight} ${style.fontSize} ${style.fontFamily}`
+  const { fontBoundingBoxAscent } = context.measureText('x')
+  const drop = fontBoundingBoxAscent + parseFloat(style.fontSize) * 0.2
+  context.fillStyle = style.color
+  for (const [top, { left, right }] of lines)
+    context.fillRect(left, top + drop, right - left, 2.5)
 }

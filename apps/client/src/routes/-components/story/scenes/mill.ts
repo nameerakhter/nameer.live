@@ -1,7 +1,8 @@
 import * as THREE from 'three'
 
 import { cue } from '../../sound/cues'
-import { Dog, type Drawings, Runner } from '../figures'
+import { type Drawings, Runner } from '../figures'
+import { around } from '../framing'
 import { inkInstances, inkMesh } from '../ink-material'
 import { assemble, block, matrix } from '../kit'
 import { lerp, smooth } from '../math'
@@ -21,6 +22,8 @@ const look: Look = {
 
 const BALLS = 11
 const ORBIT = 6.35
+/** Turns the cracked ball to the bottom of the ring while the caption shows. */
+const CRACKED_LOW = -0.45
 
 const washer = (inner: number, outer: number, depth: number) => {
   const shape = new THREE.Shape().absarc(
@@ -195,15 +198,16 @@ export function millShot(drawings: Drawings): Shot {
   const runner = new Runner(drawings)
   runner.wind.set(-1, 0.05, 0.1)
   runner.attach(scene)
-  const dog = new Dog(drawings)
-  scene.add(dog.mesh)
   let travelled = 0
   let knocked = 0
+
+  const subject = new THREE.Box3()
 
   return {
     scene,
     camera,
     look,
+    subject,
     shadow: { center: new THREE.Vector3(0, 0, -3), size: 21 },
     update(m) {
       const p = m.progress
@@ -211,12 +215,14 @@ export function millShot(drawings: Drawings): Shot {
       const turn = p * 7 + travelled * 0.32
       turning.rotation.z = -turn
       studs.rotation.z = Math.sin(m.time * 0.4) * 0.01
+      const tall = m.aspect < 1
+      const start = tall ? CRACKED_LOW : 0
       let fault = 0
       const knock = Math.floor(m.time / 0.75)
       if (knock !== knocked) cue('fault')
       knocked = knock
       balls.forEach((ball, i) => {
-        const a = -turn * 0.56 + (i / BALLS) * Math.PI * 2
+        const a = start - turn * 0.56 + (i / BALLS) * Math.PI * 2
         const hop = i ? 0 : Math.max(0, Math.sin(m.time * 23)) * 0.1
         ball.position.set(
           Math.cos(a) * (ORBIT + hop),
@@ -241,10 +247,8 @@ export function millShot(drawings: Drawings): Shot {
       gears.forEach(({ mesh, way }) => (mesh.rotation.z = turn * 0.22 * way))
       const rate = turn * 3.6
       runner.object.scale.setScalar(1.75)
-      dog.mesh.scale.setScalar(1.6)
       runner.treadmill(0.6, -3.62, 0, 0, m, rate)
-      dog.treadmill(-1.9, -3.2, 0.4, -0.42, m, rate * 0.97)
-      const tall = m.aspect < 1
+      around(subject, runner.object)
       camera.fov = tall ? 48 : 32
       const out = smooth(0, 0.55, p)
       camera.position.set(

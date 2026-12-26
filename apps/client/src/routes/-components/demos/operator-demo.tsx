@@ -2,7 +2,8 @@ import { useRef, useState } from 'react'
 
 import { cue } from '../sound/cues'
 
-import { STAGE } from './demo-stage'
+import { PHONE_HEIGHT, STAGE } from './demo-stage'
+import { usePhone } from './use-phone'
 
 const CONCEPTS = [
   {
@@ -33,14 +34,18 @@ const CONCEPTS = [
 ] as const
 
 const HAND = [
-  { x: 14, y: 56, turn: -11 },
-  { x: 108, y: 26, turn: -5 },
-  { x: 205, y: 14, turn: 0 },
-  { x: 302, y: 26, turn: 5 },
-  { x: 396, y: 56, turn: 11 },
+  { x: 14, y: 26, turn: -5 },
+  { x: 119, y: 8, turn: -2.5 },
+  { x: 227, y: 0, turn: 0 },
+  { x: 335, y: 8, turn: 2.5 },
+  { x: 440, y: 26, turn: 5 },
 ] as const
+const CARD_WIDTH = 106
 
 export function OperatorDemo() {
+  const phone = usePhone()
+  const height = phone ? PHONE_HEIGHT : STAGE.height
+  const drop = (height - 255) / 2
   const dialog = useRef<HTMLDialogElement>(null)
   const [open, setOpen] = useState<number>()
   const concept = open === undefined ? undefined : CONCEPTS[open]
@@ -68,17 +73,17 @@ export function OperatorDemo() {
   return (
     <div className="demo my-2.5 flex min-h-0 flex-1 flex-col md:my-5">
       <div className="demo-frame @container-size min-h-0 flex-1">
-        <ul className="demo-stage relative overflow-clip">
+        <ul className="demo-stage relative">
           {CONCEPTS.map((item, index) => (
             <li
               key={item.id}
               style={{
                 left: `${(HAND[index].x / STAGE.width) * 100}%`,
-                top: `${(HAND[index].y / STAGE.height) * 100}%`,
+                top: `${((HAND[index].y + drop) / height) * 100}%`,
+                width: `${(CARD_WIDTH / STAGE.width) * 100}%`,
                 rotate: `${HAND[index].turn}deg`,
-                zIndex: 3 - Math.abs(index - 2),
               }}
-              className="absolute w-[27%] focus-within:z-10! hover:z-10!"
+              className="absolute"
             >
               <button
                 type="button"
@@ -99,8 +104,10 @@ export function OperatorDemo() {
           ))}
         </ul>
       </div>
-      <p className="mt-1.5 text-[13px]/tight md:mt-2 md:text-sm">
-        Five ideas I drew for an operator app. Press one to use it.
+      <p className="demo-hint mt-1.5 text-[13px]/tight md:mt-2 md:text-sm">
+        {phone
+          ? 'Five design studies, made-up data. Try one.'
+          : 'Five ideas I drew for an operator app. Press one to use it.'}
       </p>
       <dialog
         ref={dialog}
@@ -109,7 +116,7 @@ export function OperatorDemo() {
         onClick={(event) =>
           event.target === event.currentTarget && event.currentTarget.close()
         }
-        className="m-auto max-h-none max-w-none overflow-visible border-[3px] border-ink bg-paper-mint text-ink backdrop:bg-ink/85"
+        className="lab-dialog m-auto max-h-none max-w-none overflow-visible border-[3px] border-ink bg-paper-mint text-ink backdrop:bg-ink/85"
       >
         {concept && (
           <div className="lab-panel flex flex-col items-center gap-3 p-3 md:flex-row md:gap-10 md:p-7">
@@ -126,38 +133,41 @@ export function OperatorDemo() {
                 className="h-211 w-97.5 origin-top-left"
               />
             </div>
-            <div className="w-full max-w-88 md:w-88">
+            <div className="lab-words w-full max-w-88 md:w-88">
               <h3
                 id="concept-name"
                 className="font-display text-2xl/tight md:text-5xl/tight"
               >
                 {concept.name}
               </h3>
-              <p className="mt-1 leading-snug md:mt-4 md:text-xl/normal">
+              <p className="lab-idea mt-1 leading-snug md:mt-4 md:text-xl/normal">
                 {concept.idea}
               </p>
-              <p className="mt-4 hidden md:block">
+              <p className="lab-note-short hidden text-xs font-medium">
+                All data is made up
+              </p>
+              <p className="lab-note-long mt-2 md:mt-4">
                 This is a design study, not the app Taxida ships. The names,
                 trips and prices are made up.
               </p>
-              <p className="mt-2 flex gap-5 font-semibold md:mt-8 md:text-lg">
+              <p className="lab-buttons mt-2 flex gap-5 font-semibold md:mt-8 md:text-lg">
                 <button
                   type="button"
-                  className="ink-link"
+                  className="ink-link tap"
                   onClick={() => step(-1)}
                 >
                   Previous
                 </button>
                 <button
                   type="button"
-                  className="ink-link"
+                  className="ink-link tap"
                   onClick={() => step(1)}
                 >
                   Next
                 </button>
                 <button
                   type="button"
-                  className="ink-link"
+                  className="ink-link tap"
                   onClick={() => dialog.current?.close()}
                 >
                   Close

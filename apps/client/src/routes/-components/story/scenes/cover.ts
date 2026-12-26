@@ -46,6 +46,13 @@ function ridge(x: number, z: number) {
   return crestY(x) - side + rock
 }
 
+/** Space in pixels under the header, and under the feet of the runner. */
+const NAME_GAP = 14
+const FEET_GAP = 20
+
+/** From the camera to the highest peak. */
+const SUMMIT_AWAY = 610
+
 type Peak = {
   cx: number
   cz: number
@@ -95,9 +102,11 @@ export function coverShot(drawings: Drawings): Shot {
       (x, z) => 0.1 + smooth(0.55, 1.5, Math.abs(z - crestZ(x))) * 0.9,
     ),
   )
+  const mountains = new THREE.Group()
+  scene.add(mountains)
   for (const p of PEAKS) {
     const height = peakHeight(p)
-    scene.add(
+    mountains.add(
       land(
         height,
         [p.cx - p.r, p.cx + p.r, p.cz - p.r, p.cz + p.r],
@@ -113,6 +122,7 @@ export function coverShot(drawings: Drawings): Shot {
       ),
     )
   }
+  const summit = new THREE.Box3().setFromObject(mountains.children[0]).max.y
 
   const rnd = random(5)
   const sea: Bank[] = []
@@ -240,31 +250,43 @@ export function coverShot(drawings: Drawings): Shot {
         y + lerp(1.0, 2.2, p) + m.pointer.y * 0.25,
         z + lerp(13, 10.5, p),
       )
-      focus.set(
-        x - (tall ? 1.2 : lerp(4.7, 2.6, p)),
-        y + (tall ? 3.1 : 2.75),
-        z,
-      )
+      const slope = Math.tan((camera.fov * Math.PI) / 360)
+      const height = m.view?.height ?? 1
+      const free = m.view?.free ?? { top: 0, bottom: height }
+      focus.set(x - (tall ? 1.2 : lerp(4.7, 2.6, p)), y + 2.75, z)
+      if (tall) {
+        const feet = Math.min(free.bottom - FEET_GAP, height * 0.77)
+        const down = Math.atan2(camera.position.y - y, camera.position.z - z)
+        const tilt = down - Math.atan(((feet / height) * 2 - 1) * slope)
+        const reach = camera.position.z - z
+        focus.y = camera.position.y - Math.tan(tilt) * reach
+      }
       camera.lookAt(focus)
       const far = 820
-      const width =
-        2 *
-        Math.tan((camera.fov * Math.PI) / 360) *
-        far *
-        m.aspect *
-        (tall ? 0.92 : 0.9)
+      const share = tall ? 0.92 : 0.9
+      const title = tall ? titles.tall : titles.wide
       titles.wide.visible = !tall
       titles.tall.visible = tall
-      const title = tall ? titles.tall : titles.wide
-      title.scale.setScalar(width)
-      title.position.set(0, tall ? 0.5 : 0.33, -1).multiplyScalar(1)
-      const up =
-        Math.tan((camera.fov * Math.PI) / 360) * far * (tall ? 0.68 : 0.69)
+      title.scale.setScalar(2 * slope * far * m.aspect * share)
+      const across = height * m.aspect * share
+      const below = free.top + NAME_GAP
+      const upright =
+        (1 - ((below + across * 0.217) / height) * 2) * slope * far
+      const short = (1 - ((below + across * 0.05) / height) * 2) * slope * far
+      const low = !tall && height <= 500
+      const up = tall ? upright : low ? short : 0.69 * slope * far + p * 24
       title.position
-        .set(0, up + p * 24, -far)
+        .set(0, up, -far)
         .applyQuaternion(camera.quaternion)
         .add(camera.position)
       title.quaternion.copy(camera.quaternion)
+      const nameEnds = below + across * (tall ? 0.42 : 0.09)
+      const rise =
+        Math.atan((1 - (nameEnds / height) * 2) * slope) + camera.rotation.x
+      const top = camera.position.y + Math.tan(rise) * SUMMIT_AWAY
+      const squash = tall || low ? clamp(top / summit, 0.35, 1) : 1
+      mountains.scale.y = squash
+      veil.position.y = (squash - 1) * 62
       shadow.center.set(x - 4, y, z)
       veil.position.x = Math.sin(m.time * 0.05) * 14
       cloudSea.position.y = Math.sin(m.time * 0.2) * 1.4

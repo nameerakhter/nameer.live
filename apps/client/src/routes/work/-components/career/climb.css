@@ -126,6 +126,7 @@
 }
 
 .climb-foot {
+  scroll-margin-top: 58svh;
   display: flex;
   flex-direction: column;
   gap: 1.6rem;
@@ -248,6 +249,53 @@ html:has(.climb-sheet[open]) {
   .climb-cloud {
     --drift: 0.75rem;
   }
+
+  .climb-reading {
+    width: 40px;
+    min-width: 0;
+    padding: 0.15rem 0 0.2rem;
+    line-height: 1.15;
+    text-align: center;
+  }
+
+  .climb-reading .font-display {
+    font-size: 0.8125rem;
+  }
+
+  .climb-layer-tight {
+    gap: 0.6rem;
+    padding-block: 0.8rem;
+  }
+
+  .climb-find-row {
+    grid-template-columns: 45fr 55fr;
+  }
+
+  .climb-sheet-body {
+    background:
+      linear-gradient(var(--rock) 0 0) bottom / 100% 4px no-repeat local,
+      linear-gradient(var(--color-ink) 0 0) bottom / 100% 3px no-repeat;
+  }
+
+  .climb-sheet-links > a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
+  }
+}
+
+@media (max-width: 359px) {
+  .climb-find-row {
+    grid-template-columns: 38fr 62fr;
+  }
+}
+
+@media (max-width: 767px) and (max-height: 700px) {
+  .climb-sheet .climb-machine {
+    width: auto;
+    height: 24svh;
+    margin-inline: auto;
+  }
 }
 
 @keyframes climb-rest {
@@ -365,6 +413,7 @@ html:has(.climb-sheet[open]) {
   }
 
   .climb-foot {
+    scroll-margin-top: 50svh;
     padding: 3rem 1.75rem 4rem;
   }
 

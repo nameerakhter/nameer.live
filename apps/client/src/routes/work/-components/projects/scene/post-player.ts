@@ -7,6 +7,7 @@ import type { Shot } from '../../../../-components/story/types'
 import { postOfficeShot } from './post-office'
 
 const ARRIVAL_SECONDS = 5.6
+const SMALL = '(max-aspect-ratio: 11/10), (max-height: 520px)'
 const MAX_PIXELS = 2_400_000
 const NEEDED = ['stand0', 'run11', 'dogsit0', 'dogrun7', 'give']
 
@@ -77,7 +78,8 @@ export class PostPlayer {
   private build() {
     if (this.shot || !NEEDED.every((n) => this.loader.drawings.has(n))) return
     this.shot = postOfficeShot(this.loader.drawings)
-    this.age = this.still ? ARRIVAL_SECONDS : 0
+    const arrived = this.still || window.matchMedia(SMALL).matches
+    this.age = arrived ? ARRIVAL_SECONDS : 0
     this.frame(performance.now())
     this.onDrawn(true)
     this.run()

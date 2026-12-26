@@ -133,7 +133,14 @@ button:focus-visible,input:focus-visible{outline:4px solid #1747C9;outline-offse
 .calm{position:absolute;left:24px;right:24px;top:72%;z-index:3;color:var(--low);font-weight:800;font-size:calc(19px*var(--fs))}
 .count b{font:400 calc(29px*min(var(--fs),1.1))/1 Bungee;vertical-align:-3px;margin-right:2px}
 .large .tabs{display:none}
-</style><style>body{display:block!important;padding:0!important;overflow:hidden}#side{display:none}#phone{border-radius:0!important;box-shadow:none!important}</style>
+</style><style>body{display:block!important;padding:0!important;overflow:hidden}#side{display:none}#phone{border-radius:0!important;box-shadow:none!important;height:100vh;min-height:600px}
+@media (max-height:800px){
+.pile{bottom:68px}.lip{height:68px}.lip .lt{top:16px}
+.card .art{--w:calc((max(100vh,600px) - 68px)/2.1);top:-10px;width:var(--w);left:calc(50% - var(--w)/2)}
+.hd{top:44px}.find{height:44px}
+.tabs{display:none}.low{bottom:12px}.low::before{content:"";position:absolute;inset:-6px -23px -12px;background:var(--block);z-index:-1}.band{height:44px;margin-bottom:6px}.time{font-size:30px}
+.pick{top:170px}.clear p{top:calc(100% - 205px)}.clear .quietlink{top:82%}
+}</style>
 </head><body>
 <main id="phone"><div class="status"><span>5:45</span><svg viewBox="0 0 46 14" fill="currentColor"><path d="M0 9h3v5H0zM5 6h3v8H5zM10 3h3v11h-3zM15 0h3v14h-3z"/><path d="M25 1h17v12H25zm17 3h3v6h-3z"/></svg></div><div class="wall"></div><div class="pile"></div><button class="lip" data-do="swap"></button><section class="panel" inert></section><section class="wv"></section><div class="toast" role="status"></div></main>
 <aside id="side"></aside>

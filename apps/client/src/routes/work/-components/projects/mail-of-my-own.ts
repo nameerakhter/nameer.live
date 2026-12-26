@@ -3,6 +3,7 @@ import { CONTACT } from '../../../-components/portfolio-data'
 import { fold, post, study, type Mail } from './mail-parts'
 
 const BEARING_SITE = 'https://vsa.nameer.live/'
+const MODELS_SITE = 'https://ann.nameer.live/'
 
 export const MAIL_OF_MY_OWN: readonly Mail[] = [
   {
@@ -27,8 +28,8 @@ export const MAIL_OF_MY_OWN: readonly Mail[] = [
       {
         label: 'The rescue',
         images: ['07', '08', '09'].map((n) => post(`stray-${n}`)),
-        tall: ['07', '08'].map((n) => post(`stray-${n}`)),
-        note: 'The team accepts, drives there, and closes the case.',
+        tall: ['08', '07'].map((n) => post(`stray-${n}`)),
+        note: 'The team accepts the report and drives there. Then it closes the case.',
       },
     ],
   },
@@ -36,8 +37,7 @@ export const MAIL_OF_MY_OWN: readonly Mail[] = [
     ...study('research'),
     form: 'Book post',
     from: 'IIT Roorkee, January to August 2024',
-    result:
-      "Adding PCA cut the model's errors by at least half at every motor load.",
+    result: 'IEEE paper: PCA cut errors by at least half at every motor load.',
     inside: 'live',
     site: BEARING_SITE,
     savesFiles: true,
@@ -55,7 +55,7 @@ export const MAIL_OF_MY_OWN: readonly Mail[] = [
         label: 'The study',
         images: [post('vsa-study')],
         tall: [post('vsa-study-tall')],
-        note: 'A bearing with a damaged outer ring. The red circle marks the damage.',
+        note: 'A bearing with a damaged outer ring. The small red circle marks the damage.',
       },
       {
         label: 'Signal explorer',
@@ -97,7 +97,7 @@ export const MAIL_OF_MY_OWN: readonly Mail[] = [
         label: 'The front page',
         images: [post('ml-home')],
         tall: [post('ml-home-tall')],
-        note: 'The first thing you meet is a ball to drag.',
+        note: 'The front page has a ball to drag. Let go and it rolls.',
       },
       {
         label: 'Linear regression',
@@ -116,6 +116,55 @@ export const MAIL_OF_MY_OWN: readonly Mail[] = [
         images: [post('ml-svm')],
         tall: [post('ml-svm-tall')],
         note: 'Find the widest gap between two groups.',
+      },
+    ],
+  },
+  {
+    id: 'nineteen-models',
+    title: 'One signal, nineteen answers',
+    form: 'Sample packet',
+    from: 'Research, from eight notebooks of 2024',
+    result: 'Nineteen bearing models, compared on the same three tests.',
+    inside: 'live',
+    site: MODELS_SITE,
+    links: [
+      { label: 'Live site', href: MODELS_SITE },
+      { label: 'GitHub', href: 'https://github.com/nameerakhter/Ann_cwru' },
+    ],
+    what: 'Nineteen models listen for a damaged bearing in the same recordings. Their saved answers are woven into a 3D cloth: each vertical thread is a short piece of vibration, each row is a model. The Bearing Fault Detection letter holds the published method. This one compares many models under one protocol.',
+    did: 'I built the models in eight notebooks in 2024. For this site I trained all nineteen again with the same settings, three runs each, and gave them the same three tests. The code and every saved answer are public.',
+    figure: '91% or 58%',
+    changed:
+      'The test decides the score. The average is 91% on later parts of the same recordings, naming one of twelve conditions. It is 58% on new faulty bearings, naming one of four kinds.',
+    tools:
+      'Python, PyTorch, scikit-learn, XGBoost, React, TypeScript, TanStack Router, Tailwind CSS, WebGL',
+    paper: '#cdb9f5',
+    wide: fold('x', 'letter', 3, 'half', 2),
+    tall: fold('x', 'half', 2, 'roll', 4),
+    frames: [
+      {
+        label: 'The cloth',
+        images: [post('ann-cloth')],
+        tall: [post('ann-cloth-tall')],
+        note: 'A right answer matches its thread. A wrong one shows in another colour.',
+      },
+      {
+        label: 'One thread',
+        images: [post('ann-thread')],
+        tall: [post('ann-thread-tall')],
+        note: 'Pull a thread to read what each model answered. Here 4 of 19 are right.',
+      },
+      {
+        label: 'Noise',
+        images: [post('ann-noise')],
+        tall: [post('ann-noise-tall')],
+        note: 'The same threads with noise added. Some models fail much sooner.',
+      },
+      {
+        label: 'Results',
+        images: [post('ann-results')],
+        tall: [post('ann-results-tall')],
+        note: 'White dots: later in the same recordings. Green diamonds: a new bearing.',
       },
     ],
   },

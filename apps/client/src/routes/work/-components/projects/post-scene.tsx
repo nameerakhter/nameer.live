@@ -46,7 +46,11 @@ export function PostScene({ paused }: PostSceneProps) {
     <div ref={post.attach} className="post-scene relative overflow-hidden">
       <picture>
         <source
-          media="(max-width: 640px)"
+          media="(max-width: 374px)"
+          srcSet="/work/post/scene-small.webp"
+        />
+        <source
+          media="(max-width: 480px)"
           srcSet="/work/post/scene-tall.webp"
         />
         <source
@@ -71,7 +75,7 @@ export function PostScene({ paused }: PostSceneProps) {
         </h1>
         <Caption className="relative w-fit">
           <p>
-            Nine products I built or worked on. Pick up a piece of post and it
+            Ten products I built or worked on. Pick up a piece of post and it
             opens into the product.
           </p>
         </Caption>
