@@ -239,6 +239,13 @@ Files are mono MP3 in `apps/client/public/story/sound/`. All recordings are CC0,
 
 Code lives in `work/-components/projects/`. The scene is drawn with the story's own stage. The letters fold with three.js and fall back to a plain sheet without WebGL. Letters lie in rows and wrap, so the order in `STRONGEST_FIRST` is the order on the table, for the keyboard and for screen readers. A letter sets only its width `--w` and turn `--r`. Each letter says if it holds the live site, a replay or pictures. A live site loads only after a click, in a sandbox, one at a time.
 
+1. On upright and short screens the runner and the dog already stand at the counter. The walk-in is for wide screens only. The still and the first live frame must match.
+2. The upright camera shows both figures and the whole sign. Below an aspect of 0.8 it keeps the width and shows more height. So there are two upright stills: `scene-small.webp` up to 374px wide, and `scene-tall.webp` up to 480px. `scene-mid.webp` is for wider upright screens. Make all three again from the first live frame, with reduced motion on and the title and header hidden, when the scene changes.
+3. On phones and upright tablets Close has its own strip above the letter. Nothing scrolls under it.
+4. The bar under the picture keeps room for the longest note, so its buttons never move. On phones the buttons come before the note.
+5. `tall` holds the phone picture: 780x900, cropped from the real screenshot so that its text can be read. The note must be true for the wide picture and for the tall one.
+6. The paper stays inside the screen while it folds, and it is flat when it turns into the page.
+
 ### The crossing
 
 Code lives in `work/-components/crossing/`.

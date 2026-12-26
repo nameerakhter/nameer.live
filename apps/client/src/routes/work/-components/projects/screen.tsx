@@ -20,10 +20,6 @@ export function Screen({ mail, frame }: ScreenProps) {
                 src={src}
                 alt={frame.label}
                 data-printed={mail.paper}
-                style={{
-                  objectPosition:
-                    shape === 'tall' && !frame.tall ? frame.focus : undefined,
-                }}
                 className={
                   row ? 'screen-phone' : `size-full ${fit(frame, shape)}`
                 }
@@ -39,8 +35,8 @@ export function Screen({ mail, frame }: ScreenProps) {
 const TALL_PICTURES = ['/work/ai-assistant/02-pgeta-chat.webp']
 
 function fit(frame: Frame, shape: 'wide' | 'tall') {
-  if (TALL_PICTURES.includes(frame.images[0])) return 'object-contain'
-  return shape === 'wide'
-    ? 'object-cover object-top'
-    : 'object-cover object-top-left'
+  if (shape === 'tall') return 'object-cover object-top-left'
+  return TALL_PICTURES.includes(frame.images[0])
+    ? 'object-contain'
+    : 'object-cover object-top'
 }

@@ -45,6 +45,8 @@ const look: Look = {
 
 const MAIL = [0xffc4c6, 0xfff3d6, 0xffd94d, 0xb9dcf8, 0xb9ead2, 0xffbfa3]
 const OFFICE_X = 4.6
+const HALF_VIEW = (27 / 2) * (Math.PI / 180)
+const NARROWEST = 0.8
 
 export function postOfficeShot(drawings: Drawings): Shot {
   const scene = new THREE.Scene()
@@ -147,13 +149,17 @@ export function postOfficeShot(drawings: Drawings): Shot {
       runner.place(lerp(-7.5, 1.25, arrive), 0, -0.3, p > 0.88 ? 0.5 : 0, m)
       dog.pose = p > 0.8 ? 'sit' : 'run'
       dog.place(lerp(-9.6, -0.35, arrive), 0, 0.15, p > 0.8 ? -0.5 : 0, m)
-      camera.fov = tall ? 27 : 21
+      const upright = m.aspect < 1
+      const back = Math.max(1, NARROWEST / m.aspect)
+      const half = Math.atan(Math.tan(HALF_VIEW) * back)
+      const left = upright ? 0.22 : 0
+      camera.fov = tall ? (half * 360) / Math.PI : 21
       camera.position.set(
-        (tall ? 3 : -0.4) + m.pointer.x * 0.5,
+        (tall ? 3 - left : -0.4) + m.pointer.x * 0.5,
         2.7 + m.pointer.y * 0.25,
         20,
       )
-      camera.lookAt(tall ? 3.1 : -0.2, tall ? 4.5 : 2.55, -2.4)
+      camera.lookAt(tall ? 3.1 - left : -0.2, tall ? 4.5 : 2.55, -2.4)
       sky.position.x = Math.sin(m.time * 0.05) * 5
     },
   }

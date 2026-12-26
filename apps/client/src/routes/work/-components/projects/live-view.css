@@ -37,9 +37,26 @@
   pointer-events: none;
 }
 
+.live-link {
+  padding-block: 0.5rem;
+}
+
 @media (max-width: 767px) {
   .live {
     position: fixed;
+  }
+
+  .live-link {
+    min-height: 2.75rem;
+  }
+
+  .live-address {
+    width: 100%;
+    margin-right: 4.2rem;
+    overflow: hidden;
+    padding-top: 0.45rem;
+    text-overflow: ellipsis;
+    white-space: nowrap;
   }
 }
 

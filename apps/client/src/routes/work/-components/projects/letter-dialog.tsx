@@ -48,6 +48,7 @@ export function LetterDialog({
     element
       .querySelector<HTMLElement>('[data-sheet]')
       ?.focus({ preventScroll: true })
+    element.querySelector('[data-scroll]')?.scrollTo(0, 0)
     const current = startFlight(element, mail, onLifted)
     flight.current = current
     if (fromTable) void current.open()
@@ -97,7 +98,7 @@ export function LetterDialog({
       className="letter-dialog"
     >
       <div data-scrim className="letter-scrim" />
-      <div data-paper aria-hidden className="letter-paper" />
+      <div data-around data-paper aria-hidden className="letter-paper" />
       <div data-around data-scroll className="letter-scroll">
         <div data-page className="letter-holder">
           <LetterSheet mail={mail} onClose={leave} />

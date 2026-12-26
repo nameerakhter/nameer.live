@@ -46,7 +46,11 @@ export function PostScene({ paused }: PostSceneProps) {
     <div ref={post.attach} className="post-scene relative overflow-hidden">
       <picture>
         <source
-          media="(max-width: 640px)"
+          media="(max-width: 374px)"
+          srcSet="/work/post/scene-small.webp"
+        />
+        <source
+          media="(max-width: 480px)"
           srcSet="/work/post/scene-tall.webp"
         />
         <source
