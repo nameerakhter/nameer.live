@@ -26,9 +26,9 @@ export function SoundInvitation() {
       type="button"
       data-sound
       onClick={sound.toggle}
-      className="flex min-h-11 items-center gap-2 border-[2.5px] border-ink bg-paper-lamp py-1 pr-4 pl-2.5 font-semibold hover:bg-paper-wheat"
+      className="flex min-h-11 items-center gap-2 border-[2.5px] border-ink bg-paper-lamp py-1 pr-4 pl-2.5 font-semibold whitespace-nowrap hover:bg-paper-wheat max-md:pr-3 max-md:pl-2 max-md:text-[15px] max-[22rem]:gap-1.5 max-[22rem]:pr-2 max-[22rem]:pl-1.5 max-[22rem]:text-[13px]"
     >
-      <Horn on={sound.on} className="size-7" />
+      <Horn on={sound.on} className="size-7 max-[22rem]:size-6" />
       {sound.on ? 'Sound is on' : 'Walk with sound'}
     </button>
   )

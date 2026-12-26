@@ -458,6 +458,10 @@
   top: 0;
 }
 
+[data-mode='still'] .walk-anchor {
+  top: 100%;
+}
+
 [data-mode='still'] .chapter-line {
   display: none;
 }
@@ -484,6 +488,10 @@
 
   .chapter-anchor {
     top: 0;
+  }
+
+  .walk-anchor {
+    top: 100%;
   }
 
   .chapter-line {
