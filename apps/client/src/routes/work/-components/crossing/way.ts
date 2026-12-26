@@ -21,14 +21,14 @@ const WIDE: readonly Stop[] = [
 const TALL: readonly Stop[] = [
   [0.36, 0.84, 1],
   [0.5, 0.905, 1],
-  [0.72, 0.905, 0.96],
-  [0.87, 0.85, 0.84],
-  [0.84, 0.785, 0.7],
-  [0.68, 0.745, 0.58],
-  [0.6, 0.705, 0.5],
-  [0.64, 0.67, 0.43],
-  [0.72, 0.635, 0.38],
-  [0.74, 0.6, 0.33],
+  [0.72, 0.91, 0.97],
+  [0.87, 0.865, 0.9],
+  [0.88, 0.805, 0.82],
+  [0.78, 0.76, 0.74],
+  [0.72, 0.72, 0.67],
+  [0.75, 0.68, 0.61],
+  [0.81, 0.635, 0.56],
+  [0.76, 0.58, 0.52],
 ]
 
 const PARTS = 24
@@ -69,7 +69,7 @@ export function createWay(width: number, height: number) {
         const a = spots[Math.max(0, i - 1)]
         const b = spots[Math.min(spots.length - 1, i + 1)]
         const length = Math.hypot(b.x - a.x, b.y - a.y) || 1
-        const half = (thick * size ** 1.8 * sign) / 2
+        const half = (thick * size ** (tall ? 2.7 : 1.8) * sign) / 2
         return [
           x - ((b.y - a.y) / length) * half,
           y + ((b.x - a.x) / length) * half * 0.6,

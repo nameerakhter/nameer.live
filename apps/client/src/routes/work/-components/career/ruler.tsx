@@ -16,8 +16,8 @@ export const Ruler = memo(function Ruler({ mountain, posts }: RulerProps) {
     { length: Math.ceil(now) - START },
     (_, i) => START + i,
   )
-  const scale = phone ? 6 : 13
-  const lanes = phone ? 5 : 11
+  const scale = phone ? 5 : 13
+  const lanes = phone ? 4 : 11
   const edge = ruler - (phone ? 2 : 6)
   return (
     <>
@@ -54,7 +54,7 @@ export const Ruler = memo(function Ruler({ mountain, posts }: RulerProps) {
                 [
                   [0, bottom],
                   [edge / 2, bottom + 0.4],
-                  [first ? edge : phone ? 14 : 34, bottom],
+                  [first ? edge : phone ? 12 : 34, bottom],
                 ],
                 first ? 3.6 : 2.2,
               )}
@@ -73,9 +73,9 @@ export const Ruler = memo(function Ruler({ mountain, posts }: RulerProps) {
               ))}
             {(!phone || moment % 3 === 0) && (
               <text
-                x={phone ? 9 : 34}
+                x={phone ? 7 : 34}
                 y={middle + 4}
-                fontSize={phone ? 13 : 14}
+                fontSize={phone ? 12 : 14}
                 fontWeight={500}
                 fill={INK}
               >
@@ -121,9 +121,9 @@ export const Ruler = memo(function Ruler({ mountain, posts }: RulerProps) {
         .map((moment) => (
           <text
             key={moment}
-            x={phone ? 8 : 16}
+            x={phone ? 7 : 16}
             y={y(moment) - (phone ? 6 : 8)}
-            fontSize={phone ? 14 : 25}
+            fontSize={phone ? 13 : 25}
             fill={INK}
             stroke="#fff3d6"
             strokeWidth={phone ? 4 : 6}

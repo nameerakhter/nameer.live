@@ -36,11 +36,17 @@ export const Scene = memo(function Scene({ width, height, way }: SceneProps) {
       const x = -20 + ((width + 40) * i) / 59
       return [x, height * share + rough(x / 210, seed) * height * swell]
     })
+  const spots = Array.from({ length: 40 }, (_, i) => way.at(i / 39))
+  const far = spots.filter(({ y }) => y < height * 0.72)
+  const clear = (road: typeof spots, x: number, space: number) =>
+    road.every((spot) => Math.abs(spot.x - x) > space)
   const up = tall
     ? Math.min(height * 0.42, height * 0.67 - 160)
     : Math.min(height * 0.6, width * 0.36)
   const cloud = tall ? 1 : Math.min(1, width / 1300)
-  const office = tall ? 0.72 : Math.min(1.24, height / 500, width / 1060)
+  const office = tall
+    ? Math.min(0.8, width / 540)
+    : Math.min(1.24, height / 500, width / 1060)
 
   return (
     <svg
@@ -70,12 +76,14 @@ export const Scene = memo(function Scene({ width, height, way }: SceneProps) {
         size={(tall ? 0.42 : 0.8) * cloud}
         seed={4}
       />
-      <Drift
-        x={width * (tall ? 0.7 : 0.86)}
-        y={tall ? Math.max(height * 0.27, 184) : height * 0.3}
-        size={(tall ? 0.36 : 0.66) * cloud}
-        seed={11}
-      />
+      {(!tall || height > 520) && (
+        <Drift
+          x={width * (tall ? 0.76 : 0.86)}
+          y={tall ? Math.max(height * 0.27, 184) : height * 0.3}
+          size={(tall ? 0.36 : 0.66) * cloud}
+          seed={11}
+        />
+      )}
       <Hill line={ground(0.61, 0.035, 5)} floor={height} color="#57b48a" />
       <Wood
         width={width}
@@ -83,8 +91,9 @@ export const Scene = memo(function Scene({ width, height, way }: SceneProps) {
         to={0.66}
         height={height}
         size={0.075}
-        count={tall ? 9 : 24}
+        count={tall ? 16 : 24}
         seed={3}
+        keep={(x, reach) => !tall || clear(far, x, reach * 0.4 + 14)}
       />
       <Hill line={ground(0.69, 0.04, 17)} floor={height} color="#ffd45c" />
       <Rows width={width} height={height} from={0.71} />
@@ -99,7 +108,9 @@ export const Scene = memo(function Scene({ width, height, way }: SceneProps) {
         size={tall ? 0.13 : 0.2}
         count={tall ? 3 : 7}
         seed={8}
-        avoid={way}
+        keep={(x, reach) =>
+          x > width * 0.36 && clear(spots, x, reach * 0.4 + 30)
+        }
       />
       <g
         transform={`translate(${width * (tall ? 0.3 : 0.17)} ${height * (tall ? 0.855 : 0.79)}) scale(${office})`}
@@ -190,34 +201,17 @@ type WoodProps = {
   size: number
   count: number
   seed: number
-  avoid?: Way
+  keep: (x: number, size: number) => boolean
 }
 
-function Wood({
-  width,
-  height,
-  from,
-  to,
-  size,
-  count,
-  seed,
-  avoid,
-}: WoodProps) {
-  const spots = avoid
-    ? Array.from({ length: 40 }, (_, i) => avoid.at(i / 39))
-    : []
+function Wood({ width, height, from, to, size, count, seed, keep }: WoodProps) {
   return Array.from({ length: count }, (_, i) => ({
     x: width * chance(seed + i * 3.1),
     y: height * (from + (to - from) * chance(seed * 5 + i * 7)),
     size: height * size * (0.75 + chance(i + seed) * 0.5),
     color: TREES[(i + seed) % 4],
   }))
-    .filter(
-      ({ x, size: reach }) =>
-        !avoid ||
-        (x > width * 0.36 &&
-          spots.every((spot) => Math.abs(spot.x - x) > reach * 0.4 + 30)),
-    )
+    .filter((tree) => keep(tree.x, tree.size))
     .sort((a, b) => a.y - b.y)
     .map((tree, i) => (
       <Deodar key={i} {...tree} seed={i} width={size > 0.1 ? 2.8 : 1.9} />

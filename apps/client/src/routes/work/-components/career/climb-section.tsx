@@ -70,7 +70,7 @@ export function ClimbSection({
   const foot = useRef<HTMLElement>(null)
   const now = momentOf(date)
   const mountain = createMountain(width, rem, now)
-  const { height, cut, phone, y } = mountain
+  const { height, cut, inset, phone, y } = mountain
   const found = findById(open)
   const loose = FINDS.filter((find) => !find.post)
 
@@ -104,13 +104,13 @@ export function ClimbSection({
               happened yet.
             </p>
             <nav aria-label="Jobs" className="mt-3 md:mt-4">
-              <ul className="flex flex-wrap gap-x-5 gap-y-1 font-semibold">
+              <ul className="grid grid-cols-2 gap-x-5 font-semibold md:flex md:flex-wrap md:gap-y-1">
                 {EARLIER.map((post) => (
                   <li key={post.id}>
                     <a
                       href={`#climb-${post.id}`}
                       onClick={() => climb.cue('cloth')}
-                      className="ink-link"
+                      className="ink-link max-md:inline-flex max-md:min-h-11 max-md:items-center"
                     >
                       {post.place}
                     </a>
@@ -123,7 +123,7 @@ export function ClimbSection({
               className="work-button mt-4 md:mt-5"
               onClick={() => {
                 climb.cue('cloth')
-                foot.current?.scrollIntoView({ block: 'end', behavior: pace() })
+                foot.current?.scrollIntoView({ behavior: pace() })
               }}
             >
               Start at the foot
@@ -164,8 +164,8 @@ export function ClimbSection({
         </svg>
         <Clouds mountain={mountain} />
         <p
-          className="absolute text-[15px]/snug font-medium md:text-lg/snug"
-          style={{ left: cut + (phone ? 16 : 48), top: phone ? 14 : 16 }}
+          className="absolute pr-4 text-pretty text-[15px]/snug font-medium md:text-lg/snug"
+          style={{ left: cut + inset, top: phone ? 14 : 16 }}
         >
           Today, {today(date)}. {phone ? <br /> : null}
           Taxida is {days(date)} days thick so far.
@@ -181,7 +181,7 @@ export function ClimbSection({
                 aria-labelledby={`climb-${post.id}-title`}
                 className="climb-layer absolute flex flex-col justify-center pr-5"
                 style={{
-                  left: cut + (phone ? 16 : 48),
+                  left: cut + inset,
                   top: y(startOf('2024-01')),
                   height: y(startOf('2023-09')) - y(startOf('2024-01')),
                 }}
@@ -201,20 +201,20 @@ export function ClimbSection({
           )
         })}
         <p
-          className="absolute max-w-[34ch] pr-5 text-[15px]/snug font-medium md:text-lg/snug"
+          className="absolute max-w-[34ch] pr-5 text-pretty text-[15px]/snug font-medium md:text-lg/snug"
           style={{
-            left: cut + (phone ? 16 : 48),
+            left: cut + inset,
             top: y(startOf('2023-06')) + 24,
           }}
         >
-          Below this point: {startOf('2023-06') - START} months of study before
-          the first internship.
+          Below this point: {startOf('2023-06') - START}
+          {'\u00a0'}months of study before the first internship.
         </p>
         <Runner mountain={mountain} />
       </div>
       <footer ref={foot} className="climb-foot relative">
         <div>
-          <h3 className="font-display text-[1.6rem]/tight md:text-[2.6rem]/tight">
+          <h3 className="font-display text-balance text-[1.6rem]/tight md:text-[2.6rem]/tight">
             Two projects of my own
           </h3>
           <p className="mt-1.5 max-w-[38ch] text-[15px]/snug md:text-lg/snug">

@@ -8,13 +8,14 @@ import { approach } from '../career/sound/height'
 import { useViewport } from '../career/use-viewport'
 
 import { Scene } from './scene'
-import { createWay } from './way'
+import { type Way, createWay } from './way'
 
 import './crossing.css'
 
 const FRAMES = 12
 const REST = 160
 const RESTING_PLACE = 0.42
+const HEADER = 72
 
 export function Crossing() {
   const { width } = useViewport()
@@ -51,8 +52,8 @@ export function Crossing() {
       const step = () => {
         request = 0
         const { top } = figure.parentElement!.getBoundingClientRect()
-        const start = window.innerHeight * 0.58
-        const share = clamp((start - top) / height)
+        const { start, end } = walk(way, size, width, height)
+        const share = clamp((start - top) / (start - end))
         if (share === last) return
         const spot = stand(share)
         approach(share)
@@ -77,9 +78,10 @@ export function Crossing() {
         window.removeEventListener('scroll', queue)
         window.cancelAnimationFrame(request)
         window.clearTimeout(rest)
+        delete figure.dataset.walking
       }
     },
-    [height, size, way],
+    [height, size, way, width],
   )
 
   return (
@@ -118,4 +120,15 @@ export function Crossing() {
       </svg>
     </div>
   )
+}
+
+function walk(way: Way, size: number, width: number, height: number) {
+  const screen = window.innerHeight
+  if (width >= 1024)
+    return { start: screen * 0.58, end: screen * 0.58 - height }
+  const last = way.at(1)
+  return {
+    start: screen * 0.94 - way.at(0).y,
+    end: Math.max(screen * 0.28, HEADER + size * last.size) - last.y,
+  }
 }

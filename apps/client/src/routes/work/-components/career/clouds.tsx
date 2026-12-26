@@ -11,9 +11,9 @@ const AT = [1.8, 5.4, 9.6, 15, 21.5]
 
 export const Clouds = memo(function Clouds({ mountain }: CloudsProps) {
   const { month, phone, ruler, face } = mountain
+  if (phone) return null
   return AT.map((months, i) => {
-    const size =
-      (phone ? 0.25 : Math.min(0.92, face / 420)) * (0.8 + chance(i + 2) * 0.5)
+    const size = Math.min(0.92, face / 420) * (0.8 + chance(i + 2) * 0.5)
     return (
       <svg
         key={months}

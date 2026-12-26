@@ -34,7 +34,7 @@ export const monthName = (moment: number) => NAMES[Math.floor(moment) % 12]
 export const yearOf = (moment: number) => Math.floor(moment / 12)
 
 export const label = (moment: number) =>
-  `${monthName(moment)} ${yearOf(moment)}`
+  `${monthName(moment)}\u00a0${yearOf(moment)}`
 
 export function period(start: Month, end?: Month) {
   return `${label(startOf(start))} to ${end ? label(startOf(end)) : 'now'}`

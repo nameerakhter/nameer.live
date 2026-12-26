@@ -18,9 +18,8 @@ export function PostLayer({
   bottom,
   onOpen,
 }: PostLayerProps) {
-  const { cut, width, phone, compact } = mountain
+  const { cut, inset, width, phone, compact } = mountain
   const finds = findsOf(post.id)
-  const inset = phone ? 16 : 48
   const edge = phone ? 18 : Math.max(56, (width - cut) * 0.07 + 28)
   const single = finds.length === 1
 
@@ -66,7 +65,7 @@ export function PostHeading({ post, className = '' }: PostHeadingProps) {
     <header className={className}>
       <h3
         id={`climb-${post.id}-title`}
-        className="font-display text-[1.6rem]/[1.05] text-balance lg:text-[2.1rem]/[1.05] xl:text-[2.6rem]/[1.05]"
+        className="font-display text-[1.6rem]/[1.05] text-balance max-[359px]:text-[1.35rem]/[1.1] lg:text-[2.1rem]/[1.05] xl:text-[2.6rem]/[1.05]"
       >
         {post.title}
       </h3>
