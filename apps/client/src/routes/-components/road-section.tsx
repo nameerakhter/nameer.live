@@ -48,7 +48,7 @@ export function RoadSection({ still }: RoadSectionProps) {
                 style={{ '--milestone': index }}
                 className="milestone flex items-baseline gap-3 md:block compact:flex"
               >
-                <span className="font-display w-12 shrink-0 text-xl md:w-15 md:text-2xl short:w-12 short:text-xl">
+                <span className="font-display min-w-[2.4em] shrink-0 text-xl md:text-2xl short:text-xl">
                   {item.year}
                 </span>
                 <span className="text-[15px] leading-snug md:block md:text-base/snug">
@@ -58,7 +58,7 @@ export function RoadSection({ still }: RoadSectionProps) {
                   <span className="compact:hidden">, </span>
                   {item.place}
                   <span className="hidden compact:inline">, </span>
-                  <span className="block text-sm compact:inline compact:whitespace-nowrap">
+                  <span className="block text-sm compact:inline-block">
                     {item.period}
                   </span>
                 </span>

@@ -42,7 +42,7 @@ export function HomeSection({ still }: HomeSectionProps) {
           <p className="mt-1 md:mt-2.5 md:text-xl short:mt-0 short:text-base">
             <a
               href={`mailto:${CONTACT.email}`}
-              className="ink-link inline-block py-2.5 font-semibold wrap-anywhere"
+              className="ink-link inline-block py-[10px] font-semibold wrap-anywhere"
             >
               {CONTACT.email}
             </a>
@@ -52,7 +52,7 @@ export function HomeSection({ still }: HomeSectionProps) {
               href={CONTACT.github}
               target="_blank"
               rel="noreferrer"
-              className="ink-link inline-block py-2.5 font-semibold max-[24rem]:text-[15px] max-[22rem]:text-[13px]"
+              className="ink-link inline-block py-[10px] font-semibold max-[24rem]:text-[15px] max-[22rem]:text-[13px]"
             >
               GitHub ↗
             </a>
@@ -60,7 +60,7 @@ export function HomeSection({ still }: HomeSectionProps) {
               href={CONTACT.linkedin}
               target="_blank"
               rel="noreferrer"
-              className="ink-link inline-block py-2.5 font-semibold max-[24rem]:text-[15px] max-[22rem]:text-[13px]"
+              className="ink-link inline-block py-[10px] font-semibold max-[24rem]:text-[15px] max-[22rem]:text-[13px]"
             >
               LinkedIn ↗
             </a>
@@ -68,7 +68,7 @@ export function HomeSection({ still }: HomeSectionProps) {
               href={CONTACT.explainer}
               target="_blank"
               rel="noreferrer"
-              className="ink-link inline-block py-2.5 font-semibold max-[24rem]:text-[15px] max-[22rem]:text-[13px]"
+              className="ink-link inline-block py-[10px] font-semibold max-[24rem]:text-[15px] max-[22rem]:text-[13px]"
             >
               ML explainer ↗
             </a>
