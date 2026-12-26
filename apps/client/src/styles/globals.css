@@ -318,14 +318,25 @@
   }
 }
 
+/* Safari hides its bars and shows 100lvh, but the layout stays at 100svh. The
+   frame shows that extra strip, and the paper of a panel runs on into it. The
+   containment keeps a hidden panel from making the page wider or longer. */
+.story-frame {
+  --strip: calc(100lvh - 100svh);
+  container: story-frame / size;
+  contain: layout;
+  clip-path: inset(0 0 calc(var(--strip) * -1));
+}
+
 .slab {
   inset: auto 0 0;
   height: 62svh;
   padding: 1.9rem 1rem 1rem;
-  transform: translateY(calc((1 - var(--shown, 1)) * 106%));
+  transform: translateY(calc((1 - var(--shown, 1)) * (106% + var(--strip))));
 }
 
 .slab-paper {
+  bottom: calc(var(--strip) * -1);
   --edge: polygon(0 0.9rem, 100% 0, 100% 100%, 0 100%);
   clip-path: var(--edge);
 }
@@ -338,8 +349,14 @@
   content: '';
 }
 
+/* The caption drops out of the frame. It comes back only when the reader
+   scrolls back to the start of the scene. */
 .chapter-line {
-  opacity: calc(1 - var(--shown, 1) * 3);
+  transform: translateY(calc(var(--gone, 0) * (100% + 4rem + var(--strip))));
+}
+
+[data-caption-gone] .chapter-line {
+  visibility: hidden;
 }
 
 .letter {

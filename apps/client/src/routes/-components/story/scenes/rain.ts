@@ -2,6 +2,7 @@ import * as THREE from 'three'
 
 import { cue } from '../../sound/cues'
 import { Dog, type Drawings, Runner } from '../figures'
+import { around } from '../framing'
 import { inkInstances, inkMaterial, inkMesh } from '../ink-material'
 import {
   type Bank,
@@ -186,10 +187,13 @@ export function rainShot(drawings: Drawings): Shot {
   const dog = new Dog(drawings)
   scene.add(dog.mesh)
 
+  const subject = new THREE.Box3()
+
   return {
     scene,
     camera,
     look,
+    subject,
     shadow: { center: new THREE.Vector3(0, 2, -1), size: 13 },
     update(m) {
       const p = m.progress
@@ -210,6 +214,7 @@ export function rainShot(drawings: Drawings): Shot {
             ? lerp(3.0, 2.75, smooth(0.42, 0.5, p))
             : lerp(2.75, 8.2, (p - 0.7) / 0.3)
       dog.place(d, 0.03, 0.92, p < 0.7 ? Math.PI : 0, m)
+      around(subject, runner.object).expandByPoint(dog.mesh.position)
       const tall = m.aspect < 1
       camera.fov = tall ? 42 : 28
       const close = smooth(0.05, 0.42, p) * (1 - smooth(0.68, 0.95, p))

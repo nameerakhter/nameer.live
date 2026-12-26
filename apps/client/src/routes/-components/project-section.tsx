@@ -38,21 +38,22 @@ export function ProjectSection({ study, side, still }: ProjectSectionProps) {
         id={projectAnchor(study.id)}
         className="chapter-anchor absolute top-[88svh]"
       />
-      <div className="sticky top-0 h-svh overflow-hidden">
+      <div className="story-frame sticky top-0 h-svh">
         {still && <ChapterStill shot={chapter.shot} />}
-        <div
-          className={`chapter-line absolute bottom-6 max-w-sm px-4 md:bottom-10 md:px-10 ${right ? 'left-0' : 'right-0'}`}
+        <Caption
+          className={`chapter-line absolute inset-x-4 bottom-6 md:inset-x-auto md:bottom-10 md:max-w-76 ${right ? 'md:left-10' : 'md:right-10'}`}
         >
-          <Caption>
-            <p className="text-base/snug  md:text-lg">{chapter.line}</p>
-          </Caption>
-        </div>
+          <p className="text-base/snug text-pretty md:text-lg">
+            {chapter.line}
+          </p>
+        </Caption>
         <article
+          data-panel
           className={`slab absolute isolate flex flex-col text-ink ${right ? 'slab-right' : 'slab-left'}`}
         >
           <span
             aria-hidden
-            className={`slab-paper absolute inset-0 -z-10 ${chapter.paper}`}
+            className={`slab-paper absolute inset-x-0 top-0 -z-10 ${chapter.paper}`}
           />
           <h2
             id={`${study.id}-title`}

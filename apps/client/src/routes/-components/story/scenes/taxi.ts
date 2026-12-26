@@ -3,6 +3,7 @@ import * as THREE from 'three'
 import { cue } from '../../sound/cues'
 import { Cab } from '../cab'
 import { type Drawings, Runner } from '../figures'
+import { around } from '../framing'
 import { inkInstances, inkMesh } from '../ink-material'
 import {
   type Bank,
@@ -178,10 +179,13 @@ export function taxiShot(drawings: Drawings): Shot {
   let seenAt = 0
   let strikes = 0
 
+  const subject = new THREE.Box3()
+
   return {
     scene,
     camera,
     look,
+    subject,
     shadow,
     update(m) {
       const p = m.progress
@@ -216,6 +220,7 @@ export function taxiShot(drawings: Drawings): Shot {
           : lerp(BELL_X - 0.75, 11, (p - 0.55) / 0.45)
       runner.pose = p > RUNG - 0.02 && p < 0.55 ? 'ring' : 'auto'
       runner.place(x, 0, 0.35, 0, m)
+      around(subject, runner.object)
       const tall = m.aspect < 1
       const pan =
         lerp(tall ? -1.1 : 0, 4.5, smooth(0.5, 1, p)) -
