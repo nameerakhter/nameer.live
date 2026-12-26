@@ -7,7 +7,6 @@ export type Frame = {
   label: string
   images: readonly string[]
   tall?: readonly string[]
-  focus?: string
   note: string
 }
 

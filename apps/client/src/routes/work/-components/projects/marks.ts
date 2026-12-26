@@ -77,7 +77,7 @@ export const string = (width: number, height: number) => {
 export const riverLines = (width: number, height: number) => {
   const bank = (shift: number): Point[] =>
     Array.from({ length: 12 }, (_, i) => [
-      width * (0.2 + 0.055 * i) + shift + Math.sin(i * 0.9) * 26,
+      width * (0.47 + 0.02 * i) + shift + Math.sin(i * 0.9) * 26,
       (height * i) / 11,
     ])
   const left = bank(0)
@@ -85,11 +85,11 @@ export const riverLines = (width: number, height: number) => {
   const water = [...left, ...[...right].reverse()]
     .map((p) => p.join())
     .join(' ')
-  const hills = [110, 150, 190, 236].map((shift) =>
+  const hills = [90, 124].map((shift) =>
     stroke(bank(shift), 1.6, shift, '#231545', 0.45),
   )
-  const far = [-60, -100].map((shift) =>
-    stroke(bank(shift), 1.6, shift + 300, '#231545', 0.45),
+  const far = [-44, -84, -124].map((shift) =>
+    stroke(bank(shift).slice(2), 1.6, shift + 300, '#231545', 0.45),
   )
   return picture(
     width,

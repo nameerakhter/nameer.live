@@ -43,40 +43,49 @@ export function LetterSheet({ mail, onClose }: LetterSheetProps) {
       style={{ backgroundColor: mail.paper }}
       className="letter-page relative text-ink"
     >
-      <Screen mail={mail} frame={frame} />
-      <div className="letter-bar border-y-[2.5px] border-ink bg-paper-cream">
-        <p className="letter-note" aria-live="polite">
-          <strong className="font-semibold">
-            {mail.inside === 'replay' ? 'Replay, picture' : 'Picture'}{' '}
-            {index + 1} of {mail.frames.length}.
-          </strong>{' '}
-          {frame.note}
-          {mail.inside === 'replay' && ' Real screenshots, not the live site.'}
-        </p>
-        <p className="letter-controls font-semibold">
-          <button type="button" className="ink-link" onClick={() => step(-1)}>
-            Back
-          </button>
-          <button type="button" className="ink-link" onClick={() => step(1)}>
-            Next
-          </button>
-          {mail.inside === 'replay' && (
-            <ReplayButton
-              last={index === mail.frames.length - 1}
-              onStep={() => step(1)}
-            />
-          )}
-          {mail.site && !mail.liveNote && (
-            <button
-              ref={runButton}
-              type="button"
-              className="work-button"
-              onClick={() => setLive(true)}
-            >
-              Run it live here
+      <div className="letter-show">
+        <Screen mail={mail} frame={frame} />
+        <div className="letter-bar border-y-[2.5px] border-ink bg-paper-cream">
+          <div className="letter-notes">
+            <p className="letter-note" aria-live="polite">
+              <Note mail={mail} index={index} />
+            </p>
+            {mail.frames.map((other, i) => (
+              <p
+                key={other.label}
+                aria-hidden
+                data-unprinted
+                className="letter-note letter-room"
+              >
+                <Note mail={mail} index={i} />
+              </p>
+            ))}
+          </div>
+          <p className="letter-controls font-semibold">
+            <button type="button" className="ink-link" onClick={() => step(-1)}>
+              Back
             </button>
-          )}
-        </p>
+            <button type="button" className="ink-link" onClick={() => step(1)}>
+              Next
+            </button>
+            {mail.inside === 'replay' && (
+              <ReplayButton
+                last={index === mail.frames.length - 1}
+                onStep={() => step(1)}
+              />
+            )}
+            {mail.site && !mail.liveNote && (
+              <button
+                ref={runButton}
+                type="button"
+                className="work-button"
+                onClick={() => setLive(true)}
+              >
+                Run it live here
+              </button>
+            )}
+          </p>
+        </div>
       </div>
       <div className="letter-folds">
         <section>
@@ -100,7 +109,11 @@ export function LetterSheet({ mail, onClose }: LetterSheetProps) {
                 ↗
               </a>
             ))}
-            <button type="button" className="ink-link" onClick={onClose}>
+            <button
+              type="button"
+              className="ink-link letter-fold-early"
+              onClick={onClose}
+            >
               Fold it back
             </button>
           </p>
@@ -136,6 +149,11 @@ export function LetterSheet({ mail, onClose }: LetterSheetProps) {
             <p>{mail.changed}</p>
           </section>
         )}
+        <p className="letter-fold-last font-semibold">
+          <button type="button" className="ink-link" onClick={onClose}>
+            Fold it back
+          </button>
+        </p>
       </div>
       {live && mail.site && (
         <LiveView
@@ -146,5 +164,24 @@ export function LetterSheet({ mail, onClose }: LetterSheetProps) {
         />
       )}
     </article>
+  )
+}
+
+type NoteProps = {
+  mail: Mail
+  index: number
+}
+
+function Note({ mail, index }: NoteProps) {
+  const replay = mail.inside === 'replay'
+  return (
+    <>
+      <strong className="font-semibold">
+        {replay ? 'Replay, picture' : 'Picture'} {index + 1} of{' '}
+        {mail.frames.length}.
+      </strong>{' '}
+      {mail.frames[index].note}
+      {replay && ' Real screenshots, not the live site.'}
+    </>
   )
 }

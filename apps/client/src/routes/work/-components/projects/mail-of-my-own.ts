@@ -28,8 +28,8 @@ export const MAIL_OF_MY_OWN: readonly Mail[] = [
       {
         label: 'The rescue',
         images: ['07', '08', '09'].map((n) => post(`stray-${n}`)),
-        tall: ['07', '08'].map((n) => post(`stray-${n}`)),
-        note: 'The team accepts, drives there, and closes the case.',
+        tall: ['08', '07'].map((n) => post(`stray-${n}`)),
+        note: 'The team accepts the report and drives there. Then it closes the case.',
       },
     ],
   },
@@ -55,7 +55,7 @@ export const MAIL_OF_MY_OWN: readonly Mail[] = [
         label: 'The study',
         images: [post('vsa-study')],
         tall: [post('vsa-study-tall')],
-        note: 'A bearing with a damaged outer ring. The red circle marks the damage.',
+        note: 'A bearing with a damaged outer ring. The small red circle marks the damage.',
       },
       {
         label: 'Signal explorer',
@@ -97,7 +97,7 @@ export const MAIL_OF_MY_OWN: readonly Mail[] = [
         label: 'The front page',
         images: [post('ml-home')],
         tall: [post('ml-home-tall')],
-        note: 'The first thing you meet is a ball to drag.',
+        note: 'The front page has a ball to drag. Let go and it rolls.',
       },
       {
         label: 'Linear regression',
@@ -152,7 +152,7 @@ export const MAIL_OF_MY_OWN: readonly Mail[] = [
         label: 'One thread',
         images: [post('ann-thread')],
         tall: [post('ann-thread-tall')],
-        note: 'Pull a thread to read all nineteen answers. Here 4 of 19 are right.',
+        note: 'Pull a thread to read what each model answered. Here 4 of 19 are right.',
       },
       {
         label: 'Noise',

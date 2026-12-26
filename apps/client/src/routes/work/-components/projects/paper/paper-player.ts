@@ -33,6 +33,8 @@ const ONLY_FOLD = [0.2, 0.93] as const
 const DRAG = 0.13
 const AWAY = 260
 const SWING = 0.12
+const EDGE = 8
+const SETTLE = 3
 
 export class PaperPlayer {
   private readonly renderer: THREE.WebGLRenderer
@@ -175,7 +177,7 @@ export class PaperPlayer {
         creaseAngle(c, first === 'y' ? inner : outer, press),
       ),
     }
-    this.lag(angles, delta)
+    this.lag(angles, delta, 1 - press)
     sheet.place({ angles, bends: this.bends })
     sheet.lines.weigh(angles)
     const { uniforms } = this.paper
@@ -194,14 +196,14 @@ export class PaperPlayer {
     this.renderer.render(this.scene, this.camera)
   }
 
-  private lag(angles: Pose['angles'], delta: number) {
+  private lag(angles: Pose['angles'], delta: number, loose: number) {
     const follow = (axis: 'x' | 'y') =>
       angles[axis].map((angle, i) => {
         const was = this.before?.[axis][i] ?? angle
         const speed = delta ? (angle - was) / delta : 0
         const target = clamp(-speed * DRAG, -1.15, 1.15)
         const now = this.bends[axis][i] ?? 0
-        return now + (target - now) * (1 - Math.exp(-delta * 11))
+        return (now + (target - now) * (1 - Math.exp(-delta * 11))) * loose
       })
     this.bends = { x: follow('x'), y: follow('y') }
     this.before = angles
@@ -244,8 +246,32 @@ export class PaperPlayer {
         lerp(table, 0, flight) - AWAY * arc,
       )
       .sub(centre.multiply(group.scale).applyEuler(group.rotation))
+    if (height > width) this.keepInSight(folded, flight)
     this.shadow.uniforms.uTable.value = table
     this.shadow.uniforms.uAlpha.value = 0.42 * (1 - smooth(0.12, 0.4, p))
+  }
+
+  private keepInSight(folded: number, flight: number) {
+    const { group, sheet } = this
+    const middleX = window.innerWidth / 2
+    const middleY = window.innerHeight / 2
+    group.updateMatrixWorld()
+    group.position.z -= Math.max(0, sheet.nearest(group.matrixWorld))
+    group.updateMatrixWorld()
+    const close = sheet.seen(group.matrixWorld, CAMERA)
+    const wide = (close.right - close.left) / (2 * (middleX - EDGE))
+    group.position.z -= Math.max(0, wide - 1) * CAMERA * flight
+    const limit = lerp(Math.min(EDGE, this.options.sheet.top), EDGE, folded)
+    for (let pass = 0; pass < SETTLE; pass++) {
+      group.updateMatrixWorld()
+      const seen = sheet.seen(group.matrixWorld, CAMERA)
+      const drop = Math.max(0, seen.top - (middleY - limit))
+      const aside =
+        Math.max(0, seen.right - (middleX - EDGE)) +
+        Math.min(0, seen.left + (middleX - EDGE))
+      group.position.y -= drop * flight
+      group.position.x -= aside * flight
+    }
   }
 
   private listen(angles: Pose['angles']) {

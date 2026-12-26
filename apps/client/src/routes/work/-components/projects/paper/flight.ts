@@ -11,6 +11,7 @@ type Stage = 'wait' | 'moving' | 'open'
 
 const PATIENCE = 900
 const COLOUR_ARRIVES = 420
+const STRIP_OPENS = 260
 const DOUBLE_PRESS = 400
 
 export const loadPaper = () => import('./paper-player')
@@ -116,7 +117,6 @@ export function startFlight(
   async function close() {
     closing = true
     if (dialog.dataset.stage === 'wait') return
-    scroll.scrollTop = 0
     const back = new Promise<void>((resolve) => (rested = resolve))
     if (dialog.dataset.stage === 'open') {
       if (item && !inSight(item))
@@ -129,9 +129,19 @@ export function startFlight(
         return
       }
       stage('moving')
+      leaveStrip()
       player.close(1)
     } else player?.close()
     await back
+  }
+
+  function leaveStrip() {
+    if (!scroll.scrollTop) return
+    const { top } = scroll.getBoundingClientRect()
+    holder.animate(
+      [{ clipPath: `inset(${top}px 0 0)` }, { clipPath: 'inset(0)' }],
+      { duration: STRIP_OPENS, easing: 'ease-out' },
+    )
   }
 
   function putAway() {

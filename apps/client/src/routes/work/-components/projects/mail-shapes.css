@@ -144,10 +144,6 @@
   padding: 4.5cqw 6cqw max(15.5cqw, 30px);
 }
 
-[data-mail='kumbh-2027'] .mail-form {
-  background: #b9ead2;
-}
-
 [data-mail='kumbh-2027'] .mail-inside,
 [data-mail='nhm'] .mail-inside,
 [data-mail='nineteen-models'] .mail-inside {
