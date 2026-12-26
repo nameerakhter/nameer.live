@@ -35,6 +35,7 @@ const AWAY = 260
 const SWING = 0.12
 const EDGE = 8
 const SETTLE = 3
+const SHORT_SCREEN = 520
 
 export class PaperPlayer {
   private readonly renderer: THREE.WebGLRenderer
@@ -246,7 +247,8 @@ export class PaperPlayer {
         lerp(table, 0, flight) - AWAY * arc,
       )
       .sub(centre.multiply(group.scale).applyEuler(group.rotation))
-    if (height > width) this.keepInSight(folded, flight)
+    if (height > width || innerHeight <= SHORT_SCREEN)
+      this.keepInSight(folded, flight)
     this.shadow.uniforms.uTable.value = table
     this.shadow.uniforms.uAlpha.value = 0.42 * (1 - smooth(0.12, 0.4, p))
   }
