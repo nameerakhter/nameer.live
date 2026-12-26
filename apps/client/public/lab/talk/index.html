@@ -13,7 +13,8 @@ button{cursor:pointer;touch-action:manipulation}
 body{min-height:100vh;background:var(--desk);color:var(--deskInk);font-family:"Anek Latin","Anek Devanagari",sans-serif;display:flex;flex-wrap:wrap;gap:48px;align-items:center;justify-content:center;padding:32px 20px}
 body.bare{padding:0;display:block;overflow:hidden}
 body.bare .desk{display:none}
-body.bare .phone{border-radius:0;box-shadow:none}
+@media (max-height:760px){.phone .ans{max-height:58%}.phone .face{padding:6px 20px 42px}}
+body.bare .phone{border-radius:0;box-shadow:none;height:100vh;min-height:600px}
 
 .phone{--flood:#ffcf0d;--face:var(--flood);--fg:var(--ink);--sheet:#fff;--sheetFg:#17120a;--sheet2:#5a5143;--rule:#17120a;--slotBg:#fff;--slotFg:#17120a;--mainBg:#17120a;--mainFg:#fff;--lens:#fff;--lensFg:#17120a;--warn:#a81e0b;
  --k:1;position:relative;width:390px;height:844px;border-radius:44px;overflow:hidden;background:var(--face);color:var(--fg);display:flex;flex-direction:column;box-shadow:0 0 0 10px #17120a,0 40px 80px -30px #0008;transition:background-color .28s;user-select:none;flex:none}
