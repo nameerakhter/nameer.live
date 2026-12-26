@@ -1,2 +1,5 @@
 # Keep agent skill files out of GitHub language stats
 .agents/** linguist-vendored
+
+# Keep standalone lab prototypes out of GitHub language stats
+apps/client/public/lab/** linguist-vendored
