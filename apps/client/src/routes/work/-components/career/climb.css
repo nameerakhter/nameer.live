@@ -126,7 +126,7 @@
 }
 
 .climb-foot {
-  scroll-margin-top: 70svh;
+  scroll-margin-top: 58svh;
   display: flex;
   flex-direction: column;
   gap: 1.6rem;
