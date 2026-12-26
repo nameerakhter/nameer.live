@@ -1,5 +1,6 @@
 import { createFileRoute } from '@tanstack/react-router'
 import { useState } from 'react'
+import { flushSync } from 'react-dom'
 
 import { ChapterIndex } from './-components/chapter-index'
 import { CoverSection } from './-components/cover-section'
@@ -21,6 +22,17 @@ function PortfolioPage() {
   const live = drawn.length > 0
   const still = (shot: ShotName) => lost || !drawn.includes(shot)
 
+  /** The page gets shorter, so it scrolls back to the section on screen. */
+  function showStills() {
+    const middle = window.innerHeight / 2
+    const section = [...document.querySelectorAll('[data-shot]')]
+      .reverse()
+      .find((element) => element.getBoundingClientRect().top <= middle)
+    flushSync(() => setLost(true))
+    const place = section?.querySelector('.chapter-anchor') ?? section
+    place?.scrollIntoView()
+  }
+
   return (
     <div
       data-mode={lost ? 'still' : live ? 'live' : 'loading'}
@@ -29,7 +41,7 @@ function PortfolioPage() {
       {!lost && (
         <StoryCanvas
           onDrawn={(shot) => setDrawn((shots) => [...shots, shot])}
-          onLost={() => setLost(true)}
+          onLost={showStills}
         />
       )}
       <ChapterIndex />
