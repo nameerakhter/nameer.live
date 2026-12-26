@@ -36,7 +36,7 @@ export function HomeSection({ still }: HomeSectionProps) {
           >
             This letter is for you.
           </h2>
-          <p className="mt-2.5 leading-snug text-pretty md:mt-4 md:text-lg/normal short:mt-1 short:text-base">
+          <p className="mt-2.5 leading-snug text-balance md:mt-4 md:text-lg/normal md:text-wrap short:mt-1 short:text-base">
             Want to talk about work or a project? Write to me.
           </p>
           <p className="mt-1 md:mt-2.5 md:text-xl short:mt-0 short:text-base">
