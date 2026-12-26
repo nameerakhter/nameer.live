@@ -3,6 +3,7 @@ import { cuesFrom } from '../sound/cues'
 import { type Drawings, loadDrawings } from './figures'
 import { shared } from './ink-material'
 import { clamp, smooth } from './math'
+import { RUN_FRAMES } from './runner-poses'
 import { coverShot } from './scenes/cover'
 import { doorsShot } from './scenes/doors'
 import { giantShot } from './scenes/giant'
@@ -35,7 +36,7 @@ type StoryOptions = {
   sections: readonly HTMLElement[]
   years: readonly string[]
   still: boolean
-  onReady: () => void
+  onDrawn: (name: ShotName) => void
   onLost: () => void
 }
 
@@ -58,18 +59,19 @@ const STILL_PROGRESS: Partial<Record<ShotName, number>> = {
   rain: 0.55,
 }
 const FRAMES_PER_CHECK = 45
+const RUN = Array.from({ length: RUN_FRAMES }, (_, i) => `run${i}`)
 const DRAWINGS_FOR: Record<ShotName, readonly string[]> = {
   cover: ['stand0'],
-  taxi: ['stand0', 'ring1'],
+  taxi: ['stand0', 'ring0', 'ring1'],
   doors: ['stand0'],
-  tree: ['tree', 'bird3'],
-  giant: ['giant', 'giantHead'],
+  tree: ['stand0', 'tree', 'bird0', 'bird1', 'bird2', 'bird3'],
+  giant: ['stand0', 'giant', 'giantHead'],
   river: ['stand0'],
   sundial: ['stand0'],
-  rain: ['kneel', 'dogsit0', 'dogcurl', 'cow'],
-  mill: ['run11'],
-  road: ['run11', 'dogsit0'],
-  home: ['give', 'dogsit0'],
+  rain: ['stand0', 'kneel', 'dogsit0', 'dogcurl', 'cow'],
+  mill: ['stand0', ...RUN],
+  road: ['stand0', 'dogsit0', ...RUN],
+  home: ['stand0', 'give', 'dogsit0'],
 }
 
 export class StoryPlayer {
@@ -88,7 +90,8 @@ export class StoryPlayer {
   private last = 0
   private slow = 0
   private counted = 0
-  private ready = false
+  private readonly reported = new Set<ShotName>()
+  private wanted: ShotName | undefined
   private warmAt = 0
 
   constructor(private readonly options: StoryOptions) {
@@ -187,7 +190,9 @@ export class StoryPlayer {
     )
     const current = this.chapters[index]
     const next = this.chapters[index + 1]
-    if (!current || !this.drawn(current.name)) return
+    if (!current) return
+    this.want(current.name, next?.name)
+    if (!this.drawn(current.name)) return
     const speed = jump ? 0 : (this.scroll - previous) / this.height / delta / 9
     const moment: Moment = {
       progress: 0,
@@ -210,14 +215,29 @@ export class StoryPlayer {
         angle: WIPES[index],
       })
     } else this.stage.draw(shot)
-    if (!this.ready) {
-      this.ready = true
-      this.options.onReady()
-      this.warmAt = now + 500
-    }
+    if (!this.reported.size) this.warmAt = now + 500
+    this.report()
     if (still) return
     if (now > this.warmAt && Math.abs(speed) < 0.005) this.warm(now, index)
     this.balance(delta)
+  }
+
+  private want(name: ShotName, next?: ShotName) {
+    if (this.wanted === name) return
+    this.wanted = name
+    this.loader.want([
+      ...DRAWINGS_FOR[name],
+      ...(next ? DRAWINGS_FOR[next] : []),
+    ])
+  }
+
+  /** The page keeps the still of a scene until the scene is built. */
+  private report() {
+    this.shots.forEach((_, name) => {
+      if (this.reported.has(name)) return
+      this.reported.add(name)
+      this.options.onDrawn(name)
+    })
   }
 
   private drawn(name: ShotName) {
@@ -309,12 +329,13 @@ export class StoryPlayer {
       ...this.chapters.slice(index + 1),
       ...this.chapters.slice(0, index),
     ]
-    const chapter = order.find((c) => !this.shots.has(c.name))
-    if (!chapter) {
+    const waiting = order.filter((c) => !this.shots.has(c.name))
+    if (!waiting.length) {
       this.warmAt = Infinity
       return
     }
-    this.stage.warm(this.shot(chapter.name))
+    const chapter = waiting.find((c) => this.drawn(c.name))
+    if (chapter) this.stage.warm(this.shot(chapter.name))
     this.warmAt = now + 350
   }
 
