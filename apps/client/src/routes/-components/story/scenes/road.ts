@@ -32,7 +32,7 @@ const look: Look = {
 const STONE_GAP = 13
 /** On upright screens the stones stand on a base, so the year is above the
  * runner's head and the scarf. */
-const BASE = 1.3
+const BASE = 1.5
 
 function yearTexture(year: string) {
   const canvas = document.createElement('canvas')
@@ -221,10 +221,10 @@ export function roadShot(drawings: Drawings, years: readonly string[]): Shot {
       camera.fov = tall ? 40 : 30
       camera.position.set(
         middle + 0.6 + m.pointer.x * 0.6,
-        2.5 + m.pointer.y * 0.3,
-        tall ? 21 : 14,
+        (tall ? 2.9 : 2.5) + m.pointer.y * 0.3,
+        tall ? 17 : 14,
       )
-      camera.lookAt(middle + 0.6, tall ? -0.6 : 1.9, 0)
+      camera.lookAt(middle + 0.6, tall ? 2.1 : 1.9, 0)
       shadow.center.set(x, 1, -1)
     },
   }

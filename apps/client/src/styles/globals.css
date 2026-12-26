@@ -5,6 +5,7 @@
 @import '@fontsource/laila/latin-600.css';
 
 @custom-variant wide (@media (min-width: 768px) and (min-aspect-ratio: 1/1));
+@custom-variant compact (@media (max-width: 767px) and (max-aspect-ratio: 1/1), (max-height: 500px));
 @custom-variant short (@media (max-height: 500px) and (min-aspect-ratio: 1/1));
 
 @theme {

@@ -29,10 +29,10 @@ export function HomeSection({ still }: HomeSectionProps) {
       <span ref={anchor} id="contact" className="absolute bottom-0 h-svh" />
       <div className="story-frame sticky top-0 h-svh">
         {still && <ChapterStill shot="home" />}
-        <Caption className="letter absolute inset-x-4 bottom-5 mx-auto max-w-108 md:px-8 md:pt-7 md:pb-5 wide:inset-x-auto wide:bottom-auto wide:left-[5vw] wide:top-1/2 wide:w-108 short:top-24 short:w-90 short:px-5 short:py-3">
+        <Caption className="letter absolute inset-x-4 bottom-5 mx-auto max-w-108 max-[22rem]:px-4 md:px-8 md:pt-7 md:pb-5 wide:inset-x-auto wide:bottom-auto wide:left-[5vw] wide:top-1/2 wide:w-108 short:top-24 short:w-90 short:px-5 short:py-3">
           <h2
             id="home-title"
-            className="font-display text-3xl leading-[1.05] text-balance max-[24rem]:text-[1.65rem] md:text-5xl short:text-[1.75rem]"
+            className="font-display text-3xl leading-[1.05] text-balance max-[24rem]:text-[1.65rem] max-[22rem]:text-2xl md:text-5xl short:text-[1.75rem]"
           >
             This letter is for you.
           </h2>
@@ -47,12 +47,12 @@ export function HomeSection({ still }: HomeSectionProps) {
               {CONTACT.email}
             </a>
           </p>
-          <p className="flex flex-wrap justify-between gap-x-3 md:justify-start md:gap-x-6 short:gap-x-4">
+          <p className="flex flex-wrap justify-between gap-x-3 max-[22rem]:gap-x-2 md:justify-start md:gap-x-6 short:gap-x-4">
             <a
               href={CONTACT.github}
               target="_blank"
               rel="noreferrer"
-              className="ink-link inline-block py-2.5 font-semibold max-[24rem]:text-[15px]"
+              className="ink-link inline-block py-2.5 font-semibold max-[24rem]:text-[15px] max-[22rem]:text-[13px]"
             >
               GitHub ↗
             </a>
@@ -60,7 +60,7 @@ export function HomeSection({ still }: HomeSectionProps) {
               href={CONTACT.linkedin}
               target="_blank"
               rel="noreferrer"
-              className="ink-link inline-block py-2.5 font-semibold max-[24rem]:text-[15px]"
+              className="ink-link inline-block py-2.5 font-semibold max-[24rem]:text-[15px] max-[22rem]:text-[13px]"
             >
               LinkedIn ↗
             </a>
@@ -68,7 +68,7 @@ export function HomeSection({ still }: HomeSectionProps) {
               href={CONTACT.explainer}
               target="_blank"
               rel="noreferrer"
-              className="ink-link inline-block py-2.5 font-semibold max-[24rem]:text-[15px]"
+              className="ink-link inline-block py-2.5 font-semibold max-[24rem]:text-[15px] max-[22rem]:text-[13px]"
             >
               ML explainer ↗
             </a>
