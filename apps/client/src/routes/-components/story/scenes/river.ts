@@ -1,6 +1,7 @@
 import * as THREE from 'three'
 
 import { type Drawings, Runner } from '../figures'
+import { around } from '../framing'
 import { inkInstances, inkMesh } from '../ink-material'
 import { assemble, block, land, matrix } from '../kit'
 import { fbm, lerp, random, smooth } from '../math'
@@ -320,15 +321,19 @@ export function riverShot(drawings: Drawings): Shot {
   const step = new THREE.Object3D()
   let lastTwo = -1
 
+  const subject = new THREE.Box3()
+
   return {
     scene,
     camera,
     look,
+    subject,
     shadow: { center: new THREE.Vector3(0, 0, -10), size: 58 },
     update(m) {
       const p = m.progress
       const z = lerp(11.5, -6, p) + bank(-4)
       runner.place(-3.5, 0.4, z, Math.PI / 2, m)
+      around(subject, runner.object)
       const tall = m.aspect < 1
       camera.fov = tall ? 42 : 30
       camera.position.set(

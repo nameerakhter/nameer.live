@@ -318,14 +318,25 @@
   }
 }
 
+/* Safari hides its bars and shows 100lvh, but the layout stays at 100svh. The
+   frame shows that extra strip, and the paper of a panel runs on into it. The
+   containment keeps a hidden panel from making the page wider or longer. */
+.story-frame {
+  --strip: calc(100lvh - 100svh);
+  container: story-frame / size;
+  contain: layout;
+  clip-path: inset(0 0 calc(var(--strip) * -1));
+}
+
 .slab {
   inset: auto 0 0;
   height: 62svh;
   padding: 1.9rem 1rem 1rem;
-  transform: translateY(calc((1 - var(--shown, 1)) * 106%));
+  transform: translateY(calc((1 - var(--shown, 1)) * (106% + var(--strip))));
 }
 
 .slab-paper {
+  bottom: calc(var(--strip) * -1);
   --edge: polygon(0 0.9rem, 100% 0, 100% 100%, 0 100%);
   clip-path: var(--edge);
 }
@@ -338,8 +349,18 @@
   content: '';
 }
 
+/* The caption drops out of the frame. It comes back only when the reader
+   scrolls back to the start of the scene. */
 .chapter-line {
-  opacity: calc(1 - var(--shown, 1) * 3);
+  transform: translateY(calc(var(--gone, 0) * (100% + 4rem + var(--strip))));
+}
+
+[data-caption-gone] .chapter-line {
+  visibility: hidden;
+}
+
+.slab-short {
+  display: none;
 }
 
 .letter {
@@ -493,11 +514,14 @@
   }
 }
 
-@media (max-width: 767px) and (max-aspect-ratio: 1/1) {
+/* Upright screens: the panel is as tall as its content, up to 65svh, so that
+   the scene keeps the rest. The queries ask the frame, not the screen, because
+   the frame does not change when Safari hides its bars. */
+@media (max-aspect-ratio: 1/1) {
   .slab {
     height: auto;
-    min-height: 62svh;
-    max-height: calc(100svh - 4.5rem);
+    max-height: min(65svh, 100svh - 6.5rem);
+    padding: 1.6rem 1rem 0;
   }
 
   .demo,
@@ -509,15 +533,107 @@
     width: 100%;
     aspect-ratio: 560 / 390;
   }
-}
 
-@media (max-height: 740px) and (max-aspect-ratio: 1/1) {
-  .slab-title {
-    font-size: 1.4rem;
+  @container story-frame (max-width: 639px) {
+    .slab-links {
+      column-gap: 0.75rem;
+      margin-top: 0;
+      font-size: 0.875rem;
+    }
+
+    .slab-more {
+      display: none;
+    }
   }
 
-  .slab-scope {
-    font-size: 0.8rem;
+  @container story-frame (max-width: 639px) and (max-height: 780px) {
+    .slab {
+      padding-top: 1.35rem;
+    }
+
+    .slab-title {
+      font-size: 1.4rem;
+    }
+
+    .slab-role {
+      margin-top: 0.15rem;
+    }
+
+    .slab-scope {
+      display: none;
+    }
+
+    .slab-short {
+      display: block;
+    }
+
+    .demo {
+      margin-block: 0.4rem 0;
+    }
+  }
+
+  @container story-frame (max-width: 359px) {
+    .slab-title {
+      font-size: 1.3rem;
+    }
+
+    .slab-role {
+      font-size: 0.75rem;
+    }
+
+    .slab-arrow {
+      display: none;
+    }
+  }
+
+  @container story-frame (max-width: 400px) {
+    .slab-links button {
+      text-transform: capitalize;
+    }
+
+    .slab-real {
+      display: none;
+    }
+  }
+
+  @container story-frame (min-width: 640px) {
+    .slab {
+      display: grid;
+      grid-template-rows: auto auto auto 1fr;
+      grid-template-columns: 1.15fr 1fr;
+      column-gap: 2rem;
+      padding: 2.75rem 2rem 1.25rem;
+    }
+
+    .slab > :not(.slab-paper, .demo) {
+      grid-column: 2;
+    }
+
+    .slab > .demo {
+      grid-area: 1 / 1 / -1 / 2;
+      margin: 0;
+    }
+
+    .slab-title {
+      font-size: 2.4rem;
+    }
+
+    .slab-scope {
+      margin-top: 0.9rem;
+      font-size: 1.0625rem;
+      line-height: 1.45;
+    }
+
+    .slab-tags {
+      display: none;
+    }
+  }
+}
+
+@media (max-aspect-ratio: 1/1), (max-height: 500px) {
+  .slab-links > :is(a, button) {
+    display: inline-block;
+    line-height: 2.75rem;
   }
 }
 

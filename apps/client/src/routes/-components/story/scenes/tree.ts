@@ -3,6 +3,7 @@ import * as THREE from 'three'
 import { cue } from '../../sound/cues'
 import { BOUGHS } from '../creatures'
 import { type Drawings, Runner } from '../figures'
+import { around } from '../framing'
 import { inkInstances, inkMaterial } from '../ink-material'
 import { type Bank, blossom, boulder, clouds, land, matrix, tuft } from '../kit'
 import { fbm, lerp, random, smooth } from '../math'
@@ -162,10 +163,13 @@ export function treeShot(drawings: Drawings): Shot {
   const target = new THREE.Vector3()
   const flown = new Set<number>()
 
+  const subject = new THREE.Box3()
+
   return {
     scene,
     camera,
     look,
+    subject,
     shadow: { center: new THREE.Vector3(0, 6, 0), size: 21 },
     update(m) {
       const p = m.progress
@@ -173,6 +177,7 @@ export function treeShot(drawings: Drawings): Shot {
       if (root) trunk.geometry = root.geometry
       const x = lerp(-9, 4.8, smooth(0, 0.75, p))
       runner.place(x, ground(x, 6.5), 6.5, 0, m)
+      around(subject, runner.object)
       const tall = m.aspect < 1
       camera.fov = tall ? 50 : 36
       camera.position.set(

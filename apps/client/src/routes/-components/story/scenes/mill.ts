@@ -2,6 +2,7 @@ import * as THREE from 'three'
 
 import { cue } from '../../sound/cues'
 import { type Drawings, Runner } from '../figures'
+import { around } from '../framing'
 import { inkInstances, inkMesh } from '../ink-material'
 import { assemble, block, matrix } from '../kit'
 import { lerp, smooth } from '../math'
@@ -198,10 +199,13 @@ export function millShot(drawings: Drawings): Shot {
   let travelled = 0
   let knocked = 0
 
+  const subject = new THREE.Box3()
+
   return {
     scene,
     camera,
     look,
+    subject,
     shadow: { center: new THREE.Vector3(0, 0, -3), size: 21 },
     update(m) {
       const p = m.progress
@@ -240,6 +244,7 @@ export function millShot(drawings: Drawings): Shot {
       const rate = turn * 3.6
       runner.object.scale.setScalar(1.75)
       runner.treadmill(0.6, -3.62, 0, 0, m, rate)
+      around(subject, runner.object)
       const tall = m.aspect < 1
       camera.fov = tall ? 48 : 32
       const out = smooth(0, 0.55, p)

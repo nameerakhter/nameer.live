@@ -32,7 +32,7 @@ export function RealScreens({ study }: RealScreensProps) {
   return (
     <>
       <button type="button" className="ink-link font-semibold" onClick={show}>
-        Real screens
+        <span className="slab-real">Real </span>screens
       </button>
       <dialog
         ref={dialog}
