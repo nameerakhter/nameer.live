@@ -28,7 +28,7 @@ export function RoadSection({ still }: RoadSectionProps) {
           <div className="-mt-2 flex short:mt-0 short:justify-start flex-wrap items-center justify-between gap-x-3 md:mt-0 md:items-baseline md:gap-x-6">
             <h2
               id="road-title"
-              className="font-display text-2xl/tight max-[22rem]:text-xl/tight md:text-3xl"
+              className="font-display text-2xl/tight max-[22rem]:text-xl/tight md:text-3xl short:text-2xl"
             >
               How I got here
             </h2>
@@ -48,7 +48,7 @@ export function RoadSection({ still }: RoadSectionProps) {
                 style={{ '--milestone': index }}
                 className="milestone flex items-baseline gap-3 md:block compact:flex"
               >
-                <span className="font-display w-12 shrink-0 text-xl md:text-2xl">
+                <span className="font-display w-12 shrink-0 text-xl md:w-15 md:text-2xl short:w-12 short:text-xl">
                   {item.year}
                 </span>
                 <span className="text-[15px] leading-snug md:block md:text-base/snug">
