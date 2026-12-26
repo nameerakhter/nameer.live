@@ -61,17 +61,20 @@ export function ProjectSection({ study, side, still }: ProjectSectionProps) {
           >
             {study.title}
           </h2>
-          <p className="mt-1.5 text-sm font-medium md:mt-2.5 md:text-base">
+          <p className="slab-role mt-1.5 text-sm font-medium text-balance md:mt-2.5 md:text-base">
             {study.role}
           </p>
           <ProjectDemo id={study.id} />
-          <p className="slab-scope max-w-[56ch] text-[15px] leading-snug md:text-lg/normal">
+          <p className="slab-scope max-w-[56ch] text-[15px] leading-snug text-pretty md:text-lg/normal">
             {study.scope}
+          </p>
+          <p className="slab-short mt-1 text-sm/snug text-pretty">
+            {study.short}
           </p>
           <p className="slab-tags mt-2 hidden text-sm md:block">
             {study.tags.join(' · ')}
           </p>
-          <div className="mt-2.5 flex flex-wrap content-start gap-x-6 gap-y-1 md:mt-4 md:text-lg">
+          <div className="slab-links mt-2.5 flex flex-wrap content-start gap-x-6 gap-y-1 md:mt-4 md:text-lg">
             {study.links.map((link) => (
               <a
                 key={link.href}
@@ -80,16 +83,18 @@ export function ProjectSection({ study, side, still }: ProjectSectionProps) {
                 rel="noreferrer"
                 className="ink-link font-semibold"
               >
-                {link.label} ↗
+                {link.label}
+                <span className="slab-arrow"> ↗</span>
               </a>
             ))}
             {study.images.length > 0 && <RealScreens study={study} />}
             <Link
               to="/work"
               search={{ project: study.id }}
+              aria-label="More on this project"
               className="ink-link font-semibold"
             >
-              More on this project
+              More<span className="slab-more"> on this project</span>
             </Link>
           </div>
         </article>
