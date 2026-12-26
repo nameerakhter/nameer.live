@@ -13,6 +13,8 @@ export type CaseStudy = {
   title: string
   role: string
   scope: string
+  /** One sentence for panels on short phones, where `scope` does not fit. */
+  short: string
   tags: readonly string[]
   links: readonly WorkLink[]
   images: readonly CaseImageSlot[]
@@ -32,6 +34,8 @@ export const CASE_STUDIES: readonly CaseStudy[] = [
     role: 'Lead Product Engineer, December 2026 to now',
     scope:
       'Taxi operators used to wait 5 minutes to hear about a booking. Now it takes about 3 seconds. I also built the fare rules for MakeMyTrip, Savaari and Mojobox trips, and I lead the operator app’s move from Kotlin to React Native.',
+    short:
+      'I cut the wait to hear about a booking from 5 minutes to about 3 seconds.',
     tags: [
       'React Native',
       'Expo',
@@ -48,6 +52,8 @@ export const CASE_STUDIES: readonly CaseStudy[] = [
     role: 'Software Engineer at Prodios Labs, 2025 to 2026',
     scope:
       'The Uttarakhand government portal where people apply for public services. I built the whole portal, and payment APIs for a digital rupee (CBDC) subsidy programme that supports payments worth over ₹800 crore.',
+    short:
+      'I built the whole Uttarakhand portal where people apply for public services.',
     tags: [
       'TypeScript',
       'NestJS',
@@ -93,6 +99,8 @@ export const CASE_STUDIES: readonly CaseStudy[] = [
     role: 'Software Engineer at Prodios Labs, 2025 to 2026',
     scope:
       'A chat assistant that looks things up before it replies. I built it, and it cut the time to resolve a query by 30 to 40%. It is live on the PGETA exam site and on Apuni Sarkar.',
+    short:
+      'I built this chat assistant. It cut the time to resolve a query by 30 to 40%.',
     tags: ['RAG', 'LLM', 'Vector Search'],
     links: [
       { label: 'PGETA', href: 'https://www.pgeta.in/' },
@@ -119,6 +127,8 @@ export const CASE_STUDIES: readonly CaseStudy[] = [
     role: 'Research Intern at IIT Roorkee, 2024',
     scope:
       'I co-wrote an IEEE paper on finding a damaged bearing from its vibration. In it, adding PCA cut the model’s errors by at least half at every motor load, and accuracy reached 99.27%. The new site lets you explore 16 real recordings and try a rebuilt model.',
+    short:
+      'I co-wrote an IEEE paper on finding a damaged bearing from its vibration.',
     tags: ['1D CNN', 'PCA', 'SVM', 'Python', 'React', 'TypeScript'],
     links: [
       { label: 'Live site', href: 'https://vsa.nameer.live/' },
@@ -156,6 +166,8 @@ export const CASE_STUDIES: readonly CaseStudy[] = [
     role: 'Software Engineer at Prodios Labs, 2025 to 2026',
     scope:
       "A training portal for NHM in Uttarakhand. It has recorded more than 50,000 training hours. I built the whole system, with automatic checks for the records and access rules based on each person's role.",
+    short:
+      'I built this whole portal. It has recorded more than 50,000 training hours.',
     tags: ['NestJS', 'Role-based access'],
     links: [{ label: 'Portal', href: 'https://tms.uk.gov.in/login' }],
     images: [
@@ -175,6 +187,8 @@ export const CASE_STUDIES: readonly CaseStudy[] = [
     role: 'Software Engineer at Prodios Labs, 2025 to 2026',
     scope:
       'A tool that turns a website into a support chat. You give it the address, it reads the pages, and it answers visitors from them. I worked on it at Prodios Labs.',
+    short:
+      'It turns a website into a support chat. I worked on it at Prodios Labs.',
     tags: ['RAG', 'Agents', 'LLM'],
     links: [{ label: 'Chat Forge', href: 'https://chatforge.prodioslabs.in/' }],
     images: [
@@ -206,6 +220,8 @@ export const CASE_STUDIES: readonly CaseStudy[] = [
     role: 'Software Engineer at Prodios Labs, 2025 to 2026',
     scope:
       'The website and staff tools for the 2027 Kumbh in Haridwar. Pilgrims can read what to expect, what to do and avoid, and where things are on a map. I worked on it at Prodios Labs.',
+    short:
+      'The website and staff tools for the 2027 Kumbh. I worked on it at Prodios Labs.',
     tags: ['NestJS'],
     links: [{ label: 'Kumbh 2027', href: 'https://kumbh.prodioslabs.in/' }],
     images: [
@@ -241,6 +257,7 @@ export const CASE_STUDIES: readonly CaseStudy[] = [
     role: 'Personal project, full stack',
     scope:
       'A phone app for reporting a stray cow or dog that needs help. You take a photo, a rescue team accepts the report, and you can follow the rescue until it is closed.',
+    short: 'A phone app for reporting a stray cow or dog that needs help.',
     tags: ['React Native', 'Expo', 'Next.js', 'MongoDB', 'Prisma', 'Redis'],
     links: [],
     images: [

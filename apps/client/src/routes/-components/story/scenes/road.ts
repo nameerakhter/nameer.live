@@ -224,7 +224,8 @@ export function roadShot(drawings: Drawings, years: readonly string[]): Shot {
         (tall ? 2.9 : 2.5) + m.pointer.y * 0.3,
         tall ? 17 : 14,
       )
-      camera.lookAt(middle + 0.6, tall ? 2.1 : 1.9, 0)
+      const low = m.view && m.view.height <= 500
+      camera.lookAt(middle + 0.6, tall ? 2.1 : low ? 0.7 : 1.9, 0)
       shadow.center.set(x, 1, -1)
     },
   }

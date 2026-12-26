@@ -58,7 +58,7 @@ export function RoadSection({ still }: RoadSectionProps) {
                   <span className="compact:hidden">, </span>
                   {item.place}
                   <span className="hidden compact:inline">, </span>
-                  <span className="block text-sm whitespace-nowrap compact:inline">
+                  <span className="block text-sm compact:inline compact:whitespace-nowrap">
                     {item.period}
                   </span>
                 </span>
