@@ -1,8 +1,9 @@
 import { cuesFrom } from '../sound/cues'
 
 import { type Drawings, loadDrawings } from './figures'
+import { type Room, fit, freeAt, roomIn } from './framing'
 import { shared } from './ink-material'
-import { clamp, smooth } from './math'
+import { clamp, lerp, smooth } from './math'
 import { RUN_FRAMES } from './runner-poses'
 import { coverShot } from './scenes/cover'
 import { doorsShot } from './scenes/doors'
@@ -46,6 +47,7 @@ type Chapter = {
   top: number
   height: number
   side: number
+  room: Room
 }
 
 const WIPES = [
@@ -59,6 +61,11 @@ const STILL_PROGRESS: Partial<Record<ShotName, number>> = {
   rain: 0.55,
 }
 const FRAMES_PER_CHECK = 45
+/** When the caption of a section leaves, as a share of its scroll. */
+const CAPTION_LEAVES: Partial<Record<ShotName, readonly [number, number]>> = {
+  cover: [0.8, 0.97],
+  road: [0.93, 0.99],
+}
 const RUN = Array.from({ length: RUN_FRAMES }, (_, i) => `run${i}`)
 const DRAWINGS_FOR: Record<ShotName, readonly string[]> = {
   cover: ['stand0'],
@@ -80,6 +87,7 @@ export class StoryPlayer {
   private readonly shots = new Map<ShotName, Shot>()
   private readonly abort = new AbortController()
   private readonly resizer: ResizeObserver
+  private readonly papers: ResizeObserver
   private readonly pointer = { x: 0, y: 0, active: false }
   private readonly aim = { x: 0, y: 0 }
   private chapters: Chapter[] = []
@@ -118,6 +126,12 @@ export class StoryPlayer {
     )
     this.resizer = new ResizeObserver(this.measure)
     this.resizer.observe(document.body)
+    this.papers = new ResizeObserver(this.place)
+    options.sections.forEach((section) =>
+      section
+        .querySelectorAll('[data-caption], [data-panel]')
+        .forEach((paper) => this.papers.observe(paper)),
+    )
     window.addEventListener('resize', this.measure, { signal })
     this.measure()
     if (options.still)
@@ -131,6 +145,7 @@ export class StoryPlayer {
   dispose() {
     this.abort.abort()
     this.resizer.disconnect()
+    this.papers.disconnect()
     this.loader.stop()
     this.stage.renderer.setAnimationLoop(null)
     this.stage.dispose()
@@ -147,16 +162,21 @@ export class StoryPlayer {
     const { canvas } = this.options
     this.width = canvas.clientWidth
     this.height = canvas.clientHeight
+    const limit = Math.sqrt(MAX_PIXELS / (this.width * this.height))
+    const ratio = Math.min(window.devicePixelRatio, 2, limit) * this.quality
+    this.stage.resize(this.width, this.height, Math.max(0.75, ratio))
+    this.place()
+  }
+
+  private readonly place = () => {
     this.chapters = this.options.sections.map((element) => ({
       element,
       name: element.dataset.shot as ShotName,
       top: element.getBoundingClientRect().top + window.scrollY,
       height: element.offsetHeight,
       side: Number(element.dataset.side ?? 0),
+      room: roomIn(element),
     }))
-    const limit = Math.sqrt(MAX_PIXELS / (this.width * this.height))
-    const ratio = Math.min(window.devicePixelRatio, 2, limit) * this.quality
-    this.stage.resize(this.width, this.height, Math.max(0.75, ratio))
     this.refresh()
   }
 
@@ -247,17 +267,23 @@ export class StoryPlayer {
   }
 
   private pose(chapter: Chapter) {
+    const { element, name } = chapter
     const held =
       (this.scroll - chapter.top) / Math.max(1, chapter.height - this.height)
-    const shown = this.options.still
+    const { still } = this.options
+    const shown = still
       ? 1
-      : chapter.name === 'home'
+      : name === 'home'
         ? smooth(0.4, 0.62, held)
         : smooth(0.12, 0.26, held) * (1 - smooth(0.9, 0.99, held))
-    chapter.element.style.setProperty('--shown', shown.toFixed(4))
-    if (chapter.name === 'road')
-      chapter.element.style.setProperty('--step', String(this.step(chapter)))
-    return shown
+    const [leaves, left] = CAPTION_LEAVES[name] ?? [0.09, 0.19]
+    const gone = still || name === 'home' ? 0 : smooth(leaves, left, held)
+    element.style.setProperty('--shown', shown.toFixed(4))
+    element.style.setProperty('--gone', gone.toFixed(4))
+    element.toggleAttribute('data-caption-gone', gone === 1)
+    if (name === 'road')
+      element.style.setProperty('--step', String(this.step(chapter)))
+    return { shown: chapter.side ? shown : 0, gone }
   }
 
   private step(chapter: Chapter) {
@@ -274,18 +300,36 @@ export class StoryPlayer {
   private prepare(chapter: Chapter, moment: Moment) {
     const shot = this.shot(chapter.name)
     const { camera } = shot
+    const { width, height } = this
+    const { shown, gone } = this.pose(chapter)
+    const free = freeAt(chapter.room, shown, gone)
     camera.aspect = moment.aspect
     cuesFrom(this.options.still ? 'nowhere' : chapter.name)
-    shot.update({ ...moment, progress: this.progress(chapter) })
+    shot.update({
+      ...moment,
+      progress: this.progress(chapter),
+      view: { height, free },
+    })
     cuesFrom('page')
-    const shown = chapter.side ? this.pose(chapter) : 0
-    const tall = moment.aspect < 1
-    const x = tall ? 0 : chapter.side * shown * this.width * 0.225
-    const last = chapter.name === 'home'
-    const y =
-      tall && chapter.side ? shown * this.height * (last ? 0.16 : 0.29) : 0
-    camera.zoom = 1 - shown * (last ? 0.08 : tall ? 0.34 : 0.12)
-    camera.setViewOffset(this.width, this.height, x, y, this.width, this.height)
+    if (moment.aspect >= 1) {
+      const x = chapter.side * shown * width * 0.225
+      camera.zoom = 1 - shown * (chapter.name === 'home' ? 0.08 : 0.12)
+      camera.setViewOffset(width, height, x, 0, width, height)
+      return shot
+    }
+    const band = (chapter.room.top + chapter.room.raised) / 2
+    const open = (chapter.room.raised - chapter.room.top) / height
+    const [zoom, centre] =
+      chapter.name === 'home'
+        ? [0.92, height * 0.34]
+        : [clamp(open * 2.4, 0.3, 0.9), band]
+    fit(camera, shot.subject, {
+      width,
+      height,
+      free,
+      zoom: lerp(1, zoom, shown),
+      centre: lerp(height / 2, centre, shown),
+    })
     return shot
   }
 

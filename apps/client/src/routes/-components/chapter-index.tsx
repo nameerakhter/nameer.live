@@ -58,7 +58,7 @@ export function ChapterIndex() {
               Close
             </button>
           </div>
-          <p className="mt-1 leading-snug md:mt-4 md:text-lg md:leading-normal">
+          <p className="mt-1 leading-snug md:mt-4 md:text-lg/normal ">
             <Link
               to="/work"
               className="ink-link relative font-semibold before:absolute before:inset-x-0 before:-inset-y-2.5"

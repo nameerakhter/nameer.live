@@ -1,6 +1,7 @@
 import * as THREE from 'three'
 
 import { type Drawings, Runner } from '../figures'
+import { around } from '../framing'
 import { inkInstances, inkMesh } from '../ink-material'
 import { block, clouds, land, matrix } from '../kit'
 import { clamp, fbm, lerp, random, smooth } from '../math'
@@ -268,10 +269,13 @@ export function sundialShot(drawings: Drawings): Shot {
   const runner = new Runner(drawings)
   runner.attach(scene)
 
+  const subject = new THREE.Box3()
+
   return {
     scene,
     camera,
     look,
+    subject,
     shadow: { center: new THREE.Vector3(0, 5, 0), size: 32 },
     update(m) {
       const p = m.progress
@@ -282,6 +286,7 @@ export function sundialShot(drawings: Drawings): Shot {
       const t = clamp(smooth(0.02, 0.8, p) * 0.94 + 0.03)
       const x = -RUN / 2 + t * RUN
       runner.place(x, 0.6 + t * RISE, -2, 0, m)
+      around(subject, runner.object)
       const tall = m.aspect < 1
       camera.fov = tall ? 44 : 32
       camera.position.set(

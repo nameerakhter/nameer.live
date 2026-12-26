@@ -2,8 +2,18 @@ import * as THREE from 'three'
 
 import { cue } from '../../sound/cues'
 import { Dog, type Drawings, Runner } from '../figures'
+import { around } from '../framing'
 import { inkInstances, inkMesh } from '../ink-material'
-import { type Bank, blossom, clouds, deodar, land, matrix, tuft } from '../kit'
+import {
+  type Bank,
+  block,
+  blossom,
+  clouds,
+  deodar,
+  land,
+  matrix,
+  tuft,
+} from '../kit'
 import { fbm, lerp, random, ridged, smooth } from '../math'
 import type { Look, Shot } from '../types'
 
@@ -19,7 +29,10 @@ const look: Look = {
   light: [-0.55, 0.62, 0.56],
 }
 
-export const STONE_GAP = 13
+const STONE_GAP = 13
+/** On upright screens the stones stand on a base, so the year is above the
+ * runner's head and the scarf. */
+const BASE = 1.3
 
 function yearTexture(year: string) {
   const canvas = document.createElement('canvas')
@@ -49,8 +62,8 @@ export function roadShot(drawings: Drawings, years: readonly string[]): Shot {
   scene.add(
     land(
       roll,
-      [from - 60, to + 60, -150, 12],
-      [190, 130],
+      [from - 60, to + 60, -150, 24.46],
+      [190, 140],
       { color: 0xf6c9a6, second: 0xffd12e, detail: 'ground', detailScale: 0.4 },
       (_, z) => 0.05 + smooth(1.7, 2.7, Math.abs(z - 0.6)) * 0.95,
     ),
@@ -148,7 +161,8 @@ export function roadShot(drawings: Drawings, years: readonly string[]): Shot {
     bevelEnabled: false,
     curveSegments: 22,
   }).translate(0, 0, -0.07)
-  years.forEach((year, i) => {
+  const foot = block([2.5, BASE, 1.1], [0, BASE / 2, 0])
+  const stones = years.map((year, i) => {
     const group = new THREE.Group()
     group.add(
       inkMesh(stone, { color: 0xfffaf0, id: 900 + i * 20, hatch: 0.6 }),
@@ -164,13 +178,18 @@ export function roadShot(drawings: Drawings, years: readonly string[]): Shot {
     group.position.set(i * STONE_GAP, -0.05, -2.1)
     group.rotation.set(0, 0.1, (i % 2 ? -1 : 1) * 0.035)
     group.scale.setScalar(1.55)
-    scene.add(group)
+    const base = inkMesh(foot, { color: 0xfff0dc, id: 912 + i * 20 })
+    base.position.set(i * STONE_GAP, -0.05, -1.8)
+    base.rotation.y = 0.1
+    scene.add(group, base)
+    return { group, base }
   })
   const runner = new Runner(drawings)
   runner.attach(scene)
   const dog = new Dog(drawings)
   scene.add(dog.mesh)
   const shadow = { center: new THREE.Vector3(), size: 13 }
+  const subject = new THREE.Box3()
   let passed = -1
 
   return {
@@ -178,6 +197,7 @@ export function roadShot(drawings: Drawings, years: readonly string[]): Shot {
     camera,
     look,
     shadow,
+    subject,
     update(m) {
       const x = lerp(
         -STONE_GAP * 0.55,
@@ -188,16 +208,31 @@ export function roadShot(drawings: Drawings, years: readonly string[]): Shot {
       if (stone !== passed) cue('stone', Math.max(stone, passed))
       passed = stone
       runner.place(x, 0, 0.7, 0, m)
-      dog.place(x + 1.9 + Math.sin(m.progress * 19) * 0.7, 0, 1.25, 0, m)
       const tall = m.aspect < 1
+      const ahead = tall ? 1.5 : 1.9 + Math.sin(m.progress * 19) * 0.7
+      dog.place(x + ahead, 0, 1.25, 0, m)
+      around(subject, runner.object)
+      subject.max.x += ahead
+      stones.forEach(({ group, base }) => {
+        group.position.y = tall ? BASE - 0.05 : -0.05
+        base.visible = tall
+      })
+      const middle = tall ? linger(x) : x
       camera.fov = tall ? 40 : 30
       camera.position.set(
-        x + 0.6 + m.pointer.x * 0.6,
+        middle + 0.6 + m.pointer.x * 0.6,
         2.5 + m.pointer.y * 0.3,
         tall ? 21 : 14,
       )
-      camera.lookAt(x + 0.6, tall ? -0.6 : 1.9, 0)
+      camera.lookAt(middle + 0.6, tall ? -0.6 : 1.9, 0)
       shadow.center.set(x, 1, -1)
     },
   }
+}
+
+/** Slows the camera at each stone, so a narrow screen shows the year longer. */
+function linger(x: number) {
+  const stone = Math.round(x / STONE_GAP)
+  const off = x / STONE_GAP - stone
+  return (stone + off * 0.35 + off ** 3 * 2.6) * STONE_GAP
 }

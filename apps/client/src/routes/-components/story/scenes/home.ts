@@ -2,6 +2,7 @@ import * as THREE from 'three'
 
 import { cue } from '../../sound/cues'
 import { Dog, type Drawings, Runner } from '../figures'
+import { around } from '../framing'
 import { inkInstances, inkMesh } from '../ink-material'
 import { type Bank, blossom, clouds, land, matrix, tuft } from '../kit'
 import { fbm, lerp, random, smooth } from '../math'
@@ -106,11 +107,13 @@ export function homeShot(drawings: Drawings): Shot {
   runner.attach(scene)
   const dog = new Dog(drawings)
   scene.add(dog.mesh)
+  const subject = new THREE.Box3()
 
   return {
     scene,
     camera,
     look,
+    subject,
     shadow: { center: new THREE.Vector3(0, 1, 0), size: 12 },
     update(m) {
       const p = m.progress
@@ -135,6 +138,7 @@ export function homeShot(drawings: Drawings): Shot {
         p > 0.44 ? -Math.PI / 2 - 0.35 : -Math.PI / 2,
         m,
       )
+      around(subject, runner.object).expandByPoint(dog.mesh.position)
       const tall = m.aspect < 1
       camera.fov = tall ? 36 : 28
       camera.position.set(
