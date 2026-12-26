@@ -1,3 +1,4 @@
+import { Link } from '@tanstack/react-router'
 import { useCallback, useRef, useState } from 'react'
 
 import { Camps } from './camps'
@@ -241,6 +242,16 @@ export function ClimbSection({
           ))}
         </ul>
       </footer>
+      <p className="relative -mt-8 bg-paper-lamp px-4 pb-8 text-lg/snug md:-mt-10 md:px-7 md:pb-10 md:text-xl/snug">
+        Want to talk?{' '}
+        <Link
+          to="/"
+          hash="contact"
+          className="ink-link inline-block py-2.5 font-semibold"
+        >
+          Write to me
+        </Link>
+      </p>
       {found && <FindDialog find={found} onClose={onClose} onStep={step} />}
     </section>
   )

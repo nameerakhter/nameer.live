@@ -3,6 +3,7 @@ import * as THREE from 'three'
 import { cue } from '../../sound/cues'
 import { Cab } from '../cab'
 import { type Drawings, Runner } from '../figures'
+import { around } from '../framing'
 import { inkInstances, inkMesh } from '../ink-material'
 import {
   type Bank,
@@ -59,8 +60,8 @@ export function taxiShot(drawings: Drawings): Shot {
   scene.add(
     land(
       ground,
-      [-80, 90, -120, 14],
-      [170, 120],
+      [-80, 90, -120, 24.05],
+      [170, 129],
       { color: 0x9a7fd6, second: 0x2c7488, detail: 'ground', detailScale: 0.5 },
       (_, z) => 0.05 + smooth(-9.5, -11.5, z) * 0.95,
     ),
@@ -178,10 +179,13 @@ export function taxiShot(drawings: Drawings): Shot {
   let seenAt = 0
   let strikes = 0
 
+  const subject = new THREE.Box3()
+
   return {
     scene,
     camera,
     look,
+    subject,
     shadow,
     update(m) {
       const p = m.progress
@@ -216,6 +220,7 @@ export function taxiShot(drawings: Drawings): Shot {
           : lerp(BELL_X - 0.75, 11, (p - 0.55) / 0.45)
       runner.pose = p > RUNG - 0.02 && p < 0.55 ? 'ring' : 'auto'
       runner.place(x, 0, 0.35, 0, m)
+      around(subject, runner.object)
       const tall = m.aspect < 1
       const pan =
         lerp(tall ? -1.1 : 0, 4.5, smooth(0.5, 1, p)) -
@@ -224,7 +229,7 @@ export function taxiShot(drawings: Drawings): Shot {
       camera.position.set(
         lerp(-0.6, 1.6, smooth(0, 0.4, p)) + pan + m.pointer.x * 0.6,
         lerp(3.1, 4.1, smooth(0, 0.5, p)) + m.pointer.y * 0.4,
-        tall ? 21 : 18,
+        tall ? lerp(25, 21, smooth(0.24, 0.4, p)) : 18,
       )
       camera.lookAt(1.7 + pan, tall ? 2.4 : 2.3, -2.4)
       shadow.center.set(3 + pan, 1, -2)

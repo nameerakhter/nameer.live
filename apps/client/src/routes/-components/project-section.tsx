@@ -38,21 +38,22 @@ export function ProjectSection({ study, side, still }: ProjectSectionProps) {
         id={projectAnchor(study.id)}
         className="chapter-anchor absolute top-[88svh]"
       />
-      <div className="sticky top-0 h-svh overflow-hidden">
+      <div className="story-frame sticky top-0 h-svh">
         {still && <ChapterStill shot={chapter.shot} />}
-        <div
-          className={`chapter-line absolute bottom-6 max-w-sm px-4 md:bottom-10 md:px-10 ${right ? 'left-0' : 'right-0'}`}
+        <Caption
+          className={`chapter-line absolute inset-x-4 bottom-6 md:inset-x-auto md:bottom-10 md:max-w-76 ${right ? 'md:left-10' : 'md:right-10'}`}
         >
-          <Caption>
-            <p className="text-base/snug  md:text-lg">{chapter.line}</p>
-          </Caption>
-        </div>
+          <p className="text-base/snug text-balance md:text-lg">
+            {chapter.line}
+          </p>
+        </Caption>
         <article
+          data-panel
           className={`slab absolute isolate flex flex-col text-ink ${right ? 'slab-right' : 'slab-left'}`}
         >
           <span
             aria-hidden
-            className={`slab-paper absolute inset-0 -z-10 ${chapter.paper}`}
+            className={`slab-paper absolute inset-x-0 top-0 -z-10 ${chapter.paper}`}
           />
           <h2
             id={`${study.id}-title`}
@@ -60,17 +61,20 @@ export function ProjectSection({ study, side, still }: ProjectSectionProps) {
           >
             {study.title}
           </h2>
-          <p className="mt-1.5 text-sm font-medium md:mt-2.5 md:text-base">
+          <p className="slab-role mt-1.5 text-sm font-medium text-balance md:mt-2.5 md:text-base">
             {study.role}
           </p>
           <ProjectDemo id={study.id} />
-          <p className="slab-scope max-w-[56ch] text-[15px] leading-snug md:text-lg/normal">
+          <p className="slab-scope max-w-[56ch] text-[15px] leading-snug text-pretty md:text-lg/normal">
             {study.scope}
+          </p>
+          <p className="slab-short mt-1 text-sm/snug text-pretty">
+            {study.short}
           </p>
           <p className="slab-tags mt-2 hidden text-sm md:block">
             {study.tags.join(' · ')}
           </p>
-          <div className="mt-2.5 flex flex-wrap content-start gap-x-6 gap-y-1 md:mt-4 md:text-lg">
+          <div className="slab-links mt-2.5 flex flex-wrap content-start gap-x-6 gap-y-1 md:mt-4 md:text-lg">
             {study.links.map((link) => (
               <a
                 key={link.href}
@@ -79,16 +83,18 @@ export function ProjectSection({ study, side, still }: ProjectSectionProps) {
                 rel="noreferrer"
                 className="ink-link font-semibold"
               >
-                {link.label} ↗
+                {link.label}
+                <span className="slab-arrow"> ↗</span>
               </a>
             ))}
             {study.images.length > 0 && <RealScreens study={study} />}
             <Link
               to="/work"
               search={{ project: study.id }}
+              aria-label="More on this project"
               className="ink-link font-semibold"
             >
-              More on this project
+              More<span className="slab-more"> on this project</span>
             </Link>
           </div>
         </article>

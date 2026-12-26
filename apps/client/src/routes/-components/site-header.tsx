@@ -1,4 +1,4 @@
-import { Link, createLink, useMatch, useRouter } from '@tanstack/react-router'
+import { createLink, useMatch, useRouter } from '@tanstack/react-router'
 
 import { Caption } from './caption'
 import { SoundButton } from './sound-button'
@@ -33,10 +33,10 @@ export function SiteHeader() {
   return (
     <header
       onClickCapture={followLink}
-      className="pointer-events-none fixed inset-x-3 top-3 z-20 flex items-start justify-between font-body text-ink antialiased *:pointer-events-auto md:inset-x-6 md:top-5"
+      className="pointer-events-none fixed inset-x-3 top-3 z-20 flex items-start justify-between gap-1 font-body text-ink antialiased *:pointer-events-auto md:inset-x-6 md:top-5"
     >
       <Caption className="relative shrink-0 p-0!">
-        <Link
+        <LogoLink
           to="/"
           preload="intent"
           className="block px-1.5 py-1 md:px-2.5 md:py-1.5"
@@ -48,12 +48,12 @@ export function SiteHeader() {
             height={48}
             className="h-9 w-auto md:h-12"
           />
-        </Link>
+        </LogoLink>
       </Caption>
       <Caption className="relative py-0! pr-0.5! pl-1! md:pr-2! md:pl-2.5!">
         <nav
           aria-label="Main"
-          className="flex items-center text-[15px] font-semibold whitespace-nowrap max-[24rem]:text-sm max-[21rem]:text-[13px] md:text-base"
+          className="flex flex-wrap items-center text-[15px] font-semibold whitespace-nowrap max-[24rem]:text-sm max-[22rem]:text-[13px] md:text-base"
         >
           <NavLink to="/" current={!onWork && !pastStart && 'page'}>
             Story
@@ -82,6 +82,13 @@ export function SiteHeader() {
   )
 }
 
+/** The router marks each link to the open page, but the logo is never marked. */
+const LogoLink = createLink(function LogoAnchor(
+  props: React.ComponentProps<'a'>,
+) {
+  return <a {...props} aria-current={undefined} />
+})
+
 const NavLink = createLink(function NavAnchor({
   current,
   children,
@@ -91,7 +98,7 @@ const NavLink = createLink(function NavAnchor({
     <a
       {...props}
       aria-current={current || undefined}
-      className="nav-link flex min-h-11 items-center px-2 underline-offset-4 hover:underline max-[26rem]:px-1.5 max-[21rem]:px-1 md:px-3"
+      className="nav-link flex min-h-11 items-center px-2 underline-offset-4 hover:underline max-[26rem]:px-1.5 max-[24rem]:px-1 max-[22rem]:px-[3px] md:px-3"
     >
       <span>{children}</span>
     </a>

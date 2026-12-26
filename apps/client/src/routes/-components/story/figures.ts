@@ -12,17 +12,49 @@ export type Drawings = Map<
   { geometry: THREE.BufferGeometry; neck: Vec }
 >
 
-export function loadDrawings(onDrawing: (name: string) => void) {
-  const drawings: Drawings = new Map()
-  const worker = new Worker(new URL('./figure-worker.ts', import.meta.url), {
+/** Finished figures stay for the whole visit, so a return draws none again. */
+const drawings: Drawings = new Map()
+const listeners = new Set<() => void>()
+let worker: Worker | undefined
+let ready: Promise<void> | undefined
+
+export function loadDrawings(onDrawing: () => void) {
+  listeners.add(onDrawing)
+  if (drawings.size)
+    queueMicrotask(() => listeners.has(onDrawing) && onDrawing())
+  ready ??= drawAll()
+  return {
+    drawings,
+    ready,
+    /** Draws these figures before the others. */
+    want: (names: readonly string[]) => worker?.postMessage(names),
+    /** Frees the graphics memory. The worker goes on for the next visit. */
+    stop: () => {
+      listeners.delete(onDrawing)
+      drawings.forEach(({ geometry }) => geometry.dispose())
+    },
+  }
+}
+
+function drawAll() {
+  const drawer = new Worker(new URL('./figure-worker.ts', import.meta.url), {
     type: 'module',
   })
-  const ready = new Promise<Drawings>((resolve, reject) => {
-    worker.onerror = reject
-    worker.onmessage = ({ data }: MessageEvent<Drawing | 'done'>) => {
+  worker = drawer
+  const end = () => {
+    drawer.terminate()
+    worker = undefined
+  }
+  return new Promise<void>((resolve, reject) => {
+    drawer.onerror = (error) => {
+      end()
+      ready = undefined
+      reject(error)
+    }
+    drawer.onmessage = ({ data }: MessageEvent<Drawing | 'done'>) => {
       if (data === 'done') {
-        worker.terminate()
-        resolve(drawings)
+        end()
+        resolve()
         return
       }
       const geometry = new THREE.BufferGeometry()
@@ -44,10 +76,21 @@ export function loadDrawings(onDrawing: (name: string) => void) {
       )
       geometry.setIndex(new THREE.BufferAttribute(data.mesh.index, 1))
       drawings.set(data.name, { geometry, neck: data.neck })
-      onDrawing(data.name)
+      listeners.forEach((listener) => listener())
     }
   })
-  return { drawings, ready, stop: () => worker.terminate() }
+}
+
+/** Takes every nth step while the worker still draws the ones between. */
+function step(
+  ready: Drawings,
+  name: string,
+  at: number,
+  count: number,
+  nth: number,
+) {
+  const i = Math.floor(at) % count
+  return ready.has(`${name}${i}`) ? `${name}${i}` : `${name}${i - (i % nth)}`
 }
 
 const JOINTS = 22
@@ -121,7 +164,7 @@ export class Runner {
     if (this.pose === 'kneel' || this.pose === 'give') name = this.pose
     if (this.pose === 'ring') name = `ring${Math.floor(moment.twos / 3) % 2}`
     if (this.pose === 'auto' && this.moving > 0.3) {
-      name = `run${Math.floor((this.stride / 2.6) * 12) % 12}`
+      name = step(this.drawings, 'run', (this.stride / 2.6) * 12, 12, 3)
       const footfall = Math.floor(this.stride / 1.3)
       if (footfall !== this.footfall) cue('step')
       this.footfall = footfall
@@ -314,8 +357,8 @@ export class Dog {
     let name = `dogsit${Math.floor(moment.twos / 2) % 2}`
     if (this.pose === 'curl') name = 'dogcurl'
     if (this.pose === 'run' && this.moving > 0.3)
-      name = `dogrun${Math.floor((this.stride / 1.5) * 8) % 8}`
-    const drawing = this.drawings.get(name)
+      name = step(this.drawings, 'dogrun', (this.stride / 1.5) * 8, 8, 4)
+    const drawing = this.drawings.get(name) ?? this.drawings.get('dogsit0')
     if (drawing) this.mesh.geometry = drawing.geometry
   }
 }

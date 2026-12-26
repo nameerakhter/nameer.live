@@ -27,32 +27,32 @@ export function HomeSection({ still }: HomeSectionProps) {
       className="chapter relative h-[230svh]"
     >
       <span ref={anchor} id="contact" className="absolute bottom-0 h-svh" />
-      <div className="sticky top-0 h-svh overflow-hidden">
+      <div className="story-frame sticky top-0 h-svh">
         {still && <ChapterStill shot="home" />}
-        <Caption className="letter absolute inset-x-4 bottom-5 md:inset-x-auto md:bottom-auto md:left-[5vw] md:top-1/2 md:w-108 md:px-8 md:py-7">
+        <Caption className="letter absolute inset-x-4 bottom-5 mx-auto max-w-108 max-[22rem]:px-4 md:max-w-lg md:px-8 md:pt-7 md:pb-5 wide:inset-x-auto wide:bottom-auto wide:left-[5vw] wide:top-1/2 wide:w-108 short:inset-x-auto short:top-24 short:bottom-auto short:left-[5vw] short:w-90 short:px-5 short:py-3">
           <h2
             id="home-title"
-            className="font-display text-3xl leading-[1.05] md:text-5xl"
+            className="font-display text-3xl leading-[1.05] text-balance wide:text-wrap max-[24rem]:text-[1.65rem] max-[22rem]:text-2xl md:text-5xl short:text-[1.75rem]"
           >
             This letter is for you.
           </h2>
-          <p className="mt-2.5 leading-snug md:mt-4 md:text-lg/normal ">
+          <p className="mt-2.5 leading-snug text-balance md:mt-4 md:text-lg/normal md:text-wrap short:mt-1 short:text-base">
             Want to talk about work or a project? Write to me.
           </p>
-          <p className="mt-3 md:mt-5 md:text-xl">
+          <p className="mt-1 md:mt-2.5 md:text-xl short:mt-0 short:text-base">
             <a
               href={`mailto:${CONTACT.email}`}
-              className="ink-link font-semibold"
+              className="ink-link inline-block py-[10px] font-semibold wrap-anywhere"
             >
               {CONTACT.email}
             </a>
           </p>
-          <p className="mt-2.5 flex flex-wrap gap-x-6 gap-y-1 md:mt-3">
+          <p className="flex flex-wrap justify-between gap-x-3 max-[22rem]:gap-x-2 md:justify-start md:gap-x-6 short:gap-x-4">
             <a
               href={CONTACT.github}
               target="_blank"
               rel="noreferrer"
-              className="ink-link font-semibold"
+              className="ink-link inline-block py-[10px] font-semibold max-[24rem]:text-[15px] max-[22rem]:text-[13px]"
             >
               GitHub ↗
             </a>
@@ -60,7 +60,7 @@ export function HomeSection({ still }: HomeSectionProps) {
               href={CONTACT.linkedin}
               target="_blank"
               rel="noreferrer"
-              className="ink-link font-semibold"
+              className="ink-link inline-block py-[10px] font-semibold max-[24rem]:text-[15px] max-[22rem]:text-[13px]"
             >
               LinkedIn ↗
             </a>
@@ -68,7 +68,7 @@ export function HomeSection({ still }: HomeSectionProps) {
               href={CONTACT.explainer}
               target="_blank"
               rel="noreferrer"
-              className="ink-link font-semibold"
+              className="ink-link inline-block py-[10px] font-semibold max-[24rem]:text-[15px] max-[22rem]:text-[13px]"
             >
               ML explainer ↗
             </a>

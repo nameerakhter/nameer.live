@@ -2,6 +2,7 @@ import * as THREE from 'three'
 
 import { cue } from '../../sound/cues'
 import { type Drawings, Runner } from '../figures'
+import { around } from '../framing'
 import { inkInstances } from '../ink-material'
 import {
   assemble,
@@ -266,16 +267,20 @@ export function doorsShot(drawings: Drawings): Shot {
   const spot = new THREE.Vector3()
   let lastTwo = -1
 
+  const subject = new THREE.Box3()
+
   return {
     scene,
     camera,
     look,
+    subject,
     shadow,
     update(m) {
       const x = lerp(-9.5, 8, m.progress)
       const y = LANE * RISE
       const z = 1.7
       runner.place(x, slope(z), z, 0, m)
+      around(subject, runner.object)
       camera.position.set(
         lerp(-6, 4, m.progress) + m.pointer.x * 1.2,
         y + lerp(2.6, 13, smooth(0, 1, m.progress)) + m.pointer.y * 0.8,

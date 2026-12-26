@@ -1,8 +1,9 @@
 import { cuesFrom } from '../sound/cues'
 
 import { type Drawings, loadDrawings } from './figures'
+import { type Room, fit, freeAt, roomIn } from './framing'
 import { shared } from './ink-material'
-import { clamp, smooth } from './math'
+import { clamp, lerp, smooth } from './math'
 import { coverShot } from './scenes/cover'
 import { doorsShot } from './scenes/doors'
 import { giantShot } from './scenes/giant'
@@ -35,7 +36,7 @@ type StoryOptions = {
   sections: readonly HTMLElement[]
   years: readonly string[]
   still: boolean
-  onReady: () => void
+  onDrawn: (name: ShotName) => void
   onLost: () => void
 }
 
@@ -45,6 +46,7 @@ type Chapter = {
   top: number
   height: number
   side: number
+  room: Room
 }
 
 const WIPES = [
@@ -58,18 +60,25 @@ const STILL_PROGRESS: Partial<Record<ShotName, number>> = {
   rain: 0.55,
 }
 const FRAMES_PER_CHECK = 45
+/** When the caption of a section leaves, as a share of its scroll. */
+const CAPTION_LEAVES: Partial<Record<ShotName, readonly [number, number]>> = {
+  cover: [0.8, 0.97],
+  road: [0.93, 0.99],
+}
+/** A third of the steps is enough to start. `Runner` and `Dog` fill the gaps. */
+const STEPS = ['run0', 'run3', 'run6', 'run9']
 const DRAWINGS_FOR: Record<ShotName, readonly string[]> = {
   cover: ['stand0'],
-  taxi: ['stand0', 'ring1'],
+  taxi: ['stand0', 'ring0', 'ring1'],
   doors: ['stand0'],
-  tree: ['tree', 'bird3'],
-  giant: ['giant', 'giantHead'],
+  tree: ['stand0', 'tree', 'bird0', 'bird1', 'bird2', 'bird3'],
+  giant: ['stand0', 'giant', 'giantHead'],
   river: ['stand0'],
   sundial: ['stand0'],
-  rain: ['kneel', 'dogsit0', 'dogcurl', 'cow'],
-  mill: ['run11'],
-  road: ['run11', 'dogsit0'],
-  home: ['give', 'dogsit0'],
+  rain: ['stand0', 'kneel', 'dogsit0', 'dogcurl', 'cow'],
+  mill: ['stand0', ...STEPS],
+  road: ['stand0', 'dogsit0', ...STEPS, 'dogrun0', 'dogrun4'],
+  home: ['stand0', 'give', 'dogsit0'],
 }
 
 export class StoryPlayer {
@@ -78,6 +87,7 @@ export class StoryPlayer {
   private readonly shots = new Map<ShotName, Shot>()
   private readonly abort = new AbortController()
   private readonly resizer: ResizeObserver
+  private readonly papers: ResizeObserver
   private readonly pointer = { x: 0, y: 0, active: false }
   private readonly aim = { x: 0, y: 0 }
   private chapters: Chapter[] = []
@@ -88,7 +98,8 @@ export class StoryPlayer {
   private last = 0
   private slow = 0
   private counted = 0
-  private ready = false
+  private readonly reported = new Set<ShotName>()
+  private wanted: ShotName | undefined
   private warmAt = 0
 
   constructor(private readonly options: StoryOptions) {
@@ -115,6 +126,12 @@ export class StoryPlayer {
     )
     this.resizer = new ResizeObserver(this.measure)
     this.resizer.observe(document.body)
+    this.papers = new ResizeObserver(this.place)
+    options.sections.forEach((section) =>
+      section
+        .querySelectorAll('[data-caption], [data-panel]')
+        .forEach((paper) => this.papers.observe(paper)),
+    )
     window.addEventListener('resize', this.measure, { signal })
     this.measure()
     if (options.still)
@@ -128,6 +145,7 @@ export class StoryPlayer {
   dispose() {
     this.abort.abort()
     this.resizer.disconnect()
+    this.papers.disconnect()
     this.loader.stop()
     this.stage.renderer.setAnimationLoop(null)
     this.stage.dispose()
@@ -144,16 +162,21 @@ export class StoryPlayer {
     const { canvas } = this.options
     this.width = canvas.clientWidth
     this.height = canvas.clientHeight
+    const limit = Math.sqrt(MAX_PIXELS / (this.width * this.height))
+    const ratio = Math.min(window.devicePixelRatio, 2, limit) * this.quality
+    this.stage.resize(this.width, this.height, Math.max(0.75, ratio))
+    this.place()
+  }
+
+  private readonly place = () => {
     this.chapters = this.options.sections.map((element) => ({
       element,
       name: element.dataset.shot as ShotName,
       top: element.getBoundingClientRect().top + window.scrollY,
       height: element.offsetHeight,
       side: Number(element.dataset.side ?? 0),
+      room: roomIn(element),
     }))
-    const limit = Math.sqrt(MAX_PIXELS / (this.width * this.height))
-    const ratio = Math.min(window.devicePixelRatio, 2, limit) * this.quality
-    this.stage.resize(this.width, this.height, Math.max(0.75, ratio))
     this.refresh()
   }
 
@@ -187,7 +210,9 @@ export class StoryPlayer {
     )
     const current = this.chapters[index]
     const next = this.chapters[index + 1]
-    if (!current || !this.drawn(current.name)) return
+    if (!current) return
+    this.want(current.name, next?.name)
+    if (!this.drawn(current.name)) return
     const speed = jump ? 0 : (this.scroll - previous) / this.height / delta / 9
     const moment: Moment = {
       progress: 0,
@@ -210,14 +235,29 @@ export class StoryPlayer {
         angle: WIPES[index],
       })
     } else this.stage.draw(shot)
-    if (!this.ready) {
-      this.ready = true
-      this.options.onReady()
-      this.warmAt = now + 500
-    }
+    if (!this.reported.size) this.warmAt = now + 500
+    this.report()
     if (still) return
     if (now > this.warmAt && Math.abs(speed) < 0.005) this.warm(now, index)
     this.balance(delta)
+  }
+
+  private want(name: ShotName, next?: ShotName) {
+    if (this.wanted === name) return
+    this.wanted = name
+    this.loader.want([
+      ...DRAWINGS_FOR[name],
+      ...(next ? DRAWINGS_FOR[next] : []),
+    ])
+  }
+
+  /** The page keeps the still of a scene until the scene is built. */
+  private report() {
+    this.shots.forEach((_, name) => {
+      if (this.reported.has(name)) return
+      this.reported.add(name)
+      this.options.onDrawn(name)
+    })
   }
 
   private drawn(name: ShotName) {
@@ -227,17 +267,23 @@ export class StoryPlayer {
   }
 
   private pose(chapter: Chapter) {
+    const { element, name } = chapter
     const held =
       (this.scroll - chapter.top) / Math.max(1, chapter.height - this.height)
-    const shown = this.options.still
+    const { still } = this.options
+    const shown = still
       ? 1
-      : chapter.name === 'home'
+      : name === 'home'
         ? smooth(0.4, 0.62, held)
         : smooth(0.12, 0.26, held) * (1 - smooth(0.9, 0.99, held))
-    chapter.element.style.setProperty('--shown', shown.toFixed(4))
-    if (chapter.name === 'road')
-      chapter.element.style.setProperty('--step', String(this.step(chapter)))
-    return shown
+    const [leaves, left] = CAPTION_LEAVES[name] ?? [0.09, 0.19]
+    const gone = still || name === 'home' ? 0 : smooth(leaves, left, held)
+    element.style.setProperty('--shown', shown.toFixed(4))
+    element.style.setProperty('--gone', gone.toFixed(4))
+    element.toggleAttribute('data-caption-gone', gone === 1)
+    if (name === 'road')
+      element.style.setProperty('--step', String(this.step(chapter)))
+    return { shown: chapter.side ? shown : 0, gone }
   }
 
   private step(chapter: Chapter) {
@@ -254,18 +300,36 @@ export class StoryPlayer {
   private prepare(chapter: Chapter, moment: Moment) {
     const shot = this.shot(chapter.name)
     const { camera } = shot
+    const { width, height } = this
+    const { shown, gone } = this.pose(chapter)
+    const free = freeAt(chapter.room, shown, gone)
     camera.aspect = moment.aspect
     cuesFrom(this.options.still ? 'nowhere' : chapter.name)
-    shot.update({ ...moment, progress: this.progress(chapter) })
+    shot.update({
+      ...moment,
+      progress: this.progress(chapter),
+      view: { height, free },
+    })
     cuesFrom('page')
-    const shown = chapter.side ? this.pose(chapter) : 0
-    const tall = moment.aspect < 1
-    const x = tall ? 0 : chapter.side * shown * this.width * 0.225
-    const last = chapter.name === 'home'
-    const y =
-      tall && chapter.side ? shown * this.height * (last ? 0.16 : 0.29) : 0
-    camera.zoom = 1 - shown * (last ? 0.08 : tall ? 0.34 : 0.12)
-    camera.setViewOffset(this.width, this.height, x, y, this.width, this.height)
+    if (moment.aspect >= 1) {
+      const x = chapter.side * shown * width * 0.225
+      camera.zoom = 1 - shown * (chapter.name === 'home' ? 0.08 : 0.12)
+      camera.setViewOffset(width, height, x, 0, width, height)
+      return shot
+    }
+    const band = (chapter.room.top + chapter.room.raised) / 2
+    const open = (chapter.room.raised - chapter.room.top) / height
+    const [zoom, centre] =
+      chapter.name === 'home'
+        ? [0.92, height * 0.34]
+        : [clamp(open * 2.4, 0.3, 0.9), band]
+    fit(camera, shot.subject, {
+      width,
+      height,
+      free,
+      zoom: lerp(1, zoom, shown),
+      centre: lerp(height / 2, centre, shown),
+    })
     return shot
   }
 
@@ -309,12 +373,13 @@ export class StoryPlayer {
       ...this.chapters.slice(index + 1),
       ...this.chapters.slice(0, index),
     ]
-    const chapter = order.find((c) => !this.shots.has(c.name))
-    if (!chapter) {
+    const waiting = order.filter((c) => !this.shots.has(c.name))
+    if (!waiting.length) {
       this.warmAt = Infinity
       return
     }
-    this.stage.warm(this.shot(chapter.name))
+    const chapter = waiting.find((c) => this.drawn(c.name))
+    if (chapter) this.stage.warm(this.shot(chapter.name))
     this.warmAt = now + 350
   }
 
