@@ -22,6 +22,8 @@ const look: Look = {
 
 const BALLS = 11
 const ORBIT = 6.35
+/** Turns the cracked ball to the bottom of the ring while the caption shows. */
+const CRACKED_LOW = -0.45
 
 const washer = (inner: number, outer: number, depth: number) => {
   const shape = new THREE.Shape().absarc(
@@ -213,12 +215,14 @@ export function millShot(drawings: Drawings): Shot {
       const turn = p * 7 + travelled * 0.32
       turning.rotation.z = -turn
       studs.rotation.z = Math.sin(m.time * 0.4) * 0.01
+      const tall = m.aspect < 1
+      const start = tall ? CRACKED_LOW : 0
       let fault = 0
       const knock = Math.floor(m.time / 0.75)
       if (knock !== knocked) cue('fault')
       knocked = knock
       balls.forEach((ball, i) => {
-        const a = -turn * 0.56 + (i / BALLS) * Math.PI * 2
+        const a = start - turn * 0.56 + (i / BALLS) * Math.PI * 2
         const hop = i ? 0 : Math.max(0, Math.sin(m.time * 23)) * 0.1
         ball.position.set(
           Math.cos(a) * (ORBIT + hop),
@@ -245,7 +249,6 @@ export function millShot(drawings: Drawings): Shot {
       runner.object.scale.setScalar(1.75)
       runner.treadmill(0.6, -3.62, 0, 0, m, rate)
       around(subject, runner.object)
-      const tall = m.aspect < 1
       camera.fov = tall ? 48 : 32
       const out = smooth(0, 0.55, p)
       camera.position.set(

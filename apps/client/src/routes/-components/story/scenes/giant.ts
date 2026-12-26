@@ -163,6 +163,8 @@ export function giantShot(drawings: Drawings): Shot {
   runner.object.scale.setScalar(0.82)
   runner.attach(scene)
   const gaze = new THREE.Vector3()
+  const crown = new THREE.Vector3(0, 16.2, 1)
+  const book = new THREE.Vector3(0, 5, 5)
   let rising = true
 
   const subject = new THREE.Box3()
@@ -179,7 +181,7 @@ export function giantShot(drawings: Drawings): Shot {
       face.geometry = drawings.get('giantHead')?.geometry ?? face.geometry
       const x = lerp(2.75, 0.75, smooth(0.05, 0.4, p))
       runner.place(x, 5.73 + Math.abs(x) * 0.2, 5.4, Math.PI, m)
-      around(subject, runner.object)
+      around(subject, runner.object).expandByPoint(crown).expandByPoint(book)
       const breath = Math.sin(m.time * 1.1) * 0.09
       head.position.y = 13.3 + breath
       const inhaling = Math.cos(m.time * 1.1) > 0

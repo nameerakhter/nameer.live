@@ -74,7 +74,12 @@ Both fonts use the SIL Open Font License and ship with the site through Fontsour
 ## Layout
 
 - Each project holds the screen for three heights: scene first, then a slanted paper panel with the work.
-- Wide screens: the panel takes 47% of the width and swaps sides, by its place in the order. Phones: it rises to 62% of the height.
+- Wide screens: the panel takes 47% of the width and swaps sides, by its place in the order. Upright screens: it is as tall as its content, at most 65% of the height, and never starts above y 104.
+- When a phone has no room (a frame up to 780px high), the panel shows `short`, one sentence, in place of `scope`. The full text is on taller screens and on `/work`. The links stay in one row, 44px high. Upright tablets put the text beside the demo.
+- Upright screens: `story/framing.ts` measures the free area between the header and the caption or panel. Each scene names its `subject`, the box that must stay whole there: the runner, and what the caption is about. Do not add fixed shifts to a camera to make room for a panel.
+- A caption drops out when its panel comes. It returns only when the reader scrolls back to the start of the scene.
+- Cover on upright and short screens: the name starts under the header, the runner stands on the card, and the peak shrinks to fit between them.
+- Story layout uses `svh` and the canvas `lvh`. Every section uses `.story-frame`, and the paper of a panel runs on below its box by `100lvh - 100svh`, so that no strip of scene shows when Safari hides its bars. Do not use `dvh`.
 - Scenes change through a slanted comic-panel cut with a cream gutter.
 - **Chapters** is a tag of its own in wheat paper, not part of the header. Only the story has it. It lists the eight projects of the story at once. Wide screens: beside the logo. Phones: under the logo. On upright and short screens it appears at the first project, so it does not cover the name on the cover.
 - Ways to `/work`: Projects and Career in the header, a line at the top of Chapters, "More on this project" at the end of each panel, and "See every job up close" beside "How I got here".

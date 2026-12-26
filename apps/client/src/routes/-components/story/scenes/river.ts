@@ -335,11 +335,12 @@ export function riverShot(drawings: Drawings): Shot {
       runner.place(-3.5, 0.4, z, Math.PI / 2, m)
       around(subject, runner.object)
       const tall = m.aspect < 1
+      const back = smooth(0, 0.8, p) * (tall ? 0.45 : 1)
       camera.fov = tall ? 42 : 30
       camera.position.set(
-        lerp(5, 25, smooth(0, 0.8, p)) + m.pointer.x * 1.5,
-        lerp(6, 37, smooth(0, 0.8, p)) + m.pointer.y,
-        lerp(24, 50, smooth(0, 0.8, p)),
+        lerp(5, 25, back) + m.pointer.x * 1.5,
+        lerp(6, 37, back) + m.pointer.y,
+        lerp(24, 50, back),
       )
       camera.lookAt(lerp(-4, 0, p), lerp(1.6, 0, p), lerp(4, -14, p))
       if (m.twos === lastTwo) return
@@ -353,10 +354,13 @@ export function riverShot(drawings: Drawings): Shot {
           bank(w.bridge) + way * lerp(-HALF - 2, HALF + 2, t),
         )
         step.rotation.set(0, i, Math.sin(m.time * 5 + i) * 0.05)
+        const away = w.bridge === -4 ? Math.abs(step.position.z - z) : Infinity
+        step.scale.setScalar(tall ? smooth(1, 2.4, away) : 1)
         step.updateMatrix()
         crowd.setMatrixAt(i, step.matrix)
       })
       crowd.instanceMatrix.needsUpdate = true
+      step.scale.setScalar(1)
       boats.forEach((b, i) => {
         const x = ((b.x + m.time * b.pace + 80) % 160) - 80
         const near = BRIDGES.some((q) => Math.abs(q - x) < 3.5)
