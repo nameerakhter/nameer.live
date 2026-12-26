@@ -486,14 +486,14 @@
 }
 
 /* The caption sits on a strip of its own above the still. */
-[data-mode='still'] .chapter {
+[data-mode='still'] .chapter:has(.chapter-line) {
   --caption-room: 8.5rem;
   height: calc(100svh + var(--caption-room));
   padding-top: var(--caption-room);
   background: var(--color-paper-cream);
 }
 
-[data-mode='still'] .chapter .story-frame {
+[data-mode='still'] .chapter:has(.chapter-line) .story-frame {
   position: relative;
   clip-path: none;
 }
@@ -663,6 +663,21 @@
 @media (max-height: 500px) and (min-aspect-ratio: 1/1) {
   .letter {
     translate: none;
+  }
+
+  [data-mode='still'] .road-card ol {
+    grid-template-columns: repeat(5, 1fr);
+    column-gap: 0.75rem;
+  }
+
+  [data-mode='still'] .milestone {
+    display: block;
+  }
+
+  [data-mode='still'] .milestone span {
+    font-size: 0.8rem;
+    line-height: 1.25;
+    white-space: normal;
   }
 
   .slab {

@@ -32,7 +32,7 @@ export function HomeSection({ still }: HomeSectionProps) {
         <Caption className="letter absolute inset-x-4 bottom-5 mx-auto max-w-108 max-[22rem]:px-4 md:max-w-lg md:px-8 md:pt-7 md:pb-5 wide:inset-x-auto wide:bottom-auto wide:left-[5vw] wide:top-1/2 wide:w-108 short:inset-x-auto short:top-24 short:bottom-auto short:left-[5vw] short:w-90 short:px-5 short:py-3">
           <h2
             id="home-title"
-            className="font-display text-3xl leading-[1.05] text-balance max-[24rem]:text-[1.65rem] max-[22rem]:text-2xl md:text-5xl short:text-[1.75rem]"
+            className="font-display text-3xl leading-[1.05] text-balance wide:text-wrap max-[24rem]:text-[1.65rem] max-[22rem]:text-2xl md:text-5xl short:text-[1.75rem]"
           >
             This letter is for you.
           </h2>

@@ -4,7 +4,6 @@ import { type Drawings, loadDrawings } from './figures'
 import { type Room, fit, freeAt, roomIn } from './framing'
 import { shared } from './ink-material'
 import { clamp, lerp, smooth } from './math'
-import { RUN_FRAMES } from './runner-poses'
 import { coverShot } from './scenes/cover'
 import { doorsShot } from './scenes/doors'
 import { giantShot } from './scenes/giant'
@@ -66,7 +65,8 @@ const CAPTION_LEAVES: Partial<Record<ShotName, readonly [number, number]>> = {
   cover: [0.8, 0.97],
   road: [0.93, 0.99],
 }
-const RUN = Array.from({ length: RUN_FRAMES }, (_, i) => `run${i}`)
+const frames = (name: string, count: number) =>
+  Array.from({ length: count }, (_, i) => `${name}${i}`)
 const DRAWINGS_FOR: Record<ShotName, readonly string[]> = {
   cover: ['stand0'],
   taxi: ['stand0', 'ring0', 'ring1'],
@@ -76,8 +76,8 @@ const DRAWINGS_FOR: Record<ShotName, readonly string[]> = {
   river: ['stand0'],
   sundial: ['stand0'],
   rain: ['stand0', 'kneel', 'dogsit0', 'dogcurl', 'cow'],
-  mill: ['stand0', ...RUN],
-  road: ['stand0', 'dogsit0', ...RUN],
+  mill: ['stand0', ...frames('run', 12)],
+  road: ['stand0', 'dogsit0', ...frames('run', 12), ...frames('dogrun', 8)],
   home: ['stand0', 'give', 'dogsit0'],
 }
 

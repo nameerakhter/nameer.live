@@ -346,7 +346,7 @@ export class Dog {
     if (this.pose === 'curl') name = 'dogcurl'
     if (this.pose === 'run' && this.moving > 0.3)
       name = `dogrun${Math.floor((this.stride / 1.5) * 8) % 8}`
-    const drawing = this.drawings.get(name)
+    const drawing = this.drawings.get(name) ?? this.drawings.get('dogsit0')
     if (drawing) this.mesh.geometry = drawing.geometry
   }
 }
