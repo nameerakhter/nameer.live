@@ -226,3 +226,26 @@
   top: 19cqw;
   right: 24cqw;
 }
+
+[data-mail='mjr-exports'] {
+  --w: 20;
+  --r: -1.6deg;
+  --title: 11cqw;
+  --text: 5.6cqw;
+  --label: 5.4cqw;
+  --stamp: 25cqw;
+}
+
+[data-mail='mjr-exports'] .mail-words {
+  right: 6cqw;
+  bottom: max(13cqw, calc(5cqw + 24px));
+  left: 6cqw;
+  border: 0.55cqw solid var(--color-ink);
+  background: var(--color-paper-cream);
+  padding: 2.4cqw 3cqw 2.8cqw;
+}
+
+[data-mail='mjr-exports'] .mail-postmark {
+  top: 19cqw;
+  right: 23cqw;
+}

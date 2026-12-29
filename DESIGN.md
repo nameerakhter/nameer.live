@@ -243,7 +243,7 @@ Files are mono MP3 in `apps/client/public/story/sound/`. All recordings are CC0,
 
 | Part         | Link        | What it is                                                       |
 | ------------ | ----------- | ---------------------------------------------------------------- |
-| Post office  | `#projects` | Ten pieces of post on a table. Each unfolds into the product     |
+| Post office  | `#projects` | Eleven pieces of post on a table. Each unfolds into the product  |
 | The crossing | none        | The runner leaves the post office and takes the road to the peak |
 | The climb    | `#career`   | The career as a mountain, cut open                               |
 

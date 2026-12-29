@@ -4,6 +4,7 @@ import { fold, post, study, type Mail } from './mail-parts'
 
 const BEARING_SITE = 'https://vsa.nameer.live/'
 const MODELS_SITE = 'https://ann.nameer.live/'
+const EXPORTS_SITE = 'https://mjr-exports.nameer.live/'
 
 export const MAIL_OF_MY_OWN: readonly Mail[] = [
   {
@@ -165,6 +166,49 @@ export const MAIL_OF_MY_OWN: readonly Mail[] = [
         images: [post('ann-results')],
         tall: [post('ann-results-tall')],
         note: 'White dots: later in the same recordings. Green diamonds: a new bearing.',
+      },
+    ],
+  },
+  {
+    id: 'mjr-exports',
+    title: 'MJR Exports',
+    form: 'Customs form',
+    from: 'Website for an exporter in Roorkee',
+    result: 'A 3D helmet and 851 products to order from.',
+    inside: 'live',
+    site: EXPORTS_SITE,
+    savesFiles: true,
+    links: [{ label: 'Live site', href: EXPORTS_SITE }],
+    what: 'The website of MJR Exports, which has exported handmade armour, brass and nautical goods from Roorkee since 1998. Buyers order in bulk, so there is no checkout. They make a list from 851 products in 9 collections and send it on WhatsApp.',
+    did: 'I built the website: a helmet you can turn in 3D, a catalogue with search and filters, the enquiry list, and a custom order form that writes the WhatsApp message.',
+    tools: 'React, TanStack Router, Vite, Tailwind CSS, 3D',
+    paper: '#a9d47f',
+    wide: fold('x', 'zigzag', 3, 'letter', 3),
+    tall: fold('y', 'letter', 3, 'half', 2),
+    frames: [
+      {
+        label: 'The 3D helmet',
+        images: [post('mjr-home')],
+        tall: [post('mjr-home-tall')],
+        note: 'Pick an object, a metal and a plume colour.',
+      },
+      {
+        label: 'Collections',
+        images: [post('mjr-collections')],
+        tall: [post('mjr-collections-tall')],
+        note: 'Search the medieval armour. Each card gives the code and the smallest order.',
+      },
+      {
+        label: 'One product',
+        images: [post('mjr-product')],
+        tall: [post('mjr-product-tall')],
+        note: 'Choose how many, then add the helmet to the enquiry list.',
+      },
+      {
+        label: 'Custom orders',
+        images: [post('mjr-custom')],
+        tall: [post('mjr-custom-tall')],
+        note: 'The answers become a WhatsApp message to the workshop.',
       },
     ],
   },
