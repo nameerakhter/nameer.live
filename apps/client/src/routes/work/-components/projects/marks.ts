@@ -265,6 +265,121 @@ export const cloth = (width: number, height: number) => {
   )
 }
 
+export const declaration = (width: number, height: number) => {
+  const x = (n: number) => (n / 320) * width
+  const y = (n: number) => (n / 380) * height
+  const line = (
+    points: readonly (readonly [number, number])[],
+    seed: number,
+    weight = 2.4,
+  ) =>
+    stroke(
+      points.map(([px, py]): Point => [x(px), y(py)]),
+      weight,
+      seed,
+    )
+  const box = (
+    left: number,
+    top: number,
+    right: number,
+    bottom: number,
+    seed: number,
+    weight?: number,
+  ) =>
+    [
+      [
+        [left, top],
+        [right, top],
+      ],
+      [
+        [right, top],
+        [right, bottom],
+      ],
+      [
+        [right, bottom],
+        [left, bottom],
+      ],
+      [
+        [left, bottom],
+        [left, top],
+      ],
+    ]
+      .map(([from, to], i) =>
+        line(
+          [
+            [from[0], from[1]],
+            [to[0], to[1]],
+          ],
+          seed + i,
+          weight,
+        ),
+      )
+      .join('')
+  const bars = Array.from({ length: 26 }, (_, i) => {
+    const wide = noise(i * 1.3, 17) > 0.5 ? 3.4 : 1.6
+    return `<rect x="${x(20 + i * 4.6)}" y="${y(46)}" width="${x(wide)}" height="${y(24)}" fill="${INK}"/>`
+  })
+  const ticks = [0, 1, 2, 3].map((i) => {
+    const top = 122 + i * 21
+    const label = [44, 64, 52, 58][i]
+    return (
+      box(20, top, 33, top + 13, 100 + i * 4, 2) +
+      line(
+        [
+          [42, top + 8],
+          [42 + label, top + 7],
+        ],
+        120 + i,
+        1.8,
+      )
+    )
+  })
+  const tick = line(
+    [
+      [22, 148],
+      [27, 155],
+      [39, 139],
+    ],
+    131,
+    4,
+  )
+  const helm = `<path d="M${x(150)} ${y(190)}V${y(152)}Q${x(152)} ${y(122)} ${x(176)} ${y(120)}Q${x(200)} ${y(122)} ${x(202)} ${y(152)}V${y(190)}L${x(186)} ${y(196)}V${y(168)}H${x(166)}V${y(196)}Z" fill="#fff3d6" stroke="${INK}" stroke-width="3" stroke-linejoin="round"/><path d="M${x(157)} ${y(154)}H${x(195)}M${x(176)} ${y(121)}V${y(178)}" fill="none" stroke="${INK}" stroke-width="3.4" stroke-linecap="round"/>`
+  const sword = `<g transform="rotate(34 ${x(256)} ${y(160)})"><path d="M${x(251)} ${y(172)}V${y(122)}L${x(256)} ${y(111)}L${x(261)} ${y(122)}V${y(172)}Z" fill="#fff3d6" stroke="${INK}" stroke-width="2.8" stroke-linejoin="round"/><path d="M${x(240)} ${y(173)}H${x(272)}M${x(256)} ${y(174)}V${y(197)}" fill="none" stroke="${INK}" stroke-width="5" stroke-linecap="round"/><circle cx="${x(256)}" cy="${y(202)}" r="${x(6)}" fill="#fff3d6" stroke="${INK}" stroke-width="2.8"/></g>`
+  return picture(
+    width,
+    height,
+    [
+      box(9, 9, 311, 371, 90),
+      line(
+        [
+          [9, 112],
+          [311, 112],
+        ],
+        94,
+      ),
+      line(
+        [
+          [126, 112],
+          [126, 212],
+        ],
+        95,
+      ),
+      line(
+        [
+          [9, 212],
+          [311, 212],
+        ],
+        96,
+      ),
+      ...bars,
+      ...ticks,
+      tick,
+      helm,
+      sword,
+    ].join(''),
+  )
+}
+
 export const seal = () => {
   const edge = Array.from({ length: 40 }, (_, i): Point => {
     const angle = (i / 40) * Math.PI * 2
